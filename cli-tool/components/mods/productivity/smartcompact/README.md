@@ -1,8 +1,21 @@
 # smartcompact
 
-A Claude Code mod that compacts the conversation at the right moment with a summary focused on the current task, and then picks the work back up. The [repo README](https://github.com/ambervdberg/smartcompact/blob/main/README.md) covers install and requirements.
+A Claude Code mod that compacts the conversation at the right moment with a summary focused on the current task, and then picks the work back up.
 
-Requires Claude Code 2.1.289 or newer.
+## Install
+
+```sh
+npx claude-code-templates@latest --mod productivity/smartcompact
+claude
+```
+
+Or from its own marketplace:
+
+```
+/plugin install smartcompact --marketplace ambervdberg/smartcompact
+```
+
+Requires Claude Code 2.1.289 or newer. The [repo README](https://github.com/ambervdberg/smartcompact/blob/main/README.md) has more on install and requirements.
 
 ## What it does
 
