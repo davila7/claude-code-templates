@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "logbrew": {
+      "description": "LogBrew error tracking for your agent. Search issues and read the stack trace, logs, trace, release, and affected users behind each one. Resolving or assigning issues needs a separate write scope you can leave off. Streamable HTTP, OAuth sign-in in the browser, generous free tier with no card needed.",
+      "type": "http",
+      "url": "https://logbrew.co/mcp"
+    }
+  }
+}
