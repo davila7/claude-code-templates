@@ -67,7 +67,7 @@ To get the seal for a server you run, serve the card at your endpoint plus `/ser
 }
 ```
 
-The card describes who the server is and where to connect, not its tools: list those in the component under `mcpTools`. Check it before opening a PR with `python3 scripts/mcp_server_cards.py https://example.com/mcp` from a clone of this repository.
+The card describes who the server is and where to connect, not its tools: list those in the component under `mcpTools`. Check it before opening a PR from a clone of this repository with `pip install jsonschema && python3 scripts/mcp_server_cards.py https://example.com/mcp` (without `jsonschema` the script skips the schema check and reports every card as valid).
 
 ## After installing
 
