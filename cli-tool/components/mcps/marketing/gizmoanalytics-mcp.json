@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gizmoanalytics-mcp": {
+      "description": "Cookieless web analytics for AI coding agents. Source: https://github.com/sudomichael/gizmoanalytics-mcp",
+      "type": "http",
+      "url": "https://gizmoanalytics.io/mcp"
+    }
+  }
+}
