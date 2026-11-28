@@ -53,6 +53,22 @@ The lists are what the server offered when the component was added; the server c
 
 Remote servers that publish an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) (a public JSON at `<url>/server-card` with the server's name, version, repository and endpoint) get a **Server Card** seal on their page. The catalog reads the card itself every time it is rebuilt, checks it against the spec's schema and checks that it points to the component's endpoint; nothing has to be declared. The seal says "verified" only when both checks pass, and links to the JSON.
 
+To get the seal for a server you run, serve the card at your endpoint plus `/server-card` (for `https://example.com/mcp`, `https://example.com/mcp/server-card`), without auth and with `Access-Control-Allow-Origin: *`. It needs `$schema` (`https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json`), `name` as `namespace/name` (for example `com.example/docs`), `version`, a `description` of at most 100 characters, and a `remotes` entry whose `url` is the same endpoint as the component:
+
+```json
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.example/docs",
+  "version": "1.2.0",
+  "description": "Search the Example docs.",
+  "title": "Example Docs",
+  "repository": { "url": "https://github.com/example/docs", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://example.com/mcp", "supportedProtocolVersions": ["2025-11-25"] }]
+}
+```
+
+The card describes who the server is and where to connect, not its tools: list those in the component under `mcpTools`. Check it before opening a PR with `python3 scripts/mcp_server_cards.py https://example.com/mcp` from a clone of this repository.
+
 ## After installing
 
 Restart Claude Code and run `/mcp` to see the server, its status and its tools. Claude Code asks before it uses a project MCP server for the first time.
