@@ -49,6 +49,10 @@ A component can also declare what its server offers, next to `mcpServers` and ke
 
 The lists are what the server offered when the component was added; the server can change them at any time.
 
+### Server Card
+
+Remote servers that publish an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) (a public JSON at `<url>/server-card` with the server's name, version, repository and endpoint) get a **Server Card** seal on their page. The catalog reads the card itself every time it is rebuilt, checks it against the spec's schema and checks that it points to the component's endpoint; nothing has to be declared. The seal says "verified" only when both checks pass, and links to the JSON.
+
 ## After installing
 
 Restart Claude Code and run `/mcp` to see the server, its status and its tools. Claude Code asks before it uses a project MCP server for the first time.

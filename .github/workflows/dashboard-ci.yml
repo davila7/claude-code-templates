@@ -16,6 +16,9 @@ on:
       - 'scripts/generate_certifications.py'
       - 'scripts/certifications_sources.json'
       - 'scripts/test_generate_certifications.py'
+      # MCP Server Cards feed the component page's About column.
+      - 'scripts/mcp_server_cards.py'
+      - 'scripts/test_mcp_server_cards.py'
       - '.github/workflows/dashboard-ci.yml'
 
 permissions:
@@ -52,6 +55,9 @@ jobs:
 
       - name: Certifications pipeline tests
         run: python3 -m unittest scripts/test_generate_certifications.py -v
+
+      - name: MCP Server Card tests
+        run: pip install jsonschema && python3 -m unittest scripts/test_mcp_server_cards.py -v
 
       - name: Build
         run: npm run build
