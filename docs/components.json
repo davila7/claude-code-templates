@@ -27147,6 +27147,26 @@
         "hash": "af6879fa44947690",
         "version": "2.12.0",
         "scannedAt": "2026-11-27T20:49:32Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.aitmpl.com/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.aitmpl/aitmpl",
+        "version": "1.1.0",
+        "title": "aitmpl.com (Claude Code Templates)",
+        "websiteUrl": "https://docs.aitmpl.com/developers/mcp-server",
+        "repository": "https://github.com/davila7/claude-code-templates",
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26",
+          "2024-11-05",
+          "2024-10-07"
+        ]
       }
     },
     {
@@ -27819,6 +27839,23 @@
         "hash": "8f2d80c1bc0e7aa8",
         "version": "2.12.0",
         "scannedAt": "2026-11-20T01:26:01Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.gitranks.com/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.gitranks/contribute",
+        "version": "1.1.0",
+        "title": "GitRanks Contribute",
+        "websiteUrl": "https://gitranks.com/contribute/mcp",
+        "repository": "https://github.com/gitranks/contribute",
+        "protocolVersions": [
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ]
       }
     },
     {
@@ -27918,6 +27955,19 @@
         "hash": "97dd818c0601688d",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      },
+      "serverCard": {
+        "url": "https://huggingface.co/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "huggingface.co/mcp",
+        "version": "0.5.1",
+        "title": "Hugging Face",
+        "websiteUrl": "https://huggingface.co/mcp",
+        "repository": null,
+        "protocolVersions": []
       }
     },
     {
@@ -30042,6 +30092,26 @@
         "hash": "0ceff59f87bcd01c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.bulkpublish.com/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "io.github.azeemkafridi/bulkpublish",
+        "version": "1.62.0",
+        "title": "BulkPublish",
+        "websiteUrl": "https://www.bulkpublish.com",
+        "repository": "https://github.com/azeemkafridi/bulkpublish-api",
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26",
+          "2024-11-05",
+          "2024-10-07"
+        ]
       }
     },
     {
@@ -30396,6 +30466,21 @@
         "hash": "1c658c399487e0ea",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.pageree.com/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.pageree/landing-pages",
+        "version": "1.0.1",
+        "title": "Pageree",
+        "websiteUrl": "https://pageree.com",
+        "repository": "https://github.com/Pageree/mcp-server",
+        "protocolVersions": [
+          "2025-06-18"
+        ]
       }
     },
     {
@@ -30495,6 +30580,21 @@
         "hash": "bcc00700e964388c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      },
+      "serverCard": {
+        "url": "https://seoaeogeo.app/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "app.seoaeogeo/seo-aeo-geo",
+        "version": "1.0.0",
+        "title": "SEO·AEO·GEO",
+        "websiteUrl": "https://seoaeogeo.app/agents",
+        "repository": null,
+        "protocolVersions": [
+          "2025-06-18"
+        ]
       }
     },
     {
@@ -30903,6 +31003,23 @@
         "hash": "6c50f44e3f1355ac",
         "version": "2.12.0",
         "scannedAt": "2026-11-24T16:08:46Z"
+      },
+      "serverCard": {
+        "url": "https://zambo.dev/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": false,
+        "errors": [
+          "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
+          "/description 'Give your AI hands, memory, and proof. One URL, no key: https://zambo.dev/mcp. Hand finished work to a client with one link and receipts they can inspect. AER-1 is an open standard for a",
+          "/name 'Zambo' does not match '^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$'"
+        ],
+        "endpointMatches": true,
+        "name": "Zambo",
+        "version": "4.1.4",
+        "title": "Zambo",
+        "websiteUrl": "https://zambo.dev",
+        "repository": "https://gitlab.com/rambozambodotdev/zambo",
+        "protocolVersions": []
       }
     },
     {
@@ -31024,6 +31141,19 @@
         "hash": "c1ef08ab0054eaac",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T18:27:26Z"
+      },
+      "serverCard": {
+        "url": "https://cheapcarent.com/mcp/server-card",
+        "checkedAt": "2026-11-28T21:53:29Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.cheapcarent/search",
+        "version": "1.0.2",
+        "title": "CheapCarRent search",
+        "websiteUrl": "https://cheapcarent.com",
+        "repository": "https://github.com/aleksandrjefimov4-crypto/cheapcarent-mcp",
+        "protocolVersions": []
       }
     },
     {
