@@ -45,7 +45,9 @@ Other clients (Claude Desktop, claude.ai, Cursor, VS Code, Codex): add the same 
 
 1. **Take the input as it is.** A pasted list, an Ahrefs/Semrush referring-domain export, an agency offer, a seller's sheet: pass the domains or URLs, `compare_prices` extracts domains itself. Do not ask the user to reformat.
 2. **Price it.** Call `compare_prices` for the list. Pass `niche` when the placement is igaming, crypto, cbd or adult — marketplaces price those separately. If a seller quoted a price, put the quote next to the marketplace prices and say whether it is high.
-3. **Or search.** With no list, call `search_sites` with the filters the user actually gave. For more rows, pass `next_offset` from the previous response as `offset` rather than repeating filters.
+
+   A list longer than the cap — 50 domains without sign-in, 1,000 signed in — goes in chunks: send the first chunk, then the next one with the remaining domains, and combine the rows. A response also names what it did not compare: `not_compared` lists the domains over the cap and `skipped` the social networks and blog platforms. Report the number compared and list the domains that were not compared; never drop them silently or invent prices for them.
+3. **Or search.** With no list, call `search_sites` with the filters the user actually gave. For more rows, call it again with **the same filters and the same `sort`**, changing only `offset` to `next_offset` from the previous response — `search_sites` keeps no state between calls, so an offset-only call would return sites outside the requested filters.
 4. **Report.** Table: site · DR · traffic · best price and where · other marketplaces · how much cheaper than the most expensive offer. Sites no marketplace sells go in a separate list — "not sold anywhere in this data" is a valid answer, not a failure.
 
 ## Reporting rules
