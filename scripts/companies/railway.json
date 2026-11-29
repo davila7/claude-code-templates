@@ -1,0 +1,22 @@
+{
+  "slug": "railway",
+  "name": "Railway",
+  "description": "Railway skills and MCP server: deploy services, databases and environments from Claude Code.",
+  "website": "https://railway.com",
+  "github": [
+    "railwayapp"
+  ],
+  "authors": [
+    "Railway"
+  ],
+  "npmScopes": [
+    "@railway"
+  ],
+  "mcpHosts": [],
+  "upstream": [],
+  "include": [],
+  "exclude": [],
+  "accent": "#c9a0ff",
+  "logo": "railway.svg",
+  "relationship": null
+}

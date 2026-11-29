@@ -1,0 +1,45 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "description": "Claude Code components for Vercel and Next.js: deployment, App Router, React performance.",
+  "website": "https://vercel.com",
+  "github": [
+    "vercel",
+    "vercel-labs"
+  ],
+  "authors": [
+    "Vercel Engineering",
+    "vercel"
+  ],
+  "npmScopes": [
+    "@vercel"
+  ],
+  "mcpHosts": [
+    "mcp.vercel.com"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/development/nextjs-*",
+    "skills/development/vercel-*",
+    "skills/web-development/nextjs-*",
+    "agents/*/*nextjs*",
+    "agents/devops-infrastructure/vercel-*",
+    "commands/nextjs-vercel/*",
+    "commands/setup/vercel-analytics",
+    "settings/statusline/vercel-*",
+    "hooks/automation/vercel-*",
+    "hooks/development-tools/nextjs-*",
+    "mods/integrations/vercel-deploys",
+    "mods/security/jev-vercel-sandbox"
+  ],
+  "exclude": [
+    "mcps/deepgraph/deepgraph-nextjs"
+  ],
+  "accent": "#ededed",
+  "logo": "vercel.svg",
+  "relationship": "oss-program",
+  "aliases": [
+    "nextjs",
+    "next-js"
+  ]
+}

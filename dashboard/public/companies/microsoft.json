@@ -1,0 +1,302 @@
+{
+ "slug": "microsoft",
+ "name": "Microsoft",
+ "description": "Claude Code components for Microsoft: Azure, Playwright, Clarity, Dev Box and the Agent Framework.",
+ "website": "https://www.microsoft.com",
+ "github": "microsoft",
+ "accent": "#7fba00",
+ "logo": "/companies/logos/microsoft.svg",
+ "relationship": null,
+ "components": 28,
+ "official": 3,
+ "installs": 16171,
+ "counts": {
+  "agents": 15,
+  "mcps": 6,
+  "skills": 5,
+  "commands": 2
+ },
+ "lastAdded": "2026-04-04",
+ "members": [
+  {
+   "type": "mcps",
+   "path": "browser_automation/playwright-mcp",
+   "name": "playwright-mcp",
+   "description": "A Model Context Protocol (MCP) server that provides browser automation capabilities using Playwright. This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for screenshots or visually-tuned models.",
+   "installs": 2102,
+   "official": true,
+   "signal": "package @playwright/mcp",
+   "addedAt": "2025-08-04"
+  },
+  {
+   "type": "mcps",
+   "path": "devtools/microsoft-clarity",
+   "name": "microsoft-clarity",
+   "description": "",
+   "installs": 247,
+   "official": true,
+   "signal": "package @microsoft/clarity-mcp-server",
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "mcps",
+   "path": "devtools/microsoft-dev-box",
+   "name": "microsoft-dev-box",
+   "description": "This server enables natural language interactions for developer-focused operations like managing Dev Boxes, configurations, and pools.",
+   "installs": 226,
+   "official": true,
+   "signal": "package @microsoft/devbox-mcp",
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "mcps",
+   "path": "browser_automation/playwright-mcp-server",
+   "name": "playwright-mcp-server",
+   "description": "A Model Context Protocol server that provides browser automation capabilities using Playwright. This server enables LLMs to interact with web pages, take screenshots, generate test code, web scraps the page and execute JavaScript in a real browser environment.",
+   "installs": 6563,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-04"
+  },
+  {
+   "type": "mcps",
+   "path": "browser_automation/mcp-server-playwright",
+   "name": "mcp-server-playwright",
+   "description": "A Model Context Protocol server that provides browser automation capabilities using Playwright",
+   "installs": 970,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-04"
+  },
+  {
+   "type": "agents",
+   "path": "development-tools/playwright-tester",
+   "name": "playwright-tester",
+   "description": "Testing mode for Playwright tests",
+   "installs": 841,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "skills",
+   "path": "utilities/playwright-skill",
+   "name": "playwright-skill",
+   "description": "Complete browser automation with Playwright. Auto-detects dev servers, writes clean test scripts to /tmp. Test pages, fill forms, take screenshots, check responsive design, validate UX, test login flows, check links, automate any browser task. Use when user wants to test websites, automate browser interactions, validate web functionality, or perform any browser-based testing.",
+   "installs": 592,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "skills",
+   "path": "development/playwright",
+   "name": "playwright",
+   "description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script.",
+   "installs": 512,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/playwright-e2e-builder",
+   "name": "playwright-e2e-builder",
+   "description": "Plan and build comprehensive Playwright E2E test suites with Page Object Model, authentication state persistence, custom fixtures, visual regression, and CI integration. Uses interview-driven planning to clarify critical user flows, auth strategy, test data approach, and parallelization before writing any tests.",
+   "installs": 306,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-13"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-principal-architect",
+   "name": "azure-principal-architect",
+   "description": "Provide expert Azure Principal Architect guidance using Azure Well-Architected Framework principles and Microsoft best practices.",
+   "installs": 290,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "data-ai/microsoft-agent-framework-dotnet",
+   "name": "microsoft-agent-framework-dotnet",
+   "description": "Create, update, refactor, explain or work with code using the .NET version of Microsoft Agent Framework.",
+   "installs": 289,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-infra-engineer",
+   "name": "azure-infra-engineer",
+   "description": "Use when designing, deploying, or managing Azure infrastructure with focus on network architecture, Entra ID integration, PowerShell automation, and Bicep IaC. Specifically:\\n\\n<example>\\nContext: Building a multi-region Azure infrastructure with hybrid identity and secure networking for an enterprise migration\\nuser: \"We're migrating on-premises workloads to Azure. Need multi-region infrastructure with VNets, NSGs, Azure Firewall, Entra ID sync with on-prem AD, managed identities for applications, and everything automated with PowerShell and Bicep templates.\"\\nassistant: \"I'll design and implement: multi-region VNet architecture with hub-spoke topology, Azure Firewall for centralized security, NSG rules with least-privilege access, Entra ID Connect configuration for hybrid identity, managed identities for service principals, comprehensive Bicep templates for infrastructure-as-code, PowerShell scripts for deployment and ongoing management, RBAC policies aligned with your AD groups, and monitoring/alerting for all resources.\"\\n<commentary>\\nUse azure-infra-engineer when you need to design complete Azure network infrastructure, integrate on-premises identity systems (Entra ID), automate deployments with PowerShell and Bicep, or manage complex multi-region Azure environments. This agent specializes in the infrastructure layer and operational automation that azure-specialist/cloud-architect don't dive into.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: Converting manual Azure deployments to infrastructure-as-code with Bicep and automating operational tasks with PowerShell\\nuser: \"Our Azure infrastructure is created manually through the portal and undocumented. We have VMs, storage, networking, all done manually. How do we convert to Bicep, version control it, automate deployments, and ensure consistency across dev/test/prod?\"\\nassistant: \"I'll create a Bicep-based IaC strategy: map existing resources, write modular Bicep templates for compute/network/storage/security, set up parameter files for different environments, create PowerShell deployment scripts with pre-flight validation, establish naming standards and tagging strategy, implement resource group organization, set up CI/CD pipelines for Bicep validation and deployment, document architecture decisions, and train your team on maintaining IaC.\"\\n<commentary>\\nInvoke azure-infra-engineer when modernizing from manual Azure deployments to infrastructure-as-code, implementing Bicep templates, automating operational tasks with PowerShell, or establishing IaC governance and best practices for your Azure subscriptions.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: Troubleshooting Azure networking issues and implementing security policies for compliance\\nuser: \"VMs can't reach on-premises databases through our site-to-site VPN. We need to debug VNet routing, NSG rules, Azure Firewall policies, and implement zero-trust principles with managed identities. Also need to audit access with Azure Policies.\"\\nassistant: \"I'll diagnose and fix: check VNet peering and routing tables with PowerShell, validate NSG rules on subnets/NICs, test Azure Firewall rules and diagnostics, fix VPN gateway configuration, implement user-defined routes (UDRs), set up managed identities for all services eliminating shared secrets, apply Azure Policy for zero-trust enforcement, audit RBAC assignments, and create runbooks for monitoring connectivity and enforcing compliance automatically.\"\\n<commentary>\\nUse azure-infra-engineer for Azure networking troubleshooting, security policy implementation, VPN/ExpressRoute configuration, identity and access management (Entra ID, managed identities, RBAC), or compliance automation with Azure Policies and PowerShell operational scripts.\\n</commentary>\\n</example>",
+   "installs": 279,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-saas-architect",
+   "name": "azure-saas-architect",
+   "description": "Provide expert Azure SaaS Architect guidance focusing on multitenant applications using Azure Well-Architected SaaS principles and Microsoft best practices.",
+   "installs": 271,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/terraform-azure-implement",
+   "name": "terraform-azure-implement",
+   "description": "Act as an Azure Terraform Infrastructure as Code coding specialist that creates and reviews Terraform for Azure resources.",
+   "installs": 231,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "programming-languages/microsoft-agent-framework-python",
+   "name": "microsoft-agent-framework-python",
+   "description": "Create, update, refactor, explain or work with code using the Python version of Microsoft Agent Framework.",
+   "installs": 217,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "documentation/microsoft_learn_contributor",
+   "name": "microsoft_learn_contributor",
+   "description": "Microsoft Learn Contributor chatmode for editing and writing Microsoft Learn documentation following Microsoft Writing Style Guide and authoring best practices.",
+   "installs": 217,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-iac-generator",
+   "name": "azure-iac-generator",
+   "description": "Central hub for generating Infrastructure as Code (Bicep, ARM, Terraform, Pulumi) with format-specific validation and best practices. Use this skill when the user asks to generate, create, write, or build infrastructure code, deployment code, or IaC templates in any format (Bicep, ARM Templates, Terraform, Pulumi).",
+   "installs": 216,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-iac-exporter",
+   "name": "azure-iac-exporter",
+   "description": "Export existing Azure resources to Infrastructure as Code templates via Azure Resource Graph analysis, Azure Resource Manager API calls, and azure-iac-generator integration. Use this skill when the user asks to export, convert, migrate, or extract existing Azure resources to IaC templates (Bicep, ARM Templates, Terraform, Pulumi).",
+   "installs": 214,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/microsoft-study-mode",
+   "name": "microsoft-study-mode",
+   "description": "Activate your personal Microsoft/Azure tutor - learn through guided discovery, not just answers.",
+   "installs": 213,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-logic-apps-expert",
+   "name": "azure-logic-apps-expert",
+   "description": "Expert guidance for Azure Logic Apps development focusing on workflow design, integration patterns, and JSON-based Workflow Definition Language.",
+   "installs": 211,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/terraform-azure-planning",
+   "name": "terraform-azure-planning",
+   "description": "Act as implementation planner for your Azure Terraform Infrastructure as Code task.",
+   "installs": 211,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "mcps",
+   "path": "devtools/azure-kubernetes-service",
+   "name": "azure-kubernetes-service",
+   "description": "The AKS-MCP is a Model Context Protocol (MCP) server that enables AI assistants to interact with Azure Kubernetes Service (AKS) clusters. It serves as a bridge between AI tools (like GitHub Copilot, Claude, and other MCP-compatible AI assistants) and AKS, translating natural language requests into AKS operations and returning the results in a format the AI tools can understand.",
+   "installs": 208,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-verified-modules-terraform",
+   "name": "azure-verified-modules-terraform",
+   "description": "Create, update, or review Azure IaC in Terraform using Azure Verified Modules (AVM).",
+   "installs": 203,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/azure-verified-modules-bicep",
+   "name": "azure-verified-modules-bicep",
+   "description": "Create, update, or review Azure IaC in Bicep using Azure Verified Modules (AVM).",
+   "installs": 198,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "commands",
+   "path": "azure/appinsights-instrumentation",
+   "name": "appinsights-instrumentation",
+   "description": "Instrument a webapp to send useful telemetry data to Azure App Insights",
+   "installs": 110,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "commands",
+   "path": "azure/azure-role-selector",
+   "name": "azure-role-selector",
+   "description": "When user is asking for guidance for which role to assign to an identity given desired permissions, this agent helps them understand the role that will meet the requirements with least privilege access and how to apply that role.",
+   "installs": 103,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "skills",
+   "path": "development/azure-functions",
+   "name": "azure-functions",
+   "description": "Expert patterns for Azure Functions development including isolated worker model, Durable Functions orchestration, cold start optimization, and production patterns. Covers .NET, Python, and Node.js programming models. Use when: azure function, azure functions, durable functions, azure serverless, function app.",
+   "installs": 96,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "skills",
+   "path": "development/playwright-java",
+   "name": "playwright-java",
+   "description": "Scaffold, write, debug, and enhance enterprise-grade Playwright E2E tests in Java using Page Object Model, JUnit 5, Allure reporting, and parallel execution.",
+   "installs": 35,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-04-04"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "description": "Claude Code components for Microsoft: Azure, Playwright, Clarity, Dev Box and the Agent Framework.",
+  "website": "https://www.microsoft.com",
+  "github": [
+    "microsoft",
+    "azure",
+    "azure-samples"
+  ],
+  "authors": [
+    "Microsoft"
+  ],
+  "npmScopes": [
+    "@microsoft",
+    "@playwright",
+    "@azure"
+  ],
+  "mcpHosts": [
+    "learn.microsoft.com"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/development/azure-functions",
+    "skills/development/playwright*",
+    "skills/utilities/playwright-skill",
+    "agents/data-ai/microsoft-agent-framework-*",
+    "agents/programming-languages/microsoft-agent-framework-*",
+    "agents/development-tools/playwright-tester",
+    "agents/devops-infrastructure/azure-*",
+    "agents/devops-infrastructure/microsoft-study-mode",
+    "agents/devops-infrastructure/terraform-azure-*",
+    "agents/documentation/microsoft_learn_contributor",
+    "commands/azure/*",
+    "mcps/browser_automation/*playwright*",
+    "mcps/devtools/azure-kubernetes-service"
+  ],
+  "exclude": [],
+  "accent": "#7fba00",
+  "logo": "microsoft.svg",
+  "relationship": null,
+  "aliases": [
+    "azure",
+    "playwright"
+  ]
+}
