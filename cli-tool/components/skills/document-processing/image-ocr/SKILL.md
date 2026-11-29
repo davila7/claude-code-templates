@@ -11,7 +11,7 @@ Sends images to the AssetFeed OCR model (`assetfeed/assetfeed-ocr-v1`) and retur
 
 - `ASSETFEED_API_KEY` set in the environment. Create a key at https://assetfeed.com/api-keys. Pricing: https://assetfeed.com/pricing.
 - `curl`, `jq` and `base64`.
-- The images are sent to `api.assetfeed.com`. Tell the user before sending a local file.
+- The images are sent to `api.assetfeed.com`. Tell the user before sending a local file. Images sent to OCR with free-plan credits may be stored for up to 24 months and used to train AssetFeed models ([inference data policy](https://assetfeed.com/inference-data-policy), section 3).
 - Up to 8 images per request, 15 MB each. Formats: png, jpeg, webp, gif. Image URLs must be http(s).
 
 ## Steps
