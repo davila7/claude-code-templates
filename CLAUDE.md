@@ -654,7 +654,11 @@ Astro + React + Tailwind dashboard serving both `www.aitmpl.com` and `app.aitmpl
 - **Data**: `components.json` and `trending-data.json` served from `dashboard/public/` (same-origin)
 - **APIs**: All endpoints in `dashboard/src/pages/api/` (Astro API routes, no separate serverless project)
 
-### Featured Pages (`/featured/[slug]`)
+### Home page (`/`)
+
+Prerendered shelves, computed at build time by `dashboard/src/lib/home-shelves.ts` (tests: `dashboard/tests/home-shelves.test.ts`) from `trending-data.json`, `components/{type}.json` and the `addedAt` of each `component-content` file: "Most installed this week" (unique installers in 7 days, one tab per type, because a mixed ranking is all skills), "Rising" (per-type minimum, hidden below 3), "New and already in use" (14 days, one per author or same-day batch, at least one install, so vendor batches cannot fill it), editorial `COLLECTIONS` (labelled "Picked by the maintainers", `/s/` link + one command) and "Browse by type". The hero numbers are the real ones from `trending-data.json`. Sponsored placements, SkillSpector and Harness Check never reach a shelf; a sponsored slot, if added, goes outside the lists.
+
+
 
 Featured partner integrations shown on the dashboard homepage. Two files to edit:
 
