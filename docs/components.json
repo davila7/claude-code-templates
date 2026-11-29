@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27842,7 +27842,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27958,7 +27958,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29609,6 +29609,55 @@
       }
     },
     {
+      "name": "feraterra",
+      "path": "integration/feraterra.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "Free public read-only remote Streamable HTTP MCP server for FeraTerra (Arena Exchange): inspect Spot, Perpetual, FormulaPerp, BoundedClaim, and SpreadBook L2/L3 orderbooks, OHLCV candles, Gladiator Leaderboard standings, stateless POST /order/preview margin simulations, and ECDSA ledger-tip solvency proofs. Free tier — no paid plans, signup, or API key required.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "40908b4399f68a93",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.feraterra.app/mcp/server-card",
+        "checkedAt": "2026-11-29T15:17:32Z",
+        "valid": false,
+        "errors": [
+          "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
+          "/description 'Zero-install public read-only Streamable HTTP MCP gateway and local 24-tool HFT execution SDK for the FeraTerra headless exchange protocol.' is too long"
+        ],
+        "endpointMatches": true,
+        "name": "io.github.FeraTerra/feraterra-sdk",
+        "version": "4.9.5",
+        "title": "FeraTerra Sovereign HFT & Read-Only Market Telemetry MCP",
+        "websiteUrl": null,
+        "repository": "https://github.com/FeraTerra/feraterra-mcp",
+        "protocolVersions": []
+      }
+    },
+    {
       "name": "footballbin-predictions",
       "path": "integration/footballbin-predictions.json",
       "category": "integration",
@@ -30095,7 +30144,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30469,7 +30518,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30550,6 +30599,58 @@
       }
     },
     {
+      "name": "saascity",
+      "path": "marketing/saascity.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Free SaaSCity remote MCP server (streamable HTTP, keyless). All read-only tools require no account or API key: 16-point static HTML pre-launch readiness audit, filtering 1,600+ startup and AI directories by live Ahrefs Domain Rating (DR), link type, pricing, and badge requirements, live backlink checking, directory search, and SaaS metric calculators (ARR, churn, NRR, Rule of 40, NPS, A/B significance). Write/submission tools create a draft and return a claim link where a human finishes submission on SaaSCity (free Editorial Pool tier and optional paid launch plans from $19.99). Docs: https://saascity.io/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "3e796db426bde84c",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "serverCard": {
+        "url": "https://saascity.io/api/mcp/server-card",
+        "checkedAt": "2026-11-29T15:17:32Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "io.saascity/saascity",
+        "version": "2.0.0",
+        "title": "SaaSCity",
+        "websiteUrl": "https://saascity.io",
+        "repository": "https://github.com/nyyhao/saascity-mcp",
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26",
+          "2024-11-05"
+        ]
+      }
+    },
+    {
       "name": "seo-aeo-geo",
       "path": "marketing/seo-aeo-geo.json",
       "category": "marketing",
@@ -30583,7 +30684,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31006,7 +31107,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31144,7 +31245,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-29T04:48:45Z",
+        "checkedAt": "2026-11-29T15:17:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31154,6 +31255,57 @@
         "websiteUrl": "https://cheapcarent.com",
         "repository": "https://github.com/aleksandrjefimov4-crypto/cheapcarent-mcp",
         "protocolVersions": []
+      }
+    },
+    {
+      "name": "govisit-tools",
+      "path": "travel/govisit-tools.json",
+      "category": "travel",
+      "type": "mcp",
+      "description": "GoVisit Tools is a hosted, read-only MCP server for travel discovery. Its current endpoint exposes 25 tools, including availability search by place and date range, destination and place search, and retrieval of published travel and developer content. Streamable HTTP; no API key required. MCP setup: https://govisit.ai/en/docs/developers/mcp/overview. Agent Skills: https://govisit.ai/en/docs/developers/agent-skills/overview.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "e42f99960a68da92",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "serverCard": {
+        "url": "https://govisit.ai/mcp/server-card",
+        "checkedAt": "2026-11-29T15:17:32Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "ai.govisit/tools",
+        "version": "1.0.0",
+        "title": "GoVisit Tools",
+        "websiteUrl": "https://govisit.ai/en/docs/developers/overview",
+        "repository": null,
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ]
       }
     },
     {
@@ -128447,6 +128599,2481 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "0a5ad4ed7ed2045a"
+      }
+    },
+    {
+      "name": "govisit-get-blog-post",
+      "path": "travel/govisit-get-blog-post",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the current GoVisit blog article or a selected section. Use it to extract the article's published content and context, including available FAQs and related posts. Returns structured content with source and coverage information.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-blog-post",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-blog-post",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "532491d779cf6deb",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "532491d779cf6deb"
+      }
+    },
+    {
+      "name": "govisit-get-category-overview",
+      "path": "travel/govisit-get-category-overview",
+      "category": "travel",
+      "type": "skill",
+      "description": "Identify a place category on a GoVisit destination page. Use it to confirm the category and its destination before browsing the places listed under it. Returns the published label and code, with a parent category and count where available.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-category-overview",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-category-overview",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "5ef649f5a2c83fbc",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "5ef649f5a2c83fbc"
+      }
+    },
+    {
+      "name": "govisit-get-category-section",
+      "path": "travel/govisit-get-category-section",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read a section of a GoVisit destination category page. Use it to understand the category or inspect the place cards the page presents. Returns the selected overview or places section with its source page and freshness.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-category-section",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-category-section",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "665d5f6df0e40292",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "665d5f6df0e40292"
+      }
+    },
+    {
+      "name": "govisit-get-collection-overview",
+      "path": "travel/govisit-get-collection-overview",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the published introduction to a GoVisit destination collection. Use it to understand the collection's theme, confirm which destination it belongs to, and decide whether to explore its entries. Returns the title, description, and published count where available.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-collection-overview",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-collection-overview",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "a00185e5315f2f48",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "a00185e5315f2f48"
+      }
+    },
+    {
+      "name": "govisit-get-collection-section",
+      "path": "travel/govisit-get-collection-section",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read one section of a GoVisit destination collection. Use it to inspect the collection introduction or the place cards gathered under its theme. Returns the selected section as published, with its canonical source page and freshness.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-collection-section",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-collection-section",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "b37ac61b094ee8c0",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "b37ac61b094ee8c0"
+      }
+    },
+    {
+      "name": "govisit-get-destination-overview",
+      "path": "travel/govisit-get-destination-overview",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the published overview of a GoVisit destination. Use it to identify the destination, understand its geographic context, and get an introduction before exploring its places or activities. Returns the overview with its canonical page and freshness.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-destination-overview",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-destination-overview",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "8b5bcb3f51a75da0",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "8b5bcb3f51a75da0"
+      }
+    },
+    {
+      "name": "govisit-get-destination-section",
+      "path": "travel/govisit-get-destination-section",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read one published section of a GoVisit destination page. Use it to explore the part that matches the traveler's question, such as highlights, collections, activities, or recent updates. Returns the selected section as published on that page.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-destination-section",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-destination-section",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "096b51c4a3fd778d",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "096b51c4a3fd778d"
+      }
+    },
+    {
+      "name": "govisit-get-documentation-page",
+      "path": "travel/govisit-get-documentation-page",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read a specific GoVisit documentation article or one of its sections. Use it to retrieve instructions or reference material after identifying the right page. Returns structured published content, its canonical URL, and any truncation information.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-documentation-page",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-documentation-page",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "77a077f3dff957dc",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "77a077f3dff957dc"
+      }
+    },
+    {
+      "name": "govisit-get-page-faq",
+      "path": "travel/govisit-get-page-faq",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the published questions and answers on the current GoVisit blog or documentation page. Use it to find an answer already provided by that page. An optional search narrows the returned entries, which include links back to their source.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-page-faq",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-page-faq",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "1925d56157cbcccb",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "1925d56157cbcccb"
+      }
+    },
+    {
+      "name": "govisit-get-place-overview",
+      "path": "travel/govisit-get-place-overview",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the published profile for a GoVisit place. Use it to understand what the place is, where it is, and what the profile says about it. Returns the main description and identifying details, with the canonical page and freshness information.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-place-overview",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-place-overview",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "308e60f3ab28acb6",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "308e60f3ab28acb6"
+      }
+    },
+    {
+      "name": "govisit-get-place-section",
+      "path": "travel/govisit-get-place-section",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read one section of a published GoVisit place profile. Use it when a traveler needs detail on a particular part of the profile, such as location, experiences, accessibility, or nearby places. Returns the selected section and its source page.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-place-section",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-place-section",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "9db3bbba2fa2297b",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "9db3bbba2fa2297b"
+      }
+    },
+    {
+      "name": "govisit-get-place-visit-facts",
+      "path": "travel/govisit-get-place-visit-facts",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the practical facts GoVisit publishes for a visit to this place. Use it to plan a visit or answer logistics questions about getting there, making contact, and what to expect. Returns compact facts with the source page and its freshness.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-place-visit-facts",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-place-visit-facts",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "3a5b6250fe782bc4",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "3a5b6250fe782bc4"
+      }
+    },
+    {
+      "name": "govisit-get-statistics",
+      "path": "travel/govisit-get-statistics",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read published GoVisit catalog coverage counts for the world or the destination in scope. Use it to answer how much of the catalog is covered and when it was measured. Results include observation metadata and distinguish missing counts from measured zeroes.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-get-statistics",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-get-statistics",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "89e51b72eb014b61",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "89e51b72eb014b61"
+      }
+    },
+    {
+      "name": "govisit-list-category-places",
+      "path": "travel/govisit-list-category-places",
+      "category": "travel",
+      "type": "skill",
+      "description": "Browse or filter the place cards shown for one category within a GoVisit destination. Use it to shortlist places from that category page and follow their profiles. Results cover the page's published selection.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-category-places",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-category-places",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "2c094363b44d22cc",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "2c094363b44d22cc"
+      }
+    },
+    {
+      "name": "govisit-list-collection-places",
+      "path": "travel/govisit-list-collection-places",
+      "category": "travel",
+      "type": "skill",
+      "description": "Browse or filter the published place cards in a named GoVisit destination collection. Use it to pick entries that fit the traveler's needs and open their profiles. The results reflect the collection's published selection.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-collection-places",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-collection-places",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "2597d2752a6368d7",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "2597d2752a6368d7"
+      }
+    },
+    {
+      "name": "govisit-list-destination-activities",
+      "path": "travel/govisit-list-destination-activities",
+      "category": "travel",
+      "type": "skill",
+      "description": "Browse the activities featured on a GoVisit destination page. Use it to discover experiences the destination presents and follow their links for more detail. Results reflect the activities published on the selected page.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-destination-activities",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-destination-activities",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "697f73b0db4572af",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "697f73b0db4572af"
+      }
+    },
+    {
+      "name": "govisit-list-destination-categories",
+      "path": "travel/govisit-list-destination-categories",
+      "category": "travel",
+      "type": "skill",
+      "description": "List the categories shown on a GoVisit destination page. Use it to see how that destination organizes its places and choose a category to explore next. Returns published labels and codes with parent relationships and counts where available.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-destination-categories",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-destination-categories",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "188a83d027c46054",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "188a83d027c46054"
+      }
+    },
+    {
+      "name": "govisit-list-destination-highlights",
+      "path": "travel/govisit-list-destination-highlights",
+      "category": "travel",
+      "type": "skill",
+      "description": "Read the highlights featured on a GoVisit destination page. Use it to get a quick orientation or start a shortlist of notable places to explore. Returns the published highlight cards and links for the selected destination.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-destination-highlights",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-destination-highlights",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "84164cff7a5fc853",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "84164cff7a5fc853"
+      }
+    },
+    {
+      "name": "govisit-list-destination-places",
+      "path": "travel/govisit-list-destination-places",
+      "category": "travel",
+      "type": "skill",
+      "description": "Browse or filter the place cards shown on a GoVisit destination page. Use it to build a shortlist from the places featured on that page and follow their profile links. Results cover the published page selection.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-destination-places",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-destination-places",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "828b147567c91419",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "828b147567c91419"
+      }
+    },
+    {
+      "name": "govisit-list-related-places",
+      "path": "travel/govisit-list-related-places",
+      "category": "travel",
+      "type": "skill",
+      "description": "Browse or filter the related place cards shown on a GoVisit place profile. Use it to discover published nearby suggestions around the selected place and follow their profile links. Results cover the related places featured on that page.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-list-related-places",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-list-related-places",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "61fd8ba1830fddba",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "61fd8ba1830fddba"
+      }
+    },
+    {
+      "name": "govisit-search-availability",
+      "path": "travel/govisit-search-availability",
+      "category": "travel",
+      "type": "skill",
+      "description": "Find bookable options for supported hotels, restaurants, tours, activities and experiences, and transport services. Search using the requested dates or time and party size. Returns matching options, rates or prices when supplied, and a prefilled booking URL where available.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-search-availability",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-search-availability",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "044ac7b28f19d7ab",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "044ac7b28f19d7ab"
+      }
+    },
+    {
+      "name": "govisit-search-blog-posts",
+      "path": "travel/govisit-search-blog-posts",
+      "category": "travel",
+      "type": "skill",
+      "description": "Find articles among the posts shown on the current GoVisit blog index. Use it to identify relevant articles by topic, title, or author. Returns matching summaries and links, with coverage information for the index page searched.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-search-blog-posts",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-search-blog-posts",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "7802ba62c11d70c2",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "7802ba62c11d70c2"
+      }
+    },
+    {
+      "name": "govisit-search-destinations",
+      "path": "travel/govisit-search-destinations",
+      "category": "travel",
+      "type": "skill",
+      "description": "Find GoVisit destinations by name or travel intent. Use it to identify the right geographic area before exploring its places, activities, or collections. Returns matching destinations with stable codes, canonical links, and the scope searched.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-search-destinations",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-search-destinations",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "4a6359c6c50acdaf",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "4a6359c6c50acdaf"
+      }
+    },
+    {
+      "name": "govisit-search-documentation",
+      "path": "travel/govisit-search-documentation",
+      "category": "travel",
+      "type": "skill",
+      "description": "Find relevant published documentation linked from the current GoVisit documentation index. Use it to locate a guide or reference before reading its content. Returns matching document titles and canonical links from that index.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-search-documentation",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-search-documentation",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "533d71fedb128c65",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "533d71fedb128c65"
+      }
+    },
+    {
+      "name": "govisit-search-places",
+      "path": "travel/govisit-search-places",
+      "category": "travel",
+      "type": "skill",
+      "description": "Find GoVisit places by name or by what the traveler wants to do. Use it to identify a specific place or build a shortlist within the requested geography. Returns matching places with profile links, the search scope, and any coverage limits.",
+      "author": "inHotel Sàrl",
+      "repo": "https://github.com/inhotel-io/govisit-toolkit",
+      "version": "1-7907965bb88a5107",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "inhotel-io/govisit-toolkit",
+        "path": "skills/govisit-search-places",
+        "commit": "2b4c3b578c5970fcb37dd324554afb6d0edb4ff2",
+        "license": "MIT",
+        "url": "https://github.com/inhotel-io/govisit-toolkit/tree/2b4c3b578c5970fcb37dd324554afb6d0edb4ff2/skills/govisit-search-places",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "SKILL.md",
+            "line": 10,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "9cc5d74fc9102ec6",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T15:16:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T15:17:27Z",
+        "hash": "9cc5d74fc9102ec6"
       }
     },
     {
