@@ -69,10 +69,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Basic Usage"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -88,10 +85,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Claude Code"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -107,10 +101,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Platform Development"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -126,11 +117,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Cowork",
-          "Hands-on"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -146,17 +133,14 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Claude Code"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
         "id": "anthropic-claude-code-in-action",
         "kind": "course",
         "title": "Claude Code in Action",
-        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify.",
+        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
         "url": "https://anthropic.skilljar.com/claude-code-in-action"
       },
       {
@@ -165,18 +149,14 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Collaboration",
-          "Ethics"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
         "id": "anthropic-ai-fluency-framework-foundations",
         "kind": "course",
         "title": "AI Fluency: Framework & Foundations",
-        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely.",
+        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely",
         "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
       },
       {
@@ -185,17 +165,14 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "API Development"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
         "id": "anthropic-claude-with-the-anthropic-api",
         "kind": "course",
         "title": "Building with the Claude API",
-        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API.",
+        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API",
         "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
       },
       {
@@ -204,17 +181,14 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Model Context Protocol",
-          "Python Development"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
         "id": "anthropic-introduction-to-model-context-protocol",
         "kind": "course",
         "title": "Introduction to Model Context Protocol",
-        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services.",
+        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services",
         "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
       },
       {
@@ -223,11 +197,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Education",
-          "Teaching"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -243,11 +213,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Students",
-          "Skills"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -263,10 +229,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Model Context Protocol",
-          "Advanced Topics"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -282,11 +245,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Amazon AWS",
-          "Training"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -302,10 +261,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude",
-          "Google Cloud"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -321,11 +277,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Teaching",
-          "Assessment"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -341,11 +293,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Nonprofits",
-          "Impact"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -361,10 +309,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude Code",
-          "Agent Skills"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -380,10 +325,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude Code",
-          "Subagents"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -399,17 +341,14 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Introduction"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
         "id": "anthropic-ai-capabilities-and-limitations",
         "kind": "course",
         "title": "AI Capabilities and Limitations",
-        "description": "An introductory course about how AI works.",
+        "description": "An introductory course about how AI works",
         "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
       },
       {
@@ -418,10 +357,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Small Businesses"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -437,10 +373,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Builders"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -456,10 +389,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Fluency",
-          "Creative Work"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -475,10 +405,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Claude Enterprise",
-          "Deployment"
-        ],
+        "topics": [],
         "source": "anthropic-academy",
         "platform": "Skilljar",
         "price": null,
@@ -497,9 +424,10 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Programming",
-          "Software Development"
+          "AI Models",
+          "Software Development",
+          "Programming Tools",
+          "Productivity"
         ],
         "source": "cursor-learn",
         "price": null,
@@ -518,9 +446,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Basics",
-          "Large Language Models",
-          "ChatGPT"
+          "AI",
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
@@ -537,9 +464,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow Design",
-          "ChatGPT",
-          "AI Application"
+          "AI",
+          "Applied AI"
         ],
         "source": "openai-academy",
         "price": null,
@@ -556,9 +482,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow Management",
+          "AI",
           "Agents",
-          "AI Efficiency"
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -575,8 +501,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Solutions",
-          "Opportunity Assessment"
+          "AI",
+          "OpenAI API",
+          "Solutions"
         ],
         "source": "openai-academy",
         "price": null,
@@ -593,8 +520,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Evaluation",
-          "Quality Assurance"
+          "AI",
+          "OpenAI API",
+          "Evaluation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -611,8 +539,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agent Design",
-          "System Architecture"
+          "AI",
+          "OpenAI API",
+          "Agentic Systems"
         ],
         "source": "openai-academy",
         "price": null,
@@ -629,8 +558,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval-Augmented Generation",
-          "Data Handling"
+          "AI",
+          "OpenAI API",
+          "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -647,8 +577,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Performance Optimization",
-          "Cost Management"
+          "AI",
+          "OpenAI API",
+          "Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -665,8 +596,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Coding",
-          "Task Verification"
+          "AI",
+          "Codex",
+          "Getting Started"
         ],
         "source": "openai-academy",
         "price": null,
@@ -683,8 +615,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow Management",
-          "Codex"
+          "AI",
+          "Codex",
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -701,8 +634,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Collaboration",
-          "Integration"
+          "AI",
+          "Codex",
+          "Scaling"
         ],
         "source": "openai-academy",
         "price": null,
@@ -719,8 +653,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Leadership",
-          "AI Strategy"
+          "AI",
+          "Leadership"
         ],
         "source": "openai-academy",
         "price": null,
@@ -737,8 +671,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Education",
-          "Teaching Skills"
+          "Educators"
         ],
         "source": "openai-academy",
         "price": null,
@@ -755,8 +690,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Student Support",
-          "Career Preparation"
+          "AI",
+          "Education",
+          "College Students"
         ],
         "source": "openai-academy",
         "price": null,
@@ -1224,7 +1160,7 @@
         "eligibility": "public",
         "topics": [
           "AI Infrastructure",
-          "AI Operations"
+          "Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1241,14 +1177,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power and Cooling"
+          "AI Power",
+          "Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Power and Cooling",
-        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
+        "description": "Validate a candidate’s foundational knowledge of power, cooling, and mechanical systems behind AI data centers and factories, focusing on safe, effective cross-trade coordination.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
       {
@@ -1294,7 +1231,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "LLMs"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1318,7 +1256,7 @@
         "id": "nvidia-agentic-ai-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Agentic AI",
-        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction, scalability, and ethical safeguards.",
+        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional"
       },
       {
@@ -1328,7 +1266,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "LLMs"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1345,14 +1284,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "Multimodal"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI Multimodal",
-        "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
+        "description": "Validates foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate"
       },
       {
@@ -1362,14 +1302,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model Development"
+          "AI Models",
+          "Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Model and Application Development",
-        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
+        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
       {
@@ -1396,7 +1337,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD"
+          "OpenUSD Foundations",
+          "Workflow"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
