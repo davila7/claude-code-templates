@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-28T03:09:30.839836+00:00",
-  "totalJobs": 1173,
+  "lastUpdated": "2026-11-29T03:08:33.117115+00:00",
+  "totalJobs": 1190,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,29 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "as-aleph-d6551957-1628-4a09-8910-8c1fe571c8e2",
+      "company": "Aleph",
+      "position": "RevOps Engineer",
+      "location": "Americas",
+      "locations": [
+        "Americas"
+      ],
+      "remote": true,
+      "salary": "$71K – $195K • Offers Equity • Multiple Ranges",
+      "description": "ABOUT ALEPH\n\nAleph is an AI-native platform for Financial Planning & Analysis (FP&A), an established software category with a multi-billion market but no clear winner. We’re trying to solve a problem many finance teams are super familiar with: data scattered across a million systems, endless...",
+      "applyUrl": "https://jobs.ashbyhq.com/aleph/d6551957-1628-4a09-8910-8c1fe571c8e2",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/aleph/d6551957-1628-4a09-8910-8c1fe571c8e2",
+      "postedAt": "2026-11-29T01:36:16.143+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "gr-deliveroo-8205846",
       "company": "Deliveroo ",
@@ -24,7 +47,7 @@
       "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
       "source": "Greenhouse",
       "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
-      "postedAt": "2026-11-27T22:00:04-05:00",
+      "postedAt": "2026-11-28T21:45:17-05:00",
       "tags": [
         "Claude Code",
         "Python",
@@ -37,25 +60,102 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-gitlab-8963786002",
+      "id": "gr-thenewyorktimes-4664224005",
+      "company": "The New York Times",
+      "position": "Staff Software Engineer, Application Delivery",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "The mission of The New York Times is to seek the truth and help people understand the world. That means independent journalism is at the heart of all we do as a company. It’s why we have a world-renowned newsroom that sends journalists to report on the ground from nearly 160 countries. It’s why we...",
+      "applyUrl": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4664224005",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4664224005",
+      "postedAt": "2026-11-28T17:49:35-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Go",
+        "Node.js",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-samsara-8052685",
+      "company": "Samsara",
+      "position": "Senior Software Engineer, Agentic Customer Platform (Poland, Remote, B2B)",
+      "location": "Remote - Poland",
+      "locations": [
+        "Remote - Poland"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8052685?gh_jid=8052685",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8052685?gh_jid=8052685",
+      "postedAt": "2026-11-28T07:15:00-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor",
+        "GraphQL",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-senior-full-stack-engineer-react-node-backend-focused-real-estate-brazil-remote-truelogic-software-1138238",
+      "company": "Truelogic Software",
+      "position": "Senior Full-stack Engineer (React/Node) (Backend-Focused) - Real Estate  - Brazil/Remote",
+      "location": "Remote (Latin America)",
+      "locations": [
+        "Latin America"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "About Truelogic At Truelogic we are a leading provider of nearshore staff augmentation services headquartered in New York. For over two decades, we’ve been delivering top-tier technology solutions to companies of all sizes, from innovative startups to industry leaders, helping them achieve their...",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-react-node-backend-focused-real-estate-brazil-remote-truelogic-software-1138238",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-senior-full-stack-engineer-react-node-backend-focused-real-estate-brazil-remote-truelogic-software-1138238",
+      "postedAt": "2026-11-28T01:40:41+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-data-scientist-enterprise-analytics-gitlab-1138232",
       "company": "GitLab",
       "position": "Data Scientist, Enterprise Analytics",
-      "location": "Remote, United Kingdom",
+      "location": "Remote (UK Only)",
       "locations": [
-        "Remote, United Kingdom"
+        "UK Only"
       ],
       "remote": true,
       "salary": "",
       "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the...",
-      "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
-      "postedAt": "2026-11-27T18:05:12-05:00",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-data-scientist-enterprise-analytics-gitlab-1138232",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-data-scientist-enterprise-analytics-gitlab-1138232",
+      "postedAt": "2026-11-27T23:40:34+00:00",
       "tags": [
         "Claude Code",
         "Python"
       ],
-      "companyIcon": "https://gitlab.com/favicon.ico"
+      "companyIcon": ""
     },
     {
       "id": "gr-binance-5025783101",
@@ -507,6 +607,35 @@
       "tags": [
         "Claude Code",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-founding-engineer-3y-health-1138213",
+      "company": "3Y Health",
+      "position": "Founding Engineer",
+      "location": "Remote (Canada Only)",
+      "locations": [
+        "Canada Only"
+      ],
+      "remote": true,
+      "salary": "$150k–$200k",
+      "description": "About 3Y Health 3Y Health is building the operating system for healthcare practices, an AI-native platform that helps clinicians start, run and grow their practice. We work as a managed services organization (MSO): along with the software, our operations team runs the back office for the clinics we...",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-founding-engineer-3y-health-1138213",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-founding-engineer-3y-health-1138213",
+      "postedAt": "2026-11-27T03:20:38+00:00",
+      "tags": [
+        "Claude Code",
+        "React Native",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "AWS",
+        "Cursor",
+        "Kotlin"
       ],
       "companyIcon": ""
     },
@@ -995,6 +1124,27 @@
       "companyIcon": ""
     },
     {
+      "id": "as-biorender-inc-9dfbc2d9-8f0b-45b7-be26-99db59665b49",
+      "company": "Biorender Inc",
+      "position": "Senior GTM Systems Architect",
+      "location": "Remote (US) · Remote (Canada)",
+      "locations": [
+        "Remote (US)",
+        "Remote (Canada)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "At BioRender, we’re on a mission to accelerate the world’s ability to learn, discover, and communicate science – transforming how knowledge is shared and making science open, collaborative, and easily understandable by all.\n\n \n\nWe’re shaping the future of science communication and are looking for...",
+      "applyUrl": "https://jobs.ashbyhq.com/biorender-inc/9dfbc2d9-8f0b-45b7-be26-99db59665b49",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/biorender-inc/9dfbc2d9-8f0b-45b7-be26-99db59665b49",
+      "postedAt": "2026-11-25T23:55:55.160+00:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-binance-5002607101",
       "company": "Binance",
       "position": "Android Engineer（APAC - Remote)",
@@ -1383,45 +1533,6 @@
       "source": "Ashby",
       "sourceUrl": "https://jobs.ashbyhq.com/3y-health/06ec72a3-6ebd-4542-a64e-482d540c9a35",
       "postedAt": "2026-11-25T15:52:18.289+00:00",
-      "tags": [
-        "Claude Code",
-        "React Native",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Python",
-        "PostgreSQL",
-        "AWS",
-        "Cursor",
-        "Kotlin"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-3y-health-2f26eaf3-114a-4282-ad23-8380e02a6541",
-      "company": "3Y Health",
-      "position": "Founding Engineer",
-      "location": "Remote - Poland · Remote - Romania · Remote - Estonia · Remote - Georgia · Remote - Ukraine · Remote - Czech Republic · ",
-      "locations": [
-        "Remote - Poland",
-        "Remote - Romania",
-        "Remote - Estonia",
-        "Remote - Georgia",
-        "Remote - Ukraine",
-        "Remote - Czech Republic",
-        "Remote - Hungary",
-        "Remote - Spain",
-        "Remote - Latvia",
-        "Remote - Portugal",
-        "Remote - Lithuania"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "ABOUT 3Y HEALTH\n\n3Y Health is building the operating system for healthcare practices, an AI-native platform that helps clinicians start, run and grow their practice. We work as a managed services organization (MSO): along with the software, our operations team runs the back office for the clinics...",
-      "applyUrl": "https://jobs.ashbyhq.com/3y-health/2f26eaf3-114a-4282-ad23-8380e02a6541",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/3y-health/2f26eaf3-114a-4282-ad23-8380e02a6541",
-      "postedAt": "2026-11-25T15:52:13.700+00:00",
       "tags": [
         "Claude Code",
         "React Native",
@@ -2990,6 +3101,57 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-bandwidth-8407122",
+      "company": "Bandwidth",
+      "position": "Sr. Software Engineer (Voice)",
+      "location": "Raleigh, NC",
+      "locations": [
+        "Raleigh, NC"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who We Are: At Bandwidth , we shape how the world connects. We're the global communications software company and Tier 1 network operator with global reach. The voice, messaging, and emergency services infrastructure behind the brands and apps you use every day. Because we own the network we build...",
+      "applyUrl": "https://job-boards.greenhouse.io/bandwidth/jobs/8407122",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/bandwidth/jobs/8407122",
+      "postedAt": "2026-11-24T17:59:50-05:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Kubernetes",
+        "Java",
+        "Redis",
+        "MySQL",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-bandwidth-8400122",
+      "company": "Bandwidth",
+      "position": "Software Engineer (Voice)",
+      "location": "Raleigh, NC",
+      "locations": [
+        "Raleigh, NC"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who We Are: At Bandwidth , we shape how the world connects. We're the global communications software company and Tier 1 network operator with global reach. The voice, messaging, and emergency services infrastructure behind the brands and apps you use every day. Because we own the network we build...",
+      "applyUrl": "https://job-boards.greenhouse.io/bandwidth/jobs/8400122",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/bandwidth/jobs/8400122",
+      "postedAt": "2026-11-24T17:59:35-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-cardata-4516708009",
       "company": "Cardata",
       "position": "Full-Stack Software Engineer, Integrations ",
@@ -3034,6 +3196,30 @@
       "tags": [
         "Claude Code",
         "Rust"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-tatari-8955202002",
+      "company": "Tatari",
+      "position": "Staff Backend Engineer",
+      "location": "New York, New York, United States",
+      "locations": [
+        "New York, New York, United States"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Tatari is on a mission to revolutionize TV advertising. Founded in 2016 to transform the antiquated world of TV advertising through the intelligent application of AI and machine learning, Tatari helps some of the world’s fastest growing brands, including Chime, Calm, Tecovas, Manscaped, Saatva, and...",
+      "applyUrl": "https://job-boards.greenhouse.io/tatari/jobs/8955202002",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/tatari/jobs/8955202002",
+      "postedAt": "2026-11-24T16:32:24-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Cursor",
+        "GraphQL"
       ],
       "companyIcon": ""
     },
@@ -4952,6 +5138,27 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-pmg-8950109002",
+      "company": "PMG",
+      "position": "UI/UX Design Lead",
+      "location": "Dallas, TX",
+      "locations": [
+        "Dallas, TX"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We are PMG PMG, a global independent platform company engineered for impact, integrates business strategy, media, creative, and data within a single operating model powered by our proprietary operating system, Alli. With more than 1,000 employees, PMG partners with brands including Apple, Nike,...",
+      "applyUrl": "https://job-boards.greenhouse.io/pmg/jobs/8950109002",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/pmg/jobs/8950109002",
+      "postedAt": "2026-11-23T13:15:39-05:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "le-pditechnologies-49a69137-4da4-46e5-a3a1-b5b1d1a8a89a",
       "company": "Pditechnologies",
       "position": "UX Designer III",
@@ -5787,6 +5994,29 @@
       "postedAt": "2026-11-20T17:31:29-05:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-keplar-9da9bb8e-d7f1-4247-b6da-8392ebc852bd",
+      "company": "Keplar",
+      "position": "Software Engineer, Recent Grad",
+      "location": "Remote (Waterloo, Toronto)",
+      "locations": [
+        "Remote (Waterloo, Toronto)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "We're hiring recent graduates and early-career engineers who build on their own initiative, teach themselves what they need, and already work AI-native. You'll work directly with our CTO and founding team on voice interfaces, agents running at scale, and a product that's changing how enterprises...",
+      "applyUrl": "https://jobs.ashbyhq.com/keplar/9da9bb8e-d7f1-4247-b6da-8392ebc852bd",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/keplar/9da9bb8e-d7f1-4247-b6da-8392ebc852bd",
+      "postedAt": "2026-11-20T16:48:58.836+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
       ],
       "companyIcon": ""
     },
@@ -8276,6 +8506,32 @@
       "companyIcon": ""
     },
     {
+      "id": "as-OpsLevel-46b77cd8-88f7-4dc1-b73a-96c00c662be2",
+      "company": "Opslevel",
+      "position": "Platform Engineer",
+      "location": "Canada",
+      "locations": [
+        "Canada"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ABOUT OPSLEVEL\n\nOpsLevel helps engineering teams bring AI agents into every stage of their SDLC: AI agents that pick up work, write and ship code, and handle maintenance, with the service catalog supplying the context and guardrails they need to do it safely. Agents (and humans too!) fail when they...",
+      "applyUrl": "https://jobs.ashbyhq.com/OpsLevel/46b77cd8-88f7-4dc1-b73a-96c00c662be2",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/OpsLevel/46b77cd8-88f7-4dc1-b73a-96c00c662be2",
+      "postedAt": "2026-11-18T16:10:06.872+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Cursor",
+        "Ruby",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-sparta-commodities-d33ba28d-3457-4602-b156-f7599e3020fa",
       "company": "Sparta Commodities",
       "position": "Developer Experience Engineer - AI SDLC",
@@ -8745,6 +9001,28 @@
       "companyIcon": ""
     },
     {
+      "id": "le-meesho-9ae5ca62-3b5f-4bc4-9986-5c475f597223",
+      "company": "Meesho",
+      "position": "Software Engineer II — Backend (Kirana Club)",
+      "location": "Bangalore, Karnataka",
+      "locations": [
+        "Bangalore, Karnataka"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team\nWe're a small engineering team, so scope is wide and ownership is real. You'll ship to production in your first week, and every week after that.\n\nEvery engineering role here is back-end-leaning fullstack. Most of your time goes into services, data models and APIs, but you own your...",
+      "applyUrl": "https://jobs.lever.co/meesho/9ae5ca62-3b5f-4bc4-9986-5c475f597223",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/meesho/9ae5ca62-3b5f-4bc4-9986-5c475f597223",
+      "postedAt": "2026-11-18T12:21:08.212000+00:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-rematiq-gmbh-5e9f6524-e65c-4129-b360-96f63207a967",
       "company": "Rematiq Gmbh",
       "position": "Senior Product Engineer (TypeScript, Full-Stack)",
@@ -8814,6 +9092,33 @@
         "Claude Code",
         "Python",
         "AWS"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-meesho-73db1822-f3de-4f9f-a2b3-944ea0b03702",
+      "company": "Meesho",
+      "position": "Software Engineer I - Backend  (Kirana Club)",
+      "location": "Bangalore, Karnataka",
+      "locations": [
+        "Bangalore, Karnataka"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team\nWe're a small engineering team, so scope is wide and ownership is real. You'll ship to production in your first week, and every\nweek after that.\nEvery engineering role here is back-end-leaning fullstack. Most of your time goes into services, data models and APIs, but you\nown your...",
+      "applyUrl": "https://jobs.lever.co/meesho/73db1822-f3de-4f9f-a2b3-944ea0b03702",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/meesho/73db1822-f3de-4f9f-a2b3-944ea0b03702",
+      "postedAt": "2026-11-18T11:54:54.336000+00:00",
+      "tags": [
+        "Claude Code",
+        "React Native",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "Go",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -11320,35 +11625,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-thenewyorktimes-4664224005",
-      "company": "The New York Times",
-      "position": "Staff Software Engineer, Application Delivery",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "The mission of The New York Times is to seek the truth and help people understand the world. That means independent journalism is at the heart of all we do as a company. It’s why we have a world-renowned newsroom that sends journalists to report on the ground from nearly 160 countries. It’s why we...",
-      "applyUrl": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4664224005",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4664224005",
-      "postedAt": "2026-11-13T14:16:24-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "Go",
-        "Node.js",
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Cursor",
-        "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-vacancies-dd394ddd-5dbc-4e8d-af44-65789062e100",
       "company": "Vacancies",
       "position": "Manual Web QA Engineer",
@@ -12519,6 +12795,26 @@
       "companyIcon": ""
     },
     {
+      "id": "as-Noetic-d8ff3567-47b8-4bce-b3bd-4a83ef1027df",
+      "company": "Noetic",
+      "position": "Senior Software Engineer, Applied AI",
+      "location": "Dallas",
+      "locations": [
+        "Dallas"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "AI agents are becoming remarkably capable, but in the enterprise they’re still working half-blind. Company knowledge is scattered across systems, buried in documents, locked in legacy infrastructure, and hidden in the day-to-day interactions where work actually happens.\n\nAt Noetic, we’re building...",
+      "applyUrl": "https://jobs.ashbyhq.com/Noetic/d8ff3567-47b8-4bce-b3bd-4a83ef1027df",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Noetic/d8ff3567-47b8-4bce-b3bd-4a83ef1027df",
+      "postedAt": "2026-11-11T19:55:10.159+00:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-nortal-5292954007",
       "company": "Nortal",
       "position": "(1624) Senior Fullstack Engineer (Python and Vue.js, React)",
@@ -12776,6 +13072,32 @@
         "Claude Code",
         "Cursor",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-camunda-54b6e8a4-cfce-44c8-aa18-c5ed709e1769",
+      "company": "Camunda",
+      "position": "Information Security Engineer - Application Security",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Camunda is the enterprise platform for agentic orchestration, enabling organizations to coordinate AI agents, people, and systems across complex, end-to-end business processes. With built-in governance, auditability, and human oversight, Camunda gives enterprises the control they need to move AI...",
+      "applyUrl": "https://jobs.ashbyhq.com/camunda/54b6e8a4-cfce-44c8-aa18-c5ed709e1769",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/camunda/54b6e8a4-cfce-44c8-aa18-c5ed709e1769",
+      "postedAt": "2026-11-11T13:47:46.627+00:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript",
+        "Python",
+        "Kubernetes",
+        "Cursor",
+        "Copilot",
+        "Java"
       ],
       "companyIcon": ""
     },
@@ -13693,6 +14015,29 @@
         "Ruby",
         "Rails",
         "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-systemstechnologyresearch-4728527006",
+      "company": "STR",
+      "position": "Software Developer - Business Applications & Analytics",
+      "location": "Arlington, VA",
+      "locations": [
+        "Arlington, VA"
+      ],
+      "remote": false,
+      "salary": "$111,000 - $145,000",
+      "description": "STR is seeking a motivated and versatile Software Developer to join our Strategic Projects, Analytics & Applications (SPAA) team within the Operations Division. SPAA is responsible for developing and sustaining enterprise business capabilities through cross-functional project execution, business...",
+      "applyUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728527006",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728527006",
+      "postedAt": "2026-11-10T09:35:02-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Docker",
+        "Java"
       ],
       "companyIcon": ""
     },
@@ -20313,6 +20658,28 @@
         "AWS",
         "Cursor",
         "Tailwind"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-biorender-inc-6e7f4b8d-f068-4d11-964d-da74b1c53b8c",
+      "company": "Biorender Inc",
+      "position": "Product Builder",
+      "location": "Remote (Canada) · Remote (US)",
+      "locations": [
+        "Remote (Canada)",
+        "Remote (US)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "At BioRender, we’re on a mission to accelerate the world’s ability to learn, discover, and communicate science – transforming how knowledge is shared and making science open, collaborative, and easily understandable by all.\n\n \n\nWe’re shaping the future of science communication and are looking for...",
+      "applyUrl": "https://jobs.ashbyhq.com/biorender-inc/6e7f4b8d-f068-4d11-964d-da74b1c53b8c",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/biorender-inc/6e7f4b8d-f068-4d11-964d-da74b1c53b8c",
+      "postedAt": "2026-10-23T16:51:07.575+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -28675,6 +29042,28 @@
         "AWS",
         "Cursor",
         "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-keplar-3a7fa25f-ce10-4a59-ab8b-072c62b5ac13",
+      "company": "Keplar",
+      "position": "Founding Engineer",
+      "location": "Toronto (Canada) · Waterloo (Canada)",
+      "locations": [
+        "Toronto (Canada)",
+        "Waterloo (Canada)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "FOUNDING ENGINEER\n\ntl;dr: We're hiring our founding engineers to help scale Keplar to the next breakout growth milestone. You'll work directly with our CEO and founding team to solve some of the most interesting and challenging problems in software today: building novel voice interfaces, deploying...",
+      "applyUrl": "https://jobs.ashbyhq.com/keplar/3a7fa25f-ce10-4a59-ab8b-072c62b5ac13",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/keplar/3a7fa25f-ce10-4a59-ab8b-072c62b5ac13",
+      "postedAt": "2025-09-16T17:15:12.960+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript"
       ],
       "companyIcon": ""
     },
