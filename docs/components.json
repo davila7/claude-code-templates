@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27842,7 +27842,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27958,7 +27958,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29642,7 +29642,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30144,7 +30144,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30518,7 +30518,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30632,7 +30632,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30684,7 +30684,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31107,7 +31107,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31245,7 +31245,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31291,7 +31291,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-11-29T15:19:09Z",
+        "checkedAt": "2026-11-29T16:08:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -107581,6 +107581,410 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "b699687bcf050f3e"
+      }
+    },
+    {
+      "name": "abap-750-compatible",
+      "path": "sap/abap-750-compatible",
+      "category": "sap",
+      "type": "skill",
+      "description": "Write ABAP that compiles and activates on SAP NetWeaver 7.50 (SAP ECC 6.0 EHP8 and other 7.50 systems): which modern syntax exists there and which does not (ENUM, common table expressions, SELECT FROM @itab, ABAP SQL string and date functions, LOOP STEP, PCRE, utclong), what to write instead, ABAP SQL limits, dictionary objects ADT cannot create on 7.50, and traps found on real 7.50 systems. WHEN: the user writes, reviews or fixes ABAP for an ECC 6.0 EHP8 / NW 7.50 system, mentions SAP_BASIS 750, a syntax error such as \"unknown\", \"not supported\" or \"not allowed here\" after pasting code written for S/4HANA or the cloud, or asks whether a statement, function or class exists on 7.50. DO NOT USE FOR: ABAP Cloud / RAP / BTP development, or S/4HANA readiness remediation.",
+      "author": "DoZimple (Concepción, Chile)",
+      "repo": "https://github.com/dozimple-labs/sap-skills",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/replacements.md"
+      ],
+      "source": {
+        "repo": "dozimple-labs/sap-skills",
+        "path": "skills/abap-750-compatible",
+        "commit": "600a8fd6782ed6a27188d1dbcbe1189b73c6c522",
+        "license": "Apache-2.0",
+        "url": "https://github.com/dozimple-labs/sap-skills/tree/600a8fd6782ed6a27188d1dbcbe1189b73c6c522/skills/abap-750-compatible",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "4529fcb667ac4cb5",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T16:08:22Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T16:08:31Z",
+        "hash": "4529fcb667ac4cb5"
+      }
+    },
+    {
+      "name": "s4hana-atc-remediation",
+      "path": "sap/s4hana-atc-remediation",
+      "category": "sap",
+      "type": "skill",
+      "description": "Fix custom ABAP code flagged by the ATC S/4HANA readiness checks (simplification items, field length extension, simplified objects) so the finding is really solved, not just hidden. Covers the decision order (SAP Note first, then project precedent, minimal change, suppression last), amount field length extension (DMBTR/AFLE, TYPE p LENGTH bytes, WRITE TO conflicts), SD document category VBTYP, pricing KONV to PRCD_ELEMENTS/V_KONV, BSEG vs ACDOCA ledger filter, KNKK to FSCM credit management, *_LONG amounts in BAPIs, FIP_*_RANGE types, pseudo-comments CI_USAGE_OK / CI_FLDEXT_OK and the definition of done. WHEN: the user is remediating ATC findings for an ECC to S/4HANA conversion, asks how to close an S/4HANA readiness finding, mentions a simplification item note, S4HANA_READINESS check variant, custom code migration, field length extension, \"move length conflict\", \"Search for usages of simplified objects\", or asks whether to suppress or fix an ATC finding. DO NOT USE FOR: generic clean-code ATC findings (naming, performance) or for running ATC itself.",
+      "author": "DoZimple (Concepción, Chile)",
+      "repo": "https://github.com/dozimple-labs/sap-skills",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/patterns.md"
+      ],
+      "source": {
+        "repo": "dozimple-labs/sap-skills",
+        "path": "skills/s4hana-atc-remediation",
+        "commit": "600a8fd6782ed6a27188d1dbcbe1189b73c6c522",
+        "license": "Apache-2.0",
+        "url": "https://github.com/dozimple-labs/sap-skills/tree/600a8fd6782ed6a27188d1dbcbe1189b73c6c522/skills/s4hana-atc-remediation",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 25,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AE1",
+            "category": "analysis-evasion",
+            "severity": "HIGH",
+            "title": "Incomplete referenced artifact analysis",
+            "file": "SKILL.md",
+            "line": 54,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "analysis-evasion": 1
+        },
+        "hash": "170aa79d257dfae4",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T16:08:22Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-DESC-CUT",
+                "effect": "degraded",
+                "message": "Description cut to 1,021 chars + '...' in the skill list (1,067 chars, 43 over 1,024).",
+                "fix": "Cut the description by at least 43 characters."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "not_loaded",
+            "verified": "1.0.105",
+            "notes": [
+              {
+                "id": "CP-DESC-LIMIT",
+                "effect": "not_loaded",
+                "message": "Skill dropped: description is 1,067 UTF-16 units, 43 over the 1,024 limit (an emoji counts as 2).",
+                "fix": "Cut the description by at least 43 UTF-16 units."
+              }
+            ]
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T16:08:31Z",
+        "hash": "170aa79d257dfae4"
+      }
+    },
+    {
+      "name": "sap-spec-driven-development",
+      "path": "sap/sap-spec-driven-development",
+      "category": "sap",
+      "type": "skill",
+      "description": "Apply spec-driven development (SDD) to custom SAP ABAP development: write requirements, design and tasks before code, adapted to how SAP projects really work. Covers starting from an inventory of the existing custom objects and their real usage, validating the specification with key users, standard-first decisions (customizing, BAPIs, enhancement spots before modifications), release and clean core constraints (ECC 7.50 vs S/4HANA), dictionary, authorizations and transport plan in the design, small tasks that each end with syntax check and activation in the system, traceability from requirement to object and transport, and the closing documentation. WHEN: the user starts a new custom development, enhancement or interface in SAP, asks to write a functional or technical specification, wants an AI assistant to build ABAP from a spec, reviews an estimate, or wants to document existing custom code with the business. DO NOT USE FOR: small bug fixes with a known cause, or S/4HANA readiness remediation of existing code.",
+      "author": "DoZimple (Concepción, Chile)",
+      "repo": "https://github.com/dozimple-labs/sap-skills",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "dozimple-labs/sap-skills",
+        "path": "skills/sap-spec-driven-development",
+        "commit": "600a8fd6782ed6a27188d1dbcbe1189b73c6c522",
+        "license": "Apache-2.0",
+        "url": "https://github.com/dozimple-labs/sap-skills/tree/600a8fd6782ed6a27188d1dbcbe1189b73c6c522/skills/sap-spec-driven-development",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "3b7ca05014421ae0",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T16:08:22Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-DESC-CUT",
+                "effect": "degraded",
+                "message": "Description cut to 1,021 chars + '...' in the skill list (1,026 chars, 2 over 1,024).",
+                "fix": "Cut the description by at least 2 characters."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "not_loaded",
+            "verified": "1.0.105",
+            "notes": [
+              {
+                "id": "CP-DESC-LIMIT",
+                "effect": "not_loaded",
+                "message": "Skill dropped: description is 1,026 UTF-16 units, 2 over the 1,024 limit (an emoji counts as 2).",
+                "fix": "Cut the description by at least 2 UTF-16 units."
+              }
+            ]
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T16:08:31Z",
+        "hash": "3b7ca05014421ae0"
+      }
+    },
+    {
+      "name": "sap-transport-risk-checklist",
+      "path": "sap/sap-transport-risk-checklist",
+      "category": "sap",
+      "type": "skill",
+      "description": "Decide whether an ABAP transport request (or a set of requests released together) is safe to import into quality or production, and write the verdict so project managers, consultants and Basis each know what to do. Covers unreleased tasks, objects that do not travel (local packages), dependencies missing in the target, version drift between development and target, positional access to structures (offset/length) broken by a table change, dictionary activation failures (return code 8), CTS locks held by another request and transports of copies, collisions between requests of the same release, import sequence and mutual dependencies, tables replicated with SLT triggers, and import return codes 0/4/8/12. WHEN: the user asks \"can I move this to QAS / PRD?\", \"is it safe to release?\", \"what risk does this transport have?\", \"why did the import fail with RC 8?\", gives a request number like SIDK900123, plans a go-live with several requests, or reviews a transport before production. DO NOT USE FOR: running the import itself (that is Basis in STMS), or code review of the ABAP logic.",
+      "author": "DoZimple (Concepción, Chile)",
+      "repo": "https://github.com/dozimple-labs/sap-skills",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "dozimple-labs/sap-skills",
+        "path": "skills/sap-transport-risk-checklist",
+        "commit": "600a8fd6782ed6a27188d1dbcbe1189b73c6c522",
+        "license": "Apache-2.0",
+        "url": "https://github.com/dozimple-labs/sap-skills/tree/600a8fd6782ed6a27188d1dbcbe1189b73c6c522/skills/sap-transport-risk-checklist",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "39d4812d53348592",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T16:08:22Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-DESC-CUT",
+                "effect": "degraded",
+                "message": "Description cut to 1,021 chars + '...' in the skill list (1,087 chars, 63 over 1,024).",
+                "fix": "Cut the description by at least 63 characters."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "not_loaded",
+            "verified": "1.0.105",
+            "notes": [
+              {
+                "id": "CP-DESC-LIMIT",
+                "effect": "not_loaded",
+                "message": "Skill dropped: description is 1,087 UTF-16 units, 63 over the 1,024 limit (an emoji counts as 2).",
+                "fix": "Cut the description by at least 63 UTF-16 units."
+              }
+            ]
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T16:08:31Z",
+        "hash": "39d4812d53348592"
       }
     },
     {
