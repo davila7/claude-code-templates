@@ -1,7 +1,7 @@
 {
   "repo": "DoctorMozg/claude-pipelines",
   "path": "plugins/mz-memory",
-  "commit": "772018265ccaf53bd35e538492e7c3edadfa333d",
+  "commit": "7ceeda0b1cc660b19e04f20d1010d7a457971355",
   "license": "MIT",
   "author": "Stanislav Gonorovskii"
 }
