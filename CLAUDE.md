@@ -654,6 +654,10 @@ Astro + React + Tailwind dashboard serving both `www.aitmpl.com` and `app.aitmpl
 - **Data**: `components.json` and `trending-data.json` served from `dashboard/public/` (same-origin)
 - **APIs**: All endpoints in `dashboard/src/pages/api/` (Astro API routes, no separate serverless project)
 
+### Home page (`/`)
+
+Prerendered shelves, computed at build time by `dashboard/src/lib/home-shelves.ts` (tests: `dashboard/tests/home-shelves.test.ts`) from `trending-data.json`, `components/{type}.json` and the `addedAt` of each `component-content` file: "Most installed this week" (unique installers in 7 days, one tab per type, because a mixed ranking is all skills), "Rising" (per-type minimum, hidden below 3), "New and already in use" (14 days, one per author or same-day batch, at least one install, so vendor batches cannot fill it), editorial `COLLECTIONS` (labelled "Picked by the maintainers" and a `/s/` link + one command). The hero counters (Downloads, Merged PRs, npm Installs; `lib/home-stats.ts`, odometer in `HomeStats.tsx`) are measured at build time: `trending-data.json` `globalStats.totalDownloads`, GitHub search (`GITHUB_TOKEN` if set) and api.npmjs.org per calendar year; a source that fails drops its counter, never a guess. Sponsored placements, SkillSpector and Harness Check never reach a shelf: the one paid slot is `HomeSponsored.tsx`, a labeled card above the shelves fed by `/api/ads/active` (inert while `PUBLIC_ADS_ENABLED` is off, `data-spot-surface="home"` when the ad has an id). No "browse by type" block: the sidebar already lists the types (Daniel, 2026-11-29).
+
 ### Featured Pages (`/featured/[slug]`)
 
 Featured partner integrations shown on the dashboard homepage. Two files to edit:
