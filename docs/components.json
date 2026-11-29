@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27842,7 +27842,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27958,7 +27958,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30095,7 +30095,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30469,7 +30469,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30583,7 +30583,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31006,7 +31006,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31144,7 +31144,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-29T03:10:28Z",
+        "checkedAt": "2026-11-29T04:48:45Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -101211,6 +101211,86 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "fd8325cb199c45d5"
+      }
+    },
+    {
+      "name": "dream-queue",
+      "path": "productivity/dream-queue",
+      "category": "productivity",
+      "type": "skill",
+      "description": "End-of-day review that turns the project's real state into a short, prioritized plan for tomorrow morning. Invoke it before writing any end-of-day summary, wrap-up, handoff or next-day plan, when the user is done for the night (\"before bed\", \"done for today\", \"wrap up\", \"what should I start with tomorrow\", \"buenas noches\", \"cierro por hoy\", \"me voy a dormir\"). Also use the next morning (\"good morning\", \"where was I\", \"what's first today\") to reload the last plan and check it still holds.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "references/dream-template.md",
+        "scripts/gather.sh"
+      ],
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "b5229db326d4b743",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-29T04:48:39Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-11-29T04:48:45Z",
+        "hash": "b5229db326d4b743"
       }
     },
     {
