@@ -8,12 +8,15 @@ import CertificationsPreview from '../components/CertificationsPreview.tsx';
 import SearchModal from '../components/SearchModal.tsx';
 import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
+import HomeStats from '../components/HomeStats.tsx';
+import HomeSponsored from '../components/HomeSponsored.tsx';
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { totalComponents } from '../lib/agent-readiness';
 import { homePageMeta } from '../lib/list-page-meta';
 import { ICONS } from '../lib/icons';
+import { buildHomeStats, mergedPrs, npmDownloads } from '../lib/home-stats';
 import {
   HOME_TYPES, TYPE_LABELS, COLLECTIONS, buildIndex, topByType, risingShelf, newShelf, collectionCards, weekChange,
   type AddedEntry, type IndexEntry, type TrendingEntry,
@@ -47,6 +50,7 @@ const index = buildIndex(byType);
 
 interface TrendingFile {
   lastUpdated?: string;
+  globalStats?: { totalDownloads?: number };
   trending?: Record<string, TrendingEntry[]>;
   installers?: { total?: number; addedThisMonth?: number; computedAt?: string };
 }
@@ -74,26 +78,22 @@ for (const t of SHELF_TYPES) {
 const fresh = newShelf(added, index, now);
 const collections = collectionCards(COLLECTIONS, index, now);
 
-const counts = readJson<Record<string, number>>('counts.json') ?? {};
-const typeTiles = [
-  { type: 'skills', href: '/skills', blurb: 'Know-how Claude loads when a task needs it' },
-  { type: 'agents', href: '/agents', blurb: 'Specialist subagents for one kind of work' },
-  { type: 'commands', href: '/commands', blurb: 'Slash commands for repeated workflows' },
-  { type: 'mcps', href: '/mcps', blurb: 'Connections to external tools and services' },
-  { type: 'settings', href: '/settings', blurb: 'Models, permissions and statuslines' },
-  { type: 'hooks', href: '/hooks', blurb: 'Scripts that run on Claude Code events' },
-  { type: 'mods', href: '/mods', blurb: 'Change how Claude Code itself looks and works' },
-  { type: 'loops', href: '/loops', blurb: 'Autonomous workflows with a stop condition' },
-  { type: 'plugins', href: '/plugins', blurb: 'Whole plugins from the aitmpl marketplace' },
-].map((t) => ({ ...t, label: TYPE_LABELS[t.type], count: counts[t.type] ?? 0 }));
-
 const installers = trending?.installers?.total ?? null;
 const addedThisMonth = trending?.installers?.addedThisMonth ?? null;
-const shownComponents = typeTiles.reduce((sum, t) => sum + t.count, 0);
 const updatedAt = trending?.installers?.computedAt ?? trending?.lastUpdated ?? null;
 const updatedLabel = updatedAt && !Number.isNaN(Date.parse(updatedAt))
   ? new Date(updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
   : null;
+
+// Hero counters: measured values only (see lib/home-stats.ts). A source that
+// cannot be read at build time drops its counter.
+const [prs, npm] = await Promise.all([mergedPrs(), npmDownloads(now.toISOString().slice(0, 10))]);
+const downloads = trending?.globalStats?.totalDownloads;
+const heroStats = buildHomeStats({
+  downloads: typeof downloads === 'number' && downloads > 0 ? downloads : null,
+  mergedPrs: prs,
+  npmInstalls: npm,
+});
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const plural = (n: number, one: string, many: string) => `${fmt(n)} ${n === 1 ? one : many}`;
@@ -157,33 +157,26 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
             <img src="/claude-code-logo.png" alt="Claude Code" class="w-20 h-20 shrink-0 object-contain" fetchpriority="high" />
           </picture>
         </div>
-        <div class="mt-3 sm:mt-4 flex flex-col gap-3 max-w-3xl">
-          <h1 class="text-[22px] sm:text-[26px] leading-tight font-semibold text-[var(--color-text-primary)] text-balance">
+        <div class="mt-3 sm:mt-4 flex flex-col items-center gap-2 text-center">
+          <h1 class="text-[20px] sm:text-[24px] leading-tight font-semibold text-[var(--color-text-primary)] text-balance">
             <span class="sr-only">Claude Code Templates: </span>The best components for Claude Code, ready to install
           </h1>
-          <p class="text-[14px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[62ch]">
+          <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[60ch]">
             Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.
           </p>
-          <button
-            type="button"
-            class="home-copy group flex items-center gap-2.5 w-full max-w-[560px] min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2.5 font-ui-mono text-[12.5px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left"
-            data-copy="npx claude-code-templates@latest"
-            aria-label="Copy npx claude-code-templates@latest"
-          >
-            <span class="text-[var(--color-accent)]">$</span>
-            <span class="truncate min-w-0">npx claude-code-templates@latest</span>
-            <span class="home-copy-label ml-auto shrink-0 text-[11px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
-          </button>
-          <p class="flex flex-wrap gap-x-5 gap-y-1 font-ui-mono text-[12px] text-[var(--color-text-tertiary)] tabular-nums">
-            {installers !== null && <a href="/trending" class="hover:text-[var(--color-text-secondary)]"><b class="font-medium text-[var(--color-text-primary)]">{fmt(installers)}</b> unique installers</a>}
-            <span><b class="font-medium text-[var(--color-text-primary)]">{fmt(counted ?? shownComponents)}</b> components</span>
-            {addedThisMonth !== null && addedThisMonth > 0 && <span><b class="font-medium text-[var(--color-text-primary)]">+{fmt(addedThisMonth)}</b> added this month</span>}
+          {heroStats.length > 0 && <HomeStats client:load stats={heroStats} />}
+          <p class="flex flex-wrap justify-center gap-x-5 gap-y-1 mt-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] tabular-nums">
+            {installers !== null && <a href="/trending" class="hover:text-[var(--color-text-secondary)]"><b class="font-medium text-[var(--color-text-secondary)]">{fmt(installers)}</b> unique installers</a>}
+            {counted !== undefined && <span><b class="font-medium text-[var(--color-text-secondary)]">{fmt(counted)}</b> components</span>}
+            {addedThisMonth !== null && addedThisMonth > 0 && <span><b class="font-medium text-[var(--color-text-secondary)]">+{fmt(addedThisMonth)}</b> added this month</span>}
             {updatedLabel && <span>updated {updatedLabel}</span>}
           </p>
         </div>
       </div>
 
       <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
+        {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
+        <HomeSponsored client:idle />
         {topTabs.length > 0 && (
           <section aria-labelledby="home-top">
             <div class="flex items-baseline justify-between gap-3 mb-3">
@@ -292,17 +285,6 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
           </section>
         )}
 
-        <section aria-labelledby="home-types">
-          <h2 id="home-types" class="text-[16px] font-semibold text-[var(--color-text-primary)] mb-3">Browse by type</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
-            {typeTiles.map((t) => (
-              <a href={t.href} class="group flex flex-col gap-1 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3 py-2.5 hover:border-[var(--color-accent)]">
-                <span class="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--color-text-primary)]"><span class="inline-flex text-[var(--color-text-tertiary)] group-hover:text-[var(--color-accent)]" set:html={typeIcon(t.type)} aria-hidden="true" />{t.label}<span class="ml-auto font-ui-mono text-[11.5px] font-normal text-[var(--color-text-tertiary)] tabular-nums">{fmt(t.count)}</span></span>
-                <span class="text-[11.5px] leading-snug text-[var(--color-text-tertiary)]">{t.blurb}</span>
-              </a>
-            ))}
-          </div>
-        </section>
       </div>
 
       <!-- Plain-HTML summary: readable without JavaScript (agents, crawlers, no-JS browsers) -->
@@ -409,7 +391,7 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
     });
   });
 
-  // Copy buttons (hero command and collections).
+  // Copy buttons (collections).
   document.querySelectorAll<HTMLButtonElement>('.home-copy').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy ?? '';
