@@ -10,6 +10,8 @@ import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
 import HomeStats from '../components/HomeStats.tsx';
 import HomeSponsored from '../components/HomeSponsored.tsx';
+import CompanyMark from '../components/CompanyMark.astro';
+import { parseCompanies, companyPath, compactNumber } from '../lib/companies';
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,6 +79,8 @@ for (const t of SHELF_TYPES) {
 }
 const fresh = newShelf(added, index, now);
 const collections = collectionCards(COLLECTIONS, index, now);
+// Companies: editorial, same order as /companies/ (installs), never paid.
+const companies = parseCompanies(readJson<unknown>('companies.json')).slice(0, 8);
 
 
 // Hero counters: measured values only (see lib/home-stats.ts). A source that
@@ -267,6 +271,29 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
                     <span class="home-copy-label ml-auto shrink-0 text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
                   </button>
                 </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {companies.length >= 4 && (
+          <section aria-labelledby="home-companies">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <div>
+                <h2 id="home-companies" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Companies</h2>
+                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">What each company publishes, and what the community built for it</p>
+              </div>
+              <a href="/companies/" class="shrink-0 text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">All companies →</a>
+            </div>
+            <div class="home-grid home-companies">
+              {companies.map((c) => (
+                <a href={companyPath(c.slug)} class="home-card flex items-center gap-3 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3 hover:border-[var(--color-accent)]">
+                  <CompanyMark company={c} size={36} />
+                  <span class="flex flex-col gap-0.5 min-w-0">
+                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate">{c.name}</span>
+                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
+                  </span>
+                </a>
               ))}
             </div>
           </section>
