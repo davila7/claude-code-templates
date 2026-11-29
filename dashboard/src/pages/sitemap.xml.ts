@@ -112,6 +112,12 @@ export const GET: APIRoute = () => {
     urls.push(buildUrl(item.url, { priority: '0.7', changefreq: 'monthly' }));
   }
 
+  const companies = safeReadJson<{ companies?: Array<{ slug: string; lastAdded?: string | null }> }>('companies.json', {}).companies ?? [];
+  if (companies.length > 0) urls.push(buildUrl('/companies/', { priority: '0.7', changefreq: 'weekly' }));
+  for (const c of companies) {
+    if (c.slug) urls.push(buildUrl(`/companies/${c.slug}/`, { priority: '0.7', changefreq: 'weekly', lastmod: c.lastAdded ?? undefined }));
+  }
+
   for (const plugin of plugins) {
     if (plugin.slug) {
       urls.push(buildUrl(`/plugins/${plugin.slug}/`, { priority: '0.7', changefreq: 'weekly' }));

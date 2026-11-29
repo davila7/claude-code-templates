@@ -1,0 +1,31 @@
+{
+  "slug": "neon",
+  "name": "Neon",
+  "description": "Claude Code components for Neon serverless Postgres: schema work, Auth, branching and migrations.",
+  "website": "https://neon.com",
+  "github": [
+    "neondatabase"
+  ],
+  "authors": [
+    "Neon"
+  ],
+  "npmScopes": [
+    "@neondatabase"
+  ],
+  "mcpHosts": [
+    "mcp.neon.tech"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/database/neon-instagres",
+    "skills/database/using-neon",
+    "skills/development/neon-postgres",
+    "agents/*/neon-*",
+    "settings/statusline/neon-*",
+    "mods/integrations/neon-branch-per-session"
+  ],
+  "exclude": [],
+  "accent": "#00e599",
+  "logo": "neon.svg",
+  "relationship": "oss-program"
+}
