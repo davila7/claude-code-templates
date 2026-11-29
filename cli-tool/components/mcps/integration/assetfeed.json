@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "assetfeed": {
+      "description": "AssetFeed remote MCP server (Streamable HTTP). Uses OAuth sign-in or an API key sent as a Bearer token; keys are created at https://assetfeed.com/api-keys. Free accounts get 100 credits a month, plans at https://assetfeed.com/pricing. Docs: https://assetfeed.com/mcp",
+      "type": "http",
+      "url": "https://api.assetfeed.com/mcp",
+      "headers": {
+        "Authorization": "Bearer your_api_key"
+      }
+    }
+  }
+}
