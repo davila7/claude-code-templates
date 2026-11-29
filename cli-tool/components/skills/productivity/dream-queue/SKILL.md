@@ -1,9 +1,9 @@
 ---
-name: nightly-dream
+name: dream-queue
 description: End-of-day review that turns the project's real state into a short, prioritized plan for tomorrow morning. Invoke it before writing any end-of-day summary, wrap-up, handoff or next-day plan, when the user is done for the night ("before bed", "done for today", "wrap up", "what should I start with tomorrow", "buenas noches", "cierro por hoy", "me voy a dormir"). Also use the next morning ("good morning", "where was I", "what's first today") to reload the last plan and check it still holds.
 ---
 
-# Nightly Dream
+# Dream Queue
 
 A shutdown ritual for a code project. At night: gather evidence, close open loops, pick at most three priorities for tomorrow and write them where tomorrow's session will find them. In the morning: reload that plan and check it against what changed overnight.
 

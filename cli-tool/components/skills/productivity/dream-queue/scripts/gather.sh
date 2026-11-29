@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# nightly-dream: read-only evidence gathering for the end-of-day review.
+# dream-queue: read-only evidence gathering for the end-of-day review.
 # Prints the state of the current repository as plain sections. It never
 # commits, pushes, stashes, fetches or writes files. Every gh call is optional,
 # limited to 20 seconds and skipped when gh is missing or logged out.
