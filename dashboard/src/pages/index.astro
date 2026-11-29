@@ -78,12 +78,6 @@ for (const t of SHELF_TYPES) {
 const fresh = newShelf(added, index, now);
 const collections = collectionCards(COLLECTIONS, index, now);
 
-const installers = trending?.installers?.total ?? null;
-const addedThisMonth = trending?.installers?.addedThisMonth ?? null;
-const updatedAt = trending?.installers?.computedAt ?? trending?.lastUpdated ?? null;
-const updatedLabel = updatedAt && !Number.isNaN(Date.parse(updatedAt))
-  ? new Date(updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
-  : null;
 
 // Hero counters: measured values only (see lib/home-stats.ts). A source that
 // cannot be read at build time drops its counter.
@@ -165,12 +159,6 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
             Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.
           </p>
           {heroStats.length > 0 && <HomeStats client:load stats={heroStats} />}
-          <p class="flex flex-wrap justify-center gap-x-5 gap-y-1 mt-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] tabular-nums">
-            {installers !== null && <a href="/trending" class="hover:text-[var(--color-text-secondary)]"><b class="font-medium text-[var(--color-text-secondary)]">{fmt(installers)}</b> unique installers</a>}
-            {counted !== undefined && <span><b class="font-medium text-[var(--color-text-secondary)]">{fmt(counted)}</b> components</span>}
-            {addedThisMonth !== null && addedThisMonth > 0 && <span><b class="font-medium text-[var(--color-text-secondary)]">+{fmt(addedThisMonth)}</b> added this month</span>}
-            {updatedLabel && <span>updated {updatedLabel}</span>}
-          </p>
         </div>
       </div>
 
