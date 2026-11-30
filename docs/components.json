@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27500,6 +27500,39 @@
       }
     },
     {
+      "name": "design-os-studio",
+      "path": "devtools/design-os-studio.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "DESIGN:OS Studio's local MCP server (designos-mcp, 39 tools). It opens, creates, edits and saves .fig and .designos documents on your machine over stdio, with no Studio window, no account and no API key. Query layers with designos_query_xpath (node budget and paging), apply up to 200 edits in one undoable batch with designos_apply_batch (dry run available), lint, render PNG and generate code. Install the free Studio release for macOS, Windows or Linux first; designos-mcp ships in every package. Saving .fig has known issue #834 (numbered lists, inherited paints), so keep the original file. FREE, source-available (PolyForm Shield 1.0.0). Not affiliated with Figma. Docs: https://jangtrinh.github.io/design-os-studio/",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7098068c968b6931",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:54:38Z"
+      }
+    },
+    {
       "name": "devplan-mcp",
       "path": "devtools/devplan-mcp.json",
       "category": "devtools",
@@ -27842,7 +27875,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27958,7 +27991,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29510,6 +29543,39 @@
       }
     },
     {
+      "name": "agentik",
+      "path": "integration/agentik.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "Agentik remote MCP server (streamable HTTP, OAuth sign-in at agentik.cc). One connection to discover, inspect and run tools from 165 providers (web search, scraping, SEO data, ad platforms, image and video models). Each provider tool is paid per call at the provider's price from one prepaid workspace balance; discovering and inspecting tools is free. No provider accounts or API keys to manage. Guide: https://www.agentik.cc/connect.md",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "18022689f24afe34",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:54:38Z"
+      }
+    },
+    {
       "name": "alpaca-trading",
       "path": "integration/alpaca-trading.json",
       "category": "integration",
@@ -29642,7 +29708,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30144,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30551,7 +30617,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30665,7 +30731,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30717,7 +30783,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31173,7 +31239,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31278,6 +31344,39 @@
       }
     },
     {
+      "name": "dchub",
+      "path": "research/dchub.json",
+      "category": "research",
+      "type": "mcp",
+      "description": "DC Hub remote MCP server (Streamable HTTP): the orchestration layer for data center and energy intelligence. Call execute_plan first with the question as asked; it chains the right tools for power, grid, interconnection-queue, fiber, site and market questions and returns one dated, cited answer. Includes the Data Center Power Index (DCPI). Works without a key; DCHUB_API_KEY is optional (sent as the X-API-Key header). Docs: https://dchub.cloud/connect",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b25028cafe24fd02",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:54:38Z"
+      }
+    },
+    {
       "name": "cheapcarent-mcp",
       "path": "travel/cheapcarent-mcp.json",
       "category": "travel",
@@ -31311,7 +31410,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31357,7 +31456,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-11-30T17:39:24Z",
+        "checkedAt": "2026-11-30T17:54:42Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
