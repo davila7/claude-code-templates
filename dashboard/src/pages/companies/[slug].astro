@@ -1,0 +1,234 @@
+---
+// /companies/{slug}/: every catalog component published by a company or built
+// for its product. Data from public/companies/{slug}.json (scripts/companies.py).
+// Editorial: no sponsored slot, no affiliate links, order = official first, then installs.
+import fs from 'node:fs';
+import path from 'node:path';
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SearchModal from '../../components/SearchModal.tsx';
+import CartSidebar from '../../components/CartSidebar.tsx';
+import CompanyMark from '../../components/CompanyMark.astro';
+import { ICONS, TYPE_CONFIG } from '../../lib/icons';
+import {
+  parseCompanies, membersByType, officialSet, signalLabel, memberHref, companyMeta, companyJsonLd,
+  accentOf, shortDate, typeList, RELATIONSHIP_NOTE, type CompanyDetail,
+} from '../../lib/companies';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  let list: ReturnType<typeof parseCompanies> = [];
+  try {
+    list = parseCompanies(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'companies.json'), 'utf-8')));
+  } catch {}
+  return list.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+let company: CompanyDetail | null = null;
+try {
+  company = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'companies', `${slug}.json`), 'utf-8'));
+} catch {}
+if (!company || !Array.isArray(company.members)) return Astro.redirect('/companies/');
+
+const meta = companyMeta(company);
+const accent = accentOf(company);
+const official = company.members.filter((m) => m.official);
+const community = company.members.filter((m) => !m.official);
+const groups = membersByType(community);
+const set = officialSet(company.members);
+const fmt = (n: number) => n.toLocaleString('en-US');
+const added = shortDate(company.lastAdded);
+const relationship = company.relationship ? RELATIONSHIP_NOTE[company.relationship]?.(company.name) : null;
+const site = Astro.site?.href ?? 'https://www.aitmpl.com';
+const icon = (type: string) => (ICONS[type] ?? '').replace('width="16"', 'width="13"').replace('height="16"', 'height="13"');
+const VISIBLE = 12;
+const host = (url: string | null) => (url ? url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') : null);
+---
+
+<DashboardLayout title={meta.title} description={meta.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(companyJsonLd(company, site))} />
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-4 pb-12 max-w-[1280px]">
+    <nav aria-label="Breadcrumb" class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] flex gap-1.5 mb-4">
+      <a href="/companies/" class="hover:text-[var(--color-text-primary)]">companies</a><span aria-hidden="true">/</span><span class="text-[var(--color-text-primary)]">{company.slug}</span>
+    </nav>
+
+    <header class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] overflow-hidden">
+      <div class="company-banner h-[84px] sm:h-[132px] border-b border-[var(--color-border)]" style={`--company-accent:${accent}`} aria-hidden="true"></div>
+      <div class="px-4 sm:px-7 pb-5">
+        <div class="-mt-[30px] sm:-mt-[44px] mb-3">
+          <span class="hidden sm:inline-flex"><CompanyMark company={company} size={88} /></span>
+          <span class="inline-flex sm:hidden"><CompanyMark company={company} size={60} /></span>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-end gap-3 lg:gap-6">
+          <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-[24px] sm:text-[28px] leading-tight font-semibold text-[var(--color-text-primary)]">{company.name}</h1>
+              <span class="font-ui-mono text-[11px] text-[var(--color-text-secondary)] border border-[var(--color-border-strong)] rounded-full px-2 py-0.5">{fmt(company.official)} official</span>
+            </div>
+            <p class="text-[13.5px] sm:text-[14px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[68ch]">{company.description}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {company.website && <a href={company.website} rel="noopener" class="company-link">{host(company.website)}</a>}
+            {company.github && <a href={`https://github.com/${company.github}`} rel="noopener" class="company-link">github.com/{company.github}</a>}
+          </div>
+        </div>
+      </div>
+      <dl class="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--color-border)]">
+        <div class="company-stat"><dt>components</dt><dd>{fmt(company.components)}</dd></div>
+        <div class="company-stat"><dt>installs, all time</dt><dd>{fmt(company.installs)}</dd></div>
+        <div class="company-stat" title={typeList(company.counts, 9)}><dt>{Object.keys(company.counts).length === 1 ? 'component type' : 'component types'}</dt><dd>{Object.keys(company.counts).length}</dd></div>
+        {added && <div class="company-stat"><dt>last component added</dt><dd>{added}</dd></div>}
+      </dl>
+    </header>
+
+    {set && (
+      <div class="mt-5 flex flex-col lg:flex-row lg:items-center gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-4 py-3.5">
+        <div class="shrink-0">
+          <p class="text-[14px] font-semibold text-[var(--color-text-primary)]">Install the official set</p>
+          <p class="text-[12px] text-[var(--color-text-tertiary)]">{set.count < set.total ? `The ${set.count} most installed of ${set.total} official components` : `All ${set.count} official components`}</p>
+        </div>
+        <button type="button" class="company-copy group flex items-center gap-2 min-w-0 flex-1 min-h-[44px] rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-3 py-2 font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left" data-copy={set.command} aria-label={`Copy the install command for ${company.name}'s official components`}>
+          <span class="text-[var(--color-accent)]">$</span>
+          <span class="truncate min-w-0">{set.command}</span>
+          <span class="company-copy-label ml-auto shrink-0 text-[11px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
+        </button>
+      </div>
+    )}
+
+    {official.length > 0 && (
+      <section class="mt-8" aria-labelledby="from">
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-3">
+          <h2 id="from" class="text-[16px] font-semibold text-[var(--color-text-primary)]">From {company.name}</h2>
+          <p class="text-[12px] text-[var(--color-text-tertiary)]">Published by {company.name}: its own repository, author, npm scope or MCP endpoint</p>
+        </div>
+        <div class="company-grid">
+          {official.map((m) => (
+            <a href={memberHref(m)} class="company-card group">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate min-w-0">{m.name}</span>
+                <span class="company-type"><span class="inline-flex" set:html={icon(m.type)} aria-hidden="true" />{TYPE_CONFIG[m.type]?.singular ?? m.type}</span>
+              </span>
+              <span class="company-desc">{m.description}</span>
+              <span class="mt-auto font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] break-words">{fmt(m.installs)} installs{signalLabel(m.signal) ? ` · ${signalLabel(m.signal)}` : ''}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {community.length > 0 && (
+      <section class="mt-8" aria-labelledby="community">
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-3">
+          <h2 id="community" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Built for {company.name}</h2>
+          <p class="text-[12px] text-[var(--color-text-tertiary)]">Community components, by installs</p>
+        </div>
+        {groups.length > 1 && (
+          <nav aria-label="Component types" class="flex flex-wrap gap-1.5 mb-4">
+            {groups.map((g) => (
+              <a href={`#${g.type}`} class="rounded-md border border-[var(--color-border)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]">{g.label} <span class="font-ui-mono text-[var(--color-text-tertiary)]">{g.members.length}</span></a>
+            ))}
+          </nav>
+        )}
+        <div class="flex flex-col gap-6">
+          {groups.map((g) => (
+            <div id={g.type} class="scroll-mt-20">
+              {groups.length > 1 && <h3 class="text-[13px] font-semibold text-[var(--color-text-secondary)] mb-2">{g.label}</h3>}
+              <div class="company-grid">
+                {g.members.slice(0, VISIBLE).map((m) => (
+                  <a href={memberHref(m)} class="company-card group">
+                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate min-w-0">{m.name}</span>
+                    <span class="company-desc">{m.description}</span>
+                    <span class="mt-auto font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">{fmt(m.installs)} installs</span>
+                  </a>
+                ))}
+              </div>
+              {g.members.length > VISIBLE && (
+                <details class="mt-2.5">
+                  <summary class="cursor-pointer font-ui-mono text-[12px] text-[var(--color-accent)] hover:underline w-fit">Show all {g.members.length} {g.label.toLowerCase()}</summary>
+                  <div class="company-grid mt-2.5">
+                    {g.members.slice(VISIBLE).map((m) => (
+                      <a href={memberHref(m)} class="company-card group">
+                        <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate min-w-0">{m.name}</span>
+                        <span class="company-desc">{m.description}</span>
+                        <span class="mt-auto font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">{fmt(m.installs)} installs</span>
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <footer class="mt-10 pt-4 border-t border-[var(--color-border)] text-[12px] leading-relaxed text-[var(--color-text-tertiary)] max-w-[90ch] flex flex-col gap-1.5">
+      <p>Company pages are editorial: which components appear and their order come from the catalog (where each component comes from, and its installs), never from payment.{!relationship && ` ${company.name} is not affiliated with Claude Code Templates.`}</p>
+      {relationship && <p>{relationship}</p>}
+      <p>Installs count every CLI install since the catalog started tracking. Something missing or wrong? <a class="text-[var(--color-accent)] hover:underline" href="https://github.com/davila7/claude-code-templates/issues/new" rel="noopener">Open an issue</a>.</p>
+    </footer>
+  </div>
+  <SearchModal client:idle />
+  <CartSidebar client:idle />
+</DashboardLayout>
+
+<style>
+  .company-banner {
+    background-color: var(--color-surface-2);
+    background-image:
+      linear-gradient(90deg, color-mix(in srgb, var(--company-accent) 24%, transparent), color-mix(in srgb, var(--company-accent) 4%, transparent) 70%),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-text-primary) 5%, transparent) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-text-primary) 5%, transparent) 0 1px, transparent 1px 24px);
+  }
+  .company-link {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+    border: 1px solid var(--color-border-strong); border-radius: 8px;
+    font-size: 13px; color: var(--color-text-secondary);
+  }
+  .company-link:hover { color: var(--color-text-primary); border-color: var(--color-accent); }
+  .company-stat { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 16px; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  @media (min-width: 640px) { .company-stat { padding: 14px 28px; } }
+  @media (min-width: 1024px) { .company-stat { border-bottom: 0; } .company-stat:last-child { border-right: 0; } }
+  .company-stat dt { font-size: 12px; color: var(--color-text-tertiary); }
+  .company-stat dd { font-size: 20px; font-weight: 600; color: var(--color-text-primary); font-variant-numeric: tabular-nums; margin: 0; }
+  .company-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1023px) { .company-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .company-grid { grid-template-columns: minmax(0, 1fr); } }
+  .company-card {
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-card-bg);
+    padding: 12px 14px; transition: border-color .15s, background-color .15s;
+  }
+  .company-card:hover { border-color: var(--color-accent); background: var(--color-card-hover); }
+  .company-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .company-desc {
+    font-size: 12.5px; line-height: 1.45; color: var(--color-text-secondary);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .company-type {
+    margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--font-ui-mono, ui-monospace, monospace); font-size: 10.5px; color: var(--color-text-tertiary);
+    border: 1px solid var(--color-border-strong); border-radius: 4px; padding: 1px 5px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.company-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('.company-copy-label');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+      } catch {
+        const target = btn.querySelector('.truncate');
+        const sel = window.getSelection();
+        if (sel && target) { const r = document.createRange(); r.selectNodeContents(target); sel.removeAllRanges(); sel.addRange(r); }
+        if (label) label.textContent = 'Select';
+      }
+      setTimeout(() => { if (label) label.textContent = 'Copy'; }, 1600);
+    });
+  });
+</script>

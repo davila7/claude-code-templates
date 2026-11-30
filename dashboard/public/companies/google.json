@@ -1,0 +1,732 @@
+{
+ "slug": "google",
+ "name": "Google",
+ "description": "Claude Code components for Google products: Workspace, Firebase, Gemini, Stitch and more.",
+ "website": "https://about.google",
+ "github": "google",
+ "accent": "#8ab4f8",
+ "logo": "/companies/logos/google.svg",
+ "relationship": null,
+ "components": 71,
+ "official": 64,
+ "installs": 8205,
+ "counts": {
+  "commands": 48,
+  "skills": 16,
+  "plugins": 4,
+  "mcps": 3
+ },
+ "lastAdded": "2026-11-15",
+ "members": [
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-docs",
+   "name": "gws-docs",
+   "description": "Read and write Google Docs.",
+   "installs": 137,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-gmail",
+   "name": "gws-gmail",
+   "description": "Gmail: Send, read, and manage email.",
+   "installs": 137,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-drive",
+   "name": "gws-drive",
+   "description": "Google Drive: Manage files, folders, and shared drives.",
+   "installs": 136,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-gmail-send",
+   "name": "gws-gmail-send",
+   "description": "Gmail: Send an email.",
+   "installs": 134,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-calendar-agenda",
+   "name": "gws-calendar-agenda",
+   "description": "Google Calendar: Show upcoming events across all calendars.",
+   "installs": 133,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-gmail-triage",
+   "name": "gws-gmail-triage",
+   "description": "Gmail: Show unread inbox summary (sender, subject, date).",
+   "installs": 131,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-slides",
+   "name": "gws-slides",
+   "description": "Google Slides: Read and write presentations.",
+   "installs": 131,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-sheets",
+   "name": "gws-sheets",
+   "description": "Google Sheets: Read and write spreadsheets.",
+   "installs": 130,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-calendar",
+   "name": "gws-calendar",
+   "description": "Google Calendar: Manage calendars and events.",
+   "installs": 129,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-sheets-append",
+   "name": "gws-sheets-append",
+   "description": "Google Sheets: Append a row to a spreadsheet.",
+   "installs": 127,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-sheets-read",
+   "name": "gws-sheets-read",
+   "description": "Google Sheets: Read values from a spreadsheet.",
+   "installs": 127,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-docs-write",
+   "name": "gws-docs-write",
+   "description": "Google Docs: Append text to a document.",
+   "installs": 126,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-forms",
+   "name": "gws-forms",
+   "description": "Read and write Google Forms.",
+   "installs": 125,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow-meeting-prep",
+   "name": "gws-workflow-meeting-prep",
+   "description": "Google Workflow: Prepare for your next meeting: agenda, attendees, and linked docs.",
+   "installs": 125,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow-weekly-digest",
+   "name": "gws-workflow-weekly-digest",
+   "description": "Google Workflow: Weekly summary: this week's meetings + unread email count.",
+   "installs": 125,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-drive-upload",
+   "name": "gws-drive-upload",
+   "description": "Google Drive: Upload a file with automatic metadata.",
+   "installs": 123,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-chat-send",
+   "name": "gws-chat-send",
+   "description": "Google Chat: Send a message to a space.",
+   "installs": 121,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-tasks",
+   "name": "gws-tasks",
+   "description": "Google Tasks: Manage task lists and tasks.",
+   "installs": 118,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-shared",
+   "name": "gws-shared",
+   "description": "gws CLI: Shared patterns for authentication, global flags, and output formatting.",
+   "installs": 116,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-apps-script",
+   "name": "gws-apps-script",
+   "description": "Google Apps Script: Manage and execute Apps Script projects.",
+   "installs": 92,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-admin",
+   "name": "gws-admin",
+   "description": "Google Workspace Admin SDK: Manage users, groups, and devices.",
+   "installs": 91,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow-standup-report",
+   "name": "gws-workflow-standup-report",
+   "description": "Google Workflow: Today's meetings + open tasks as a standup summary.",
+   "installs": 89,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-apps-script-push",
+   "name": "gws-apps-script-push",
+   "description": "Google Apps Script: Upload local files to an Apps Script project.",
+   "installs": 88,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-gmail-watch",
+   "name": "gws-gmail-watch",
+   "description": "Gmail: Watch for new emails and stream them as NDJSON.",
+   "installs": 87,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-admin-reports",
+   "name": "gws-admin-reports",
+   "description": "Google Workspace Admin SDK: Audit logs and usage reports.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-chat",
+   "name": "gws-chat",
+   "description": "Google Chat: Manage Chat spaces and messages.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-events-renew",
+   "name": "gws-events-renew",
+   "description": "Google Workspace Events: Renew/reactivate Workspace Events subscriptions.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-groupssettings",
+   "name": "gws-groupssettings",
+   "description": "Manage Google Groups settings.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-keep",
+   "name": "gws-keep",
+   "description": "Manage Google Keep notes.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-meet",
+   "name": "gws-meet",
+   "description": "Manage Google Meet conferences.",
+   "installs": 86,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-calendar-insert",
+   "name": "gws-calendar-insert",
+   "description": "Google Calendar: Create a new event.",
+   "installs": 85,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-classroom",
+   "name": "gws-classroom",
+   "description": "Google Classroom: Manage classes, rosters, and coursework.",
+   "installs": 85,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-cloudidentity",
+   "name": "gws-cloudidentity",
+   "description": "Google Cloud Identity: Manage identity groups and memberships.",
+   "installs": 84,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-events",
+   "name": "gws-events",
+   "description": "Subscribe to Google Workspace events.",
+   "installs": 84,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-modelarmor-sanitize-prompt",
+   "name": "gws-modelarmor-sanitize-prompt",
+   "description": "Google Model Armor: Sanitize a user prompt through a Model Armor template.",
+   "installs": 84,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-reseller",
+   "name": "gws-reseller",
+   "description": "Google Workspace Reseller: Manage Workspace subscriptions.",
+   "installs": 84,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow-email-to-task",
+   "name": "gws-workflow-email-to-task",
+   "description": "Google Workflow: Convert a Gmail message into a Google Tasks entry.",
+   "installs": 84,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-licensing",
+   "name": "gws-licensing",
+   "description": "Google Workspace Enterprise License Manager: Manage product licenses.",
+   "installs": 83,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-people",
+   "name": "gws-people",
+   "description": "Google People: Manage contacts and profiles.",
+   "installs": 83,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow",
+   "name": "gws-workflow",
+   "description": "Google Workflow: Cross-service productivity workflows.",
+   "installs": 83,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-alertcenter",
+   "name": "gws-alertcenter",
+   "description": "Google Workspace Alert Center: Manage Workspace security alerts.",
+   "installs": 82,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-modelarmor",
+   "name": "gws-modelarmor",
+   "description": "Google Model Armor: Filter user-generated content for safety.",
+   "installs": 82,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-modelarmor-sanitize-response",
+   "name": "gws-modelarmor-sanitize-response",
+   "description": "Google Model Armor: Sanitize a model response through a Model Armor template.",
+   "installs": 82,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-events-subscribe",
+   "name": "gws-events-subscribe",
+   "description": "Google Workspace Events: Subscribe to Workspace events and stream them as NDJSON.",
+   "installs": 80,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-vault",
+   "name": "gws-vault",
+   "description": "Google Vault: Manage eDiscovery holds and exports.",
+   "installs": 80,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-workflow-file-announce",
+   "name": "gws-workflow-file-announce",
+   "description": "Google Workflow: Announce a Drive file in a Chat space.",
+   "installs": 80,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "commands",
+   "path": "google-workspace/gws-modelarmor-create-template",
+   "name": "gws-modelarmor-create-template",
+   "description": "Google Model Armor: Create a new Model Armor template.",
+   "installs": 77,
+   "official": true,
+   "signal": "upstream https://github.com/googleworkspace/cli",
+   "addedAt": "2026-03-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/firebase-basics",
+   "name": "firebase-basics",
+   "description": "Sets up and develops projects using Firebase products and services, especially for mobile or web apps. Covers Firebase CLI setup, project configuration, and integration with Firebase platform services.",
+   "installs": 76,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "database/cloud-sql-basics",
+   "name": "cloud-sql-basics",
+   "description": "Creates and manages Cloud SQL instances for MySQL, PostgreSQL, and SQL Server. Handles backups, high availability, and secure connectivity for relational database workloads on Google Cloud.",
+   "installs": 35,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "security/google-cloud-auth",
+   "name": "google-cloud-auth",
+   "description": "Provides expert guidance on authenticating and authorizing to Google Cloud services and APIs, covering human users, service identities, Application Default Credentials (ADC), and best practices for secure access.",
+   "installs": 26,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "database/bigquery-basics",
+   "name": "bigquery-basics",
+   "description": "Manages datasets, tables, and jobs in BigQuery, and integrates with BigQuery ML and Gemini for advanced data analytics and AI-driven insights. Use for SQL queries, resource management, data ingestion, or AI applications on BigQuery.",
+   "installs": 24,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "ai-research/gemini-api-agent-platform",
+   "name": "gemini-api-agent-platform",
+   "description": "Guides the usage of the Gemini API on Agent Platform with the Google Gen AI SDK for enterprise AI applications. Covers SDK usage (Python, JS/TS, Go, Java, C#), capabilities like Live API, tools, multimedia generation, caching, and batch prediction.",
+   "installs": 23,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "development/gke-basics",
+   "name": "gke-basics",
+   "description": "Plans, creates, and configures production-ready Google Kubernetes Engine (GKE) clusters using the golden path Autopilot configuration. Covers networking, security, observability, scaling, cost optimization, and AI/ML inference on GKE.",
+   "installs": 21,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "database/alloydb-basics",
+   "name": "alloydb-basics",
+   "description": "Manages clusters, instances, and backups for AlloyDB for PostgreSQL, and integrates with AlloyDB MCP tools for automated database operations including AI-powered search and vector capabilities.",
+   "installs": 20,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "security/google-cloud-waf-security",
+   "name": "google-cloud-waf-security",
+   "description": "Generates security-focused guidance for Google Cloud workloads based on the Google Cloud Well-Architected Framework (WAF). Use to evaluate a workload, identify security requirements, and provide actionable recommendations for IAM, network security, data protection, and operational security.",
+   "installs": 19,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "development/google-cloud-networking-observability",
+   "name": "google-cloud-networking-observability",
+   "description": "Investigates Google Cloud networking issues by analyzing logs, metrics, and diagnostics. Use when investigating VPC Flow Logs, NAT, firewall, or threat logs, querying latency and throughput metrics, or running Connectivity Tests for path diagnostics.",
+   "installs": 17,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "development/google-cloud-waf-cost-optimization",
+   "name": "google-cloud-waf-cost-optimization",
+   "description": "Generates cost optimization guidance for Google Cloud workloads based on the Google Cloud Well-Architected Framework (WAF). Use to evaluate a workload, identify cost requirements and constraints, and provide actionable recommendations for building cost-efficient workloads on Google Cloud.",
+   "installs": 17,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "development/cloud-run-basics",
+   "name": "cloud-run-basics",
+   "description": "Manages Cloud Run services, jobs, and worker pools. Use when you need to deploy applications responding to HTTP requests (services), run event-triggered or scheduled tasks (jobs), or handle always-on pull-based background processing (worker pools).",
+   "installs": 14,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "skills",
+   "path": "development/google-cloud-onboarding",
+   "name": "google-cloud-onboarding",
+   "description": "Guides developers through their first steps on Google Cloud, covering account creation, billing setup, project management, CLI installation, and deploying a first resource.",
+   "installs": 14,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "plugins",
+   "path": "design/stitch-build",
+   "name": "stitch-build",
+   "description": "Code generation and build tools for Google Stitch — convert designs to React components, generate walkthrough videos with Remotion, and integrate shadcn/ui.",
+   "installs": 14,
+   "official": true,
+   "signal": "repo github.com/google-labs-code/stitch-skills",
+   "addedAt": "2026-11-15"
+  },
+  {
+   "type": "plugins",
+   "path": "design/stitch-design",
+   "name": "stitch-design",
+   "description": "Design workflows for Google Stitch — convert code to designs, generate screens from text/images, manage design systems, extract static HTML, and upload assets.",
+   "installs": 14,
+   "official": true,
+   "signal": "repo github.com/google-labs-code/stitch-skills",
+   "addedAt": "2026-11-15"
+  },
+  {
+   "type": "skills",
+   "path": "development/google-cloud-waf-reliability",
+   "name": "google-cloud-waf-reliability",
+   "description": "Generates reliability-focused guidance for Google Cloud workloads based on the Google Cloud Well-Architected Framework. Use to evaluate a workload, identify reliability requirements, and provide actionable recommendations for building resilient, highly available systems.",
+   "installs": 13,
+   "official": true,
+   "signal": "upstream https://github.com/google/skills",
+   "addedAt": "2026-05-13"
+  },
+  {
+   "type": "plugins",
+   "path": "documentation/egm",
+   "name": "egm",
+   "description": "Draft specs, review designs, and check implementation drift.",
+   "installs": 6,
+   "official": true,
+   "signal": "repo github.com/google/elephant-goldfish-model",
+   "addedAt": "2026-11-07"
+  },
+  {
+   "type": "plugins",
+   "path": "design/stitch-utilities",
+   "name": "stitch-utilities",
+   "description": "Design utilities and assistants for Google Stitch — generate DESIGN.md specs, enhance prompts, build multi-page sites with stitch-loop, and enforce premium design standards.",
+   "installs": 6,
+   "official": true,
+   "signal": "repo github.com/google-labs-code/stitch-skills",
+   "addedAt": "2026-11-15"
+  },
+  {
+   "type": "skills",
+   "path": "analytics/google-analytics",
+   "name": "google-analytics",
+   "description": "Analyze Google Analytics data, review website performance metrics, identify traffic patterns, and suggest data-driven improvements. Use when the user asks about analytics, website metrics, traffic analysis, conversion rates, user behavior, or performance optimization.",
+   "installs": 1163,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "mcps",
+   "path": "marketing/google-ads-mcp-server",
+   "name": "google-ads-mcp-server",
+   "description": "A FastMCP-powered Model Context Protocol server for Google Ads API integration with automatic OAuth 2.0 authentication",
+   "installs": 778,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-04"
+  },
+  {
+   "type": "skills",
+   "path": "development/firebase",
+   "name": "firebase",
+   "description": "Firebase gives you a complete backend in minutes - auth, database, storage, functions, hosting. But the ease of setup hides real complexity. Security rules are your last line of defense, and they're often wrong. Firestore queries are limited, and you learn this after you've designed your data model.  This skill covers Firebase Authentication, Firestore, Realtime Database, Cloud Functions, Cloud Storage, and Firebase Hosting. Key insight: Firebase is optimized for read-heavy, denormalized data. I",
+   "installs": 337,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "mcps",
+   "path": "productivity/google-workspace",
+   "name": "google-workspace",
+   "description": "Control Gmail, Google Calendar, Docs, Sheets, Slides, Chat, Forms, Tasks, Search, and Drive with AI via Google Workspace MCP.",
+   "installs": 332,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-04-05"
+  },
+  {
+   "type": "commands",
+   "path": "git-workflow/gemini-review",
+   "name": "gemini-review",
+   "description": "Transform Gemini Code Assist PR reviews into prioritized TodoLists with automated execution",
+   "installs": 254,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-10-09"
+  },
+  {
+   "type": "skills",
+   "path": "ai-research/gemini",
+   "name": "gemini",
+   "description": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large context windows. Uses Gemini 3 Pro by default for state-of-the-art reasoning and coding.",
+   "installs": 163,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-24"
+  },
+  {
+   "type": "mcps",
+   "path": "marketing/google-search-console-crakseo",
+   "name": "google-search-console-crakseo",
+   "description": "Free Google Search Console MCP with Bing Webmaster Tools by CrakSEO. Ask Claude for your own sites' search queries, clicks, impressions, CTR and average position, inspect URLs in Google, list and submit sitemaps, and read Bing traffic and crawl issues. Every tool is free; sign in with OAuth, then connect your Google and Bing accounts.",
+   "installs": 23,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-11-07"
+  }
+ ]
+}

@@ -140,7 +140,7 @@
         "id": "anthropic-claude-code-in-action",
         "kind": "course",
         "title": "Claude Code in Action",
-        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
+        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify.",
         "url": "https://anthropic.skilljar.com/claude-code-in-action"
       },
       {
@@ -156,7 +156,7 @@
         "id": "anthropic-ai-fluency-framework-foundations",
         "kind": "course",
         "title": "AI Fluency: Framework & Foundations",
-        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely",
+        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely.",
         "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
       },
       {
@@ -172,7 +172,7 @@
         "id": "anthropic-claude-with-the-anthropic-api",
         "kind": "course",
         "title": "Building with the Claude API",
-        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API",
+        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API.",
         "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
       },
       {
@@ -188,7 +188,7 @@
         "id": "anthropic-introduction-to-model-context-protocol",
         "kind": "course",
         "title": "Introduction to Model Context Protocol",
-        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services",
+        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services.",
         "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
       },
       {
@@ -348,7 +348,7 @@
         "id": "anthropic-ai-capabilities-and-limitations",
         "kind": "course",
         "title": "AI Capabilities and Limitations",
-        "description": "An introductory course about how AI works",
+        "description": "An introductory course about how AI works.",
         "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
       },
       {
@@ -424,9 +424,10 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Models",
-          "Software Development",
-          "Programming Tools",
+          "AI tools",
+          "Programming",
+          "Software development",
+          "AI models",
           "Productivity"
         ],
         "source": "cursor-learn",
@@ -447,7 +448,9 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations"
+          "Foundations",
+          "Large Language Models",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -465,7 +468,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Applied AI"
+          "Applied Foundations",
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -501,9 +505,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "OpenAI API",
-          "Solutions"
+          "Scope",
+          "AI Solutions"
         ],
         "source": "openai-academy",
         "price": null,
@@ -520,9 +524,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "OpenAI API",
-          "Evaluation"
+          "Evaluate",
+          "AI Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -539,8 +543,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "OpenAI API",
+          "Design",
           "Agentic Systems"
         ],
         "source": "openai-academy",
@@ -558,7 +562,6 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "OpenAI API",
           "Retrieval-Augmented Generation"
         ],
@@ -577,9 +580,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "OpenAI API",
-          "Performance"
+          "Optimize",
+          "AI Application Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -596,9 +599,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "Codex",
-          "Getting Started"
+          "Get Started"
         ],
         "source": "openai-academy",
         "price": null,
@@ -615,8 +617,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "Codex",
+          "Extend",
           "Workflows"
         ],
         "source": "openai-academy",
@@ -634,9 +636,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "Codex",
-          "Scaling"
+          "Scale",
+          "Teams"
         ],
         "source": "openai-academy",
         "price": null,
@@ -654,14 +656,15 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Leadership"
+          "Leadership",
+          "Strategy"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-leadership-kaf7k",
         "kind": "course",
         "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption. You’ll strengthen your judgment around evidence, plan clear next actions, and build an AI Strategy Brief Pack others can use to move the work forward.",
         "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
       },
       {
@@ -672,15 +675,15 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Education",
-          "Educators"
+          "Educators",
+          "Teaching"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-educators-lc8j1",
         "kind": "course",
         "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll use your own materials to plan lessons, create activities or assessments, and review responses to decide what belongs in your teaching.",
         "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
       },
       {
@@ -691,15 +694,15 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Education",
-          "College Students"
+          "College Students",
+          "Studying"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-college-students-gxgmr",
         "kind": "course",
         "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks.",
+        "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews, guided by your own judgment and your institution’s rules.",
         "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
@@ -729,7 +732,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -1091,7 +1094,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Infrastructure"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1108,7 +1112,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Operations"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1125,7 +1130,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Networking"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1142,7 +1148,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Rack and Interconnect"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1159,8 +1166,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Infrastructure",
-          "Operations"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1177,15 +1184,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power",
-          "Cooling"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Power and Cooling",
-        "description": "Validate a candidate’s foundational knowledge of power, cooling, and mechanical systems behind AI data centers and factories, focusing on safe, effective cross-trade coordination.",
+        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
       {
@@ -1195,7 +1202,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1213,7 +1221,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1231,15 +1240,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Generative AI LLMs",
-        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
+        "description": "Certify the ability to design, train, and optimize LLMs for high-performance AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
       {
@@ -1249,14 +1258,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic AI"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-agentic-ai-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Agentic AI",
-        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions.",
+        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction.",
         "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional"
       },
       {
@@ -1266,15 +1276,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI LLM",
-        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
+        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate"
       },
       {
@@ -1284,15 +1294,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Multimodal"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI Multimodal",
-        "description": "Validates foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
+        "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across modalities.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate"
       },
       {
@@ -1302,8 +1312,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Models",
-          "Application Development"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1320,7 +1330,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD Development"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1337,15 +1348,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD Foundations",
-          "Workflow"
+          "Certification",
+          "NVIDIA"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate OpenUSD Foundations and Workflow",
-        "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design and pipeline planning.",
+        "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design.",
         "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate"
       }
     ],
