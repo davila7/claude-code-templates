@@ -1,0 +1,26 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "description": "Claude Code components for Notion: the official MCP server and skills for docs, specs and meetings.",
+  "website": "https://www.notion.com",
+  "github": [
+    "makenotion"
+  ],
+  "authors": [
+    "Notion"
+  ],
+  "npmScopes": [
+    "@notionhq"
+  ],
+  "mcpHosts": [
+    "mcp.notion.com"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/productivity/notion-*"
+  ],
+  "exclude": [],
+  "accent": "#ededed",
+  "logo": "notion.svg",
+  "relationship": null
+}

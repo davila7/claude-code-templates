@@ -1,0 +1,41 @@
+{
+  "slug": "bright-data",
+  "name": "Bright Data",
+  "description": "Claude Code components for Bright Data: web search, scraping and data feeds through its MCP server.",
+  "website": "https://brightdata.com",
+  "github": [
+    "brightdata",
+    "luminati-io"
+  ],
+  "authors": [
+    "Bright Data"
+  ],
+  "npmScopes": [
+    "@brightdata"
+  ],
+  "mcpHosts": [
+    "mcp.brightdata.com"
+  ],
+  "upstream": [
+    {
+      "path": "skills/web-data/scrape",
+      "evidence": "https://github.com/brightdata/skills"
+    },
+    {
+      "path": "skills/web-data/search",
+      "evidence": "https://github.com/brightdata/skills"
+    }
+  ],
+  "include": [
+    "skills/web-data/data-feeds",
+    "skills/web-data/bright-data-best-practices",
+    "skills/development/brightdata-local-search"
+  ],
+  "exclude": [],
+  "accent": "#7aa2ff",
+  "logo": "bright-data.png",
+  "relationship": "sponsor",
+  "aliases": [
+    "brightdata"
+  ]
+}
