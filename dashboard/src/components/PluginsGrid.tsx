@@ -59,7 +59,7 @@ export default function PluginsGrid({ plugins }: { plugins: Plugin[] }) {
   }, [plugins, search, sort]);
 
   return (
-    <div className="px-6 py-8 max-w-7xl mx-auto">
+    <div className="px-4 py-5 sm:px-6 sm:py-8">
       {/* Controls */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
         {/* Search */}
