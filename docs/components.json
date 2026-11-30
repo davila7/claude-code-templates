@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27875,7 +27875,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27991,7 +27991,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28793,6 +28793,39 @@
         "hash": "dfee6874d29b7ed2",
         "version": "2.12.0",
         "scannedAt": "2026-11-28T19:35:49Z"
+      }
+    },
+    {
+      "name": "oh-my-android",
+      "path": "devtools/oh-my-android.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Native macOS control panel for the Android Emulator with a built-in MCP server (18 tools). Lets Claude Code screenshot the emulator in dp, read the UI tree, tap, type, and switch dark mode, font scale or RTL. Requires macOS 26+, Apple silicon and the Android SDK. Install with: brew install --cask ateymoori/tap/oh-my-android",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "afc84965e61ecf68",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:56:35Z"
       }
     },
     {
@@ -29708,7 +29741,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30033,6 +30066,57 @@
       }
     },
     {
+      "name": "openany",
+      "path": "integration/openany.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "OpenAny is the B2A (business to agent) marketplace. Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use 3,200+ APIs (social, SEO/search, crypto, company and leads, finance, legal) and 168+ AI models (GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo, Kling). Searching and checking prices is free with no key; only run_api needs an OpenAny API key, and you pay per call.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "1d706fa12c7ae152",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:56:35Z"
+      },
+      "serverCard": {
+        "url": "https://mcp.openany.si/server-card",
+        "checkedAt": "2026-11-30T17:56:40Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "si.openany/openany",
+        "version": "0.1.0",
+        "title": "OpenAny",
+        "websiteUrl": "https://openany.si",
+        "repository": "https://github.com/openanysi/openany-mcp",
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ]
+      }
+    },
+    {
       "name": "scalekit",
       "path": "integration/scalekit.json",
       "category": "integration",
@@ -30210,7 +30294,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30617,7 +30701,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30731,7 +30815,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30783,7 +30867,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31239,7 +31323,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31410,7 +31494,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31456,7 +31540,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-11-30T17:54:42Z",
+        "checkedAt": "2026-11-30T17:56:40Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
