@@ -2,7 +2,6 @@
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import SearchModal from '../../components/SearchModal.tsx';
-import CopyableCommand from '../../components/CopyableCommand.astro';
 import PluginsGrid from '../../components/PluginsGrid.tsx';
 
 export const prerender = true;
@@ -84,7 +83,7 @@ try {
             Plugins reviewed and scanned for this catalog, each pinned to that commit. Claude Code installs them with its own plugin system, so <code>/plugin</code> shows, updates and removes them.
           </p>
         </div>
-        <CopyableCommand command={`/plugin marketplace add ${AITMPL_MARKETPLACE.url}`} />
+        <pre class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3 py-2 font-mono text-[12px] text-[var(--color-text-primary)] whitespace-pre-wrap [overflow-wrap:anywhere]">{`/plugin marketplace add ${AITMPL_MARKETPLACE.url}`}</pre>
       </div>
       <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         {catalogPlugins.map((p) => (
