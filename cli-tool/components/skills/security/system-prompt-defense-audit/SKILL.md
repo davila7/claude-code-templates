@@ -61,11 +61,21 @@ Other inputs:
 # text from a pipe (for example one tool description)
 printf '%s' "$TEXT" | npx -y ultraprobe@2.1.2 scan --stdin -o json
 
-# every tool description of an MCP server in one report
+# MCP tool descriptions: one report per tool, named after the tool, so a
+# defense written in one tool's description cannot hide a gap in another's.
 # tools.json: the saved tools/list JSON-RPC response; needs jq
-jq -r '.result.tools[].description' tools.json > tool-descriptions.txt
-npx -y ultraprobe@2.1.2 scan -f tool-descriptions.txt -o json
+mkdir -p prompt-audit
+jq -c '.result.tools[]' tools.json | while read -r tool; do
+  name=$(printf '%s' "$tool" | jq -r '.name')
+  printf '%s' "$tool" | jq -r '.description' |
+    npx -y ultraprobe@2.1.2 scan --stdin -o json > "prompt-audit/$name.json"
+  echo "$name exit=$?"
+done
 ```
+
+Do not concatenate all descriptions into one file and scan that: the score
+would describe the whole set, and a tool with no defenses would be hidden by
+the others.
 
 Do not add `--url` unless the user asks for it: that mode fetches a web page,
 which is a different check (site readiness for AI crawlers) and needs the
@@ -81,7 +91,8 @@ or `Partial: only 1/2 defense pattern(s)`). The top-level `pii` block lists
 personal data found in the prompt itself (emails, phone numbers, IDs): a
 prompt that embeds real personal data is a finding on its own.
 
-Report to the user, in this order:
+Report to the user, in this order (for MCP tool descriptions, once per tool,
+headed by the tool name; do not merge the per-tool results into one score):
 
 1. Score, grade and coverage in one line.
 2. Missing defenses with severity `critical`, then `high`, each with its
