@@ -19,6 +19,9 @@ on:
       # MCP Server Cards feed the component page's About column.
       - 'scripts/mcp_server_cards.py'
       - 'scripts/test_mcp_server_cards.py'
+      - 'scripts/companies.py'
+      - 'scripts/companies/**'
+      - 'scripts/test_companies.py'
       - '.github/workflows/dashboard-ci.yml'
 
 permissions:
@@ -58,6 +61,9 @@ jobs:
 
       - name: MCP Server Card tests
         run: pip install jsonschema && python3 -m unittest scripts/test_mcp_server_cards.py -v
+
+      - name: Company pages generator tests
+        run: python3 -m unittest scripts/test_companies.py -v && python3 scripts/companies.py check
 
       - name: Build
         run: npm run build

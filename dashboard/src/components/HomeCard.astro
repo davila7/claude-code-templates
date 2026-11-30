@@ -1,0 +1,48 @@
+---
+// One component card on a home shelf (src/pages/index.astro). Pure markup:
+// the shelves are computed at build time in lib/home-shelves.ts.
+import { ICONS } from '../lib/icons';
+import { SINGULAR } from '../lib/home-shelves';
+
+interface Props {
+  type: string;
+  name: string;
+  description: string;
+  href: string;
+  rank?: number;
+  /** Already formatted, e.g. "474 installers". */
+  stat: string;
+  /** Week-over-week change, e.g. { text: '▲ 148%', tone: 'up' }. */
+  change?: { text: string; tone: 'up' | 'down' | 'new' } | null;
+  extra?: string;
+}
+
+const { type, name, description, href, rank, stat, change, extra } = Astro.props;
+const icon = (ICONS[type] ?? '').replace('width="16"', 'width="14"').replace('height="16"', 'height="14"');
+const tone = change?.tone === 'up'
+  ? 'text-[var(--color-success)]'
+  : change?.tone === 'new'
+    ? 'text-[var(--color-accent)]'
+    : 'text-[var(--color-text-tertiary)]';
+---
+
+<a
+  href={href}
+  class="home-card group flex flex-col gap-2 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-card-bg)] px-3.5 py-3 hover:border-[var(--color-accent)] hover:bg-[var(--color-card-hover)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+>
+  <span class="flex items-center gap-2 min-w-0">
+    {rank !== undefined && (
+      <span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] w-4 shrink-0 tabular-nums">{rank}</span>
+    )}
+    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate min-w-0">{name}</span>
+    <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)] group-hover:text-[var(--color-accent)]" title={SINGULAR[type] ?? type}>
+      <span class="inline-flex" set:html={icon} aria-hidden="true" /><span class="sr-only">{SINGULAR[type] ?? type}</span>
+    </span>
+  </span>
+  <span class="home-card-desc text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{description}</span>
+  <span class="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] tabular-nums">
+    <span class="whitespace-nowrap">{stat}</span>
+    {change && <span class={`whitespace-nowrap ${tone}`}>{change.text}</span>}
+    {extra && <span class="min-w-0 break-words">{extra}</span>}
+  </span>
+</a>

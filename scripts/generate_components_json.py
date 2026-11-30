@@ -14,6 +14,7 @@ from harness_catalog import attach_harness
 from mcp_server_cards import attach_server_cards
 import external_skills
 from catalog_api_v1 import write_catalog_api_v1
+import companies
 
 # Load environment variables
 load_dotenv()
@@ -1301,6 +1302,14 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     with open(marketplace_path, 'w', encoding='utf-8') as f:
         f.write(external_skills.marketplace_json(marketplace))
     print(f"Generated {marketplace_path} ({len(marketplace['plugins'])} plugins).")
+
+    # Company pages (/companies/): which components each curated company in
+    # scripts/companies/ publishes or has built for it. A bad manifest stops
+    # the run, like marketplace.json above.
+    company_result = companies.write_companies(index_data, dashboard_public_dir, content_dir=dashboard_content_dir)
+    print(f"Generated companies.json ({len(company_result['companies'])} listed, "
+          f"{len(company_result['unlisted'])} below the bar: "
+          f"{', '.join(c['slug'] for c in company_result['unlisted']) or 'none'}).")
 
     # Catalog API v1 (dashboard/public/api/v1/): the versioned contract for
     # external consumers, built from the same index. Unlike the files above it

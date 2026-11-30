@@ -1,0 +1,173 @@
+{
+ "slug": "supabase",
+ "name": "Supabase",
+ "description": "Claude Code components for Supabase: Postgres, Auth, Realtime and migrations.",
+ "website": "https://supabase.com",
+ "github": "supabase",
+ "accent": "#3ecf8e",
+ "logo": "/companies/logos/supabase.svg",
+ "relationship": null,
+ "components": 15,
+ "official": 3,
+ "installs": 22194,
+ "counts": {
+  "commands": 8,
+  "skills": 3,
+  "agents": 2,
+  "hooks": 1,
+  "mcps": 1
+ },
+ "lastAdded": "2026-11-18",
+ "members": [
+  {
+   "type": "mcps",
+   "path": "database/supabase",
+   "name": "supabase",
+   "description": "Connect your Claude Code to Supabase using MCP",
+   "installs": 4294,
+   "official": true,
+   "signal": "package @supabase/mcp-server-supabase",
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "skills",
+   "path": "database/supabase-postgres-best-practices",
+   "name": "supabase-postgres-best-practices",
+   "description": "Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, schema designs, or database configurations.",
+   "installs": 3071,
+   "official": true,
+   "signal": "author supabase",
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "skills",
+   "path": "development/postgres-best-practices",
+   "name": "postgres-best-practices",
+   "description": "Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, schema designs, or database configurations.",
+   "installs": 758,
+   "official": true,
+   "signal": "author supabase",
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "agents",
+   "path": "database/supabase-schema-architect",
+   "name": "supabase-schema-architect",
+   "description": "MUST BE USED for database work in a Supabase project (a supabase/ folder, @supabase/supabase-js, or the user says Supabase), including small changes and rushed fixes: designing tables, writing migrations, Row Level Security policies, auth.users triggers and profiles, Storage bucket policies, views and RPC functions, fixing 'infinite recursion detected in policy' or 'permission denied' errors, and reviewing a schema before launch. Writes migrations whose grants and policies hold when the browser talks straight to the database, and proves them as two different users before handing them back.\n\n<example>\nuser: \"Set up the Supabase schema for our team app: organizations, members with roles, projects and tasks.\"\nassistant: \"I'll use the supabase-schema-architect agent: it will write the migration with grants and RLS for every table, a recursion-free membership check, and then prove as two users in two organizations that neither can read or move the other's rows.\"\n</example>\n\n<example>\nuser: \"Prod says 'infinite recursion detected in policy for relation memberships'. Fix it fast.\"\nassistant: \"I'll use the supabase-schema-architect agent to replace the self-referencing policy with a locked-down security definer helper and test that members still see only their own organizations.\"\n</example>\n\n<example>\nuser: \"Review our Supabase migrations before launch.\"\nassistant: \"I'll use the supabase-schema-architect agent to check what the anon and authenticated roles can actually reach: tables without RLS, policies, views, RPC functions and Storage, most severe first.\"\n</example>",
+   "installs": 3993,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-schema-sync",
+   "name": "supabase-schema-sync",
+   "description": "Synchronize database schema with Supabase using MCP integration",
+   "installs": 1469,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "agents",
+   "path": "realtime/supabase-realtime-optimizer",
+   "name": "supabase-realtime-optimizer",
+   "description": "Supabase realtime performance specialist. Use PROACTIVELY to optimize realtime subscriptions, debug connection issues, and improve realtime application performance.",
+   "installs": 1420,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-data-explorer",
+   "name": "supabase-data-explorer",
+   "description": "Explore and analyze Supabase database data with intelligent querying and visualization",
+   "installs": 1062,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-security-audit",
+   "name": "supabase-security-audit",
+   "description": "Conduct comprehensive Supabase security audit with RLS analysis and vulnerability assessment",
+   "installs": 1062,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-performance-optimizer",
+   "name": "supabase-performance-optimizer",
+   "description": "Optimize Supabase database performance with intelligent analysis and recommendations",
+   "installs": 1060,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-migration-assistant",
+   "name": "supabase-migration-assistant",
+   "description": "Generate and manage Supabase database migrations with automated testing and validation",
+   "installs": 1014,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-type-generator",
+   "name": "supabase-type-generator",
+   "description": "Generate TypeScript types from Supabase schema with automatic synchronization and validation",
+   "installs": 978,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-backup-manager",
+   "name": "supabase-backup-manager",
+   "description": "Manage Supabase database backups with automated scheduling and recovery procedures",
+   "installs": 836,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "commands",
+   "path": "database/supabase-realtime-monitor",
+   "name": "supabase-realtime-monitor",
+   "description": "Monitor and optimize Supabase realtime connections with performance analysis and debugging",
+   "installs": 787,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-27"
+  },
+  {
+   "type": "skills",
+   "path": "development/nextjs-supabase-auth",
+   "name": "nextjs-supabase-auth",
+   "description": "Expert integration of Supabase Auth with Next.js App Router Use when: supabase auth next, authentication next.js, login supabase, auth middleware, protected route.",
+   "installs": 385,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "hooks",
+   "path": "security/supabase-remote-guard",
+   "name": "supabase-remote-guard",
+   "description": "Stops Claude from changing a hosted Supabase project while leaving local work alone. A PreToolUse hook denies supabase CLI commands that write to the linked or remote project however they are launched (npx, bunx, pnpm dlx, sh -c, env prefixes, && chains): db push (unless --local or --dry-run), db reset --linked/--db-url, migration repair, migration up/squash --linked/--db-url, functions deploy/delete, secrets set/unset, config push, projects/orgs create, projects delete, branches create/update/delete, domain, network, SSL, SSO, backup and postgres-config changes, storage rm/mv/cp without --local. It also denies any command that names a hosted Supabase database host (db.<ref>.supabase.co, *.pooler.supabase.com), so psql, pg_dump, prisma or a script with a production connection string cannot reach it. For the Supabase MCP server it is an allowlist: only list_*, get_*, search_docs, generate_typescript_types and execute_sql with one read-only statement (no comments, no write keywords, no side-effect functions such as net.*, cron.*, vault.*) pass; every other tool, including ones added later, is denied. supabase start, db reset, migration new, test db and gen types --local keep working, and the person can still run a blocked command with `! <command>`, which skips hooks. Fails closed on input it cannot read. It reads command text, so it is a guard against mistakes, not a sandbox: a script that connects through DATABASE_URL, a REST call with a secret key, or a deliberately obfuscated command is not caught, nor a select that calls one of the project's own functions that writes, so run the Supabase MCP server with --read-only. Works from a project install or a user install (~/.claude/hooks). Requires python3 (if python3 is missing the hook cannot run and does not block). Tested on Claude Code 2.1.327.",
+   "installs": 5,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-11-18"
+  }
+ ]
+}
