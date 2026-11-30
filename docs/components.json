@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27842,7 +27842,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27958,7 +27958,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29642,7 +29642,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30144,7 +30144,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30272,6 +30272,39 @@
         "hash": "00f4ad18c1f32dce",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "gizmoanalytics-mcp",
+      "path": "marketing/gizmoanalytics-mcp.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Cookieless web analytics for AI coding agents, tracking web interactions without cookies. Users sign in via OAuth with Google or GitHub accounts. Offers free tier with basic features and paid plans for advanced analytics. Source: https://github.com/sudomichael/gizmoanalytics-mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7d84e82a365b85d6",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:37:36Z"
       }
     },
     {
@@ -30518,7 +30551,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30632,7 +30665,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30684,7 +30717,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31074,6 +31107,39 @@
       }
     },
     {
+      "name": "workel",
+      "path": "productivity/workel.json",
+      "category": "productivity",
+      "type": "mcp",
+      "description": "Workel - hosted Streamable HTTP MCP server for the Workel workspace (projects, tasks, chat, calendar, files, docs and time tracking). Lets Claude read projects, tasks with their comments and history, calendar events and members, and create and update tasks, add comments, add events and attach files. Cannot delete anything; each connection reaches only the workspace you approve. OAuth sign-in in the browser, no API key. On the Free plan the connection is read-only. Website: https://workel.com. Docs: https://workel.com/docs/api",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "8ce9fa1c25b71a31",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:37:36Z"
+      }
+    },
+    {
       "name": "zambo",
       "path": "productivity/zambo.json",
       "category": "productivity",
@@ -31107,7 +31173,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31245,7 +31311,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31291,7 +31357,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-11-30T17:33:54Z",
+        "checkedAt": "2026-11-30T17:37:41Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31468,6 +31534,51 @@
         "hash": "07d477589023adbe",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "dataxapi",
+      "path": "web-data/dataxapi.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "DataXAPI remote MCP server for public social and market data: posts, comments, creators, ads, products and search trends from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, X, YouTube, Instagram, Reddit and more. Tools: find, describe, call, read_more, account. Requests go to api.dataxapi.com; nothing runs locally. find and describe work without a key. Pay per call from a prepaid balance, no subscription; failed calls are not charged. Get an API key at https://dataxapi.com/console/keys/ (free trial of up to 333 calls, no card) and set it as the DATAXAPI_API_KEY environment variable before connecting.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 5,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "dataxapi.json",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1
+        },
+        "hash": "bf6b7e58bb887da1",
+        "version": "2.12.0",
+        "scannedAt": "2026-11-30T17:37:36Z"
       }
     },
     {
