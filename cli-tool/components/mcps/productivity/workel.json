@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "workel": {
+      "description": "Workel - hosted Streamable HTTP MCP server for the Workel workspace (projects, tasks, chat, calendar, files, docs and time tracking). Lets Claude read projects, tasks with their comments and history, calendar events and members, and create and update tasks, add comments, add events and attach files. Cannot delete anything; each connection reaches only the workspace you approve. OAuth sign-in in the browser, no API key. On the Free plan the connection is read-only. Website: https://workel.com. Docs: https://workel.com/docs/api",
+      "type": "http",
+      "url": "https://mcp.workel.com/mcp"
+    }
+  }
+}
