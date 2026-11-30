@@ -5,7 +5,7 @@
       "type": "http",
       "url": "https://api.assetfeed.com/mcp",
       "headers": {
-        "Authorization": "Bearer your_api_key"
+        "Authorization": "Bearer ${ASSETFEED_API_KEY}"
       }
     }
   }
