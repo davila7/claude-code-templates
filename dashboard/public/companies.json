@@ -9,9 +9,10 @@
    "accent": "#ededed",
    "logo": "/companies/logos/vercel.svg",
    "relationship": "oss-program",
+   "listedBy": null,
    "components": 29,
    "official": 1,
-   "installs": 35539,
+   "installs": 35560,
    "counts": {
     "commands": 11,
     "skills": 6,
@@ -31,9 +32,10 @@
    "accent": "#3ecf8e",
    "logo": "/companies/logos/supabase.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 15,
    "official": 3,
-   "installs": 22194,
+   "installs": 22204,
    "counts": {
     "commands": 8,
     "skills": 3,
@@ -52,9 +54,10 @@
    "accent": "#7fba00",
    "logo": "/companies/logos/microsoft.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 28,
    "official": 3,
-   "installs": 16171,
+   "installs": 16182,
    "counts": {
     "agents": 15,
     "mcps": 6,
@@ -72,9 +75,10 @@
    "accent": "#8ab4f8",
    "logo": "/companies/logos/google.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 71,
    "official": 64,
-   "installs": 8205,
+   "installs": 8225,
    "counts": {
     "commands": 48,
     "skills": 16,
@@ -92,9 +96,10 @@
    "accent": "#ededed",
    "logo": "/companies/logos/openai.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 24,
    "official": 21,
-   "installs": 6488,
+   "installs": 6495,
    "counts": {
     "skills": 23,
     "agents": 1
@@ -110,9 +115,10 @@
    "accent": "#7aa2ff",
    "logo": "/companies/logos/bright-data.png",
    "relationship": "sponsor",
+   "listedBy": null,
    "components": 7,
    "official": 4,
-   "installs": 5709,
+   "installs": 5711,
    "counts": {
     "skills": 6,
     "mcps": 1
@@ -128,9 +134,10 @@
    "accent": "#00e599",
    "logo": "/companies/logos/neon.svg",
    "relationship": "oss-program",
+   "listedBy": null,
    "components": 14,
    "official": 2,
-   "installs": 3276,
+   "installs": 3280,
    "counts": {
     "agents": 5,
     "skills": 4,
@@ -149,9 +156,10 @@
    "accent": "#b59cff",
    "logo": "/companies/logos/sentry.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 8,
    "official": 6,
-   "installs": 2700,
+   "installs": 2702,
    "counts": {
     "skills": 6,
     "mcps": 2
@@ -167,6 +175,7 @@
    "accent": "#c9a0ff",
    "logo": "/companies/logos/railway.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 13,
    "official": 13,
    "installs": 1833,
@@ -185,6 +194,7 @@
    "accent": "#ededed",
    "logo": "/companies/logos/notion.svg",
    "relationship": null,
+   "listedBy": null,
    "components": 6,
    "official": 1,
    "installs": 1394,
@@ -193,6 +203,25 @@
     "mcps": 1
    },
    "lastAdded": "2026-01-25"
+  },
+  {
+   "slug": "firecrawl",
+   "name": "Firecrawl",
+   "description": "Claude Code components for Firecrawl: web scraping, crawling and search through its MCP server and API.",
+   "website": "https://www.firecrawl.dev",
+   "github": "firecrawl",
+   "accent": "#fa5d19",
+   "logo": "/companies/logos/firecrawl.svg",
+   "relationship": null,
+   "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
+   "components": 3,
+   "official": 2,
+   "installs": 1097,
+   "counts": {
+    "skills": 2,
+    "mcps": 1
+   },
+   "lastAdded": "2026-11-30"
   }
  ]
 }
