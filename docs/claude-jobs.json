@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-29T03:08:33.117115+00:00",
-  "totalJobs": 1190,
+  "lastUpdated": "2026-11-30T03:08:53.273818+00:00",
+  "totalJobs": 1200,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,258 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "as-hud-cec34363-8f4f-439f-9b1e-663cec3ac23f",
+      "company": "Hud",
+      "position": "Research Engineer, Simulation",
+      "location": "San Francisco",
+      "locations": [
+        "San Francisco"
+      ],
+      "remote": false,
+      "salary": "$135,000 - $230,000",
+      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
+      "applyUrl": "https://jobs.ashbyhq.com/hud/cec34363-8f4f-439f-9b1e-663cec3ac23f",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/hud/cec34363-8f4f-439f-9b1e-663cec3ac23f",
+      "postedAt": "2026-11-30T02:45:47.130+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-blooming-health-a3ef9ed6-bfe0-4974-b1a7-2462a0769d64",
+      "company": "Blooming Health",
+      "position": "Sr. Staff Software Engineer, Platform",
+      "location": "New York",
+      "locations": [
+        "New York"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Sr. Staff Software Engineer, Platform\n\nAbout Blooming Health\n\nBlooming Health is on a mission to transform social care! Our AI-powered platform identifies\n\nsocial needs and barriers by continuously collecting real-time data from member interactions\n\nand screenings. It then drives action through...",
+      "applyUrl": "https://jobs.ashbyhq.com/blooming-health/a3ef9ed6-bfe0-4974-b1a7-2462a0769d64",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/blooming-health/a3ef9ed6-bfe0-4974-b1a7-2462a0769d64",
+      "postedAt": "2026-11-29T22:56:15.543+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Redis",
+        "MongoDB"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8205846",
+      "company": "Deliveroo ",
+      "position": "Senior Software Engineer, GenAI Platform",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
+      "postedAt": "2026-11-29T21:47:13-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8243077",
+      "company": "Deliveroo ",
+      "position": "Senior Software Engineer, Backend - New Verticals",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
+      "postedAt": "2026-11-29T21:30:29-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis",
+        "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-vercel-6210353004",
+      "company": "Vercel",
+      "position": "Product Manager, Software Factory",
+      "location": "Hybrid - San Francisco",
+      "locations": [
+        "Hybrid - San Francisco"
+      ],
+      "remote": false,
+      "salary": "$208,000 - $312,000",
+      "description": "About Vercel: Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people...",
+      "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/6210353004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6210353004",
+      "postedAt": "2026-11-29T20:19:23-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": "https://vercel.com/favicon.ico"
+    },
+    {
+      "id": "gr-vercel-5579560004",
+      "company": "Vercel",
+      "position": "Senior Brand Designer",
+      "location": "Hybrid - San Francisco, New York City",
+      "locations": [
+        "Hybrid - San Francisco, New York City"
+      ],
+      "remote": false,
+      "salary": "$156,000-$234,000",
+      "description": "About Vercel: Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people...",
+      "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/5579560004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/5579560004",
+      "postedAt": "2026-11-29T20:19:23-05:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript",
+        "Cursor"
+      ],
+      "companyIcon": "https://vercel.com/favicon.ico"
+    },
+    {
+      "id": "as-Superhuman%20Platform%20Inc-83e68366-1ffe-401e-a494-c8ee4802e0bf",
+      "company": "Superhuman Platform Inc",
+      "position": "Software Engineer, Backend - GPTZero (NYC)",
+      "location": "Hub - Toronto",
+      "locations": [
+        "Hub - Toronto"
+      ],
+      "remote": false,
+      "salary": "$171K – $278.8K • Offers Equity • Multiple Ranges",
+      "description": "The location for this role is our NYC office in the Flatiron District. Our hybrid model, with a minimum of two days per week (Tuesdays and Thursdays), gives team members the best of both worlds, with plenty of focus time and in-person collaboration that foster trust, innovation, and a strong team...",
+      "applyUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/83e68366-1ffe-401e-a494-c8ee4802e0bf",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/83e68366-1ffe-401e-a494-c8ee4802e0bf",
+      "postedAt": "2026-11-29T19:00:06.992+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Go",
+        "Node.js",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Superhuman%20Platform%20Inc-040989ba-8572-4cac-bfb2-8c47f2813dac",
+      "company": "Superhuman Platform Inc",
+      "position": "Software Engineer, Backend - GPTZero (Toronto)",
+      "location": "Hub - Toronto",
+      "locations": [
+        "Hub - Toronto"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "This role is based in Toronto. Our team works hybrid out of our downtown Toronto office, with in-office days on Tuesdays and Thursdays, plus weekly in-person hackathon nights. We're a fast-moving, tight-knit team that does its best work together, so this role is not available fully...",
+      "applyUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/040989ba-8572-4cac-bfb2-8c47f2813dac",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/040989ba-8572-4cac-bfb2-8c47f2813dac",
+      "postedAt": "2026-11-29T19:00:01.555+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Go",
+        "Node.js",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-yoodliinc-4511546009",
+      "company": "Yoodli AI Roleplays",
+      "position": "AI Professional Services Consultant",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": "$120,000 - $150,000",
+      "description": "Who we are Yoodli helps people get measurably better in their careers. We help individuals achieve this by helping them land their job, onboard at their companies, learn new skills, practice a speech, sales pitch or difficult conversation, and then take your Yoodli coach with you from one role to...",
+      "applyUrl": "https://job-boards.greenhouse.io/yoodliinc/jobs/4511546009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/yoodliinc/jobs/4511546009",
+      "postedAt": "2026-11-29T15:44:45-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-opswat-4533753005",
+      "company": "OPSWAT",
+      "position": "AI-Native Software Engineer (Back-end, Go)",
+      "location": "Ho Chi Minh City, Ho Chi Minh City, Vietnam",
+      "locations": [
+        "Ho Chi Minh City, Ho Chi Minh City, Vietnam"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "OPSWAT , a global leader in IT, OT , and ICS critical infrastructure cybersecurity, delivers an end-to-end platform that gives public and private sector organizations and enterprises the critical advantage needed to protect their complex networks, secure their devices, and ensure compliance. Over...",
+      "applyUrl": "https://www.opswat.com/jobs/4533753005?gh_jid=4533753005",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.opswat.com/jobs/4533753005?gh_jid=4533753005",
+      "postedAt": "2026-11-29T10:25:59-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Go",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "Cursor",
+        "Copilot",
+        "Java",
+        "MongoDB"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "as-aleph-d6551957-1628-4a09-8910-8c1fe571c8e2",
       "company": "Aleph",
@@ -28,32 +280,6 @@
       "tags": [
         "Claude Code",
         "Python",
-        "Cursor",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8205846",
-      "company": "Deliveroo ",
-      "position": "Senior Software Engineer, GenAI Platform",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8205846",
-      "postedAt": "2026-11-28T21:45:17-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "GCP",
-        "Kubernetes",
         "Cursor",
         "MCP"
       ],
@@ -839,35 +1065,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-deliveroo-8243077",
-      "company": "Deliveroo ",
-      "position": "Senior Software Engineer, Backend - New Verticals",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
-      "postedAt": "2026-11-26T10:17:57-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis",
-        "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-deliveroo-8249733",
       "company": "Deliveroo ",
       "position": "Senior Software Engineer, Full-Stack - New Verticals",
@@ -1505,6 +1702,214 @@
         "TypeScript",
         "Cursor",
         "Tailwind"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-c3589bc5-04c0-470d-a50d-2d38d4828710",
+      "company": "Savvy",
+      "position": "Senior Software Engineer (Remote LATAM)",
+      "location": "Latin America · Brazil · Mexico",
+      "locations": [
+        "Latin America",
+        "Brazil",
+        "Mexico"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/c3589bc5-04c0-470d-a50d-2d38d4828710",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/c3589bc5-04c0-470d-a50d-2d38d4828710",
+      "postedAt": "2026-11-25T16:11:23.909+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Cursor",
+        "Rails",
+        "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-fe7382a6-3300-41a2-b6af-8cd18163ce8b",
+      "company": "Savvy",
+      "position": "Senior Product Manager",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$220K – $252K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/fe7382a6-3300-41a2-b6af-8cd18163ce8b",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/fe7382a6-3300-41a2-b6af-8cd18163ce8b",
+      "postedAt": "2026-11-25T16:11:08.863+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-adc5d0c4-0944-49a0-8cf4-aaf573dda8cb",
+      "company": "Savvy",
+      "position": "Senior Engineer - Technical Staff",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$175K – $230K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/adc5d0c4-0944-49a0-8cf4-aaf573dda8cb",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/adc5d0c4-0944-49a0-8cf4-aaf573dda8cb",
+      "postedAt": "2026-11-25T16:11:01.203+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "Cursor",
+        "Rails",
+        "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-f6be9992-fbb1-4e0a-846e-5ef4692d93bb",
+      "company": "Savvy",
+      "position": "Senior Engineering Manager",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$240K – $265K • Offers Equity",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/f6be9992-fbb1-4e0a-846e-5ef4692d93bb",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/f6be9992-fbb1-4e0a-846e-5ef4692d93bb",
+      "postedAt": "2026-11-25T16:10:53.564+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "PostgreSQL",
+        "Cursor",
+        "Rails",
+        "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-bb129229-28c0-439f-9cc8-72d6ca0add56",
+      "company": "Savvy",
+      "position": "Senior Developer Experience Engineer",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$180K – $235K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/bb129229-28c0-439f-9cc8-72d6ca0add56",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/bb129229-28c0-439f-9cc8-72d6ca0add56",
+      "postedAt": "2026-11-25T16:10:45.956+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-14acb822-9ce3-48b1-9476-3fc215f9c9ef",
+      "company": "Savvy",
+      "position": "Senior Agent Harness Engineer",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$180K – $235K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/14acb822-9ce3-48b1-9476-3fc215f9c9ef",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/14acb822-9ce3-48b1-9476-3fc215f9c9ef",
+      "postedAt": "2026-11-25T16:10:04.813+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-5d54ee07-15d5-420e-bc73-24319cffe11a",
+      "company": "Savvy",
+      "position": "Product Manager",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$170K – $200K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/5d54ee07-15d5-420e-bc73-24319cffe11a",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/5d54ee07-15d5-420e-bc73-24319cffe11a",
+      "postedAt": "2026-11-25T16:09:42.261+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-3003667b-0c14-48be-9537-6d262321e4f3",
+      "company": "Savvy",
+      "position": "Product Lead",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "$206K – $292K • Offers Equity • Competitive Relocation Package",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/3003667b-0c14-48be-9537-6d262321e4f3",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/3003667b-0c14-48be-9537-6d262321e4f3",
+      "postedAt": "2026-11-25T16:09:34.483+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-savvy-7315a9b5-177a-443b-8f25-af7660c25324",
+      "company": "Savvy",
+      "position": "Forward Deployed Engineering Manager",
+      "location": "NYC Office",
+      "locations": [
+        "NYC Office"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "ABOUT SAVVY WEALTH:\n\nWealth management is a $545 billion industry that still runs on manual work. 75% of advisors offer no digital communication beyond email, and most still build financial plans by hand in Excel. Savvy is reinventing what it looks like to be a financial advisor. Founder Ritik...",
+      "applyUrl": "https://jobs.ashbyhq.com/savvy/7315a9b5-177a-443b-8f25-af7660c25324",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/savvy/7315a9b5-177a-443b-8f25-af7660c25324",
+      "postedAt": "2026-11-25T16:08:49.689+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -2267,28 +2672,24 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-8404811",
+      "id": "gr-mongodb-8401912",
       "company": "MongoDB",
       "position": "Senior Solutions Architect - Application Modernisation",
-      "location": "Brazil · Mexico · Mexico City",
+      "location": "Dublin",
       "locations": [
-        "Brazil",
-        "Mexico",
-        "Mexico City"
+        "Dublin"
       ],
       "remote": false,
       "salary": "",
-      "description": "AMP Solutions Architect MongoDB’s mission is to empower innovators to create, transform, and disrupt industries by unleashing the power of software and data. We enable organizations of all sizes to easily build, scale, and run modern applications by helping them modernize legacy workloads, embrace...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
+      "description": "MongoDB's Application Modernization Platform (AMP) team aims to grow the adoption of MongoDB by accelerating the rate at which legacy applications built on RDBMS can be modernized to MongoDB. The AMP team uses modernization methodologies defined as agentic playbooks and skills for AI Coding...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
       "postedAt": "2026-11-25T09:33:36-05:00",
       "tags": [
         "Claude Code",
         "Python",
         "Node.js",
-        "AWS",
-        "Azure",
         "Docker",
         "Cursor",
         "Copilot",
@@ -2512,19 +2913,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-opswat-4731624005",
+      "id": "gr-opswat-4751785005",
       "company": "OPSWAT",
       "position": "Senior AI Engineer, Marketing",
-      "location": "Ho Chi Minh City, Ho Chi Minh City, Vietnam",
+      "location": "Tampa, Florida, United States",
       "locations": [
-        "Ho Chi Minh City, Ho Chi Minh City, Vietnam"
+        "Tampa, Florida, United States"
       ],
       "remote": false,
       "salary": "",
       "description": "OPSWAT , a global leader in IT, OT , and ICS critical infrastructure cybersecurity, delivers an end-to-end platform that gives public and private sector organizations and enterprises the critical advantage needed to protect their complex networks, secure their devices, and ensure compliance. Over...",
-      "applyUrl": "https://www.opswat.com/jobs/4731624005?gh_jid=4731624005",
+      "applyUrl": "https://www.opswat.com/jobs/4751785005?gh_jid=4751785005",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.opswat.com/jobs/4731624005?gh_jid=4731624005",
+      "sourceUrl": "https://www.opswat.com/jobs/4751785005?gh_jid=4751785005",
       "postedAt": "2026-11-25T04:18:16-05:00",
       "tags": [
         "Claude Code",
@@ -2607,33 +3008,6 @@
         "Claude Code",
         "Python",
         "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-opswat-4750935005",
-      "company": "OPSWAT",
-      "position": "Software Engineer - SBOM",
-      "location": "Ho Chi Minh City, Ho Chi Minh City, Vietnam",
-      "locations": [
-        "Ho Chi Minh City, Ho Chi Minh City, Vietnam"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "OPSWAT , a global leader in IT, OT , and ICS critical infrastructure cybersecurity, delivers an end-to-end platform that gives public and private sector organizations and enterprises the critical advantage needed to protect their complex networks, secure their devices, and ensure compliance. Over...",
-      "applyUrl": "https://www.opswat.com/jobs/4750935005?gh_jid=4750935005",
-      "source": "Greenhouse",
-      "sourceUrl": "https://www.opswat.com/jobs/4750935005?gh_jid=4750935005",
-      "postedAt": "2026-11-25T04:18:16-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "Docker",
-        "Cursor",
-        "Copilot",
-        "Java"
       ],
       "companyIcon": ""
     },
@@ -6048,26 +6422,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-vercel-6210353004",
-      "company": "Vercel",
-      "position": "Product Manager, Software Factory",
-      "location": "Hybrid - San Francisco",
-      "locations": [
-        "Hybrid - San Francisco"
-      ],
-      "remote": false,
-      "salary": "$208,000 - $312,000",
-      "description": "About Vercel: Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people...",
-      "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/6210353004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6210353004",
-      "postedAt": "2026-11-20T16:27:28-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": "https://vercel.com/favicon.ico"
-    },
-    {
       "id": "as-netboxlabs-79610104-659b-4a7a-bb21-1817d4d34c5d",
       "company": "Netboxlabs",
       "position": "Staff Software Engineer, Tech Lead - NetBox Core",
@@ -7085,26 +7439,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-yoodliinc-4511546009",
-      "company": "Yoodli AI Roleplays",
-      "position": "AI Professional Services Consultant",
-      "location": "Seattle, WA",
-      "locations": [
-        "Seattle, WA"
-      ],
-      "remote": false,
-      "salary": "$120,000 - $150,000",
-      "description": "Who we are Yoodli helps people get measurably better in their careers. We help individuals achieve this by helping them land their job, onboard at their companies, learn new skills, practice a speech, sales pitch or difficult conversation, and then take your Yoodli coach with you from one role to...",
-      "applyUrl": "https://job-boards.greenhouse.io/yoodliinc/jobs/4511546009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/yoodliinc/jobs/4511546009",
-      "postedAt": "2026-11-19T18:36:56-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-blank-metal-88557cf4-6955-4156-8639-175367152ecf",
       "company": "Blank Metal",
       "position": "AI Workflow Engineer",
@@ -7500,6 +7834,26 @@
         "Anthropic"
       ],
       "companyIcon": "https://www.anthropic.com/favicon.ico"
+    },
+    {
+      "id": "le-kyivstar-57b498f5-8216-4c0f-b222-0582253fc2cf",
+      "company": "Kyivstar",
+      "position": "Product Designer (AI Products & Platforms)",
+      "location": "Kyiv, Ukraine",
+      "locations": [
+        "Kyiv, Ukraine"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Kyivstar.Tech is looking for a Product Designer to help shape and develop innovative AI-powered products and experiences.\nWe are looking for a designer who goes beyond traditional interface design and takes a proactive, entrepreneurial approach to product development. Someone who deeply understands...",
+      "applyUrl": "https://jobs.lever.co/kyivstar/57b498f5-8216-4c0f-b222-0582253fc2cf",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/kyivstar/57b498f5-8216-4c0f-b222-0582253fc2cf",
+      "postedAt": "2026-11-19T13:07:42.800000+00:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
     },
     {
       "id": "anth-5068570008",
@@ -8682,6 +9036,28 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-merceradvisors-5470161008",
+      "company": "Mercer Advisors",
+      "position": "Senior Software Engineer",
+      "location": "Remote, USA",
+      "locations": [
+        "Remote, USA"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Why Work at Mercer Advisors? For more than 40 years, Mercer Advisors has been helping families amplify and simplify their financial lives by integrating financial planning, investment management, business management, tax, estate, insurance, and more, all managed by a single team. We deliver the...",
+      "applyUrl": "https://job-boards.greenhouse.io/merceradvisors/jobs/5470161008",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/merceradvisors/jobs/5470161008",
+      "postedAt": "2026-11-18T13:56:40-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-gusto-7760341",
       "company": "Gusto",
       "position": "Staff Software Engineer, Core AI Platforms",
@@ -9501,6 +9877,26 @@
       "tags": [
         "Claude Code",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-primary-93a189ad-87b5-4f5a-aae3-0bc5acbf4f45",
+      "company": "Primary",
+      "position": "GTM Associate",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "$80K",
+      "description": "Primary Venture Partners is hiring a full-time GTM Associate to help accelerate growth across our portfolio companies. This is a unique opportunity for an early career professional to take ownership of AI and automation projects that improve go-to-market execution. You’ll work directly with...",
+      "applyUrl": "https://jobs.ashbyhq.com/primary/93a189ad-87b5-4f5a-aae3-0bc5acbf4f45",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/primary/93a189ad-87b5-4f5a-aae3-0bc5acbf4f45",
+      "postedAt": "2026-11-17T16:51:57.987+00:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -11712,28 +12108,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-vercel-5579560004",
-      "company": "Vercel",
-      "position": "Senior Brand Designer",
-      "location": "Hybrid - San Francisco, New York City",
-      "locations": [
-        "Hybrid - San Francisco, New York City"
-      ],
-      "remote": false,
-      "salary": "$156,000-$234,000",
-      "description": "About Vercel: Vercel is the agentic infrastructure company, freeing people and agents to ship what's next. For more than a decade we've helped builders move from idea to production with speed, security, and exceptional developer experience. Now we're scaling our products for both agents and people...",
-      "applyUrl": "https://job-boards.greenhouse.io/vercel/jobs/5579560004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/5579560004",
-      "postedAt": "2026-11-13T12:40:27-05:00",
-      "tags": [
-        "Claude Code",
-        "JavaScript",
-        "Cursor"
-      ],
-      "companyIcon": "https://vercel.com/favicon.ico"
-    },
-    {
       "id": "as-katana-58ca3141-e644-40e7-83fd-f409fe3e82bc",
       "company": "Katana",
       "position": "Custom Solutions Builder",
@@ -13182,7 +13556,7 @@
       ],
       "remote": false,
       "salary": "",
-      "description": "關於 Plaud Inc.\n\nPlaud 致力於打造專為專業人士設計的真實世界 AI 介面，協助放大智慧、提升生產力與工作表現。自 2023 年以來，Plaud 已深受全球 170 多個國家及地區、超過 3,000,000 名用戶的喜愛。我們的使命是放大人類智慧：捕捉、結構化並持續累積對話中產生的智慧，讓人們思考得更好、決策得更快、執行得更清晰。\n\nPlaud Inc. 為一家於美國德拉瓦州註冊、總部位於舊金山的公司。我們已通過 GDPR、SOC 2 Type II、HIPAA 及 EN 18031 等合規認證，致力於以最高標準保障資料安全與隱私。\n\n想進一步了解 Plaud，歡迎造訪...",
+      "description": "關於 Plaud Inc.\n\nPlaud 致力於打造專為專業人士設計的真實世界 AI 介面，協助放大智慧、提升生產力與工作表現。自 2023 年以來，Plaud 已深受全球 170 多個國家及地區、超過 3,000,000 名用戶的喜愛。我們的使命是放大人類智慧：捕捉、結構化並持續累積對話中產生的智慧，讓人們思考得更好、決策得更快、執行得更清晰。\n\nPlaud Inc. 為一家於美國德拉瓦州註冊、總部位於舊金山的公司。我們已通過 GDPR、SOC 2 Type II、HIPAA、ISO 27001、ISO 27701 及 EN 18031...",
       "applyUrl": "https://jobs.ashbyhq.com/Plaud/87fdda05-dc6a-4d06-8d56-1aebd451cc50",
       "source": "Ashby",
       "sourceUrl": "https://jobs.ashbyhq.com/Plaud/87fdda05-dc6a-4d06-8d56-1aebd451cc50",
@@ -17336,35 +17710,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-chamelio-b71809e1-4d9e-462e-b432-5d9c59adc8e8",
-      "company": "Chamelio",
-      "position": "Senior Backend Engineer",
-      "location": "Tel Aviv",
-      "locations": [
-        "Tel Aviv"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "ABOUT CHAMELIO-\n\nChamelio is revolutionizing legal tech with an AI-powered Legal Intelligence Platform trusted by hyper-growth tech leaders including Wiz, Socure, and Wix. We integrate deeply with enterprise ecosystems (Salesforce and beyond) to help in-house legal teams automate complex workflows,...",
-      "applyUrl": "https://jobs.ashbyhq.com/chamelio/b71809e1-4d9e-462e-b432-5d9c59adc8e8",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/chamelio/b71809e1-4d9e-462e-b432-5d9c59adc8e8",
-      "postedAt": "2026-11-03T11:16:19.051+00:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "PostgreSQL",
-        "AWS",
-        "Docker",
-        "Cursor",
-        "Copilot",
-        "Redis",
-        "MongoDB"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-rivasolutionsinc-4476414009",
       "company": "RIVA Solutions, Inc.",
       "position": "Artificial Intelligence and Machine Learning Engineer",
@@ -20628,36 +20973,6 @@
         "Redis",
         "MongoDB",
         "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-hud-8dc43ee3-21ad-42ba-8cf9-34fdeecfcf58",
-      "company": "Hud",
-      "position": "Design Engineer",
-      "location": "San Francisco · Singapore · Remote (Asia) · Remote (North America)",
-      "locations": [
-        "San Francisco",
-        "Singapore",
-        "Remote (Asia)",
-        "Remote (North America)"
-      ],
-      "remote": true,
-      "salary": "$100K – $225K",
-      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
-      "applyUrl": "https://jobs.ashbyhq.com/hud/8dc43ee3-21ad-42ba-8cf9-34fdeecfcf58",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/hud/8dc43ee3-21ad-42ba-8cf9-34fdeecfcf58",
-      "postedAt": "2026-10-24T02:00:06.298+00:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Python",
-        "AWS",
-        "Cursor",
-        "Tailwind"
       ],
       "companyIcon": ""
     },
@@ -24127,33 +24442,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-riskified-8873995002",
-      "company": "Riskified",
-      "position": "Senior AI Platform Engineer",
-      "location": "Lisbon",
-      "locations": [
-        "Lisbon"
-      ],
-      "remote": false,
-      "salary": "€65000- €75000",
-      "description": "About Us Riskified empowers businesses to unleash ecommerce growth by taking risk off the table. Many of the world’s biggest brands and publicly traded companies selling online rely on Riskified for guaranteed protection against chargebacks, to fight fraud and policy abuse at scale, and to improve...",
-      "applyUrl": "https://www.riskified.com/careers/job-description/?gh_jid=8873995002",
-      "source": "Greenhouse",
-      "sourceUrl": "https://www.riskified.com/careers/job-description/?gh_jid=8873995002",
-      "postedAt": "2026-10-07T03:50:07-04:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Cursor",
-        "Copilot",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "anth-5445410008",
       "company": "Anthropic",
       "position": "Applied AI Engineer, Public Sector ",
@@ -27296,33 +27584,6 @@
       "companyIcon": "https://notion.so/favicon.ico"
     },
     {
-      "id": "gr-riskified-8545289002",
-      "company": "Riskified",
-      "position": "Senior AI Engineer",
-      "location": "Lisbon",
-      "locations": [
-        "Lisbon"
-      ],
-      "remote": false,
-      "salary": "€65000- €75000",
-      "description": "About Us Riskified empowers businesses to unleash ecommerce growth by taking risk off the table. Many of the world’s biggest brands and publicly traded companies selling online rely on Riskified for guaranteed protection against chargebacks, to fight fraud and policy abuse at scale, and to improve...",
-      "applyUrl": "https://www.riskified.com/careers/job-description/?gh_jid=8545289002",
-      "source": "Greenhouse",
-      "sourceUrl": "https://www.riskified.com/careers/job-description/?gh_jid=8545289002",
-      "postedAt": "2026-08-13T08:37:04-04:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Cursor",
-        "Copilot",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-docker-aa9dac2f-ad93-4aa8-ab07-851685725806",
       "company": "Docker",
       "position": "Senior Software Engineer, Sandboxes (London or East Coast Preferred)",
@@ -28304,32 +28565,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-Superhuman%20Platform%20Inc-e12c78e7-e9c5-4c2a-8573-d6ff88d933e8",
-      "company": "Superhuman Platform Inc",
-      "position": "Software Engineer, Front-End (Seattle)",
-      "location": "Hub - Seattle",
-      "locations": [
-        "Hub - Seattle"
-      ],
-      "remote": false,
-      "salary": "$163.5K – $235K • Offers Equity",
-      "description": "Superhuman offers a dynamic hybrid working model for this role. This flexible approach gives team members the best of both worlds: plenty of focus time along with in-person collaboration that helps foster trust, innovation, and a strong team culture.\n\n\n\n\nABOUT SUPERHUMAN\n\nSuperhuman is the AI...",
-      "applyUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/e12c78e7-e9c5-4c2a-8573-d6ff88d933e8",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/e12c78e7-e9c5-4c2a-8573-d6ff88d933e8",
-      "postedAt": "2026-05-26T21:41:46.028+00:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Go",
-        "Cursor",
-        "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-trm-labs-0efa86f5-3b07-40b5-92e4-7f0df54e6639",
       "company": "Trm Labs",
       "position": "Senior Data Scientist, Full Stack (Brazil)",
@@ -28645,28 +28880,6 @@
         "Cursor",
         "Django",
         "GraphQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-Superhuman%20Platform%20Inc-dec2b506-c50f-40bd-aa36-f2d1ad8b8e4a",
-      "company": "Superhuman Platform Inc",
-      "position": "Staff Product Designer, Go",
-      "location": "Hub - San Francisco",
-      "locations": [
-        "Hub - San Francisco"
-      ],
-      "remote": false,
-      "salary": "$230K – $310K • Offers Equity",
-      "description": "Superhuman offers a dynamic hybrid working model for this role. This flexible approach gives team members the best of both worlds: plenty of focus time along with in-person collaboration that helps foster trust, innovation, and a strong team culture.\n\n\n\n\nABOUT SUPERHUMAN\n\nGrammarly is now part of...",
-      "applyUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/dec2b506-c50f-40bd-aa36-f2d1ad8b8e4a",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Superhuman%20Platform%20Inc/dec2b506-c50f-40bd-aa36-f2d1ad8b8e4a",
-      "postedAt": "2026-04-14T22:27:41.629+00:00",
-      "tags": [
-        "Claude Code",
-        "Go",
-        "Cursor"
       ],
       "companyIcon": ""
     },

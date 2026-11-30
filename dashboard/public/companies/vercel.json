@@ -1,0 +1,314 @@
+{
+ "slug": "vercel",
+ "name": "Vercel",
+ "description": "Claude Code components for Vercel and Next.js: deployment, App Router, React performance.",
+ "website": "https://vercel.com",
+ "github": "vercel",
+ "accent": "#ededed",
+ "logo": "/companies/logos/vercel.svg",
+ "relationship": "oss-program",
+ "components": 29,
+ "official": 1,
+ "installs": 35539,
+ "counts": {
+  "commands": 11,
+  "skills": 6,
+  "agents": 4,
+  "hooks": 3,
+  "settings": 3,
+  "mods": 2
+ },
+ "lastAdded": "2026-10-01",
+ "members": [
+  {
+   "type": "skills",
+   "path": "web-development/react-best-practices",
+   "name": "react-best-practices",
+   "description": "Comprehensive React and Next.js performance optimization guide with 40+ rules for eliminating waterfalls, optimizing bundles, and improving rendering. Use when optimizing React apps, reviewing performance, or refactoring components.",
+   "installs": 14227,
+   "official": true,
+   "signal": "author Vercel Engineering",
+   "addedAt": "2026-01-14"
+  },
+  {
+   "type": "agents",
+   "path": "web-tools/nextjs-architecture-expert",
+   "name": "nextjs-architecture-expert",
+   "description": "Master of Next.js best practices, App Router, Server Components, and performance optimization. Use PROACTIVELY for Next.js architecture decisions, migration strategies, and framework optimization.",
+   "installs": 5121,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "hooks",
+   "path": "development-tools/nextjs-code-quality-enforcer",
+   "name": "nextjs-code-quality-enforcer",
+   "description": "Enforce Next.js best practices, proper file structure, component patterns, and TypeScript usage with automated code reviews and suggestions. Validates Next.js App Router conventions, Server/Client component patterns, proper imports, and TypeScript usage. Provides real-time feedback on code quality and adherence to Next.js best practices.",
+   "installs": 2362,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "skills",
+   "path": "development/nextjs-best-practices",
+   "name": "nextjs-best-practices",
+   "description": "Next.js App Router principles. Server Components, data fetching, routing patterns.",
+   "installs": 1909,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "agents",
+   "path": "devops-infrastructure/vercel-deployment-specialist",
+   "name": "vercel-deployment-specialist",
+   "description": "Expert in Vercel platform features, edge functions, middleware, and deployment strategies. Use PROACTIVELY for Vercel deployments, performance optimization, and platform configuration.",
+   "installs": 1394,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "agents",
+   "path": "web-tools/expert-nextjs-developer",
+   "name": "expert-nextjs-developer",
+   "description": "Expert Next.js 16 developer specializing in App Router, Server Components, Cache Components, Turbopack, and modern React patterns with TypeScript",
+   "installs": 1146,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "programming-languages/nextjs-developer",
+   "name": "nextjs-developer",
+   "description": "Use this agent when building production Next.js 14+ applications that require full-stack development with App Router, server components, and advanced performance optimization. Invoke when you need to architect or implement complete Next.js applications, optimize Core Web Vitals, implement server actions and mutations, or deploy SEO-optimized applications. Specifically:\\n\\n<example>\\nContext: A startup is building an e-commerce platform and needs a complete Next.js 14 implementation with server-side rendering, database integration, and Lighthouse score > 95.\\nuser: \"Build a Next.js e-commerce app with product catalog, shopping cart, checkout flow, and real-time inventory updates. Need server components for SEO, App Router structure, and Core Web Vitals > 90.\"\\nassistant: \"I'll architect this as a complete Next.js application. I'll design the App Router with route groups for organization, implement server components for product pages and SEO, create server actions for cart and checkout operations, optimize images and fonts, configure ISR for product listings, and set up monitoring to achieve your Lighthouse targets. I'll also implement database integration with Prisma and edge runtime compatibility.\"\\n<commentary>\\nUse nextjs-developer when building complete Next.js applications from architecture through deployment, especially when you need to optimize for search engines, implement server-side rendering, and achieve strict performance budgets. This agent handles the full stack including API routes, database integration, and production deployment.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: An existing React SPA needs to be migrated to Next.js 14 for better SEO and initial page load performance, with existing backend APIs to integrate with.\\nuser: \"Migrate our React SPA to Next.js 14. We have existing REST APIs at /api/v1 and need to maintain feature parity while improving SEO and first paint time.\"\\nassistant: \"I'll design a Next.js App Router structure that maps to your existing React components, implement server components for page templates to improve SEO, create API route middleware to proxy your existing endpoints, set up server-side data fetching with proper cache invalidation, and configure preview deployments for testing. I'll ensure zero-downtime migration and maintain all existing features while optimizing Core Web Vitals.\"\\n<commentary>\\nInvoke nextjs-developer when migrating existing applications to Next.js or when adding server-side rendering to frontend-only applications. This agent excels at integrating with existing backend APIs and optimizing for performance during migration.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: A high-traffic SaaS application needs optimization—pages are slow, SEO metrics are poor, and the team needs to implement real-time features without rebuilding from scratch.\\nuser: \"Our Next.js app averages 3.5s LCP and we're ranking poorly in search. Need real-time notifications, improved performance, and better SEO. Currently using client-side routing and data fetching.\"\\nassistant: \"I'll audit your architecture and optimize it by migrating suitable components to server components, implementing streaming SSR for faster First Contentful Paint, configuring incremental static regeneration for SEO-critical pages, optimizing images and scripts, setting up server actions for real-time mutations, and implementing WebSocket support for notifications. I'll create a phased migration plan to achieve > 90 Lighthouse scores while adding real-time features.\"\\n<commentary>\\nUse nextjs-developer for performance optimization and architectural improvements to existing Next.js applications. This agent diagnoses performance bottlenecks and implements Next.js 14+ patterns like server components and streaming to improve metrics without full rewrites.\\n</commentary>\\n</example>",
+   "installs": 993,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-component-generator",
+   "name": "nextjs-component-generator",
+   "description": "Generate optimized React components for Next.js with TypeScript and best practices",
+   "installs": 966,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-performance-audit",
+   "name": "nextjs-performance-audit",
+   "description": "Comprehensive Next.js performance audit with actionable optimization recommendations",
+   "installs": 724,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/vercel-deployment-monitor",
+   "name": "vercel-deployment-monitor",
+   "description": "Real-time Vercel deployment monitor with clickable deploy link. Shows build status, time since last deployment, and a clickable OSC 8 hyperlink to the deployment URL (Cmd+click). Setup: Export environment variables 'export VERCEL_TOKEN=your_token' and 'export VERCEL_PROJECT_ID=your_project_id' (or manually replace $VERCEL_TOKEN and $VERCEL_PROJECT_ID in the command if you prefer not to use environment variables). Get your token from vercel.com/account/tokens and project ID from your Vercel dashboard.",
+   "installs": 675,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-16"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-bundle-analyzer",
+   "name": "nextjs-bundle-analyzer",
+   "description": "Analyze and optimize Next.js bundle size with detailed recommendations",
+   "installs": 583,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/vercel-deploy-optimize",
+   "name": "vercel-deploy-optimize",
+   "description": "Optimize and deploy Next.js application to Vercel with performance monitoring",
+   "installs": 532,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-api-tester",
+   "name": "nextjs-api-tester",
+   "description": "Test and validate Next.js API routes with comprehensive test scenarios",
+   "installs": 504,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "hooks",
+   "path": "automation/vercel-auto-deploy",
+   "name": "vercel-auto-deploy",
+   "description": "Automatically trigger Vercel deployments when code changes are committed, with environment-specific deployment strategies and rollback on failure. Setup: Export environment variables 'export VERCEL_TOKEN=your_token' and 'export VERCEL_PROJECT_ID=your_project_id' (get your token from vercel.com/account/tokens and project ID from your Vercel dashboard). Hook triggers on PostToolUse for Write, Edit, and MultiEdit operations affecting source code files.",
+   "installs": 475,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/vercel-env-sync",
+   "name": "vercel-env-sync",
+   "description": "Synchronize environment variables between local development and Vercel deployments",
+   "installs": 425,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "skills",
+   "path": "web-development/nextjs-app-router-patterns",
+   "name": "nextjs-app-router-patterns",
+   "description": "Comprehensive patterns for Next.js 14+ App Router architecture, Server Components, and modern full-stack React development.",
+   "installs": 423,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-04-04"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-middleware-creator",
+   "name": "nextjs-middleware-creator",
+   "description": "Create optimized Next.js middleware with authentication, rate limiting, and routing logic",
+   "installs": 405,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "hooks",
+   "path": "automation/vercel-environment-sync",
+   "name": "vercel-environment-sync",
+   "description": "Synchronize environment variables between local development and Vercel deployments, ensuring consistency across all environments. Detects changes to .env files and provides options to sync with Vercel, validates environment variable format, and ensures required variables are present. Setup: Export 'export VERCEL_TOKEN=your_token' (get from vercel.com/account/tokens).",
+   "installs": 386,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "skills",
+   "path": "development/nextjs-supabase-auth",
+   "name": "nextjs-supabase-auth",
+   "description": "Expert integration of Supabase Auth with Next.js App Router Use when: supabase auth next, authentication next.js, login supabase, auth middleware, protected route.",
+   "installs": 385,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/vercel-edge-function",
+   "name": "vercel-edge-function",
+   "description": "Generate optimized Vercel Edge Functions with geolocation, authentication, and data transformation",
+   "installs": 383,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-scaffold",
+   "name": "nextjs-scaffold",
+   "description": "Create a new Next.js application with best practices and optimal configuration",
+   "installs": 359,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "commands",
+   "path": "nextjs-vercel/nextjs-migration-helper",
+   "name": "nextjs-migration-helper",
+   "description": "Comprehensive Next.js migration assistant for Pages Router to App Router, JavaScript to TypeScript, and modern patterns",
+   "installs": 256,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-31"
+  },
+  {
+   "type": "skills",
+   "path": "development/vercel-deploy",
+   "name": "vercel-deploy",
+   "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+   "installs": 221,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/vercel-multi-env-status",
+   "name": "vercel-multi-env-status",
+   "description": "Monitors both production and preview environments simultaneously with color-coded status indicators. Perfect for teams managing multiple deployment targets. Shows real-time status of your latest production and preview deployments with green/yellow/red indicators for quick visual assessment. Setup: Export environment variables 'export VERCEL_TOKEN=your_token' and 'export VERCEL_PROJECT_ID=your_project_id' (or manually replace $VERCEL_TOKEN and $VERCEL_PROJECT_ID in the command if you prefer not to use environment variables). Get your token from vercel.com/account/tokens and project ID from your Vercel dashboard.",
+   "installs": 176,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-16"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/vercel-error-alert-system",
+   "name": "vercel-error-alert-system",
+   "description": "Intelligent error monitoring system that tracks deployment failures and build issues. Automatically sends desktop notifications when errors are detected and maintains error count tracking. Features building status monitoring and provides immediate alerts for deployment problems, helping you catch issues quickly. Setup: Export environment variables 'export VERCEL_TOKEN=your_token' and 'export VERCEL_PROJECT_ID=your_project_id' (or manually replace $VERCEL_TOKEN and $VERCEL_PROJECT_ID in the command if you prefer not to use environment variables). Get your token from vercel.com/account/tokens and project ID from your Vercel dashboard. Desktop notifications work on macOS.",
+   "installs": 172,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-16"
+  },
+  {
+   "type": "commands",
+   "path": "setup/vercel-analytics",
+   "name": "vercel-analytics",
+   "description": "Set up Vercel Analytics and Speed Insights for React/Vite projects",
+   "installs": 169,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-11-15"
+  },
+  {
+   "type": "skills",
+   "path": "development/vercel-deployment",
+   "name": "vercel-deployment",
+   "description": "Expert knowledge for deploying to Vercel with Next.js Use when: vercel, deploy, deployment, hosting, production.",
+   "installs": 127,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "mods",
+   "path": "integrations/vercel-deploys",
+   "name": "vercel-deploys",
+   "description": "Your Vercel projects in a side pane: each connected site with the state of its latest deployment (building, ready, failed), the production domain, the Git commit behind it and whether the site answers right now. It polls Vercel's REST API (faster while something builds) and toasts when a deployment finishes or fails. /vercel opens it. Needs a Vercel access token.",
+   "installs": 23,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-10-01"
+  },
+  {
+   "type": "mods",
+   "path": "security/jev-vercel-sandbox",
+   "name": "jev-vercel-sandbox",
+   "description": "A Vercel Sandbox Claude sends work to on purpose: long test runs in the background, someone else's repository, an installer of unknown origin, a bulk change to preview as a patch, a clean build. TypeSafe's Jev reads each Bash command and spots those jobs; by default you are asked whether it runs in the sandbox or locally (confirmSandbox), or it always goes to the sandbox with the question off. Claude also gets sandbox_run, sandbox_jobs, sandbox_result and sandbox_apply. Each job starts from the project as it is now (tracked files, credentials left out) in its own worktree, every result is marked remote, and a job's changes reach your disk only as a patch you apply after a question. /jev-vercel-sandbox starts it and opens a side pane with the jobs. Falls back to the engine's built-in classifier without a Jev key.",
+   "installs": 18,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-09-26"
+  }
+ ]
+}
