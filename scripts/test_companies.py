@@ -104,6 +104,13 @@ class Build(unittest.TestCase):
         r = self.build(include=['skills/acme/community', 'agents/dev/acme-*', 'commands/dev/acme-*'], authors=[])
         self.assertIn('0 official < 1', r['unlisted'][0]['reasons'])
 
+    def test_listed_by_lists_below_the_bar(self):
+        r = self.build(include=['skills/acme/community'], listedBy='Daniel, 2026-11-30')
+        self.assertEqual([c['slug'] for c in r['companies']], ['acme'])
+        self.assertEqual(r['companies'][0]['components'], 2)
+        r = self.build(include=[], exclude=['skills/acme/official'], listedBy='Daniel, 2026-11-30')
+        self.assertEqual(r['companies'], [])  # never an empty page
+
     def test_exclude_wins_over_official(self):
         r = self.build(include=['skills/acme/community', 'agents/dev/acme-*', 'commands/dev/acme-*'], exclude=['skills/acme/official'])
         self.assertEqual(r['unlisted'][0]['official'], 0)
@@ -125,6 +132,7 @@ class Manifests(unittest.TestCase):
         self.assertIn('website must be an https URL', C.validate_manifest(manifest(website='http://acme.dev')))
         self.assertIn('unknown keys: sponsoredRank', C.validate_manifest(manifest(sponsoredRank=1)))
         self.assertIn('relationship must be sponsor, oss-program or null', C.validate_manifest(manifest(relationship='paid')))
+        self.assertTrue(any('listedBy' in e for e in C.validate_manifest(manifest(listedBy=''))))
 
     def test_write_removes_stale_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
