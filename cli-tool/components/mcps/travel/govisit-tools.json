@@ -5,5 +5,6 @@
       "type": "http",
       "url": "https://govisit.ai/mcp"
     }
-  }
+  },
+  "description": "GoVisit Tools is a hosted, read-only MCP server for travel discovery. Its current endpoint exposes 26 tools, including availability search, facility policy retrieval, destination and place search, and published travel and developer content. Streamable HTTP; no API key required. MCP setup: https://govisit.ai/en/docs/developers/mcp/overview. Agent Skills: https://govisit.ai/en/docs/developers/agent-skills/overview."
 }
