@@ -850,7 +850,16 @@ The page keeps the article's own `<title>`, description, canonical, Open Graph
 image and JSON-LD, and takes the body from `.article-content-full`; the old
 header, footer, inline styles, scripts, newsletter form and catalog banner are
 dropped and the site's tokens style it. Code blocks are highlighted at build
-time and mermaid (`<pre class="mermaid">`, pinned 10.9.8) follows the theme.
+time. Mermaid `graph`/`flowchart` diagrams are parsed at build time into an
+animated HTML flow drawn with the site's tokens (`parseMermaidFlow`/`renderFlow`,
+`.blog-flow`, play/pause, paused under reduced motion; "Copy as Markdown" gives the
+mermaid source back); any other diagram type falls back to mermaid (pinned 10.9.8,
+themed from the tokens). Cover images are not shown any more: the banners on
+`/blog/` and the "In this article" strip are drawn by `BlogBanner.astro` from the
+components the article's `npx claude-code-templates@latest` lines install
+(`articleComponents`), and `og:image` is a card rendered by
+`scripts/generate-og-images.mjs` at `/og/blog/{id}.png` (same cream style as the
+site's other OG cards). The skill's AI cover image is no longer needed.
 Articles are always served at `/blog/{id}/` (a canonical without the slash is
 rewritten). An article missing from `blog-articles.json` still gets its page and
 sitemap entry but is not listed on `/blog/`.

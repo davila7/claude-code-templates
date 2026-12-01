@@ -84,6 +84,8 @@ export interface BlogArticle {
   bodyHtml: string;
   headings: BlogHeading[];
   hasMermaid: boolean;
+  /** Catalog components the article installs (from its install commands). */
+  components: ArticleComponent[];
 }
 
 // ---------------------------------------------------------------- string helpers
@@ -280,6 +282,7 @@ export function cleanBody(raw: string, articlePath: string): { html: string; hea
     return `<a${attrs} target="_blank" rel="noopener">`;
   });
   html = rewriteCodeBlocks(html);
+  html = rewriteDiagrams(html);
   const hasMermaid = /<pre\b[^>]*class="[^"]*\bmermaid\b/i.test(html);
   const anchored = anchorHeadings(html);
   return { html: anchored.html.trim(), headings: anchored.headings, hasMermaid };
@@ -314,7 +317,8 @@ export function parseArticle(source: string, slug: string): BlogArticle {
     findElement(source, /<div\b[^>]*class="[^"]*\barticle-content-full\b[^"]*"[^>]*>/i) ??
     findElement(source, /<div\b[^>]*class="[^"]*\barticle-content\b[^"]*"[^>]*>/i);
   if (!bodyEl) throw new Error(`blog: no article body in src/blog/${slug}/index.html`);
-  const body = cleanBody(source.slice(bodyEl.innerStart, bodyEl.innerEnd), path);
+  const rawBody = source.slice(bodyEl.innerStart, bodyEl.innerEnd);
+  const body = cleanBody(rawBody, path);
 
   const description = meta(head, 'name', 'description');
   // Articles are served at /blog/{slug}/ (an old flat /blog/{slug}.html article is
@@ -342,6 +346,7 @@ export function parseArticle(source: string, slug: string): BlogArticle {
     bodyHtml: body.html,
     headings: body.headings,
     hasMermaid: body.hasMermaid,
+    components: articleComponents(rawBody),
   };
 }
 
@@ -385,4 +390,221 @@ export function formatDate(iso: string | undefined): string {
   const d = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+// ---------------------------------------------------------------- components named in an article
+
+export interface ArticleComponent {
+  type: string;
+  path: string;
+}
+
+const FLAG_TYPES: Record<string, string> = {
+  agent: 'agents', command: 'commands', hook: 'hooks', mcp: 'mcps', setting: 'settings',
+  skill: 'skills', mod: 'mods', plugin: 'plugins', loop: 'loops',
+};
+
+/** The catalog components an article installs, from its `npx claude-code-templates@latest …` lines, in order. */
+export function articleComponents(html: string): ArticleComponent[] {
+  const text = decodeEntities(plainText(html));
+  const seen = new Set<string>();
+  const out: ArticleComponent[] = [];
+  for (const m of text.matchAll(/npx\s+claude-code-templates@latest([^\n]*)/g)) {
+    const tokens = m[1].trim().split(/\s+/);
+    for (let i = 0; i < tokens.length; i++) {
+      const flag = tokens[i].match(/^--([a-z]+)$/);
+      const type = flag && FLAG_TYPES[flag[1]];
+      if (!type) continue;
+      const value = tokens[i + 1] ?? '';
+      if (!value || value.startsWith('-')) continue;
+      i++;
+      for (const raw of value.split(',')) {
+        const p = raw.trim().replace(/^['"]|['"]$/g, '');
+        if (!/^[a-z0-9][a-z0-9._/-]*$/i.test(p)) continue;
+        const key = `${type}/${p}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ type, path: p });
+      }
+    }
+  }
+  return out;
+}
+
+/** Component types named by an index entry's tags, for posts whose body is not on this site. */
+export function typesFromTags(tags: string[], category = ''): string[] {
+  const words = [...tags, category].join(' ').toLowerCase();
+  const found: string[] = [];
+  const add = (t: string) => { if (!found.includes(t)) found.push(t); };
+  if (/\bagents?\b|\bsubagents?\b/.test(words)) add('agents');
+  if (/\bcommands?\b/.test(words)) add('commands');
+  if (/\bhooks?\b/.test(words) && !/function hooks/.test(words)) add('hooks');
+  if (/\bmcps?\b/.test(words)) add('mcps');
+  if (/\bskills?\b/.test(words)) add('skills');
+  if (/\bsettings?\b|statusline/.test(words)) add('settings');
+  if (/\bmods?\b|function hooks/.test(words)) add('mods');
+  return found;
+}
+
+// ---------------------------------------------------------------- flow diagrams
+
+/**
+ * The blog's diagrams were simple mermaid flowcharts. They render as HTML in the
+ * site's own style instead (steps as cards, ranks in order), so they follow the
+ * theme, stay readable on a phone and need no third-party script. Anything this
+ * parser does not understand is left as mermaid.
+ */
+export interface FlowNode {
+  id: string;
+  label: string;
+  decision: boolean;
+  key: boolean;
+  chips: string[];
+  loops: string[];
+}
+
+export interface Flow {
+  ranks: FlowNode[][];
+  chain: boolean;
+}
+
+const EMOJI_LEAD = /^(?:[\p{Extended_Pictographic}\p{Emoji_Modifier}‍️⃣]|\p{Regional_Indicator})+\s*/u;
+
+function cleanLabel(raw: string): string {
+  return decodeEntities(raw)
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/^["']|["']$/g, '')
+    .replace(EMOJI_LEAD, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const NODE_RE = /^([A-Za-z][\w-]*)\s*(\[\[([^\]]*)\]\]|\[\(([^)]*)\)\]|\(\[([^\]]*)\]\)|\[([^\]]*)\]|\{\{([^}]*)\}\}|\{([^}]*)\}|\(\(([^)]*)\)\)|\(([^)]*)\))?/;
+const EDGE_RE = /^\s*(?:(-->|---|-\.->|==>|-\.-)\s*(?:\|([^|]*)\|)?|--\s+([^-]+?)\s+-->|==\s+([^=]+?)\s+==>)\s*/;
+
+export function parseMermaidFlow(source: string): Flow | null {
+  // Statements end at a newline or a `;` (outside quoted labels, which never hold one here).
+  const lines = decodeEntities(source).split(/\n|;/).map((l) => l.trim()).filter((l) => l && !l.startsWith('%%'));
+  if (!lines.length || !/^(graph|flowchart)\s+(LR|RL|TD|TB|BT)$/i.test(lines[0])) return null;
+  const nodes = new Map<string, FlowNode>();
+  const order: string[] = [];
+  const edges: { from: string; to: string; label: string }[] = [];
+  const touch = (id: string, label?: string, decision = false) => {
+    let n = nodes.get(id);
+    if (!n) {
+      n = { id, label: id, decision: false, key: false, chips: [], loops: [] };
+      nodes.set(id, n);
+      order.push(id);
+    }
+    if (label !== undefined && label !== '') { n.label = cleanLabel(label); n.decision = decision; }
+    return n;
+  };
+  for (const line of lines.slice(1)) {
+    const style = line.match(/^style\s+([\w-]+)\s+(.*)$/i);
+    if (style) {
+      if (/fill\s*:/i.test(style[2])) touch(style[1]).key = true;
+      continue;
+    }
+    if (/^(classDef|class|linkStyle|click|subgraph|end|direction)\b/i.test(line)) {
+      if (/^(subgraph|end)\b/i.test(line)) return null;
+      continue;
+    }
+    let rest = line.replace(/;$/, '');
+    let prev: string | null = null;
+    let pendingLabel = '';
+    while (rest.length) {
+      const nm = rest.match(NODE_RE);
+      if (!nm) return null;
+      const label = nm[3] ?? nm[4] ?? nm[5] ?? nm[6] ?? nm[9] ?? nm[10];
+      const decision = nm[7] !== undefined || nm[8] !== undefined;
+      touch(nm[1], label ?? nm[7] ?? nm[8], decision);
+      if (prev) edges.push({ from: prev, to: nm[1], label: cleanLabel(pendingLabel) });
+      prev = nm[1];
+      rest = rest.slice(nm[0].length);
+      if (!rest.trim()) break;
+      const em = rest.match(EDGE_RE);
+      if (!em) return null;
+      pendingLabel = em[2] ?? em[3] ?? em[4] ?? '';
+      rest = rest.slice(em[0].length);
+      if (!rest) return null;
+    }
+  }
+  if (nodes.size < 2 || !edges.length) return null;
+
+  // Back edges (loops) are found with a depth-first walk in source order.
+  const out = new Map<string, typeof edges>();
+  for (const e of edges) out.set(e.from, [...(out.get(e.from) ?? []), e]);
+  const state = new Map<string, 1 | 2>();
+  const back = new Set<(typeof edges)[number]>();
+  const visit = (id: string) => {
+    state.set(id, 1);
+    for (const e of out.get(id) ?? []) {
+      if (state.get(e.to) === 1) back.add(e);
+      else if (!state.has(e.to)) visit(e.to);
+    }
+    state.set(id, 2);
+  };
+  const incoming = new Set(edges.map((e) => e.to));
+  for (const id of order) if (!incoming.has(id) && !state.has(id)) visit(id);
+  for (const id of order) if (!state.has(id)) visit(id);
+
+  // Rank = longest path from a start node over the forward edges.
+  const forward = edges.filter((e) => !back.has(e));
+  const rank = new Map(order.map((id) => [id, 0]));
+  for (let i = 0; i < order.length; i++) {
+    for (const e of forward) rank.set(e.to, Math.max(rank.get(e.to)!, rank.get(e.from)! + 1));
+  }
+  for (const e of forward) if (e.label) {
+    const n = nodes.get(e.to)!;
+    if (!n.chips.includes(e.label)) n.chips.push(e.label);
+  }
+  for (const e of back) {
+    nodes.get(e.from)!.loops.push(`${e.label ? `${e.label}: ` : ''}back to ${nodes.get(e.to)!.label}`);
+  }
+  const ranks: FlowNode[][] = [];
+  for (const id of order) (ranks[rank.get(id)!] ??= []).push(nodes.get(id)!);
+  const dense = ranks.filter(Boolean);
+  return { ranks: dense, chain: dense.every((r) => r.length === 1) && back.size === 0 };
+}
+
+export function renderFlow(flow: Flow, source: string): string {
+  const ranks = flow.ranks.map((rank, i) => {
+    const step = String(i + 1).padStart(2, '0');
+    const cells = rank.map((n) => {
+      const cls = ['blog-flow-node', n.key && 'is-key', n.decision && 'is-decision'].filter(Boolean).join(' ');
+      const chips = n.chips.map((c) => `<span class="blog-flow-chip">${escapeHtml(c)}</span>`).join('');
+      const loops = n.loops.map((l) => `<span class="blog-flow-loop">${escapeHtml(l)}</span>`).join('');
+      return `<div class="${cls}"><span class="blog-flow-step">${step}</span><span class="blog-flow-text">${chips}<span class="blog-flow-label">${escapeHtml(n.label)}</span>${loops}</span></div>`;
+    }).join('');
+    return `<li class="blog-flow-rank">${cells}</li>`;
+  }).join('');
+  const layout = flow.chain ? 'chain' : 'layers';
+  const steps = flow.ranks.length;
+  return `<figure class="blog-flow" data-layout="${layout}" style="--steps:${Math.min(steps, 5)}" data-mermaid="${escapeHtml(source.trim())}">` +
+    `<button type="button" class="blog-flow-toggle" aria-pressed="false" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="4" y="3" width="2.6" height="10" rx="1"/><rect class="i-pause" x="9.4" y="3" width="2.6" height="10" rx="1"/><path class="i-play" d="M5 3.2v9.6a.6.6 0 00.9.5l7.4-4.8a.6.6 0 000-1L5.9 2.7a.6.6 0 00-.9.5z"/></svg></button>` +
+    `<ol class="blog-flow-ranks">${ranks}</ol></figure>`;
+}
+
+/** Replaces each parseable mermaid diagram (and its old wrapper) with an HTML flow. */
+export function rewriteDiagrams(html: string): string {
+  let out = html;
+  for (let guard = 0; guard < 30; guard++) {
+    const wrap = findElement(out, /<div\b[^>]*class="[^"]*\bmermaid-diagram\b[^"]*"[^>]*>/i);
+    const pre = wrap
+      ? (out.slice(wrap.innerStart, wrap.innerEnd).match(/<pre\b[^>]*class="[^"]*\bmermaid\b[^"]*"[^>]*>([\s\S]*?)<\/pre>/i))
+      : null;
+    if (!wrap || !pre) break;
+    const flow = parseMermaidFlow(pre[1]);
+    if (!flow) {
+      // Leave it for mermaid, without the wrapper class so the loop moves on.
+      out = out.slice(0, wrap.start) + `<div class="mermaid-box">${pre[0]}</div>` + out.slice(wrap.end);
+      continue;
+    }
+    out = out.slice(0, wrap.start) + renderFlow(flow, decodeEntities(pre[1])) + out.slice(wrap.end);
+  }
+  // A bare <pre class="mermaid"> outside a wrapper.
+  return out.replace(/<pre\b[^>]*class="[^"]*\bmermaid\b[^"]*"[^>]*>([\s\S]*?)<\/pre>/gi, (m, src: string) => {
+    const flow = parseMermaidFlow(src);
+    return flow ? renderFlow(flow, decodeEntities(src)) : m;
+  });
 }

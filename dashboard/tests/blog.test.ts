@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   parseArticle, cleanBody, removeAll, resolveArticleUrl, findElement, parseIndex, listItems, localSlug, formatDate,
+  articleComponents, typesFromTags, parseMermaidFlow, rewriteDiagrams,
 } from '../src/lib/blog.ts';
 
 const BLOG = join(process.cwd(), 'src', 'blog');
@@ -117,7 +118,8 @@ test('every article in src/blog parses, keeps its canonical and has a body', () 
     assert.ok(a.description, `${slug}: description`);
     assert.match(a.canonical, new RegExp(`/blog/${slug}/$`), `${slug}: canonical`);
     assert.ok(a.bodyHtml.length > 1000, `${slug}: body`);
-    assert.ok(!/<script|style=|newsletter-cta|explore-components-banner/.test(a.bodyHtml), `${slug}: leftovers`);
+    assert.ok(!/<script|newsletter-cta|explore-components-banner|mermaid-diagram/.test(a.bodyHtml), `${slug}: leftovers`);
+    assert.ok(!/style="(?!--steps:\d+")/.test(a.bodyHtml), `${slug}: inline style`);
   }
 });
 
@@ -133,4 +135,37 @@ test('removals repeat until nothing reassembles', () => {
   assert.equal(removeAll('<!-<!-- x -->- y -->z', /<!--[\s\S]*?-->/g), 'z');
   const { html } = cleanBody('<p>a</p><scr<script>x</script>ipt>alert(1)</script><script src="x">', '/blog/a/');
   assert.ok(!/<script/i.test(html), html);
+});
+
+test('articleComponents reads the install commands', () => {
+  const html = '<pre><code>npx claude-code-templates@latest --mcp database/supabase --hook security/a,security/b --mcp database/supabase</code></pre>';
+  assert.deepEqual(articleComponents(html), [
+    { type: 'mcps', path: 'database/supabase' },
+    { type: 'hooks', path: 'security/a' },
+    { type: 'hooks', path: 'security/b' },
+  ]);
+  assert.deepEqual(articleComponents('<p>no commands</p>'), []);
+  assert.ok(typesFromTags(['Hooks', 'Claude Code'], 'Skills').includes('hooks'));
+});
+
+test('a mermaid chain becomes an HTML flow; back edges become loop notes', () => {
+  const chain = parseMermaidFlow('graph LR\n  A[Plan] --> B[Build]\n  B --> C[Ship]\n  style C fill:#f00');
+  assert.ok(chain?.chain);
+  assert.deepEqual(chain.ranks.map((r) => r.map((n) => n.label)), [['Plan'], ['Build'], ['Ship']]);
+  assert.ok(chain.ranks[2][0].key);
+  const loop = parseMermaidFlow('flowchart TD\n  A[Start] --> B{Done?}\n  B -->|No| A\n  B -->|Yes| C[End]');
+  assert.ok(loop && !loop.chain);
+  assert.ok(loop.ranks.flat().some((n) => n.decision));
+  assert.ok(loop.ranks.flat().some((n) => n.loops.length > 0));
+  assert.equal(parseMermaidFlow('sequenceDiagram\n  A->>B: hi'), null);
+});
+
+test('rewriteDiagrams replaces the old wrapper and keeps the source for copy', () => {
+  const html = rewriteDiagrams('<div class="mermaid-diagram"><pre class="mermaid">graph LR; A[One] --&gt; B[Two]</pre></div>');
+  assert.match(html, /class="blog-flow"/);
+  assert.match(html, /data-mermaid=/);
+  assert.ok(!html.includes('mermaid-diagram'));
+  const other = rewriteDiagrams('<div class="mermaid-diagram"><pre class="mermaid">sequenceDiagram\n A->>B: x</pre></div>');
+  assert.match(other, /mermaid-box/);
+  assert.match(other, /<pre class="mermaid">/);
 });
