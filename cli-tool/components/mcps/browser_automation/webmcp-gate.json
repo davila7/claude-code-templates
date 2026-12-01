@@ -5,7 +5,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@webmcp-gate/server"
+        "@webmcp-gate/server@0.1.0-alpha.2"
       ]
     }
   }
