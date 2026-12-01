@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "logbrew": {
-      "description": "LogBrew remote MCP server for error monitoring (streamable HTTP, OAuth sign-in in the browser). Lets Claude search grouped issues and read the stack trace, logs, trace, release, and affected users behind each one, plus releases, metrics, and product analytics. Calls send only the IDs and filters of each query, reach only the projects you approve, and read nothing on your machine. Changes such as resolving or assigning issues and creating projects or keys need a separate write scope that you can leave off. Generous free tier, no card needed; paid plans add volume and retention. Docs: https://docs.logbrew.co/guides/mcp",
+      "description": "LogBrew remote MCP server for error monitoring (streamable HTTP, OAuth sign-in in the browser). Lets Claude search grouped issues and read the stack trace, logs, trace, release, and affected users behind each one, plus releases, metrics, and product analytics. Each call sends only its arguments, such as an issue ID, filters, or a time range. The server reaches only the projects you approve and reads nothing on your machine. Changes such as resolving or assigning issues and creating projects or keys need a separate write scope that you can leave off. Generous free tier, no card needed; paid plans add volume and retention. Docs: https://docs.logbrew.co/guides/mcp",
       "type": "http",
       "url": "https://logbrew.co/mcp"
     }
