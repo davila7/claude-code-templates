@@ -104,8 +104,27 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/**
+ * Applies a removal until the string stops changing, so a pattern that a removal
+ * splices back together (`<scr<script>ipt>`) is removed too.
+ */
+export function removeAll(s: string, re: RegExp): string {
+  let prev: string;
+  let out = s;
+  do {
+    prev = out;
+    out = out.replace(re, '');
+  } while (out !== prev);
+  return out;
+}
+
+/** Plain text of an HTML fragment; any '<' left after the tags are gone is dropped too. */
+function plainText(s: string): string {
+  return removeAll(s, /<[^>]*>/g).replace(/</g, '');
+}
+
 function stripTags(s: string): string {
-  return decodeEntities(s.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+  return decodeEntities(plainText(s)).replace(/\s+/g, ' ').trim();
 }
 
 function attr(tag: string, name: string): string {
@@ -216,7 +235,7 @@ const LANG_LABELS: Record<string, string> = { bash: 'Terminal', text: 'Text', ''
 function rewriteCodeBlocks(html: string): string {
   return html.replace(/<pre\b([^>]*)>\s*<code\b([^>]*)>([\s\S]*?)<\/code>\s*<\/pre>/gi, (_m, _preAttrs: string, codeAttrs: string, inner: string) => {
     const lang = (attr(`<code ${codeAttrs}>`, 'class').match(/language-([\w+-]+)/) ?? [])[1]?.toLowerCase() ?? '';
-    const code = decodeEntities(inner.replace(/<[^>]*>/g, '')).replace(/^\n+|\s+$/g, '');
+    const code = decodeEntities(plainText(inner)).replace(/^\n+|\s+$/g, '');
     const label = LANG_LABELS[lang] ?? lang.toUpperCase();
     return `<div class="blog-code" data-lang="${escapeHtml(lang)}"><div class="blog-code-head"><span>${escapeHtml(label)}</span><button type="button" class="blog-code-copy" aria-label="Copy code">Copy</button></div><pre class="code-view"><code>${highlight(code, lang)}</code></pre></div>`;
   });
@@ -241,13 +260,15 @@ function anchorHeadings(html: string): { html: string; headings: BlogHeading[] }
 }
 
 export function cleanBody(raw: string, articlePath: string): { html: string; headings: BlogHeading[]; hasMermaid: boolean } {
-  let html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  let html = removeAll(raw, /<!--[\s\S]*?-->/g);
   // Old page chrome inside the content: the catalog banner (the page draws its own
   // call to action), the retired newsletter forms, the "back to blog" nav.
   html = removeElements(html, /<div\b[^>]*class="[^"]*\bexplore-components-banner\b[^"]*"[^>]*>/i);
   html = removeElements(html, /<div\b[^>]*class="[^"]*\bnewsletter-cta\b[^"]*"[^>]*>/i);
   html = removeElements(html, /<div\b[^>]*class="[^"]*\barticle-nav\b[^"]*"[^>]*>/i);
-  html = html.replace(/<(script|style|iframe|form)\b[\s\S]*?<\/\1>/gi, '');
+  html = removeAll(html, /<(script|style|iframe|form)\b[\s\S]*?<\/\1\s*>/gi);
+  // An unclosed opening tag of those elements would still run or load: drop it.
+  html = removeAll(html, /<\/?(script|style|iframe|form)\b[^>]*>?/gi);
   // Inline styles were written for the old dark-only theme: the site's tokens style it now.
   html = html.replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, '');
   html = html.replace(/\s(href|src)\s*=\s*("([^"]*)"|'([^']*)')/gi, (_m, name: string, _q, d?: string, s?: string) =>

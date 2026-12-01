@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  parseArticle, cleanBody, resolveArticleUrl, findElement, parseIndex, listItems, localSlug, formatDate,
+  parseArticle, cleanBody, removeAll, resolveArticleUrl, findElement, parseIndex, listItems, localSlug, formatDate,
 } from '../src/lib/blog.ts';
 
 const BLOG = join(process.cwd(), 'src', 'blog');
@@ -127,4 +127,10 @@ test('every local entry of blog-articles.json has an article', () => {
     const slug = localSlug(i);
     if (slug) assert.ok(existsSync(join(BLOG, slug, 'index.html')), `${i.id} -> src/blog/${slug}/index.html`);
   }
+});
+
+test('removals repeat until nothing reassembles', () => {
+  assert.equal(removeAll('<!-<!-- x -->- y -->z', /<!--[\s\S]*?-->/g), 'z');
+  const { html } = cleanBody('<p>a</p><scr<script>x</script>ipt>alert(1)</script><script src="x">', '/blog/a/');
+  assert.ok(!/<script/i.test(html), html);
 });
