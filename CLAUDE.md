@@ -656,11 +656,11 @@ Astro + React + Tailwind dashboard serving both `www.aitmpl.com` and `app.aitmpl
 
 ### Home page (`/`)
 
-Prerendered shelves, computed at build time by `dashboard/src/lib/home-shelves.ts` (tests: `dashboard/tests/home-shelves.test.ts`) from `trending-data.json`, `components/{type}.json` and the `addedAt` of each `component-content` file: "Most installed this week" (unique installers in 7 days, one tab per type, because a mixed ranking is all skills), "Rising" (per-type minimum, hidden below 3), "New and already in use" (14 days, one per author or same-day batch, at least one install, so vendor batches cannot fill it), editorial `COLLECTIONS` (labelled "Picked by the maintainers" and a `/s/` link + one command). The hero counters (Downloads, Merged PRs, npm Installs; `lib/home-stats.ts`, odometer in `HomeStats.tsx`) are measured at build time: `trending-data.json` `globalStats.totalDownloads`, GitHub search (`GITHUB_TOKEN` if set) and api.npmjs.org per calendar year; a source that fails drops its counter, never a guess. Sponsored placements, SkillSpector and Harness Check never reach a shelf: the one paid slot is `HomeSponsored.tsx`, a labeled card above the shelves fed by `/api/ads/active` (inert while `PUBLIC_ADS_ENABLED` is off, `data-spot-surface="home"` when the ad has an id). No "browse by type" block: the sidebar already lists the types (Daniel, 2026-11-29). Last shelf: "Companies" (top 8 of `companies.json`, same order as `/companies/`, link to all); the sidebar lists Companies under Browse, after Plugins (count from `companies.json`).
+Prerendered shelves, computed at build time by `dashboard/src/lib/home-shelves.ts` (tests: `dashboard/tests/home-shelves.test.ts`) from `trending-data.json`, `components/{type}.json` and the `addedAt` of each `component-content` file: "Most installed this week" (unique installers in 7 days, one tab per type, because a mixed ranking is all skills), "Rising" (per-type minimum, hidden below 3), "New and already in use" (14 days, one per author or same-day batch, at least one install, so vendor batches cannot fill it), editorial `COLLECTIONS` (labelled "Picked by the maintainers" and a `/s/` link + one command). The hero counters (Downloads, Merged PRs, npm Installs; `lib/home-stats.ts`, odometer in `HomeStats.tsx`) are measured at build time: `trending-data.json` `globalStats.totalDownloads`, GitHub search (`GITHUB_TOKEN` if set) and api.npmjs.org per calendar year; a source that fails drops its counter, never a guess. Sponsored placements, SkillSpector and Harness Check never reach a shelf: the one paid slot is `HomeSponsored.tsx`, a labeled card above the shelves fed by `/api/ads/active` (inert while `PUBLIC_ADS_ENABLED` is off, `data-spot-surface="home"` when the ad has an id). No "browse by type" block: the sidebar already lists the types (Daniel, 2026-11-29). First shelf: "Companies" (Daniel, 2026-11-30; top 8 of `companies.json`, same order as `/companies/`, link to all); the sidebar lists Companies under Browse, after Plugins (count from `companies.json`).
 
 ### Company pages (`/companies/`, `/companies/{slug}/`)
 
-Editorial pages that group every catalog component for one company: **From {company}** (official, proven by provenance: an external `source.json` repo in the company's GitHub orgs, its `author`, an MCP package under its npm scope or endpoint on its host, or an `upstream` entry linking the company's own repo) and **Built for {company}** (community, only through the manifest's `include` globs; never by name match). Curated manifests in `scripts/companies/{slug}.json` (see its README); `scripts/companies.py` (called by `generate_components_json.py`) writes `dashboard/public/companies.json` + `companies/{slug}.json`; pages prerender from them (`lib/companies.ts`, `CompanyMark.astro`). Listed only with >= 5 components, >= 1 official, >= 1,000 installs. Order is official first, then installs: never paid, no sponsored slot, no affiliate links; a sponsor or OSS-program relationship is stated on the page. Logos are self-hosted in `public/companies/logos/` (Simple Icons CC0 or the company's own SVG, `fill="currentColor"`). Tests: `scripts/test_companies.py`, `dashboard/tests/companies.test.ts`.
+Editorial pages that group every catalog component for one company: **From {company}** (official, proven by provenance: an external `source.json` repo in the company's GitHub orgs, its `author`, an MCP package under its npm scope or endpoint on its host, or an `upstream` entry linking the company's own repo) and **Built for {company}** (community, only through the manifest's `include` globs; never by name match). Curated manifests in `scripts/companies/{slug}.json` (see its README); `scripts/companies.py` (called by `generate_components_json.py`) writes `dashboard/public/companies.json` + `companies/{slug}.json`; pages prerender from them (`lib/companies.ts`, `CompanyMark.astro`). Listed only with >= 5 components, >= 1 official, >= 1,000 installs, unless the manifest's `listedBy` records a maintainer's decision to list it below the bar (Firecrawl, Daniel 2026-11-30). Order is official first, then installs: never paid, no sponsored slot, no affiliate links; a sponsor or OSS-program relationship is stated on the page. Logos are self-hosted in `public/companies/logos/` (Simple Icons CC0 or the company's own SVG, `fill="currentColor"`). Tests: `scripts/test_companies.py`, `dashboard/tests/companies.test.ts`.
 
 ### Featured Pages (`/featured/[slug]`)
 
@@ -837,12 +837,32 @@ This automatically:
 2. Creates HTML with SEO optimization
 3. Updates `docs/blog/blog-articles.json`
 
-**The site serves `dashboard/public/blog/`, not `docs/blog/`.** The skill writes
-only the `docs/` copy, so after creating an article you must mirror it across —
-the article directory, its cover under `assets/`, and the new entry in
-`blog-articles.json` — or it never appears on aitmpl.com. Three articles were
-stranded this way before 2026-09-20. Keep the two `blog-articles.json` files
-identical.
+**The site does not serve `docs/blog/`.** Since 2026-12-01 the blog renders inside
+the dashboard layout (`dashboard/src/pages/blog/index.astro` and `[slug].astro`,
+parsing in `dashboard/src/lib/blog.ts`, tests in `dashboard/tests/blog.test.ts`).
+The skill writes only the `docs/` copy, so after creating an article mirror it:
+
+- `docs/blog/{id}/index.html` → `dashboard/src/blog/{id}/index.html` (the article source)
+- `docs/blog/assets/{id}-cover.*` → `dashboard/public/blog/assets/`
+- the new entry of `docs/blog/blog-articles.json` → `dashboard/public/blog/blog-articles.json` (keep both identical)
+
+The page keeps the article's own `<title>`, description, canonical, Open Graph
+image and JSON-LD, and takes the body from `.article-content-full`; the old
+header, footer, inline styles, scripts, newsletter form and catalog banner are
+dropped and the site's tokens style it. Code blocks are highlighted at build
+time. Mermaid `graph`/`flowchart` diagrams are parsed at build time into an
+animated HTML flow drawn with the site's tokens (`parseMermaidFlow`/`renderFlow`,
+`.blog-flow`, play/pause, paused under reduced motion; "Copy as Markdown" gives the
+mermaid source back); any other diagram type falls back to mermaid (pinned 10.9.8,
+themed from the tokens). Cover images are not shown any more: the banners on
+`/blog/` and the "In this article" strip are drawn by `BlogBanner.astro` from the
+components the article's `npx claude-code-templates@latest` lines install
+(`articleComponents`), and `og:image` is a card rendered by
+`scripts/generate-og-images.mjs` at `/og/blog/{id}.png` (same cream style as the
+site's other OG cards). The skill's AI cover image is no longer needed.
+Articles are always served at `/blog/{id}/` (a canonical without the slash is
+rewritten). An article missing from `blog-articles.json` still gets its page and
+sitemap entry but is not listed on `/blog/`.
 
 ## Rust CLI (`cli-rust/`): in backlog
 
