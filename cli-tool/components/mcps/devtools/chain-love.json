@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chain-love": {
+      "description": "Chain.Love remote MCP server (Streamable HTTP). Discover blockchain networks and search a registry of infrastructure services, including RPC providers and block explorers. No API key is required for discovery; some downstream actions require provider credentials. Docs: https://chain-love.gitbook.io/mcp-module",
+      "type": "http",
+      "url": "https://app.chain.love/mcp"
+    }
+  }
+}
