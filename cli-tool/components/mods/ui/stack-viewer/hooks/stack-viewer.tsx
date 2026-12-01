@@ -377,8 +377,8 @@ export const register: Register = (on, options) => {
       const sizeW = 9
       const room = mainW - pad - 6 - sizeW - 1 // glyphs, size column, gap
       const leafNames = branches.flatMap(b => b.leaves.map(l => Array.from(l.name).length))
-      // names keep their length up to 55% of the row; the description takes the rest
-      const nameW = Math.min(Math.max(10, ...leafNames) + 1, Math.max(10, Math.floor(room * 0.55)))
+      // names keep their length up to 65% of the row; the description takes the rest
+      const nameW = Math.min(Math.max(10, ...leafNames) + 1, Math.max(10, Math.floor(room * 0.65)))
       const descW = Math.max(0, room - nameW)
       const rows: RenderChildren[] = []
       branches.forEach((b, bi) => {
