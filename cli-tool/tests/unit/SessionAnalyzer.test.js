@@ -6,7 +6,17 @@
 
 const SessionAnalyzer = require('../../src/analytics/core/SessionAnalyzer');
 
+// The shape ConversationAnalyzer.calculateRealTokenUsage returns (camelCase).
 const TOKEN_USAGE = {
+  total: 10000,
+  inputTokens: 1000,
+  outputTokens: 2000,
+  cacheCreationTokens: 3000,
+  cacheReadTokens: 4000,
+  messageCount: 20
+};
+// What the session builders sum (snake_case, per message).
+const MESSAGE_USAGE = {
   input_tokens: 1000,
   output_tokens: 2000,
   cache_creation_input_tokens: 3000,
@@ -35,13 +45,14 @@ describe('SessionAnalyzer', () => {
   });
 
   describe('generateEstimatedMessages', () => {
-    it('attaches the conversation tokenUsage to the last estimated message only', () => {
+    it('attaches the conversation tokenUsage, in message-level fields, to the first message only', () => {
       const messages = analyzer.generateEstimatedMessages(makeConversation());
 
       expect(messages).toHaveLength(40);
       const withUsage = messages.filter(msg => msg.usage);
       expect(withUsage).toHaveLength(1);
-      expect(messages[39].usage).toEqual(TOKEN_USAGE);
+      expect(messages[0].role).toBe('user');
+      expect(messages[0].usage).toEqual(MESSAGE_USAGE);
     });
 
     it('keeps usage null when the conversation has no tokenUsage', () => {
@@ -64,6 +75,17 @@ describe('SessionAnalyzer', () => {
         cacheRead: 4000,
         total: TOKEN_TOTAL
       });
+    });
+
+    it('keeps the tokens when the conversation crosses a 5-hour boundary', () => {
+      // 4 messages over 8 hours: timestamps at 0, 2, 4 and 6 hours. The first
+      // window ends at hour 5 and no later user message starts another one.
+      const created = new Date(Date.now() - 10 * 60 * 60 * 1000);
+      const lastModified = new Date(created.getTime() + 8 * 60 * 60 * 1000);
+      const sessions = analyzer.extractSessions([makeConversation({ messageCount: 4, created, lastModified })]);
+
+      const total = sessions.reduce((sum, s) => sum + s.tokenUsage.total, 0);
+      expect(total).toBe(TOKEN_TOTAL);
     });
 
     it('counts each conversation once when several share a window', () => {
