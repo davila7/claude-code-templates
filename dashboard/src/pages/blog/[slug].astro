@@ -1,0 +1,310 @@
+---
+// /blog/{slug}/: one article from src/blog/{slug}/index.html inside the site layout.
+// The article's own title, description, canonical, Open Graph image and JSON-LD are
+// kept exactly as published (Search Console is the main channel); only the old page
+// chrome is replaced. See src/lib/blog.ts.
+import fs from 'node:fs';
+import path from 'node:path';
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SearchModal from '../../components/SearchModal.tsx';
+import CartSidebar from '../../components/CartSidebar.tsx';
+import BlogBanner from '../../components/BlogBanner.astro';
+import { parseArticle, parseIndex, listItems, localSlug, formatDate, typesFromTags, type BlogArticle, type BlogListItem } from '../../lib/blog';
+
+export const prerender = true;
+
+const BLOG_DIR = path.join(process.cwd(), 'src', 'blog');
+
+export function getStaticPaths() {
+  const dir = path.join(process.cwd(), 'src', 'blog');
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.html')))
+    .map((e) => ({ params: { slug: e.name } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const article: BlogArticle = parseArticle(fs.readFileSync(path.join(BLOG_DIR, slug, 'index.html'), 'utf-8'), slug);
+
+let items: BlogListItem[] = [];
+try {
+  items = listItems(parseIndex(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'blog', 'blog-articles.json'), 'utf-8'))));
+
+} catch {}
+const entry = items.find((i) => localSlug(i) === slug);
+const date = formatDate(entry?.publishDate) || article.dateText;
+const category = entry?.category || article.section;
+const readTime = entry?.readTime || article.readTime;
+const tags = article.tags.length ? article.tags : entry?.tags ?? [];
+const more = items.filter((i) => !i.external && localSlug(i) !== slug).slice(0, 3).map((m) => {
+  const s = localSlug(m)!;
+  let components: BlogArticle['components'] = [];
+  try { components = parseArticle(fs.readFileSync(path.join(BLOG_DIR, s, 'index.html'), 'utf-8'), s).components; } catch {}
+  return { ...m, components };
+});
+// Social card drawn in the site's style by scripts/generate-og-images.mjs (build
+// output, public/og/blog/{slug}.png); the article's own cover is the fallback.
+const ogCard = fs.existsSync(path.join(process.cwd(), 'public', 'og', 'blog', `${slug}.png`)) ? `/og/blog/${slug}.png` : '';
+const ogImage = ogCard || article.ogImage || undefined;
+const oldCover = article.ogImage;
+const jsonLd = article.jsonLd.map((ld) => {
+  if (!ogCard || !oldCover) return ld;
+  try {
+    const data = JSON.parse(ld);
+    if (data && typeof data === 'object' && data.image === oldCover) data.image = `https://www.aitmpl.com${ogCard}`;
+    return JSON.stringify(data);
+  } catch { return ld; }
+});
+---
+
+<DashboardLayout
+  title={article.title}
+  description={article.description}
+  canonical={article.canonical}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={article.ogTitle}
+>
+  <Fragment slot="head">
+    {article.keywords && <meta name="keywords" content={article.keywords} />}
+    <meta name="author" content="Claude Code Templates" />
+    {article.section && <meta property="article:section" content={article.section} />}
+    {article.articleTags.map((t) => <meta property="article:tag" content={t} />)}
+    {entry?.publishDate && <meta property="article:published_time" content={entry.publishDate} />}
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={ld} />)}
+  </Fragment>
+
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-5 pb-12 max-w-[1180px]">
+    <nav aria-label="Breadcrumb" class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] flex items-center gap-1.5 min-w-0">
+      <a href="/blog/" class="hover:text-[var(--color-text-primary)] transition-colors">Blog</a>
+      {category && (<><span aria-hidden="true">/</span><span class="truncate">{category}</span></>)}
+    </nav>
+
+    <div class="blog-layout mt-4">
+      <article class="min-w-0">
+        <header>
+          <h1 class="text-[24px] sm:text-[30px] leading-[1.2] font-semibold tracking-[-0.01em] text-[var(--color-text-primary)] text-balance">{article.title}</h1>
+          {article.subtitle && (
+            <p class="mt-3 text-[15px] sm:text-[16px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[68ch]">{article.subtitle}</p>
+          )}
+          <div class="mt-4 flex items-center gap-x-3 gap-y-2 flex-wrap text-[12.5px] text-[var(--color-text-tertiary)]">
+            {date && <span class="font-ui-mono">{date}</span>}
+            {date && readTime && <span aria-hidden="true">·</span>}
+            {readTime && <span class="font-ui-mono">{readTime}</span>}
+            <button type="button" id="copy-markdown" class="blog-pill ml-auto" title="Copy this article as Markdown">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
+              <span data-label>Copy as Markdown</span>
+            </button>
+          </div>
+          {tags.length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Tags">
+              {tags.map((t) => <li class="blog-tag">{t}</li>)}
+            </ul>
+          )}
+        </header>
+
+        <BlogBanner variant="strip" components={article.components} />
+
+        <div id="blog-body" class="md-preview blog-prose mt-8" set:html={article.bodyHtml} />
+
+        <aside class="blog-cta mt-10">
+          <div class="min-w-0">
+            <p class="text-[15px] font-semibold text-[var(--color-text-primary)]">Browse the catalog</p>
+            <p class="mt-1 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">Agents, commands, skills, hooks, MCP servers and settings for Claude Code, each with its source and a one-line install.</p>
+          </div>
+          <a href="/" class="blog-cta-button">Browse components</a>
+        </aside>
+      </article>
+
+      {article.headings.length > 2 && (
+        <aside class="blog-outline" aria-label="On this page">
+          <p class="font-ui-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-tertiary)]">On this page</p>
+          <ol class="mt-3 flex flex-col gap-1.5">
+            {article.headings.map((h) => (
+              <li><a href={`#${h.id}`} data-outline={h.id} class="blog-outline-link">{h.text}</a></li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </div>
+
+    {more.length > 0 && (
+      <section class="mt-14 max-w-[820px]" aria-labelledby="more-heading">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 id="more-heading" class="text-[16px] font-semibold text-[var(--color-text-primary)]">More from the blog</h2>
+          <a href="/blog/" class="text-[12.5px] text-[var(--color-accent)] hover:underline">All articles</a>
+        </div>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+          {more.map((m) => (
+            <li>
+              <a href={m.href} class="blog-mini">
+                <span class="blog-card-media"><BlogBanner category={m.category} components={m.components} types={typesFromTags(m.tags, m.category)} /></span>
+                <span class="block px-3 pt-2.5 pb-3">
+                  <span class="block font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">{m.category}</span>
+                  <span class="mt-1 block text-[13.5px] font-medium leading-snug text-[var(--color-text-primary)] line-clamp-2">{m.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+  <SearchModal client:idle />
+  <CartSidebar client:idle />
+
+  {article.hasMermaid && (
+    <script is:inline type="module">
+      // Pinned (was the floating mermaid@10, which resolves to 10.9.8). Colors come
+      // from the site tokens and the diagrams redraw when the theme changes.
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.esm.min.mjs';
+      const nodes = [...document.querySelectorAll('#blog-body pre.mermaid')];
+      nodes.forEach((n) => { n.dataset.source = n.textContent; });
+      const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      async function draw() {
+        const dark = document.documentElement.classList.contains('dark');
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          fontFamily: 'Geist, system-ui, sans-serif',
+          themeVariables: {
+            darkMode: dark,
+            background: token('--color-surface-1'),
+            primaryColor: token('--color-surface-2'),
+            primaryTextColor: token('--color-text-primary'),
+            primaryBorderColor: token('--color-accent'),
+            secondaryColor: token('--color-surface-3'),
+            tertiaryColor: token('--color-surface-1'),
+            lineColor: token('--color-text-tertiary'),
+            textColor: token('--color-text-secondary'),
+            mainBkg: token('--color-surface-2'),
+            nodeBorder: token('--color-accent'),
+            clusterBkg: token('--color-surface-1'),
+            clusterBorder: token('--color-border-strong'),
+            edgeLabelBackground: token('--color-surface-1'),
+            actorBkg: token('--color-surface-2'),
+            actorBorder: token('--color-accent'),
+            actorTextColor: token('--color-text-primary'),
+            signalColor: token('--color-text-secondary'),
+            signalTextColor: token('--color-text-primary'),
+            noteBkgColor: token('--color-surface-3'),
+            noteTextColor: token('--color-text-primary'),
+            noteBorderColor: token('--color-border-strong'),
+          },
+        });
+        nodes.forEach((n) => { n.removeAttribute('data-processed'); n.textContent = n.dataset.source; });
+        try { await mermaid.run({ nodes }); } catch (e) { console.error('mermaid', e); }
+      }
+      draw();
+      let last = document.documentElement.className;
+      new MutationObserver(() => {
+        const now = document.documentElement.className;
+        if (now !== last) { last = now; draw(); }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    </script>
+  )}
+</DashboardLayout>
+
+<script>
+  // Copy buttons on code blocks.
+  document.querySelectorAll<HTMLButtonElement>('.blog-code-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.blog-code')?.querySelector('code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Failed';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+
+  // "Copy as Markdown": the article as plain Markdown, for pasting into Claude.
+  function toMarkdown(el: Element): string {
+    const out: string[] = [];
+    const inline = (n: Node): string => {
+      if (n.nodeType === Node.TEXT_NODE) return n.textContent ?? '';
+      if (!(n instanceof Element)) return '';
+      const inner = [...n.childNodes].map(inline).join('');
+      switch (n.tagName) {
+        case 'CODE': return '`' + inner + '`';
+        case 'STRONG': case 'B': return inner.trim() ? `**${inner}**` : inner;
+        case 'EM': case 'I': return inner.trim() ? `*${inner}*` : inner;
+        case 'A': return `[${inner}](${new URL(n.getAttribute('href') ?? '', location.href).href})`;
+        case 'BR': return '\n';
+        default: return inner;
+      }
+    };
+    const block = (n: Element) => {
+      const t = n.tagName;
+      if (/^H[1-6]$/.test(t)) out.push('#'.repeat(Math.min(Number(t[1]) + (t === 'H1' ? 1 : 0), 6)) + ' ' + (n.textContent ?? '').trim());
+      else if (t === 'P') out.push(inline(n).trim());
+      else if (t === 'UL' || t === 'OL') {
+        out.push([...n.children].filter((li) => li.tagName === 'LI').map((li, i) => `${t === 'OL' ? `${i + 1}.` : '-'} ${inline(li).trim().replace(/\s*\n\s*/g, ' ')}`).join('\n'));
+      } else if (n.classList.contains('blog-code')) {
+        const lang = (n as HTMLElement).dataset.lang ?? '';
+        out.push('```' + lang + '\n' + (n.querySelector('code')?.textContent ?? '') + '\n```');
+      } else if (n.classList.contains('blog-flow')) {
+        out.push('```mermaid\n' + ((n as HTMLElement).dataset.mermaid ?? '').trim() + '\n```');
+      } else if (t === 'PRE' && n.classList.contains('mermaid')) {
+        out.push('```mermaid\n' + ((n as HTMLElement).dataset.source ?? n.textContent ?? '').trim() + '\n```');
+      } else if (t === 'TABLE') {
+        const rows = [...n.querySelectorAll('tr')].map((r) => [...r.querySelectorAll('th,td')].map((c) => (c.textContent ?? '').trim().replace(/\|/g, '\\|')));
+        if (rows.length) {
+          out.push([`| ${rows[0].join(' | ')} |`, `| ${rows[0].map(() => '---').join(' | ')} |`, ...rows.slice(1).map((r) => `| ${r.join(' | ')} |`)].join('\n'));
+        }
+      } else if (t === 'BLOCKQUOTE') out.push('> ' + inline(n).trim());
+      else if (t === 'IMG') out.push(`![${n.getAttribute('alt') ?? ''}](${new URL(n.getAttribute('src') ?? '', location.href).href})`);
+      else if (t === 'HR') out.push('---');
+      else if (n.children.length) [...n.children].forEach(block);
+      else if ((n.textContent ?? '').trim()) out.push((n.textContent ?? '').trim());
+    };
+    [...el.children].forEach(block);
+    return out.filter(Boolean).join('\n\n');
+  }
+
+  const copyMd = document.getElementById('copy-markdown');
+  copyMd?.addEventListener('click', async () => {
+    const body = document.getElementById('blog-body');
+    const title = document.querySelector('article h1')?.textContent?.trim() ?? '';
+    const subtitle = document.querySelector('article header p')?.textContent?.trim() ?? '';
+    const md = `# ${title}\n\n${subtitle ? subtitle + '\n\n' : ''}${body ? toMarkdown(body) : ''}\n\nSource: ${location.origin}${location.pathname}\n`;
+    const label = copyMd.querySelector('[data-label]');
+    try {
+      await navigator.clipboard.writeText(md);
+      if (label) label.textContent = 'Copied';
+    } catch {
+      if (label) label.textContent = 'Copy failed';
+    }
+    setTimeout(() => { if (label) label.textContent = 'Copy as Markdown'; }, 1800);
+  });
+
+  // Flow diagrams: the moving connectors can be paused (and start paused for reduced motion).
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.blog-flow').forEach((fig) => {
+    const btn = fig.querySelector<HTMLButtonElement>('.blog-flow-toggle');
+    const set = (paused: boolean) => {
+      fig.classList.toggle('is-paused', paused);
+      btn?.setAttribute('aria-pressed', String(paused));
+      btn?.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    };
+    set(!!reduce);
+    btn?.addEventListener('click', () => set(!fig.classList.contains('is-paused')));
+  });
+
+  // Outline: highlight the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-outline]')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map(links.map((a) => [a.dataset.outline!, a]));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        byId.get(e.target.id)?.setAttribute('aria-current', 'true');
+      }
+    }, { root: document.getElementById('main-content'), rootMargin: '-15% 0px -70% 0px' });
+    byId.forEach((_a, id) => { const h = document.getElementById(id); if (h) io.observe(h); });
+  }
+</script>

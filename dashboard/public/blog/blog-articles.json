@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "safe-supabase-migrations-workflow",
+      "title": "Safe Supabase Migrations in Claude Code: MCP, Command and Hook",
+      "description": "Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.",
+      "url": "safe-supabase-migrations-workflow/",
+      "image": "assets/safe-supabase-migrations-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-01",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "Commands",
+        "Hooks",
+        "Supabase"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 31
+    },
+    {
       "id": "automated-testing-workflow",
       "title": "Automated Testing Workflow for Claude Code: Agent, Command and Hook",
       "description": "Combine the Test Engineer agent, the Generate Tests command and the Run Tests After Changes hook into one Claude Code workflow that plans tests, writes them and reruns them after every edit.",

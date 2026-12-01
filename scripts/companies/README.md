@@ -17,3 +17,7 @@ One manifest per company (`{slug}.json`), read by `scripts/companies.py`, which 
   company's own site, with `fill="currentColor"` so they follow the theme; never hotlinked.
 
 `python scripts/companies.py check` validates every manifest and prints who is listed.
+
+## Listing below the bar
+
+`listedBy` (a string: who decided and when) lists a company that misses the bar, if it has at least one component. It changes nothing else: membership still comes from provenance and `include`, order from installs. First use: Firecrawl (Daniel, 2026-11-30).

@@ -45,7 +45,7 @@ HEX_RE = re.compile(r'^#[0-9a-fA-F]{6}$')
 RELATIONSHIPS = {None, 'sponsor', 'oss-program'}
 MANIFEST_KEYS = {
     'slug', 'name', 'description', 'website', 'github', 'authors', 'npmScopes', 'mcpHosts',
-    'upstream', 'include', 'exclude', 'accent', 'logo', 'relationship', 'aliases',
+    'upstream', 'include', 'exclude', 'accent', 'logo', 'relationship', 'aliases', 'listedBy',
 }
 
 
@@ -101,6 +101,9 @@ def validate_manifest(m: dict) -> list[str]:
         errs.append('logo must be a file name like slug.svg')
     if m.get('relationship') not in RELATIONSHIPS:
         errs.append('relationship must be sponsor, oss-program or null')
+    listed_by = m.get('listedBy')
+    if listed_by is not None and (not isinstance(listed_by, str) or not listed_by.strip()):
+        errs.append('listedBy must say who decided to list it below the bar, and when')
     extra = set(m) - MANIFEST_KEYS - {'_file'}
     if extra:
         errs.append(f"unknown keys: {', '.join(sorted(extra))}")
@@ -241,6 +244,7 @@ def build_companies(manifests: list[dict], index: dict, *, mcp_configs: dict | N
             'accent': m.get('accent'),
             'logo': f"/companies/logos/{m['logo']}" if m.get('logo') else None,
             'relationship': m.get('relationship'),
+            'listedBy': m.get('listedBy'),
             'components': len(members),
             'official': official,
             'installs': installs,
@@ -254,7 +258,9 @@ def build_companies(manifests: list[dict], index: dict, *, mcp_configs: dict | N
             reasons.append(f'{official} official < {MIN_OFFICIAL}')
         if installs < MIN_INSTALLS:
             reasons.append(f'{installs} installs < {MIN_INSTALLS}')
-        if reasons:
+        # `listedBy`: a maintainer's recorded decision to list a company below the
+        # bar. It never lists an empty page, and never changes membership or order.
+        if reasons and not (m.get('listedBy') and members):
             unlisted.append({**summary, 'reasons': reasons})
             continue
         listed.append(summary)

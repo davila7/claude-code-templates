@@ -5,11 +5,12 @@
  "website": "https://brightdata.com",
  "github": "brightdata",
  "accent": "#7aa2ff",
- "logo": "/companies/logos/bright-data.png",
+ "logo": "/companies/logos/bright-data.svg",
  "relationship": "sponsor",
+ "listedBy": null,
  "components": 7,
  "official": 4,
- "installs": 5709,
+ "installs": 5711,
  "counts": {
   "skills": 6,
   "mcps": 1
@@ -21,7 +22,7 @@
    "path": "web-data/scrape",
    "name": "scrape",
    "description": "Scrape any webpage as clean markdown via Bright Data Web Unlocker API. Bypasses bot detection and CAPTCHA. Requires BRIGHTDATA_API_KEY and BRIGHTDATA_UNLOCKER_ZONE environment variables.",
-   "installs": 1058,
+   "installs": 1059,
    "official": true,
    "signal": "upstream https://github.com/brightdata/skills",
    "addedAt": "2026-03-13"
@@ -31,7 +32,7 @@
    "path": "web-data/search",
    "name": "search",
    "description": "Search Google via Bright Data SERP API. Returns structured JSON results with title, link, and description. Requires BRIGHTDATA_API_KEY and BRIGHTDATA_UNLOCKER_ZONE environment variables.",
-   "installs": 889,
+   "installs": 890,
    "official": true,
    "signal": "upstream https://github.com/brightdata/skills",
    "addedAt": "2026-03-13"
