@@ -225,6 +225,42 @@ describe('buildStack', () => {
     expect(item(s, 'session', 'adhoc')).toMatchObject({ status: 'active', isInferred: true })
   })
 
+  test('MCP: an active server opens to its tools, skills and prompts', async () => {
+    const facts: Facts = {
+      ...FACTS,
+      mcpTools: [
+        { name: 'mcp__github__search_issues', serverName: 'github', tokens: 520, isLoaded: true },
+        { name: 'mcp__github__create_pr', serverName: 'github', tokens: 900, isLoaded: false },
+        { name: 'mcp__claude_ai_Gmail__send', serverName: 'claude.ai Gmail', tokens: 300, isLoaded: true },
+      ],
+      toolInfo: [{ name: 'mcp__github__search_issues', description: 'Search issues by text. Returns up to 30.' }],
+      skills: [...FACTS.skills, { name: 'github:triage', source: 'mcp', tokens: 1400 }],
+      commands: [
+        ...FACTS.commands,
+        { name: 'github:review (MCP)', source: 'mcp', description: 'Review a PR' },
+        { name: 'github:triage', source: 'mcp', description: 'Triage issues' },
+      ],
+    }
+    const s = section((await stack(facts)).sections, 'mcp')
+    const gh = item(s, 'project', 'github')!
+    expect(gh.detail).toBe('2 tools · 1 skill · 1 prompt · 1.9k tok')
+    expect(gh.branches).toEqual([
+      {
+        label: 'Tools',
+        leaves: [
+          { name: 'create_pr', description: undefined, size: 'deferred', isDeferred: true },
+          { name: 'search_issues', description: 'Search issues by text.', size: '520', isDeferred: false },
+        ],
+      },
+      { label: 'Skills', leaves: [{ name: 'triage', size: '1.4k' }] },
+      { label: 'Prompts', leaves: [{ name: 'review', description: 'Review a PR' }] },
+    ])
+    // a server name with spaces is spelled with underscores in its tools' names
+    expect(item(s, 'claudeai', 'claude.ai Gmail')!.branches![0]!.leaves[0]!.name).toBe('send')
+    // a shadowed entry has no tree of its own
+    expect(item(s, 'user', 'github')!.branches).toBeUndefined()
+  })
+
   test('MCP: the scope the engine reported on a call wins over the files', async () => {
     const s = section((await stack({ ...FACTS, mcpSeen: { adhoc: 'claudeai' } })).sections, 'mcp')
     expect(item(s, 'claudeai', 'adhoc')!.isInferred).toBeFalsy()
@@ -315,6 +351,7 @@ function fakeEngine(on: On) {
   on('session.version', () => ({ value: { version: '2.1.306', base: '2.1.306', builtAt: '' } }))
   on('env.get', (_$, e) => ({ value: e.name === 'HOME' ? HOME : undefined }))
   on('command.list', () => ({ value: FACTS.commands }) as never)
+  on('tool.list', () => ({ value: [{ name: 'mcp__github__a', description: 'Reads one issue.', mcp: true }] }) as never)
   on('settings.read', (_$, e) => ({ value: FACTS.settings[(e as { source?: 'user' }).source ?? 'user'] ?? {} }) as never)
   on('fs.read', async (_$, e) => {
     const text = await io.read((e as { path: string }).path)
@@ -365,6 +402,13 @@ describe('the pane', () => {
       await ui.redraw()
       expect(await ui.find({ type: 'Text', text: nb('awaiting approval') })).toBeUndefined()
       await ui.press({ key: 'scope:mcp:project' })
+      // an MCP server opens to its tools
+      await ui.redraw()
+      expect(await ui.find({ type: 'Text', text: nb('Reads one issue') })).toBeUndefined()
+      await ui.press({ key: 'item:mcp:project:github' })
+      await ui.redraw()
+      expect(await ui.find({ type: 'Text', text: nb('Reads one issue') })).toBeDefined()
+      await ui.press({ key: 'item:mcp:project:github' })
       await ui.press({ key: 'nav:skills' })
       await ui.unmount()
     }

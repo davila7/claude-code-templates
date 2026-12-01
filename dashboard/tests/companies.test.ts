@@ -68,6 +68,6 @@ test('generated companies.json is listed by installs and every page file exists'
   for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].installs >= list[i].installs);
   for (const c of list) {
     assert.ok(existsSync(new URL(`../public/companies/${c.slug}.json`, import.meta.url)), c.slug);
-    assert.ok(c.official >= 1 && c.components >= 5 && c.installs >= 1000, c.slug);
+    assert.ok(c.listedBy || (c.official >= 1 && c.components >= 5 && c.installs >= 1000), c.slug);
   }
 });

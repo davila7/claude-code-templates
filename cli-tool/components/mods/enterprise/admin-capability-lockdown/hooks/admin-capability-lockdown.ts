@@ -52,8 +52,8 @@ export const register: Register = (on, options) => {
   //    engine.create may be registered once), so the withheld set is fixed
   //    here: to withhold a different set, edit this one line.
   on('engine.create', async ($, e, next) => {
-    const { http: _http, process: _process, ...rest } = await next(e)
-    return rest
+    const { http, process, ...beneath } = await next(e)
+    return beneath
   })
 
   // 2. Decide which plugins may join the chain. `e.uses.calls` is the host's

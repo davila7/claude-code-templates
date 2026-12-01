@@ -1,0 +1,154 @@
+---
+// /blog/: every entry of public/blog/blog-articles.json, newest first. Articles on
+// this site link to /blog/{slug}/; older posts published on Medium link out.
+import fs from 'node:fs';
+import path from 'node:path';
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SearchModal from '../../components/SearchModal.tsx';
+import CartSidebar from '../../components/CartSidebar.tsx';
+import BlogBanner from '../../components/BlogBanner.astro';
+import { parseIndex, listItems, formatDate, localSlug, parseArticle, typesFromTags, type BlogListItem, type ArticleComponent } from '../../lib/blog';
+
+export const prerender = true;
+
+let items: BlogListItem[] = [];
+try {
+  items = listItems(parseIndex(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'blog', 'blog-articles.json'), 'utf-8'))));
+
+} catch {}
+// Banners list the components each article installs (or, for posts published
+// elsewhere, the component types in their tags), drawn with the site's tokens.
+const banner = new Map<string, { components: ArticleComponent[]; types: string[] }>();
+for (const i of items) {
+  const slug = localSlug(i);
+  let components: ArticleComponent[] = [];
+  if (slug) {
+    try {
+      components = parseArticle(fs.readFileSync(path.join(process.cwd(), 'src', 'blog', slug, 'index.html'), 'utf-8'), slug).components;
+    } catch {}
+  }
+  banner.set(i.id, { components, types: typesFromTags(i.tags, i.category) });
+}
+const [latest] = items;
+const ogFor = (i?: BlogListItem) => {
+  const slug = i && localSlug(i);
+  return slug && fs.existsSync(path.join(process.cwd(), 'public', 'og', 'blog', `${slug}.png`)) ? `/og/blog/${slug}.png` : undefined;
+};
+const categories = [...new Set(items.map((i) => i.category).filter(Boolean))]
+  .map((c) => ({ name: c, count: items.filter((i) => i.category === c).length }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+const searchText = (i: BlogListItem) => [i.title, i.description, i.category, ...i.tags].join(' ').toLowerCase();
+const host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '').replace(/\.com$/, ''); } catch { return ''; } };
+const hostLabel = (url: string) => { const h = host(url); return h ? h[0].toUpperCase() + h.slice(1) : 'External'; };
+---
+
+<DashboardLayout
+  title="Blog - Claude Code Templates"
+  description="Latest articles about Claude Code, AI development, and automation tools. Learn how to supercharge your development workflow with Anthropic's Claude Code."
+  canonical="https://www.aitmpl.com/blog/"
+  ogImage={ogFor(latest)}
+>
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-6 pb-12 max-w-[1280px]">
+    <h1 class="text-[22px] sm:text-[24px] font-semibold text-[var(--color-text-primary)]">Blog</h1>
+    <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[72ch]">
+      Guides and workflows for Claude Code: how to install and combine the agents, commands, skills, hooks and MCP servers in the catalog.
+    </p>
+
+    {latest && (
+      <a href={latest.href} class="blog-feature mt-6" {...(latest.external ? { target: '_blank', rel: 'noopener' } : {})}>
+        <span class="blog-feature-media"><BlogBanner variant="feature" category={latest.category} {...banner.get(latest.id)} /></span>
+        <span class="flex flex-col justify-center gap-2 p-5 sm:p-7 min-w-0">
+          <span class="font-ui-mono text-[11.5px] text-[var(--color-accent)]">Latest · {latest.category}</span>
+          <span class="text-[19px] sm:text-[22px] font-semibold leading-snug text-[var(--color-text-primary)] text-balance">{latest.title}</span>
+          <span class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] line-clamp-3">{latest.description}</span>
+          <span class="mt-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">{[formatDate(latest.publishDate), latest.readTime].filter(Boolean).join(' · ')}</span>
+        </span>
+      </a>
+    )}
+
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+      <label class="blog-search">
+        <svg class="w-4 h-4 shrink-0 text-[var(--color-text-tertiary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <span class="sr-only">Search articles</span>
+        <input id="blog-q" type="search" placeholder="Search articles" autocomplete="off" />
+      </label>
+      <p id="blog-count" class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] sm:ml-auto" aria-live="polite">{items.length} articles</p>
+    </div>
+    <div class="mt-3 flex gap-1.5 overflow-x-auto pb-1 blog-chips" role="group" aria-label="Filter by category">
+      <button type="button" class="blog-chip" data-cat="" aria-pressed="true">All</button>
+      {categories.map((c) => (
+        <button type="button" class="blog-chip" data-cat={c.name} aria-pressed="false">{c.name} <span class="opacity-60">{c.count}</span></button>
+      ))}
+    </div>
+
+    <ul id="blog-grid" class="blog-grid mt-5">
+      {items.map((i, idx) => (
+        <li data-cat={i.category} data-q={searchText(i)} class:list={[idx === 0 && 'blog-first']} hidden={idx === 0}>
+          <a href={i.href} class="blog-card" {...(i.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="blog-card-media">
+              <BlogBanner category={i.category} {...banner.get(i.id)} />
+            </span>
+            <span class="flex flex-col gap-1.5 p-4 min-w-0 flex-1">
+              <span class="flex items-center gap-2 font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">
+                <span class="truncate">{i.category}</span>
+                {i.external && (
+                  <span class="blog-ext" title={`Published on ${hostLabel(i.href)}`}>
+                    {hostLabel(i.href)}
+                    <svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  </span>
+                )}
+              </span>
+              <span class="text-[14.5px] font-semibold leading-snug text-[var(--color-text-primary)] line-clamp-2">{i.title}</span>
+              <span class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)] line-clamp-2">{i.description}</span>
+              <span class="mt-auto pt-1.5 font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">{[formatDate(i.publishDate), i.readTime].filter(Boolean).join(' · ')}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="blog-empty" class="hidden mt-10 text-center text-[13px] text-[var(--color-text-tertiary)]">No articles match. <button type="button" id="blog-reset" class="text-[var(--color-accent)] hover:underline">Clear filters</button></p>
+  </div>
+  <SearchModal client:idle />
+  <CartSidebar client:idle />
+</DashboardLayout>
+
+<script>
+  const q = document.getElementById('blog-q') as HTMLInputElement | null;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.blog-chip')];
+  const cards = [...document.querySelectorAll<HTMLLIElement>('#blog-grid > li')];
+  const count = document.getElementById('blog-count');
+  const empty = document.getElementById('blog-empty');
+  const total = cards.length;
+  let cat = '';
+
+  function apply() {
+    const terms = (q?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    // The first card repeats the "Latest" feature above: show it only while filtering.
+    const filtering = terms.length > 0 || cat !== '';
+    for (const li of cards) {
+      const ok = (!cat || li.dataset.cat === cat) && terms.every((t) => (li.dataset.q ?? '').includes(t));
+      const hide = !ok || (!filtering && li.classList.contains('blog-first'));
+      li.hidden = hide;
+      if (ok) shown++;
+    }
+    if (count) count.textContent = filtering ? `${shown} of ${total} articles` : `${total} articles`;
+    empty?.classList.toggle('hidden', shown > 0);
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    cat = chip.dataset.cat ?? '';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    apply();
+  }));
+  q?.addEventListener('input', apply);
+  document.getElementById('blog-reset')?.addEventListener('click', () => {
+    if (q) q.value = '';
+    cat = '';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === '')));
+    apply();
+  });
+  apply();
+</script>

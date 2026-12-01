@@ -169,6 +169,30 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
       <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
         {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
         <HomeSponsored client:idle />
+
+        {companies.length >= 4 && (
+          <section aria-labelledby="home-companies">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <div>
+                <h2 id="home-companies" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Companies</h2>
+                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">What each company publishes, and what the community built for it</p>
+              </div>
+              <a href="/companies/" class="shrink-0 text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">All companies →</a>
+            </div>
+            <div class="home-grid home-companies">
+              {companies.map((c) => (
+                <a href={companyPath(c.slug)} class="home-card flex items-center gap-3 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3 hover:border-[var(--color-accent)]">
+                  <CompanyMark company={c} size={36} />
+                  <span class="flex flex-col gap-0.5 min-w-0">
+                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate">{c.name}</span>
+                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
         {topTabs.length > 0 && (
           <section aria-labelledby="home-top">
             <div class="flex items-baseline justify-between gap-3 mb-3">
@@ -271,29 +295,6 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
                     <span class="home-copy-label ml-auto shrink-0 text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
                   </button>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {companies.length >= 4 && (
-          <section aria-labelledby="home-companies">
-            <div class="flex items-baseline justify-between gap-3 mb-3">
-              <div>
-                <h2 id="home-companies" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Companies</h2>
-                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">What each company publishes, and what the community built for it</p>
-              </div>
-              <a href="/companies/" class="shrink-0 text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">All companies →</a>
-            </div>
-            <div class="home-grid home-companies">
-              {companies.map((c) => (
-                <a href={companyPath(c.slug)} class="home-card flex items-center gap-3 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3 hover:border-[var(--color-accent)]">
-                  <CompanyMark company={c} size={36} />
-                  <span class="flex flex-col gap-0.5 min-w-0">
-                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate">{c.name}</span>
-                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
-                  </span>
-                </a>
               ))}
             </div>
           </section>
