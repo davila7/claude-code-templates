@@ -5,7 +5,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "catastro-gps-mcp@2.2.3"
+        "catastro-gps-mcp@2.2.2"
       ],
       "env": {
         "CATASTROGPS_API_KEY": "<YOUR_CATASTROGPS_API_KEY>"
