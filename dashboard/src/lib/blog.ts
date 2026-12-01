@@ -262,7 +262,7 @@ function anchorHeadings(html: string): { html: string; headings: BlogHeading[] }
 }
 
 export function cleanBody(raw: string, articlePath: string): { html: string; headings: BlogHeading[]; hasMermaid: boolean } {
-  let html = removeAll(raw, /<!--[\s\S]*?-->/g);
+  let html = removeAll(raw, /<!--[\s\S]*?--!?>/g);
   // Old page chrome inside the content: the catalog banner (the page draws its own
   // call to action), the retired newsletter forms, the "back to blog" nav.
   html = removeElements(html, /<div\b[^>]*class="[^"]*\bexplore-components-banner\b[^"]*"[^>]*>/i);
@@ -480,7 +480,9 @@ function cleanLabel(raw: string): string {
 }
 
 const NODE_RE = /^([A-Za-z][\w-]*)\s*(\[\[([^\]]*)\]\]|\[\(([^)]*)\)\]|\(\[([^\]]*)\]\)|\[([^\]]*)\]|\{\{([^}]*)\}\}|\{([^}]*)\}|\(\(([^)]*)\)\)|\(([^)]*)\))?/;
-const EDGE_RE = /^\s*(?:(-->|---|-\.->|==>|-\.-)\s*(?:\|([^|]*)\|)?|--\s+([^-]+?)\s+-->|==\s+([^=]+?)\s+==>)\s*/;
+// Mermaid edge arrows (`-->`, `---`, `-.->`, `==>`, `-.-`, `-- text -->`), spelled
+// with counted dashes: this parses diagram syntax, not HTML comments.
+const EDGE_RE = /^\s*(?:(-{2}>|-{3}|-\.->|={2}>|-\.-)\s*(?:\|([^|]*)\|)?|-{2}\s+([^-]+?)\s+-{2}>|={2}\s+([^=]+?)\s+={2}>)\s*/;
 
 export function parseMermaidFlow(source: string): Flow | null {
   // Statements end at a newline or a `;` (outside quoted labels, which never hold one here).
