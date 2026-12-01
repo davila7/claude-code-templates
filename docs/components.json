@@ -27183,7 +27183,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27908,7 +27908,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28024,7 +28024,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29819,7 +29819,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30177,7 +30177,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30372,7 +30372,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30779,7 +30779,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30938,7 +30938,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30990,7 +30990,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31128,7 +31128,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31507,7 +31507,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31645,6 +31645,39 @@
       }
     },
     {
+      "name": "worldmonitor",
+      "path": "research/worldmonitor.json",
+      "category": "research",
+      "type": "mcp",
+      "description": "WorldMonitor remote MCP server (streamable HTTP). Real-time global intelligence for agents: armed conflict and unrest events, country instability and resilience scores, AI-classified threat news, markets, commodities and prediction markets, energy and chokepoint shipping, aviation disruption, natural disasters, cyber threats and sanctions, with daily world and country briefs. Sign in through the client OAuth flow (a free WorldMonitor account works; Pro raises the daily allowance and unlocks subscription tools) or send an API key in the X-WorldMonitor-Key header. No key goes in the config. Docs: https://www.worldmonitor.app/docs/mcp-quickstart",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "1265b939a809748b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-01T15:11:27Z"
+      }
+    },
+    {
       "name": "cheapcarent-mcp",
       "path": "travel/cheapcarent-mcp.json",
       "category": "travel",
@@ -31678,7 +31711,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31724,7 +31757,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-01T14:33:45Z",
+        "checkedAt": "2026-12-01T15:11:35Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
