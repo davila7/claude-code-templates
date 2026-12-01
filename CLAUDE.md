@@ -837,12 +837,32 @@ This automatically:
 2. Creates HTML with SEO optimization
 3. Updates `docs/blog/blog-articles.json`
 
-**The site serves `dashboard/public/blog/`, not `docs/blog/`.** The skill writes
-only the `docs/` copy, so after creating an article you must mirror it across —
-the article directory, its cover under `assets/`, and the new entry in
-`blog-articles.json` — or it never appears on aitmpl.com. Three articles were
-stranded this way before 2026-09-20. Keep the two `blog-articles.json` files
-identical.
+**The site does not serve `docs/blog/`.** Since 2026-12-01 the blog renders inside
+the dashboard layout (`dashboard/src/pages/blog/index.astro` and `[slug].astro`,
+parsing in `dashboard/src/lib/blog.ts`, tests in `dashboard/tests/blog.test.ts`).
+The skill writes only the `docs/` copy, so after creating an article mirror it:
+
+- `docs/blog/{id}/index.html` → `dashboard/src/blog/{id}/index.html` (the article source)
+- `docs/blog/assets/{id}-cover.*` → `dashboard/public/blog/assets/`
+- the new entry of `docs/blog/blog-articles.json` → `dashboard/public/blog/blog-articles.json` (keep both identical)
+
+The page keeps the article's own `<title>`, description, canonical, Open Graph
+image and JSON-LD, and takes the body from `.article-content-full`; the old
+header, footer, inline styles, scripts, newsletter form and catalog banner are
+dropped and the site's tokens style it. Code blocks are highlighted at build
+time. Mermaid `graph`/`flowchart` diagrams are parsed at build time into an
+animated HTML flow drawn with the site's tokens (`parseMermaidFlow`/`renderFlow`,
+`.blog-flow`, play/pause, paused under reduced motion; "Copy as Markdown" gives the
+mermaid source back); any other diagram type falls back to mermaid (pinned 10.9.8,
+themed from the tokens). Cover images are not shown any more: the banners on
+`/blog/` and the "In this article" strip are drawn by `BlogBanner.astro` from the
+components the article's `npx claude-code-templates@latest` lines install
+(`articleComponents`), and `og:image` is a card rendered by
+`scripts/generate-og-images.mjs` at `/og/blog/{id}.png` (same cream style as the
+site's other OG cards). The skill's AI cover image is no longer needed.
+Articles are always served at `/blog/{id}/` (a canonical without the slash is
+rewritten). An article missing from `blog-articles.json` still gets its page and
+sitemap entry but is not listed on `/blog/`.
 
 ## Rust CLI (`cli-rust/`): in backlog
 

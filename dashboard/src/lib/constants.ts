@@ -84,6 +84,6 @@ export const FEATURED_ITEMS: FeaturedItem[] = [
 export const NAV_LINKS = {
   github: 'https://github.com/davila7/claude-code-templates',
   docs: 'https://docs.aitmpl.com/',
-  blog: 'https://aitmpl.com/blog/',
+  blog: '/blog/',
   trending: 'https://aitmpl.com/trending.html',
 };
