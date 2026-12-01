@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "webmcp-gate": {
+      "description": "Local relay that lets your own agent use the tools of a web app tab you are logged in to. A person approves risky actions in the page, and no browser extension is needed. It runs a relay on 127.0.0.1 that accepts only pages from allowed origins that have the pairing code. Experimental alpha, checked on macOS only; production apps and other browsers or OSes are untested. Built on a WebSocket bridge.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@webmcp-gate/server"
+      ]
+    }
+  }
+}
