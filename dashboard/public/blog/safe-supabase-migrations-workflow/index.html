@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Supabase Migrations in Claude Code: MCP, Command and Hook</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YWW6FV2SGN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-YWW6FV2SGN');
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../static/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../static/favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../../static/favicon/android-chrome-512x512.png">
+
+    <meta name="description" content="Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.aitmpl.com/blog/safe-supabase-migrations-workflow/">
+    <meta property="og:title" content="Safe Supabase Migrations in Claude Code: MCP + Command + Hook">
+    <meta property="og:description" content="Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.">
+    <meta property="og:image" content="https://www.aitmpl.com/blog/assets/safe-supabase-migrations-workflow-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:author" content="Claude Code Templates">
+    <meta property="article:section" content="Workflows">
+    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="MCP">
+    <meta property="article:tag" content="Commands">
+    <meta property="article:tag" content="Hooks">
+    <meta property="article:tag" content="Supabase">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.aitmpl.com/blog/safe-supabase-migrations-workflow/">
+    <meta name="twitter:title" content="Safe Supabase Migrations in Claude Code: MCP + Command + Hook">
+    <meta name="twitter:description" content="Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.">
+    <meta name="twitter:image" content="https://www.aitmpl.com/blog/assets/safe-supabase-migrations-workflow-cover.png">
+
+    <!-- Additional SEO -->
+    <meta name="keywords" content="Claude Code workflow, Claude Code Supabase, Supabase MCP, Supabase migrations, PreToolUse hook, Claude Code hooks, Claude Code MCP, database migrations, supabase db push">
+    <meta name="author" content="Claude Code Templates">
+    <link rel="canonical" href="https://www.aitmpl.com/blog/safe-supabase-migrations-workflow/">
+
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/blog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Safe Supabase Migrations in Claude Code: MCP, Command and Hook",
+        "description": "Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.",
+        "image": "https://www.aitmpl.com/blog/assets/safe-supabase-migrations-workflow-cover.png",
+        "author": {
+            "@type": "Organization",
+            "name": "Claude Code Templates"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Claude Code Templates",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.aitmpl.com/static/img/logo.svg"
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.aitmpl.com/blog/safe-supabase-migrations-workflow/"
+        },
+        "keywords": "Claude Code workflow, Claude Code Supabase, Supabase MCP, Supabase migrations, PreToolUse hook, Claude Code hooks, Claude Code MCP, database migrations, supabase db push",
+        "wordCount": "1150",
+        "articleSection": "Claude Code Workflows",
+        "about": [
+            {
+                "@type": "Thing",
+                "name": "Claude Code"
+            },
+            {
+                "@type": "Thing",
+                "name": "Model Context Protocol"
+            },
+            {
+                "@type": "Thing",
+                "name": "Hooks"
+            },
+            {
+                "@type": "Thing",
+                "name": "Supabase"
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Claude Code",
+                "applicationCategory": "DeveloperApplication"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="terminal-header">
+                    <div class="ascii-title">
+                        <pre class="ascii-art">
+██████╗ ██╗      ██████╗  ██████╗
+██╔══██╗██║     ██╔═══██╗██╔════╝
+██████╔╝██║     ██║   ██║██║  ███╗
+██╔══██╗██║     ██║   ██║██║   ██║
+██████╔╝███████╗╚██████╔╝╚██████╔╝
+╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝</pre>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="../../index.html" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="../index.html" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Blog
+                    </a>
+                    <a href="https://github.com/davila7/claude-code-templates" target="_blank" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.30 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="terminal">
+        <header class="article-header">
+            <div class="container">
+                <!-- Copy Markdown Button -->
+                <button id="copy-markdown-btn" class="copy-markdown-button" title="Copy post as Markdown">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    Copy as Markdown
+                </button>
+
+                <h1 class="article-title">Safe Supabase Migrations in Claude Code: MCP, Command and Hook</h1>
+                <p class="article-subtitle">Learn how to install three Claude Code components together: the MCP server reads the hosted project, the command writes and tests the migration locally, and the hook blocks every write to production.</p>
+                <div class="article-meta-full">
+                    <span class="read-time">7 min read</span>
+                    <div class="article-tags">
+                        <span class="tag">Claude Code</span>
+                        <span class="tag">MCP</span>
+                        <span class="tag">Command</span>
+                        <span class="tag">Hook</span>
+                        <span class="tag">Supabase</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="article-body">
+            <img src="../assets/safe-supabase-migrations-workflow-cover.png" alt="Safe Supabase Migrations in Claude Code: MCP, Command and Hook" class="article-cover" loading="lazy">
+
+            <div class="article-content-full">
+                <h2>What is the Safe Supabase Migrations Workflow?</h2>
+
+                <p>This Claude Code workflow combines three components from the library so that Claude can do the slow part of a schema change and cannot do the risky part: the <strong>Supabase MCP server</strong> lets Claude read your hosted project, the <strong>Supabase Migration Assistant command</strong> writes the migration and tests it on your local stack, and the <strong>Supabase Remote Guard hook</strong> denies every tool call that would change the hosted project. The push to production stays with you.</p>
+
+                <!-- Mermaid Diagram -->
+                <div class="mermaid-diagram" style="background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 2rem; margin: 2rem 0; text-align: center;">
+                    <pre class="mermaid">
+graph LR
+    A[🔌 Supabase MCP reads the schema] --> B[⚙️ Migration Assistant command]
+    B --> C[🧪 Local test]
+    C --> D[🪝 Remote Guard hook]
+    D --> E[👤 You run db push]
+
+    style D fill:#F97316,stroke:#fff,color:#000
+                    </pre>
+                </div>
+
+                <h2>The Three Components</h2>
+                <ul>
+                    <li><strong>Supabase</strong> (MCP, <code>database/supabase</code>): the official <code>@supabase/mcp-server-supabase</code> package, pinned to version 0.16.1 and started with <code>--read-only</code> and <code>--project-ref</code>, so it is scoped to one project and the database refuses writes.</li>
+                    <li><strong>Supabase Migration Assistant</strong> (command, <code>database/supabase-migration-assistant</code>): the <code>/supabase-migration-assistant</code> slash command. It plans the change, writes the migration SQL, tests it, generates TypeScript types and prepares a rollback.</li>
+                    <li><strong>Supabase Remote Guard</strong> (hook, <code>security/supabase-remote-guard</code>): a <code>PreToolUse</code> hook that denies <code>supabase</code> CLI commands and Supabase MCP tools that write to the hosted project, and leaves local work alone.</li>
+                </ul>
+
+                <h2>Installation</h2>
+
+                <p>Install all three with one command from your project root:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --mcp database/supabase --command database/supabase-migration-assistant --hook security/supabase-remote-guard</code></pre>
+
+                <p>The CLI asks where to write the hook. Choose project settings so the whole team gets the guard. The hook needs <code>python3</code> on your PATH: without it the script cannot run and nothing is blocked.</p>
+
+                <p><strong>Where are the components installed?</strong></p>
+
+                <pre><code class="language-bash">your-project/
+├── .claude/
+│   ├── commands/
+│   │   └── supabase-migration-assistant.md   # ← Slash command
+│   ├── hooks/
+│   │   └── supabase-remote-guard.py          # ← Hook script
+│   └── settings.json                         # ← Hook entry (or settings.local.json)
+├── .mcp.json                                 # ← Supabase MCP server
+└── supabase/
+    └── migrations/</code></pre>
+
+                <h2>How They Connect</h2>
+
+                <p><strong>The MCP server reads.</strong> Its tools reach Claude as <code>mcp__supabase__&lt;tool&gt;</code>, for example <code>mcp__supabase__list_tables</code>. With <code>--read-only</code>, SQL runs as a read-only Postgres user, so Claude can look at the real tables, columns and migration history before it writes anything.</p>
+
+                <p><strong>The command writes.</strong> Before Claude sees the prompt, <code>/supabase-migration-assistant</code> runs two shell lines that collect your existing migration files and the SQL or TypeScript files with uncommitted changes. What you type after the command arrives as <code>$ARGUMENTS</code>. Claude then works through six steps: plan, generate the SQL, test it, apply it, generate types, and write a rollback.</p>
+
+                <p><strong>The hook stands between Claude and production.</strong> Its matcher is <code>Bash|mcp__.*[Ss]upabase.*</code>, a regular expression that covers every Bash call and every tool of a Supabase MCP server. For each call, the script decides:</p>
+
+                <ul>
+                    <li><strong>Bash:</strong> it denies <code>supabase db push</code> (unless <code>--local</code> or <code>--dry-run</code>), <code>db reset --linked</code>, <code>migration repair</code>, <code>functions deploy</code>, <code>secrets set</code>, <code>config push</code> and similar commands, however they are launched (<code>npx</code>, <code>sh -c</code>, <code>&amp;&amp;</code> chains). It also denies any command that names a hosted database host such as <code>db.&lt;ref&gt;.supabase.co</code>, so <code>psql</code> or <code>pg_dump</code> with a production connection string does not get through.</li>
+                    <li><strong>MCP:</strong> it is an allowlist. Only <code>list_*</code>, <code>get_*</code>, <code>search_docs</code>, <code>generate_typescript_types</code> and <code>execute_sql</code> with a single read-only statement pass. Every other tool is denied, including <code>apply_migration</code> and tools the server adds later.</li>
+                </ul>
+
+                <p>When the hook denies a call, Claude Code shows the reason to Claude. The reason tells Claude that local work is allowed and that it should ask you to run the command yourself. Hooks from settings files also run inside subagents, so a delegated task gets the same guard.</p>
+
+                <p>The command's fourth step says to apply the migration through the MCP server. With this setup that step is denied twice, by the hook and by <code>--read-only</code>, and Claude hands the push to you instead. That is the point of the workflow.</p>
+
+                <h2>Step-by-Step Workflow</h2>
+
+                <h3>Step 1: Point the MCP server at your project</h3>
+                <p>The CLI writes placeholders to <code>.mcp.json</code>. Replace <code>&lt;project-ref&gt;</code> with your project ID, and take the token from an environment variable so it never lands in git:</p>
+
+                <pre><code class="language-json">{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@0.16.1",
+        "--read-only",
+        "--project-ref=your-project-ref"
+      ],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
+      }
+    }
+  }
+}</code></pre>
+
+                <p>Export <code>SUPABASE_ACCESS_TOKEN</code> in your shell with a personal access token from your Supabase account. Claude Code expands <code>${VAR}</code> in <code>.mcp.json</code> when it starts the server.</p>
+
+                <h3>Step 2: Start the local stack and approve the server</h3>
+                <pre><code class="language-bash">supabase start
+claude
+
+&gt; /mcp</code></pre>
+
+                <p>The first time, Claude Code asks you to approve the project server from <code>.mcp.json</code>. <code>/mcp</code> shows whether <code>supabase</code> is connected.</p>
+
+                <h3>Step 3: Ask for the migration</h3>
+                <pre><code class="language-bash">&gt; /supabase-migration-assistant --alter add a nullable team_id to invoices with a foreign key to teams and an index</code></pre>
+
+                <p>Claude reads the hosted schema through the MCP server, creates a file under <code>supabase/migrations/</code> and writes the SQL together with a rollback.</p>
+
+                <h3>Step 4: Test it locally</h3>
+                <p>The guard allows everything that stays on your machine, so Claude can run these itself:</p>
+
+                <pre><code class="language-bash">supabase db reset                          # rebuild the local database from all migrations
+supabase test db                           # run your pgTAP tests
+supabase gen types typescript --local      # refresh the TypeScript types
+supabase db push --dry-run                 # list what a push would apply, without applying it</code></pre>
+
+                <h3>Step 5: Watch the guard stop the push</h3>
+                <p>If Claude tries to finish the job with <code>supabase db push</code>, the hook denies the call and Claude gets this reason:</p>
+
+                <pre><code class="language-text">Blocked by supabase-remote-guard: supabase db push writes migrations to the hosted project.
+Local work (supabase start, db reset, test db) is allowed. If the person wants this run
+against the hosted project, ask them to run it themselves (in Claude Code: `! &lt;command&gt;`).</code></pre>
+
+                <p>Claude stops and asks you to run it.</p>
+
+                <h3>Step 6: Push it yourself</h3>
+                <p>Read the migration file. When you are happy with it, type the command with the <code>!</code> prefix:</p>
+
+                <pre><code class="language-bash">&gt; ! supabase db push</code></pre>
+
+                <p>A command typed with <code>!</code> runs directly in your shell without going through Claude, so it is not a tool call and the hook does not apply. The output is added to the conversation, and Claude can confirm the result with a read-only query.</p>
+
+                <h2>A Practical Use Case</h2>
+
+                <p>Your app has an <code>invoices</code> table in production with real customer rows, and you need to move it from per-user to per-team ownership.</p>
+
+                <ol>
+                    <li>Ask Claude how many rows <code>invoices</code> has and which policies reference <code>user_id</code>. It answers from the hosted project with <code>list_tables</code> and a read-only <code>select</code>.</li>
+                    <li>Run <code>/supabase-migration-assistant --alter</code> with the change. Claude writes the migration, a backfill and the rollback.</li>
+                    <li>Claude resets the local database, runs the tests and regenerates the types. If the backfill fails on local seed data, it fixes the SQL and repeats.</li>
+                    <li>Claude runs <code>supabase db push --dry-run</code> and shows you the migrations that are pending.</li>
+                    <li>You review the SQL and run <code>! supabase db push</code>. At no point did Claude hold the ability to change production.</li>
+                </ol>
+
+                <h2>Tips</h2>
+                <ul>
+                    <li>The hook reads command text. It is a guard against mistakes, not a sandbox: a script that connects through <code>DATABASE_URL</code> or a REST call with a secret key is not caught. Keep <code>--read-only</code> on the MCP server, and keep production connection strings out of the project's <code>.env</code>.</li>
+                    <li>For a team, install the hook in project settings and commit <code>.claude/settings.json</code>, <code>.claude/hooks/supabase-remote-guard.py</code> and <code>.mcp.json</code>. The token stays in each person's environment.</li>
+                    <li><code>execute_sql</code> passes only with one statement, no comments and no write keywords. If a harmless query is denied, ask Claude to send it as a single plain <code>select</code>.</li>
+                    <li>The hook fails closed: a tool call it cannot parse is denied.</li>
+                </ul>
+
+                <h2>Official Documentation</h2>
+                <p>For more information, see the official Claude Code documentation for <a href="https://code.claude.com/docs/en/mcp?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">MCP</a>, <a href="https://code.claude.com/docs/en/skills?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">skills and custom commands</a> and <a href="https://code.claude.com/docs/en/hooks?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">hooks</a>.</p>
+
+                <p><strong>Created by <a href="https://x.com/dani_avila7" target="_blank" rel="noopener">Daniel Ávila</a></strong></p>
+
+                <!-- Explore Components Banner -->
+                <div class="explore-components-banner">
+                    <h3>Explore 800+ Claude Code Components</h3>
+                    <p>Discover agents, commands, MCPs, settings, hooks, skills and templates to supercharge your Claude Code workflow</p>
+                    <a href="../../index.html">Browse All Components</a>
+                </div>
+
+            </div>
+
+            <div class="article-nav">
+                <a href="../index.html" class="back-to-blog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                    Back to Blog
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-ascii">
+                        <pre class="footer-ascii-art"> █████╗ ██╗████████╗███╗   ███╗██████╗ ██╗
+██╔══██╗██║╚══██╔══╝████╗ ████║██╔══██╗██║
+███████║██║   ██║   ██╔████╔██║██████╔╝██║
+██╔══██║██║   ██║   ██║╚██╔╝██║██╔═══╝ ██║
+██║  ██║██║   ██║   ██║ ╚═╝ ██║██║     ███████╗
+╚═╝  ╚═╝╚═╝   ╚═╝   ╚═╝     ╚═╝╚═╝     ╚══════╝</pre>
+                        <p class="footer-tagline">Supercharge Anthropic's Claude Code</p>
+                    </div>
+                </div>
+
+                <div class="footer-right">
+                    <p class="footer-copyright">&copy; 2026 Claude Code Templates. Open source project.</p>
+                    <div class="footer-links">
+                        <a href="../../trending.html" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                            </svg>
+                            Trending
+                        </a>
+                        <a href="https://docs.aitmpl.com/" target="_blank" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                            Documentation
+                        </a>
+                        <a href="https://github.com/davila7/claude-code-templates" target="_blank" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.30 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Code Copy Functionality -->
+    <script>
+        // Code Copy Functionality for Blog Articles
+class CodeCopy {
+    constructor() {
+        this.initCodeBlocks();
+        this.setupCopyFunctionality();
+    }
+
+    initCodeBlocks() {
+        // Convert existing pre elements to new code-block structure
+        const preElements = document.querySelectorAll('.article-content-full pre:not(.converted)');
+
+        preElements.forEach(pre => {
+            const code = pre.querySelector('code');
+            if (!code) return;
+
+            // Detect language from class or content
+            const language = this.detectLanguage(code);
+            const isTerminal = language === 'bash' || language === 'terminal';
+
+            // Create new code block structure
+            const codeBlock = document.createElement('div');
+            codeBlock.className = isTerminal ? 'code-block terminal-block' : 'code-block';
+
+            // Create header
+            const header = document.createElement('div');
+            header.className = 'code-header';
+
+            const languageSpan = document.createElement('span');
+            languageSpan.className = 'code-language';
+            languageSpan.textContent = language;
+
+            const copyButton = document.createElement('button');
+            copyButton.className = 'copy-button';
+            copyButton.innerHTML = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                Copy
+            `;
+
+            header.appendChild(languageSpan);
+            header.appendChild(copyButton);
+
+            // Clone and prepare the pre element
+            const newPre = pre.cloneNode(true);
+            newPre.classList.add('converted');
+
+            // Assemble new structure
+            codeBlock.appendChild(header);
+            codeBlock.appendChild(newPre);
+
+            // Replace original pre
+            pre.parentNode.replaceChild(codeBlock, pre);
+        });
+    }
+
+    detectLanguage(codeElement) {
+        // Check for class-based language detection
+        const className = codeElement.className;
+        if (className.includes('language-')) {
+            return className.match(/language-(\w+)/)[1];
+        }
+
+        // Check content patterns
+        const content = codeElement.textContent;
+
+        if (content.includes('npm ') || content.includes('$ ') || content.includes('claude-code ')) {
+            return 'bash';
+        }
+        if (content.includes('import ') && content.includes('from ')) {
+            return 'javascript';
+        }
+        if (content.includes('CREATE TABLE') || content.includes('SELECT ')) {
+            return 'sql';
+        }
+        if (content.includes('{') && content.includes('"')) {
+            return 'json';
+        }
+        if (content.includes('def ') || content.includes('import ')) {
+            return 'python';
+        }
+
+        return 'text';
+    }
+
+    setupCopyFunctionality() {
+        document.addEventListener('click', async (e) => {
+            if (!e.target.closest('.copy-button')) return;
+
+            const button = e.target.closest('.copy-button');
+            const codeBlock = button.closest('.code-block');
+            const pre = codeBlock.querySelector('pre');
+            const code = pre.querySelector('code');
+
+            if (!code) return;
+
+            try {
+                // Get clean text content
+                let textToCopy = code.textContent;
+
+                // Clean up terminal prompts if it's a terminal block
+                if (codeBlock.classList.contains('terminal-block')) {
+                    textToCopy = this.cleanTerminalOutput(textToCopy);
+                }
+
+                await navigator.clipboard.writeText(textToCopy);
+
+                // Update button state
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    Copied!
+                `;
+                button.classList.add('copied');
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy code:', err);
+
+                // Fallback: select text
+                const selection = window.getSelection();
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+        });
+    }
+
+    cleanTerminalOutput(text) {
+        // Remove common terminal prompts and clean output
+        return text
+            .split('\n')
+            .map(line => {
+                // Remove prompts like "$ ", "❯ ", "claude-code> "
+                line = line.replace(/^[\$❯]\s*/, '').replace(/^claude-code>\s*/, '');
+
+                // Remove output/result comments (lines starting with # ✓)
+                if (line.trim().startsWith('# ✓') ||
+                    line.trim().startsWith('# Start using') ||
+                    line.trim().startsWith('# Your .claude') ||
+                    line.trim().startsWith('# This will') ||
+                    line.includes('Components will be installed') ||
+                    line.includes('directory now contains')) {
+                    return '';
+                }
+
+                return line;
+            })
+            .filter(line => line.trim() !== '') // Remove empty lines
+            .join('\n')
+            .trim();
+    }
+}
+
+// Initialize when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new CodeCopy());
+} else {
+    new CodeCopy();
+}
+
+// Explore components banner hover effect
+document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.querySelector('.explore-components-banner a');
+    if (banner) {
+        banner.addEventListener('mouseenter', () => {
+            banner.style.background = '#00cc33';
+            banner.style.transform = 'translateY(-2px)';
+        });
+        banner.addEventListener('mouseleave', () => {
+            banner.style.background = '#00ff41';
+            banner.style.transform = 'translateY(0)';
+        });
+    }
+});
+
+// Copy Markdown functionality
+class MarkdownCopier {
+    constructor() {
+        this.setupButton();
+    }
+
+    setupButton() {
+        const button = document.getElementById('copy-markdown-btn');
+        if (!button) return;
+
+        button.addEventListener('click', async () => {
+            const markdown = this.extractMarkdown();
+
+            try {
+                await navigator.clipboard.writeText(markdown);
+
+                // Update button state
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    ✓
+                `;
+                button.classList.add('copied');
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy markdown:', err);
+            }
+        });
+    }
+
+    extractMarkdown() {
+        const title = document.querySelector('.article-title')?.textContent || '';
+        const subtitle = document.querySelector('.article-subtitle')?.textContent || '';
+        const date = document.querySelector('time')?.textContent || '';
+        const content = document.querySelector('.article-content-full');
+
+        let markdown = `# ${title}\n\n`;
+
+        if (subtitle) {
+            markdown += `${subtitle}\n\n`;
+        }
+
+        if (date) {
+            markdown += `*${date}*\n\n`;
+        }
+
+        if (!content) return markdown;
+
+        // Process content elements
+        const elements = content.children;
+
+        for (const element of elements) {
+            markdown += this.processElement(element) + '\n\n';
+        }
+
+        return markdown.trim();
+    }
+
+    processElement(element) {
+        const tagName = element.tagName.toLowerCase();
+
+        switch (tagName) {
+            case 'h2':
+                return `## ${element.textContent}`;
+            case 'h3':
+                return `### ${element.textContent}`;
+            case 'h4':
+                return `#### ${element.textContent}`;
+            case 'p':
+                return element.textContent;
+            case 'ul':
+                return this.processList(element, '-');
+            case 'ol':
+                return this.processList(element, '1.');
+            case 'table':
+                return this.processTable(element);
+            case 'pre':
+                return this.processCodeBlock(element);
+            case 'div':
+                if (element.classList.contains('code-block')) {
+                    return this.processCodeBlock(element.querySelector('pre'));
+                }
+                // Skip newsletter CTAs and other divs
+                if (element.classList.contains('newsletter-cta')) {
+                    return '';
+                }
+                return element.textContent || '';
+            case 'img':
+                const alt = element.getAttribute('alt') || '';
+                const src = element.getAttribute('src') || '';
+                return `![${alt}](${src})`;
+            default:
+                return element.textContent || '';
+        }
+    }
+
+    processList(listElement, marker) {
+        const items = listElement.querySelectorAll('li');
+        return Array.from(items)
+            .map(item => `${marker} ${item.textContent}`)
+            .join('\n');
+    }
+
+    processTable(table) {
+        const rows = table.querySelectorAll('tr');
+        if (rows.length === 0) return '';
+
+        let markdown = '';
+
+        // Process header
+        const headerRow = rows[0];
+        const headers = headerRow.querySelectorAll('th, td');
+        const headerText = Array.from(headers).map(h => h.textContent.trim()).join(' | ');
+        markdown += `| ${headerText} |\n`;
+
+        // Add separator
+        const separator = Array.from(headers).map(() => '---').join(' | ');
+        markdown += `| ${separator} |\n`;
+
+        // Process body rows
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const cells = row.querySelectorAll('td, th');
+            const cellText = Array.from(cells).map(c => c.textContent.trim()).join(' | ');
+            markdown += `| ${cellText} |\n`;
+        }
+
+        return markdown;
+    }
+
+    processCodeBlock(preElement) {
+        if (!preElement) return '';
+
+        const code = preElement.querySelector('code');
+        const codeText = code ? code.textContent : preElement.textContent;
+
+        // Detect language from parent code-block or code element classes
+        const codeBlock = preElement.closest('.code-block');
+        let language = '';
+
+        if (codeBlock) {
+            const languageSpan = codeBlock.querySelector('.code-language');
+            if (languageSpan) {
+                language = languageSpan.textContent.toLowerCase();
+            }
+        } else if (code && code.className.includes('language-')) {
+            language = code.className.match(/language-(\w+)/)?.[1] || '';
+        }
+
+        return `\`\`\`${language}\n${codeText}\n\`\`\``;
+    }
+}
+
+// Initialize markdown copier
+document.addEventListener('DOMContentLoaded', () => {
+    new MarkdownCopier();
+});
+    </script>
+
+    <!-- Mermaid Diagram Support -->
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'dark',
+        themeVariables: {
+          primaryColor: '#F97316',
+          primaryTextColor: '#fff',
+          primaryBorderColor: '#F97316',
+          lineColor: '#00ff41',
+          secondaryColor: '#1a1a1a',
+          tertiaryColor: '#2d2d2d'
+        }
+      });
+    </script>
+</body>
+</html>
