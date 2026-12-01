@@ -11,6 +11,10 @@ interface Props {
   ogImageAlt?: string;
   /** Keep the page out of search results (one URL per user-made link, e.g. /s/<code>). */
   noindex?: boolean;
+  /** Canonical URL when it is not this page's own path (blog articles keep the one they were published with). */
+  canonical?: string;
+  /** Open Graph type: 'website' (default) or 'article'. */
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -19,11 +23,13 @@ const {
   ogImage = '/og/site.png',
   ogImageAlt,
   noindex = false,
+  canonical,
+  ogType = 'website',
 } = Astro.props;
 // Generated 1200x630 previews live under /og/ (scripts/generate-og-images.mjs).
 const ogImageSized = ogImage.startsWith('/og/');
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 // Google Analytics 4 measurement ID (wrangler.toml [vars]); unset = no analytics.
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
 const ogImageURL = new URL(ogImage, Astro.site).href;
@@ -82,7 +88,7 @@ const schemaData = JSON.stringify({
     <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -101,6 +107,7 @@ const schemaData = JSON.stringify({
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={schemaData} />
+    <slot name="head" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

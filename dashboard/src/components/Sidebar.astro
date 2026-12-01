@@ -276,16 +276,23 @@ function isActive(path: string): boolean {
       <span class="sidebar-text transition-all duration-300">Supporters</span>
     </a>
 
-    <a href={NAV_LINKS.blog} target="_blank" rel="noopener noreferrer"
+    <a href="/blog/"
       data-tooltip="Blog"
-      class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-200 group overflow-hidden">
-      <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-all duration-200 group-hover:scale-105">
+      class:list={[
+        'flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group overflow-hidden',
+        isActive('/blog')
+          ? 'bg-[var(--color-surface-3)] text-[var(--color-text-primary)] font-medium shadow-sm'
+          : 'text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm',
+      ]}>
+      <span class:list={[
+        'w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center transition-all duration-200',
+        isActive('/blog') ? 'text-[var(--color-text-primary)] scale-105' : 'text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105',
+      ]}>
         <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" />
         </svg>
       </span>
       <span class="sidebar-text transition-all duration-300">Blog</span>
-      <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
     </a>
 
     <a href={NAV_LINKS.docs} target="_blank" rel="noopener noreferrer"
