@@ -2,7 +2,6 @@
   "ok": [
     "microsoft-learn-github",
     "anthropic-academy",
-    "cursor-learn",
     "openai-academy",
     "vercel-academy",
     "nvidia-certification",
@@ -416,29 +415,6 @@
         "url": "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
       }
     ],
-    "cursor-learn": [
-      {
-        "provider": "Cursor",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI tools",
-          "Programming",
-          "Software development",
-          "AI models",
-          "Productivity"
-        ],
-        "source": "cursor-learn",
-        "price": null,
-        "id": "cursor-ai-foundations",
-        "kind": "course",
-        "title": "AI Foundations",
-        "description": "This course will teach you about how to use AI to be more effective as a programmer. It’s not a course to teach about machine learning or how to train your own models, but instead a course focused on developers writing software using AI models and tools.",
-        "url": "https://cursor.com/learn"
-      }
-    ],
     "openai-academy": [
       {
         "provider": "OpenAI",
@@ -447,9 +423,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Foundations",
-          "Large Language Models",
+          "AI Basics",
+          "Language Models",
           "ChatGPT"
         ],
         "source": "openai-academy",
@@ -467,9 +442,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Applied Foundations",
-          "Workflows"
+          "Workflow Automation",
+          "ChatGPT",
+          "AI Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -486,9 +461,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Agents",
-          "Workflows"
+          "Agent Management",
+          "Workflow Improvement",
+          "AI Directives"
         ],
         "source": "openai-academy",
         "price": null,
@@ -505,9 +480,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Scope",
-          "AI Solutions"
+          "AI Strategy",
+          "Solution Planning",
+          "Opportunity Identification"
         ],
         "source": "openai-academy",
         "price": null,
@@ -524,8 +499,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Evaluate",
+          "Application Evaluation",
+          "Quality Assurance",
           "AI Applications"
         ],
         "source": "openai-academy",
@@ -543,9 +518,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Design",
-          "Agentic Systems"
+          "Agent Design",
+          "Systems Building",
+          "Reliability"
         ],
         "source": "openai-academy",
         "price": null,
@@ -562,8 +537,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Retrieval-Augmented Generation"
+          "Retrieval Systems",
+          "Answer Quality",
+          "Evaluation Techniques"
         ],
         "source": "openai-academy",
         "price": null,
@@ -580,9 +556,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Optimize",
-          "AI Application Performance"
+          "Performance Optimization",
+          "Cost Management",
+          "Application Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -600,7 +576,8 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Get Started"
+          "Code Management",
+          "Review Processes"
         ],
         "source": "openai-academy",
         "price": null,
@@ -617,9 +594,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Codex",
-          "Extend",
-          "Workflows"
+          "Workflow Extension",
+          "Codex Practices",
+          "Team Collaboration"
         ],
         "source": "openai-academy",
         "price": null,
@@ -636,9 +613,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Codex",
-          "Scale",
-          "Teams"
+          "Team Coordination",
+          "Output Integration",
+          "Governance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -655,9 +632,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "Leadership",
-          "Strategy"
+          "AI Strategy",
+          "Business Priorities"
         ],
         "source": "openai-academy",
         "price": null,
@@ -674,9 +651,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Educators",
-          "Teaching"
+          "Educational Strategies",
+          "Teaching Materials",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -693,9 +670,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "College Students",
-          "Studying"
+          "Student Strategies",
+          "Career Preparation",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -732,7 +709,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -1094,8 +1071,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Infrastructure"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1112,8 +1088,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1130,8 +1105,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Networking"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1148,8 +1122,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Rack and Interconnect"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1166,8 +1139,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Infrastructure",
+          "Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1184,8 +1157,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Power",
+          "Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1202,8 +1175,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1221,8 +1193,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1240,15 +1211,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Generative AI",
+          "LLMs"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Generative AI LLMs",
-        "description": "Certify the ability to design, train, and optimize LLMs for high-performance AI solutions.",
+        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
       {
@@ -1258,8 +1229,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Agentic AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1276,8 +1246,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Generative AI",
+          "LLM"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1294,15 +1264,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "Generative AI",
+          "Multimodal"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI Multimodal",
-        "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across modalities.",
+        "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate"
       },
       {
@@ -1312,8 +1282,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "AI Model",
+          "Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1330,8 +1300,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "OpenUSD Development"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1348,8 +1317,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Certification",
-          "NVIDIA"
+          "OpenUSD",
+          "Workflow"
         ],
         "source": "nvidia-certification",
         "level": "Entry",

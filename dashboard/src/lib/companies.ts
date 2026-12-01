@@ -14,6 +14,8 @@ export interface CompanySummary {
   accent: string | null;
   logo: string | null;
   relationship: 'sponsor' | 'oss-program' | null;
+  /** Set when a maintainer listed the company below the bar (who and when). */
+  listedBy?: string | null;
   components: number;
   official: number;
   installs: number;
