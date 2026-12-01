@@ -27183,7 +27183,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27908,7 +27908,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28024,7 +28024,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29819,7 +29819,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -30177,7 +30177,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30372,7 +30372,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30779,7 +30779,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30938,7 +30938,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30990,7 +30990,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31128,7 +31128,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31507,7 +31507,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31678,7 +31678,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31724,7 +31724,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-01T03:17:21Z",
+        "checkedAt": "2026-12-01T05:18:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -140712,9 +140712,9 @@
           "MCP Least Privilege": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "0491266b206650d8",
+        "hash": "a549cf83be8323ec",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-01T05:18:12Z"
       }
     },
     {
@@ -146401,10 +146401,10 @@
       "path": "ui/stack-viewer",
       "category": "ui",
       "type": "mod",
-      "description": "A side pane that maps every component your session runs and where it is installed from: skills, subagents, commands, hooks, MCP servers, plugins and mods, settings, memory and output styles. Pick a type in the sidebar to see its scopes as a tree in precedence order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in) with what each one holds, and which components are active, shadowed by a higher scope, or off.",
+      "description": "A side pane that maps every component your session runs and where it is installed from: skills, subagents, commands, hooks, MCP servers, plugins and mods, settings, memory and output styles. Pick a type in the sidebar to see its scopes as a tree in precedence order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in) with what each one holds, and which components are active, shadowed by a higher scope, or off. Each MCP server opens to a tree of its tools (description, tokens or deferred), the skills it serves and its prompts.",
       "author": "claude-code-templates",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "license": "MIT",
       "keywords": [
         "mod",
@@ -146458,7 +146458,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "hooks/stack.ts",
-            "line": 374,
+            "line": 396,
             "count": 2
           },
           {
@@ -146485,7 +146485,7 @@
             "severity": "MEDIUM",
             "title": "Skill Enumeration",
             "file": "hooks/stack.ts",
-            "line": 449,
+            "line": 471,
             "count": 1
           },
           {
@@ -146504,9 +146504,9 @@
           "Memory Poisoning": 2,
           "MCP Least Privilege": 1
         },
-        "hash": "9a744ce15a3d8fc3",
+        "hash": "d01ba4c1e73f25f6",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-01T05:18:12Z"
       }
     },
     {
