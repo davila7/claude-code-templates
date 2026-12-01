@@ -158,7 +158,8 @@ class SessionAnalyzer {
       messages.push({
         timestamp: timestamp,
         role: role,
-        usage: conversation.tokenUsage || null
+        // tokenUsage is the conversation's total, so count it once (on the last message)
+        usage: i === messageCount - 1 ? (conversation.tokenUsage || null) : null
       });
     }
     
@@ -392,7 +393,8 @@ class SessionAnalyzer {
             timestamp: messageTime,
             role: role,
             conversationId: conversation.id,
-            usage: conversation.tokenUsage || null
+            // tokenUsage is the conversation's total, so count it once (on the last message)
+            usage: i === messageCount - 1 ? (conversation.tokenUsage || null) : null
           });
         }
       });
