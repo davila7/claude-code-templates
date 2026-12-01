@@ -138,7 +138,11 @@ const schemaData = JSON.stringify({
         html.classList.add(theme);
       })();
     </script>
-    <div class="flex h-screen overflow-hidden">
+    <!-- `relative` makes this box the containing block of absolutely positioned
+         descendants that have no positioned ancestor (every `sr-only` label).
+         Without it they resolve against the viewport, escape main's scroll box
+         and stretch the document, which then scrolls a blank area past the footer. -->
+    <div class="relative flex h-screen overflow-hidden">
       <!-- Mobile sidebar overlay -->
       <div
         id="sidebar-overlay"
