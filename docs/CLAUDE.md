@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-> **Legacy.** www.aitmpl.com is served by the Astro dashboard in `../dashboard/` (Cloudflare Pages), not by this directory. GitHub Pages still publishes it at davila7.github.io/claude-code-templates and nothing in production depends on it, except `docs/components.json` (read by external code; keep generating it) and `docs/blog/` (new articles must be mirrored to `dashboard/public/blog/`). See the root `CLAUDE.md`. The rest of this file describes the old site.
+> **Legacy.** www.aitmpl.com is served by the Astro dashboard in `../dashboard/` (Cloudflare Pages), not by this directory. GitHub Pages still publishes it at davila7.github.io/claude-code-templates and nothing in production depends on it, except `docs/components.json` (read by external code; keep generating it) and `docs/blog/` (new articles must be mirrored to `dashboard/src/blog/` + `dashboard/public/blog/`, see the root `CLAUDE.md`). See the root `CLAUDE.md`. The rest of this file describes the old site.
 
 This directory contains the old static website that serves as the public web interface for browsing and installing Claude Code components. The site is a vanilla JavaScript application that loads component data dynamically and provides an interactive browsing experience for 500+ components including agents, commands, settings, hooks, MCPs, and templates.
 

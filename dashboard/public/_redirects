@@ -9,3 +9,7 @@
 # The Skills over MCP example moved into the aitmpl MCP server (2026-11-24).
 /component/mcps/devtools/aitmpl-skills-example   /component/mcps/devtools/aitmpl   301
 /component/mcp/devtools/aitmpl-skills-example    /component/mcps/devtools/aitmpl   301
+
+# The blog renders inside the site layout since 2026-12-01: articles live at
+# /blog/{slug}/. The one article that was a flat file keeps its old URLs working.
+/blog/neon-complete-template-integration.html  /blog/neon-complete-template-integration/   301

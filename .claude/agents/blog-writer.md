@@ -348,6 +348,7 @@ Before finishing, verify:
 - [ ] JavaScript includes CodeCopy and MarkdownCopier classes
 - [ ] OG and Twitter image URLs point to the SVG cover
 - [ ] All relative paths are correct (../../css/, ../assets/, ../index.html)
+- [ ] Mirrored to the site: `dashboard/src/blog/{article-id}/index.html`, the cover in `dashboard/public/blog/assets/`, and the same entry in `dashboard/public/blog/blog-articles.json` (aitmpl.com renders the article body inside its own layout, so the page chrome and inline JS only matter for the legacy `docs/` copy; the body must sit in `<div class="article-content-full">`)
 
 ## Content Guidelines
 
