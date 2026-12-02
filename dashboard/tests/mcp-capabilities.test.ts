@@ -41,12 +41,12 @@ test('leaves out servers that declare nothing and handles bad input', () => {
   assert.deepEqual(parseMcpCapabilities(doc({ mcpTools: { a: [{ name: 't' }] } })), []);
 });
 
-test('the aitmpl catalog component declares its tools and skills', () => {
+test('the aitmpl catalog component declares its tools, skills and events', () => {
   const content = readFileSync(new URL('../../cli-tool/components/mcps/devtools/aitmpl.json', import.meta.url), 'utf8');
   const [c] = parseMcpCapabilities(content);
   assert.equal(c.server, 'aitmpl');
   assert.deepEqual(c.tools.map((t) => t.name), ['search_components', 'get_component', 'get_install_command', 'list_categories']);
   assert.ok(c.tools.every((t) => t.readOnly === true && t.description));
   assert.deepEqual(c.skills.map((s) => s.name), ['component-review', 'skill-over-mcp']);
-  assert.deepEqual(c.events, []);
+  assert.deepEqual(c.events.map((e) => [e.name, e.delivery]), [['component.updated', ['poll']], ['component.removed', ['poll']]]);
 });

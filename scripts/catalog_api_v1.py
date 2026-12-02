@@ -9,6 +9,13 @@ every legacy file. It reads the same in-memory index and writes:
   dashboard/public/api/v1/catalog/{type}.json   one type
   dashboard/public/api/v1/version.json          schemaVersion, generatedAt, sha256, counts
   dashboard/public/api/v1/schema.json           copy of catalog_api_v1.schema.json
+  dashboard/public/api/v1/changes.json          feed of updated and removed components
+
+changes.json is built by diffing the new catalog against the catalog.json still
+on disk from the previous run: a component whose contentHash moved is
+"updated", an id that disappeared is "removed". It is what mcp.aitmpl.com serves
+as MCP Events (component.updated, component.removed). New components are not
+recorded.
 
 The legacy files (components.json, components/{type}.json, ...) belong to the
 site and may change with it. These do not: within schemaVersion 1.x a change
@@ -21,12 +28,22 @@ import json
 import os
 import re
 
-SCHEMA_VERSION = '1.1.0'
+SCHEMA_VERSION = '1.2.0'
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalog_api_v1.schema.json')
 
 SITE = 'https://www.aitmpl.com'
 REPO = 'https://github.com/davila7/claude-code-templates'
 DOCS = f'{SITE}/developers/catalog-api'
+
+# changes.json keeps the newest CHANGES_LIMIT entries; a reader whose cursor is
+# older than that has missed changes (the MCP server answers truncated: true).
+CHANGES_LIMIT = 2000
+# A run that would record more removals than this is treated as a broken run
+# (half the catalog failing to load), not as a mass deletion: its removals are
+# not recorded, so subscribers are not told their components are gone.
+MAX_REMOVALS_PER_RUN = 100
+# Same idea for updates: a hashing change would move every contentHash at once.
+MAX_UPDATES_PER_RUN = 300
 
 # Plural group key in the legacy index -> CLI flag. Order is the site's.
 # sandbox (docs files, not components), templates (retired), plugins (installed
@@ -108,6 +125,9 @@ def to_v1(component, type_key, has_content=True):
         'files': list(component.get('references') or []) if type_key in DIRECTORY_TYPES else None,
         'scan': _scan(component.get('skillspector')),
         'source': source,
+        # Hash of the component's source files, the one SkillSpector's cache is keyed by
+        # (skillspector_catalog.content_hash). It moves only when the files change.
+        'contentHash': _or_none((component.get('skillspector') or {}).get('hash')),
     }
 
 
@@ -142,21 +162,94 @@ def _envelope(components, generated_at):
     }
 
 
-def _previous_generated_at(out_dir, components):
+def _read_json(path):
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _previous_generated_at(previous, components):
     """generatedAt of the previous catalog when its components are unchanged.
 
     The content workflow regenerates the catalog on every component merge;
     keeping the timestamp when nothing changed keeps the output byte-identical,
     so no empty commit or deploy follows and pollers see no change.
     """
-    try:
-        with open(os.path.join(out_dir, 'catalog.json'), 'r', encoding='utf-8') as f:
-            previous = json.load(f)
-    except (OSError, ValueError):
-        return None
-    if previous.get('schemaVersion') == SCHEMA_VERSION and previous.get('components') == components:
+    if previous and previous.get('schemaVersion') == SCHEMA_VERSION and previous.get('components') == components:
         return previous.get('generatedAt')
     return None
+
+
+def _empty_changes(generated_at):
+    return {
+        'schemaVersion': SCHEMA_VERSION,
+        'generatedAt': generated_at,
+        'docs': DOCS,
+        'limit': CHANGES_LIMIT,
+        'latestSeq': 0,
+        'oldestSeq': None,
+        'changes': [],
+    }
+
+
+def build_changes(previous_catalog, components, previous_changes, at):
+    """The new changes.json, or None when nothing changed and a feed exists.
+
+    previous_catalog: the catalog.json of the last run (None on the first run).
+    previous_changes: the changes.json of the last run (None on the first run).
+    Entries get increasing `seq` numbers; the oldest beyond CHANGES_LIMIT are dropped.
+    """
+    feed = previous_changes if isinstance(previous_changes, dict) and isinstance(previous_changes.get('changes'), list) else None
+    old = {c['id']: c for c in (previous_catalog or {}).get('components') or [] if isinstance(c, dict) and c.get('id')}
+    new = {c['id']: c for c in components}
+
+    updated, removed = [], []
+    if old:
+        for cid in sorted(new):
+            before, after = old.get(cid), new[cid]
+            # No hash on either side (first run with the field, unscanned component): unknown, not a change.
+            if before and before.get('contentHash') and after.get('contentHash') and before['contentHash'] != after['contentHash']:
+                updated.append(after)
+        if len(updated) > MAX_UPDATES_PER_RUN:
+            print(f'⚠️ catalog API v1: {len(updated)} components changed contentHash in one run; '
+                  f'not recording them as updated (limit {MAX_UPDATES_PER_RUN} per run)')
+            updated = []
+        removed = [old[cid] for cid in sorted(old) if cid not in new]
+        if len(removed) > MAX_REMOVALS_PER_RUN:
+            print(f'⚠️ catalog API v1: {len(removed)} components missing since the last run; '
+                  f'not recording them as removed (limit {MAX_REMOVALS_PER_RUN} per run)')
+            removed = []
+
+    if feed is None:
+        feed = _empty_changes(at)
+    elif not updated and not removed:
+        return None if feed.get('schemaVersion') == SCHEMA_VERSION else dict(feed, schemaVersion=SCHEMA_VERSION)
+
+    seq = int(feed.get('latestSeq') or 0)
+    entries = list(feed['changes'])
+    for kind, items in (('updated', updated), ('removed', removed)):
+        for c in items:
+            seq += 1
+            entries.append({
+                'seq': seq,
+                'at': at,
+                'kind': kind,
+                'id': c['id'],
+                'type': c['type'],
+                'contentHash': c.get('contentHash') if kind == 'updated' else None,
+            })
+    entries = entries[-CHANGES_LIMIT:]
+    return {
+        'schemaVersion': SCHEMA_VERSION,
+        'generatedAt': at if (updated or removed) else feed.get('generatedAt', at),
+        'docs': DOCS,
+        'limit': CHANGES_LIMIT,
+        'latestSeq': seq,
+        'oldestSeq': entries[0]['seq'] if entries else None,
+        'changes': entries,
+    }
 
 
 def load_schema():
@@ -202,11 +295,12 @@ def write_catalog_api_v1(index_data, out_dir='dashboard/public/api/v1', content_
     def content_exists(type_key, slug):
         return content_dir is None or os.path.isfile(os.path.join(content_dir, type_key, slug + '.json'))
 
+    from datetime import datetime, timezone
+    run_at = (now or datetime.now(timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
     components = build_components(index_data, content_exists)
-    generated_at = _previous_generated_at(out_dir, components)
-    if generated_at is None:
-        from datetime import datetime, timezone
-        generated_at = (now or datetime.now(timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    previous = _read_json(os.path.join(out_dir, 'catalog.json'))
+    generated_at = _previous_generated_at(previous, components) or run_at
+    changes = build_changes(previous, components, _read_json(os.path.join(out_dir, 'changes.json')), run_at)
 
     catalog = _envelope(components, generated_at)
     per_type = {t: _envelope([c for c in components if c['type'] == t], generated_at) for t in TYPES}
@@ -218,12 +312,15 @@ def write_catalog_api_v1(index_data, out_dir='dashboard/public/api/v1', content_
         'count': len(components),
         'counts': {t: per_type[t]['count'] for t in TYPES},
         'catalog': f'{SITE}/api/v1/catalog.json',
+        'changes': f'{SITE}/api/v1/changes.json',
         'docs': DOCS,
     }
 
     schema = load_schema()
     documents = {'catalog.json': ('catalog', catalog), 'version.json': ('version', version)}
     documents.update({f'catalog/{t}.json': ('catalog', per_type[t]) for t in TYPES})
+    if changes is not None:
+        documents['changes.json'] = ('changes', changes)
     validate(documents, schema)
 
     os.makedirs(os.path.join(out_dir, 'catalog'), exist_ok=True)
@@ -238,4 +335,7 @@ def write_catalog_api_v1(index_data, out_dir='dashboard/public/api/v1', content_
     with open(os.path.join(out_dir, 'schema.json'), 'w', encoding='utf-8') as f:
         json.dump(schema, f, ensure_ascii=False, indent=2)
         f.write('\n')
+    if changes is not None:
+        with open(os.path.join(out_dir, 'changes.json'), 'w', encoding='utf-8') as f:
+            f.write(_dump(changes))
     return version
