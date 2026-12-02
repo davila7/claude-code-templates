@@ -139,7 +139,7 @@
         "id": "anthropic-claude-code-in-action",
         "kind": "course",
         "title": "Claude Code in Action",
-        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify.",
+        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
         "url": "https://anthropic.skilljar.com/claude-code-in-action"
       },
       {
@@ -155,7 +155,7 @@
         "id": "anthropic-ai-fluency-framework-foundations",
         "kind": "course",
         "title": "AI Fluency: Framework & Foundations",
-        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely.",
+        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely",
         "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
       },
       {
@@ -171,7 +171,7 @@
         "id": "anthropic-claude-with-the-anthropic-api",
         "kind": "course",
         "title": "Building with the Claude API",
-        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API.",
+        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API",
         "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
       },
       {
@@ -187,7 +187,7 @@
         "id": "anthropic-introduction-to-model-context-protocol",
         "kind": "course",
         "title": "Introduction to Model Context Protocol",
-        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services.",
+        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services",
         "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
       },
       {
@@ -347,7 +347,7 @@
         "id": "anthropic-ai-capabilities-and-limitations",
         "kind": "course",
         "title": "AI Capabilities and Limitations",
-        "description": "An introductory course about how AI works.",
+        "description": "An introductory course about how AI works",
         "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
       },
       {
@@ -423,9 +423,10 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Basics",
-          "Language Models",
-          "ChatGPT"
+          "AI basics",
+          "Large language models",
+          "ChatGPT",
+          "Responsible use"
         ],
         "source": "openai-academy",
         "price": null,
@@ -442,9 +443,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow Automation",
+          "Workflow design",
           "ChatGPT",
-          "AI Applications"
+          "Task automation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -461,9 +462,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agent Management",
-          "Workflow Improvement",
-          "AI Directives"
+          "Agents",
+          "Workflow improvement",
+          "Task delegation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -480,9 +481,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Strategy",
-          "Solution Planning",
-          "Opportunity Identification"
+          "AI opportunities",
+          "Solution planning"
         ],
         "source": "openai-academy",
         "price": null,
@@ -499,9 +499,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Application Evaluation",
-          "Quality Assurance",
-          "AI Applications"
+          "AI evaluation",
+          "Quality assurance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -518,9 +517,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agent Design",
-          "Systems Building",
-          "Reliability"
+          "Agent design",
+          "Safe handoffs"
         ],
         "source": "openai-academy",
         "price": null,
@@ -537,9 +535,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval Systems",
-          "Answer Quality",
-          "Evaluation Techniques"
+          "Retrieval pipelines",
+          "Quality evolution"
         ],
         "source": "openai-academy",
         "price": null,
@@ -556,9 +553,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Performance Optimization",
-          "Cost Management",
-          "Application Performance"
+          "Performance optimization",
+          "Production evidence"
         ],
         "source": "openai-academy",
         "price": null,
@@ -576,8 +572,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Code Management",
-          "Review Processes"
+          "Task verification"
         ],
         "source": "openai-academy",
         "price": null,
@@ -594,9 +589,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow Extension",
-          "Codex Practices",
-          "Team Collaboration"
+          "Codex",
+          "Workflow governance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -613,9 +607,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Team Coordination",
-          "Output Integration",
-          "Governance"
+          "Scaling Codex",
+          "Integration of outputs"
         ],
         "source": "openai-academy",
         "price": null,
@@ -632,9 +625,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI strategy",
           "Leadership",
-          "AI Strategy",
-          "Business Priorities"
+          "Business priorities"
         ],
         "source": "openai-academy",
         "price": null,
@@ -651,9 +644,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Educational Strategies",
-          "Teaching Materials",
-          "ChatGPT"
+          "Teaching materials",
+          "ChatGPT",
+          "Lesson planning"
         ],
         "source": "openai-academy",
         "price": null,
@@ -670,9 +663,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Student Strategies",
-          "Career Preparation",
-          "ChatGPT"
+          "College success",
+          "Study planning",
+          "Career preparation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -1140,7 +1133,7 @@
         "eligibility": "public",
         "topics": [
           "AI Infrastructure",
-          "Operations"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1157,8 +1150,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power",
-          "Cooling"
+          "AI Power and Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1211,15 +1203,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Generative AI LLMs",
-        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies.",
+        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
       {
@@ -1236,7 +1227,7 @@
         "id": "nvidia-agentic-ai-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Agentic AI",
-        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction.",
+        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction, scalability, and ethical safeguards.",
         "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional"
       },
       {
@@ -1246,15 +1237,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLM"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI LLM",
-        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs.",
+        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate"
       },
       {
@@ -1264,8 +1254,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Multimodal"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1282,8 +1271,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model",
-          "Application Development"
+          "AI Model Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1300,7 +1288,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD Development"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1317,15 +1305,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "Workflow"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate OpenUSD Foundations and Workflow",
-        "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design.",
+        "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design and pipeline planning.",
         "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate"
       }
     ],

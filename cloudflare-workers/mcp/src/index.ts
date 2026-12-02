@@ -2,6 +2,7 @@ import { createMcpHandler, type StatelessMcpHandler } from 'agents/mcp/server';
 import { defaultFetch, SITE } from './catalog';
 import { createServer, SERVER_VERSION } from './server';
 import { loadSkills, SKILL_NAMES } from './skills';
+import { EVENT_NAMES } from './events';
 import { AI_CATALOG_TYPE, aiCatalog, discoveryResponse, SERVER_CARD_TYPE, serverCard } from './server-card';
 import type { SkillsExtension } from '@modelcontextprotocol/server/ext/skills';
 
@@ -34,6 +35,7 @@ const INFO = {
   endpoint: '/mcp',
   serverCard: '/mcp/server-card',
   skills: SKILL_NAMES,
+  events: [...EVENT_NAMES],
   transport: 'streamable-http',
   docs: 'https://docs.aitmpl.com/developers/mcp-server',
   privacy: `${SITE}/privacy`,

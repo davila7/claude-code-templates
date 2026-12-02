@@ -34,7 +34,7 @@ for (const [name, p] of Object.entries(componentProps)) {
 }
 
 const example = `{
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "generatedAt": "2026-10-21T03:13:53Z",
   "source": "https://github.com/davila7/claude-code-templates",
   "docs": "https://www.aitmpl.com/developers/catalog-api",
@@ -64,7 +64,8 @@ const example = `{
       },
       "files": null,
       "scan": { "tool": "skillspector", "toolVersion": "2.12.0", "severity": "LOW", "score": 0, "scannedAt": "2026-10-17T20:36:45Z" },
-      "source": null
+      "source": null,
+      "contentHash": "4f1c0b9a7e2d5c83"
     }
   ]
 }`;
@@ -100,6 +101,7 @@ curl -s -H 'If-None-Match: "<etag from the last response>"' \\
       <li><a href="/api/v1/catalog.json"><code>/api/v1/catalog.json</code></a>: every component (about 2.8 MB, about 440 KB compressed).</li>
       <li><code>/api/v1/catalog/&#123;type&#125;.json</code>: one type, with the same envelope. <code>type</code> is one of <code>agents</code>, <code>commands</code>, <code>mcps</code>, <code>settings</code>, <code>hooks</code>, <code>skills</code>, <code>loops</code>, <code>mods</code>.</li>
       <li><a href="/api/v1/version.json"><code>/api/v1/version.json</code></a>: <code>schemaVersion</code>, <code>generatedAt</code>, <code>sha256</code> of <code>catalog.json</code> and counts per type. Poll this one.</li>
+      <li><a href="/api/v1/changes.json"><code>/api/v1/changes.json</code></a>: the newest changes to existing components, oldest first. Each entry has an increasing <code>seq</code>, <code>at</code>, <code>kind</code> (<code>updated</code> when the component's files changed, <code>removed</code> when its <code>id</code> left the catalog), <code>id</code>, <code>type</code> and the new <code>contentHash</code>. New components are not listed. Keep the last <code>seq</code> you read; if it is below <code>oldestSeq - 1</code>, you missed entries. The <a href="https://docs.aitmpl.com/developers/mcp-server">aitmpl MCP server</a> serves this feed as MCP Events.</li>
       <li><a href="/api/v1/schema.json"><code>/api/v1/schema.json</code></a>: JSON Schema (draft 2020-12) for all of the above.</li>
     </ul>
     <p>
