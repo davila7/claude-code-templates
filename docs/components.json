@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27941,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28057,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30210,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30405,7 +30405,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30422,6 +30422,39 @@
           "2024-11-05",
           "2024-10-07"
         ]
+      }
+    },
+    {
+      "name": "bull-estate",
+      "path": "marketing/bull-estate.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Bull Estate, a real-estate video studio. Turn listing photos, 2D floor plans and architectural renders into Blender 3D models, virtual staging with before/after, and narrated property tour videos with captions, music, presenters and branded overlays, plus 9:16 reels. Hosted server: sign in once in the browser with OAuth, no API key. Generation uses prepaid credits (packs from $20, or a $80/month plan). The companion Claude Code plugin with 16 skills is at https://github.com/bullestate/bull-estate. Docs: https://bullestate.co/how-to-connect/",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "5065056da112c2c4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-02T21:14:37Z"
       }
     },
     {
@@ -30812,7 +30845,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30971,7 +31004,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31023,7 +31056,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31194,7 +31227,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31573,7 +31606,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31777,7 +31810,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31823,7 +31856,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-02T17:35:16Z",
+        "checkedAt": "2026-12-02T21:14:43Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -148003,6 +148036,76 @@
         "hash": "76a58c767003402b",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "o-plus-plus",
+      "path": "productivity/o-plus-plus",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.",
+      "author": "Syntropi",
+      "repo": "https://github.com/Syntropi-ai/o-plus-plus-mcp",
+      "version": "0.7.2",
+      "license": "Apache-2.0",
+      "keywords": [
+        "knowledge",
+        "community",
+        "spaces",
+        "skills",
+        "agent",
+        "tasks",
+        "automation"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/o-plus-plus",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "LICENSE",
+        "assets/o-plus-plus-mark.svg",
+        "skills/manage-knowledge/SKILL.md",
+        "skills/use-community-knowledge/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "manage-knowledge",
+          "use-community-knowledge"
+        ],
+        "mcpServers": [
+          "o-plus-plus"
+        ]
+      },
+      "source": {
+        "repo": "Syntropi-ai/o-plus-plus-mcp",
+        "path": "claude",
+        "commit": "4b8305b02f4e51f4d22c1decb0c18a267786b77d",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Syntropi-ai/o-plus-plus-mcp/tree/4b8305b02f4e51f4d22c1decb0c18a267786b77d/claude"
+      },
+      "skillspector": {
+        "score": 17,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "skills/manage-knowledge/SKILL.md",
+            "line": 31,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Privilege Escalation": 1
+        },
+        "hash": "d3ecfe4666a6d980",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-02T21:14:37Z"
       }
     },
     {
