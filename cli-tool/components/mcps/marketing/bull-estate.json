@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bull-estate": {
+      "description": "Bull Estate, a real-estate video studio. Turn listing photos, 2D floor plans and architectural renders into Blender 3D models, virtual staging with before/after, and narrated property tour videos with captions, music, presenters and branded overlays, plus 9:16 reels. Hosted server: sign in once in the browser with OAuth, no API key. Generation uses prepaid credits (packs from $20, or a $80/month plan). The companion Claude Code plugin with 16 skills is at https://github.com/bullestate/bull-estate. Docs: https://bullestate.co/how-to-connect/",
+      "type": "http",
+      "url": "https://app.bullestate.co/mcp"
+    }
+  }
+}
