@@ -65,27 +65,21 @@ fi
 echo "Installing dependencies..."
 .venv/bin/pip install -q -r requirements.txt
 
-# Restrict permissions for files containing secrets
-umask 077
-
-# Generate encryption key
+# Generate encryption key and display it
 ENCRYPTION_KEY=$(.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
-
-# Create .env from example with restricted permissions (600)
-if [ -f ".env.example" ] && [ ! -f ".env" ]; then
-    cp .env.example .env
-    sed -i.bak "s/^ENCRYPTION_KEY=.*/ENCRYPTION_KEY=$ENCRYPTION_KEY/" .env && rm -f .env.bak
-    echo ".env created with restricted permissions (owner-only read/write)."
-fi
 
 echo
 echo "Setup complete!"
 echo
+echo "GENERATED ENCRYPTION KEY (save this — you will need it):"
+echo
+echo "  $ENCRYPTION_KEY"
+echo
 echo "NEXT STEPS:"
-echo "  1. Edit .env and fill in your tokens:"
-echo "     - TELEGRAM_BOT_TOKEN (from @BotFather)"
-echo "     - GEMINI_API_KEY (from https://aistudio.google.com/apikey)"
-echo "     - ENCRYPTION_KEY is already set"
-echo "  2. Run: source .venv/bin/activate && python bot.py"
+echo "  1. Copy the env example file and fill in your values"
+echo "  2. Create a Telegram bot via @BotFather and paste the token"
+echo "  3. Get a Gemini API key from https://aistudio.google.com/apikey"
+echo "  4. Fill in your tokens and the encryption key above"
+echo "  5. Run: source .venv/bin/activate && python bot.py"
 echo
 echo "Run tests with: .venv/bin/python -m pytest tests/ -v"
