@@ -1,1 +1,1 @@
-{"schemaVersion":"1.2.0","generatedAt":"2026-12-01T17:14:59Z","docs":"https://www.aitmpl.com/developers/catalog-api","limit":2000,"latestSeq":0,"oldestSeq":null,"changes":[]}
+{"schemaVersion":"1.2.0","generatedAt":"2026-12-02T00:33:06Z","docs":"https://www.aitmpl.com/developers/catalog-api","limit":2000,"latestSeq":1,"oldestSeq":1,"changes":[{"seq":1,"at":"2026-12-02T00:33:06Z","kind":"updated","id":"mcps/devtools/aitmpl","type":"mcps","contentHash":"db89297a8e336308"}]}
