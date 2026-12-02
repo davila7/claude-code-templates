@@ -140,7 +140,7 @@ railway variables set GEMINI_API_KEY=...
 railway variables set ENCRYPTION_KEY=...
 
 # Agregar volumen persistente para datos de usuarios
-railway volume add --mount /app/data
+railway volume add --mount-path /app/data
 
 # Deploy
 railway up --detach

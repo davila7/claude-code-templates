@@ -7,6 +7,7 @@ set -euo pipefail
 REPO_URL="https://github.com/imolina29/conexion_garmin.git"
 REPO_REMOTE_PATTERN="imolina29/conexion_garmin"
 TARGET_DIR="${1:-garmin-coach-bot}"
+IS_NEW_INSTALL=false
 
 echo "=== Garmin Coach Bot Setup ==="
 echo
@@ -32,6 +33,7 @@ else
     echo "Cloning repository..."
     git clone "$REPO_URL" "$TARGET_DIR"
     cd "$TARGET_DIR"
+    IS_NEW_INSTALL=true
 fi
 
 # Python version check
@@ -65,21 +67,24 @@ fi
 echo "Installing dependencies..."
 .venv/bin/pip install -q -r requirements.txt
 
-# Generate encryption key and display it
-ENCRYPTION_KEY=$(.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
-
 echo
 echo "Setup complete!"
+
+if [ "$IS_NEW_INSTALL" = true ]; then
+    ENCRYPTION_KEY=$(.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+    echo
+    echo "GENERATED ENCRYPTION KEY (save this — you will need it):"
+    echo
+    echo "  $ENCRYPTION_KEY"
+    echo
+    echo "NEXT STEPS:"
+    echo "  1. Copy the env example file and fill in your values"
+    echo "  2. Create a Telegram bot via @BotFather and paste the token"
+    echo "  3. Get a Gemini API key from https://aistudio.google.com/apikey"
+    echo "  4. Fill in your tokens and the encryption key above"
+    printf '  5. Run: cd %q && source .venv/bin/activate && python bot.py\n' "$TARGET_DIR"
+else
+    echo " Dependencies updated."
+fi
 echo
-echo "GENERATED ENCRYPTION KEY (save this — you will need it):"
-echo
-echo "  $ENCRYPTION_KEY"
-echo
-echo "NEXT STEPS:"
-echo "  1. Copy the env example file and fill in your values"
-echo "  2. Create a Telegram bot via @BotFather and paste the token"
-echo "  3. Get a Gemini API key from https://aistudio.google.com/apikey"
-echo "  4. Fill in your tokens and the encryption key above"
-echo "  5. Run: cd \"$TARGET_DIR\" && source .venv/bin/activate && python bot.py"
-echo
-echo "Run tests with: cd \"$TARGET_DIR\" && .venv/bin/python -m pytest tests/ -v"
+printf 'Run tests with: cd %q && .venv/bin/python -m pytest tests/ -v\n' "$TARGET_DIR"
