@@ -26325,6 +26325,39 @@
   ],
   "mcps": [
     {
+      "name": "agro-gps",
+      "path": "agriculture/agro-gps.json",
+      "category": "agriculture",
+      "type": "mcp",
+      "description": "Agro GPS MCP server: the official plant protection product registers of 30 European countries, free and without a key. Check whether a pesticide, fungicide or herbicide is still authorised, its active substances, its authorised uses and whether it is allowed on a given crop. With an Agro GPS key (AGROGPS_API_KEY) it also reads your farms and digital field notebook. Docs: https://agrogps.eu",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "449a27e72fe2c378",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-02T17:35:12Z"
+      }
+    },
+    {
       "name": "elevenlabs",
       "path": "audio/elevenlabs.json",
       "category": "audio",
@@ -27183,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27908,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28024,12 +28057,12 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
-        "name": "huggingface.co/mcp",
-        "version": "0.5.1",
+        "name": "co.huggingface/mcp",
+        "version": "0.5.3",
         "title": "Hugging Face",
         "websiteUrl": "https://huggingface.co/mcp",
         "repository": null,
@@ -30177,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30372,7 +30405,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30779,7 +30812,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30938,7 +30971,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30990,7 +31023,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31035,6 +31068,39 @@
         "hash": "0563a2148aac83f9",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "viewlify",
+      "path": "marketing/viewlify.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Viewlify - hosted Streamable HTTP MCP server on public TikTok data. Finds the TikTok videos that beat their creator's usual views (the outlier multiple), the videos, hashtags and sounds rising by niche, shares per 1,000 views and view history. Read-only. Without a key, the public tools return a 5-result preview; with a free Viewlify API key (Authorization: Bearer vf_live_..., created in Settings > API & MCP) Claude can search the full TikTok video database. Freemium: free plan, API pay as you go. Website: https://viewlify.app. Docs: https://viewlify.app/tiktok-data-api",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b98729e6df0ef0d9",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-02T17:35:12Z"
       }
     },
     {
@@ -31128,7 +31194,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31507,7 +31573,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31711,7 +31777,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31757,7 +31823,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-02T03:10:33Z",
+        "checkedAt": "2026-12-02T17:35:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
