@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "improvado": {
+      "description": "Improvado's hosted MCP server for marketing analytics: query the ad platform (Google Ads, Meta Ads, LinkedIn Ads), GA4 and other data connected to your Improvado workspace, for example to compare spend or ROAS across channels or summarize last week's ad spend. Sign in with OAuth on first use, there is no key to paste. Needs an Improvado account; results depend on the sources the workspace has connected and on your permissions. The server code is not open source. Docs: https://improvado.io/docs-section-topic/improvado-mcp",
+      "type": "http",
+      "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/"
+    }
+  }
+}
+
