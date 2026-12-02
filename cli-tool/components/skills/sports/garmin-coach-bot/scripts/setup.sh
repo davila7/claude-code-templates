@@ -19,7 +19,7 @@ if [ -d "$TARGET_DIR" ]; then
         exit 1
     fi
     cd "$TARGET_DIR"
-    if ! git remote get-url origin 2>/dev/null | grep -q "$REPO_REMOTE_PATTERN"; then
+    if ! git remote get-url origin 2>/dev/null | grep -Eq "^https://github\.com/${REPO_REMOTE_PATTERN}(\.git)?$|^git@github\.com:${REPO_REMOTE_PATTERN}(\.git)?$"; then
         echo "ERROR: Directory '$TARGET_DIR' is a git repo but not the Garmin Coach Bot."
         echo "Remove it or choose a different name: ../$0 <directory>"
         exit 1
@@ -80,6 +80,6 @@ echo "  1. Copy the env example file and fill in your values"
 echo "  2. Create a Telegram bot via @BotFather and paste the token"
 echo "  3. Get a Gemini API key from https://aistudio.google.com/apikey"
 echo "  4. Fill in your tokens and the encryption key above"
-echo "  5. Run: source .venv/bin/activate && python bot.py"
+echo "  5. Run: cd \"$TARGET_DIR\" && source .venv/bin/activate && python bot.py"
 echo
-echo "Run tests with: .venv/bin/python -m pytest tests/ -v"
+echo "Run tests with: cd \"$TARGET_DIR\" && .venv/bin/python -m pytest tests/ -v"
