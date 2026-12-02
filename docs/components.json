@@ -27154,7 +27154,7 @@
       "path": "devtools/aitmpl.json",
       "category": "devtools",
       "type": "mcp",
-      "description": "Official MCP server of the aitmpl.com catalog: lets Claude search Claude Code components (agents, commands, skills, hooks, MCP servers, settings, loops, mods and plugins), read one with its full content and SkillSpector scan, and get the claude-code-templates command that installs it. It also serves two skills over MCP (Claude Code 2.1.331 or later): component-review and skill-over-mcp. Remote, read-only, no sign-in; it installs nothing itself, Claude runs the returned command.",
+      "description": "Official MCP server of the aitmpl.com catalog: lets Claude search Claude Code components (agents, commands, skills, hooks, MCP servers, settings, loops, mods and plugins), read one with its full content and SkillSpector scan, and get the claude-code-templates command that installs it. It also serves two skills over MCP (Claude Code 2.1.331 or later): component-review and skill-over-mcp. Clients that implement MCP Events can poll component.updated and component.removed for the components they installed. Remote, read-only, no sign-in; it installs nothing itself, Claude runs the returned command.",
       "author": "",
       "repo": "",
       "version": "",

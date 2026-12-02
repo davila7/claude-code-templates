@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "aitmpl": {
-      "description": "Official MCP server of the aitmpl.com catalog: lets Claude search Claude Code components (agents, commands, skills, hooks, MCP servers, settings, loops, mods and plugins), read one with its full content and SkillSpector scan, and get the claude-code-templates command that installs it. It also serves two skills over MCP (Claude Code 2.1.331 or later): component-review and skill-over-mcp. Remote, read-only, no sign-in; it installs nothing itself, Claude runs the returned command.",
+      "description": "Official MCP server of the aitmpl.com catalog: lets Claude search Claude Code components (agents, commands, skills, hooks, MCP servers, settings, loops, mods and plugins), read one with its full content and SkillSpector scan, and get the claude-code-templates command that installs it. It also serves two skills over MCP (Claude Code 2.1.331 or later): component-review and skill-over-mcp. Clients that implement MCP Events can poll component.updated and component.removed for the components they installed. Remote, read-only, no sign-in; it installs nothing itself, Claude runs the returned command.",
       "type": "http",
       "url": "https://mcp.aitmpl.com/mcp"
     }
@@ -43,6 +43,24 @@
       {
         "name": "skill-over-mcp",
         "description": "Build an MCP server that serves skills (Skills over MCP, extension io.modelcontextprotocol/skills) with the official TypeScript SDK."
+      }
+    ]
+  },
+  "mcpEvents": {
+    "aitmpl": [
+      {
+        "name": "component.updated",
+        "description": "A watched component's files changed in the catalog; the payload carries the command that installs the new version.",
+        "delivery": [
+          "poll"
+        ]
+      },
+      {
+        "name": "component.removed",
+        "description": "A watched component left the catalog (deleted or renamed).",
+        "delivery": [
+          "poll"
+        ]
       }
     ]
   }
