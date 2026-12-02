@@ -5,6 +5,7 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/imolina29/conexion_garmin.git"
+REPO_REMOTE_PATTERN="imolina29/conexion_garmin"
 TARGET_DIR="${1:-garmin-coach-bot}"
 
 echo "=== Garmin Coach Bot Setup ==="
@@ -17,8 +18,13 @@ if [ -d "$TARGET_DIR" ]; then
         echo "Remove it or choose a different name: $0 <directory>"
         exit 1
     fi
-    echo "Directory '$TARGET_DIR' already exists. Updating..."
     cd "$TARGET_DIR"
+    if ! git remote get-url origin 2>/dev/null | grep -q "$REPO_REMOTE_PATTERN"; then
+        echo "ERROR: Directory '$TARGET_DIR' is a git repo but not the Garmin Coach Bot."
+        echo "Remove it or choose a different name: ../$0 <directory>"
+        exit 1
+    fi
+    echo "Directory '$TARGET_DIR' already exists. Updating..."
     if ! git pull --ff-only; then
         echo "WARNING: Could not update repository. Continuing with existing files."
     fi
@@ -59,21 +65,27 @@ fi
 echo "Installing dependencies..."
 .venv/bin/pip install -q -r requirements.txt
 
-# Generate encryption key and display it
+# Restrict permissions for files containing secrets
+umask 077
+
+# Generate encryption key
 ENCRYPTION_KEY=$(.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+
+# Create .env from example with restricted permissions (600)
+if [ -f ".env.example" ] && [ ! -f ".env" ]; then
+    cp .env.example .env
+    sed -i.bak "s/^ENCRYPTION_KEY=.*/ENCRYPTION_KEY=$ENCRYPTION_KEY/" .env && rm -f .env.bak
+    echo ".env created with restricted permissions (owner-only read/write)."
+fi
 
 echo
 echo "Setup complete!"
 echo
-echo "GENERATED ENCRYPTION KEY (save this — you will need it):"
-echo
-echo "  $ENCRYPTION_KEY"
-echo
 echo "NEXT STEPS:"
-echo "  1. Copy the env example file and fill in your values"
-echo "  2. Create a Telegram bot via @BotFather and paste the token"
-echo "  3. Get a Gemini API key from https://aistudio.google.com/apikey"
-echo "  4. Fill in your tokens and the encryption key above"
-echo "  5. Run: source .venv/bin/activate && python bot.py"
+echo "  1. Edit .env and fill in your tokens:"
+echo "     - TELEGRAM_BOT_TOKEN (from @BotFather)"
+echo "     - GEMINI_API_KEY (from https://aistudio.google.com/apikey)"
+echo "     - ENCRYPTION_KEY is already set"
+echo "  2. Run: source .venv/bin/activate && python bot.py"
 echo
 echo "Run tests with: .venv/bin/python -m pytest tests/ -v"
