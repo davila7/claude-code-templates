@@ -66,6 +66,18 @@ component page, and its `mcpTools` key lists the four tools: keep both in sync w
 Agent SDK or cloud sessions, nor in a `claude` started from a shell with Claude Desktop's
 `CLAUDE_CODE_ENTRYPOINT`.
 
+## Events (MCP Events, poll only)
+
+Clients on protocol revision 2026-07-28 that implement the MCP Events extension
+(`io.modelcontextprotocol/events`, SEP-3415) can poll two event types for the ids they pass in `arguments.ids`:
+`component.updated` (the component's `contentHash` moved) and `component.removed` (the id left the catalog).
+`src/events.ts` registers `events/list` and `events/poll` by hand (SDK 2.4.0 has no events helper; it lives on the
+TS SDK branch `feature/ext-events-sep-3415`) and declares the extension. Each poll is answered from
+`https://www.aitmpl.com/api/v1/changes.json`, which `scripts/catalog_api_v1.py` writes by diffing each new catalog
+against the previous one. The cursor (`seq:<n>`) is a position in that feed, so the worker keeps no state per
+client. Push and webhook are not offered: webhook requires an authenticated principal and this server has no sign-in.
+The catalog entry's `mcpEvents` key lists both events: keep it in sync with `EVENT_TYPES`.
+
 ## Server Card (pre-connection discovery)
 
 The worker publishes an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards)

@@ -200,9 +200,9 @@ graph LR
 
                 <h2>The Three Components</h2>
                 <ul>
-                    <li><strong>Supabase</strong> (MCP, <code>database/supabase</code>): the official <code>@supabase/mcp-server-supabase</code> package, pinned to version 0.16.1 and started with <code>--read-only</code> and <code>--project-ref</code>, so it is scoped to one project and the database refuses writes.</li>
-                    <li><strong>Supabase Migration Assistant</strong> (command, <code>database/supabase-migration-assistant</code>): the <code>/supabase-migration-assistant</code> slash command. It plans the change, writes the migration SQL, tests it, generates TypeScript types and prepares a rollback.</li>
-                    <li><strong>Supabase Remote Guard</strong> (hook, <code>security/supabase-remote-guard</code>): a <code>PreToolUse</code> hook that denies <code>supabase</code> CLI commands and Supabase MCP tools that write to the hosted project, and leaves local work alone.</li>
+                    <li><strong><a href="/component/mcps/database/supabase">Supabase</a></strong> (MCP, <code>database/supabase</code>): the official <code>@supabase/mcp-server-supabase</code> package, pinned to version 0.16.1 and started with <code>--read-only</code> and <code>--project-ref</code>, so it is scoped to one project and the database refuses writes.</li>
+                    <li><strong><a href="/component/commands/database/supabase-migration-assistant">Supabase Migration Assistant</a></strong> (command, <code>database/supabase-migration-assistant</code>): the <code>/supabase-migration-assistant</code> slash command. It plans the change, writes the migration SQL, tests it, generates TypeScript types and prepares a rollback.</li>
+                    <li><strong><a href="/component/hooks/security/supabase-remote-guard">Supabase Remote Guard</a></strong> (hook, <code>security/supabase-remote-guard</code>): a <code>PreToolUse</code> hook that denies <code>supabase</code> CLI commands and Supabase MCP tools that write to the hosted project, and leaves local work alone.</li>
                 </ul>
 
                 <h2>Installation</h2>
@@ -211,7 +211,7 @@ graph LR
 
                 <pre><code class="language-bash">npx claude-code-templates@latest --mcp database/supabase --command database/supabase-migration-assistant --hook security/supabase-remote-guard</code></pre>
 
-                <p>The CLI asks where to write the hook. Choose project settings so the whole team gets the guard. The hook needs <code>python3</code> on your PATH: without it the script cannot run and nothing is blocked.</p>
+                <p>The CLI asks where to write the hook and preselects local settings (<code>.claude/settings.local.json</code>, not committed). Switch to project settings (<code>.claude/settings.json</code>) so the whole team gets the guard. The hook needs <code>python3</code> on your PATH: without it the script cannot run and nothing is blocked.</p>
 
                 <p><strong>Where are the components installed?</strong></p>
 
@@ -232,12 +232,7 @@ graph LR
 
                 <p><strong>The command writes.</strong> Before Claude sees the prompt, <code>/supabase-migration-assistant</code> runs two shell lines that collect your existing migration files and the SQL or TypeScript files with uncommitted changes. What you type after the command arrives as <code>$ARGUMENTS</code>. Claude then works through six steps: plan, generate the SQL, test it, apply it, generate types, and write a rollback.</p>
 
-                <p><strong>The hook stands between Claude and production.</strong> Its matcher is <code>Bash|mcp__.*[Ss]upabase.*</code>, a regular expression that covers every Bash call and every tool of a Supabase MCP server. For each call, the script decides:</p>
-
-                <ul>
-                    <li><strong>Bash:</strong> it denies <code>supabase db push</code> (unless <code>--local</code> or <code>--dry-run</code>), <code>db reset --linked</code>, <code>migration repair</code>, <code>functions deploy</code>, <code>secrets set</code>, <code>config push</code> and similar commands, however they are launched (<code>npx</code>, <code>sh -c</code>, <code>&amp;&amp;</code> chains). It also denies any command that names a hosted database host such as <code>db.&lt;ref&gt;.supabase.co</code>, so <code>psql</code> or <code>pg_dump</code> with a production connection string does not get through.</li>
-                    <li><strong>MCP:</strong> it is an allowlist. Only <code>list_*</code>, <code>get_*</code>, <code>search_docs</code>, <code>generate_typescript_types</code> and <code>execute_sql</code> with a single read-only statement pass. Every other tool is denied, including <code>apply_migration</code> and tools the server adds later.</li>
-                </ul>
+                <p><strong>The hook stands between Claude and production.</strong> It checks every Bash call and every Supabase MCP tool call before it runs. <code>supabase</code> CLI commands that write to the hosted project are denied, and of the MCP tools only the read-only ones pass. Everything that stays on your machine keeps working. The exact rules are in the Tips at the end.</p>
 
                 <p>When the hook denies a call, Claude Code shows the reason to Claude. The reason tells Claude that local work is allowed and that it should ask you to run the command yourself. Hooks from settings files also run inside subagents, so a delegated task gets the same guard.</p>
 
@@ -322,7 +317,12 @@ against the hosted project, ask them to run it themselves (in Claude Code: `! &l
                     <li>For a team, install the hook in project settings and commit <code>.claude/settings.json</code>, <code>.claude/hooks/supabase-remote-guard.py</code> and <code>.mcp.json</code>. The token stays in each person's environment.</li>
                     <li><code>execute_sql</code> passes only with one statement, no comments and no write keywords. If a harmless query is denied, ask Claude to send it as a single plain <code>select</code>.</li>
                     <li>The hook fails closed: a tool call it cannot parse is denied.</li>
+                    <li>What the hook checks in Bash: its matcher is <code>Bash|mcp__.*[Ss]upabase.*</code>, which covers every Bash call and every tool of a Supabase MCP server. In Bash it denies <code>supabase db push</code> (unless <code>--local</code> or <code>--dry-run</code>), <code>db reset --linked</code>, <code>migration repair</code>, <code>functions deploy</code>, <code>secrets set</code>, <code>config push</code> and similar commands, however they are launched (<code>npx</code>, <code>sh -c</code>, <code>&amp;&amp;</code> chains), and any command that names a hosted database host such as <code>db.&lt;ref&gt;.supabase.co</code>, so <code>psql</code> or <code>pg_dump</code> with a production connection string does not get through.</li>
+                    <li>What the hook checks in MCP: it is an allowlist. Only <code>list_*</code>, <code>get_*</code>, <code>search_docs</code>, <code>generate_typescript_types</code> and <code>execute_sql</code> with a single read-only statement pass. Every other tool is denied, including <code>apply_migration</code> and tools the server adds later.</li>
                 </ul>
+
+                <h2>More for Supabase</h2>
+                <p>The catalog has more Supabase components that fit this setup, such as commands for schema sync, type generation and security audits. See them all on the <a href="/companies/supabase/">Supabase page</a>.</p>
 
                 <h2>Official Documentation</h2>
                 <p>For more information, see the official Claude Code documentation for <a href="https://code.claude.com/docs/en/mcp?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">MCP</a>, <a href="https://code.claude.com/docs/en/skills?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">skills and custom commands</a> and <a href="https://code.claude.com/docs/en/hooks?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">hooks</a>.</p>
