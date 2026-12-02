@@ -3,6 +3,7 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { GetSkillResultSchema, ListSkillsResultSchema } from '@modelcontextprotocol/core/ext/skills';
 import { createHash } from 'node:crypto';
+import { z } from 'zod';
 
 const url = new URL(process.argv[2] || 'http://localhost:8787/mcp');
 const client = new Client({ name: 'aitmpl-smoke', version: '1.0.0' });
@@ -98,6 +99,23 @@ try { await modern.readResource({ uri: 'skill://nope/SKILL.md' }); } catch { unk
 check(unknownSkill, 'unknown skill URI is an error');
 check(!(await modern.callTool({ name: 'search_components', arguments: { query: 'code review', limit: 3 } })).isError,
   'no elicitation capability: search answers directly on 2026-07-28');
+
+// MCP Events (io.modelcontextprotocol/events): poll only, fed by www.aitmpl.com/api/v1/changes.json.
+check(caps?.extensions?.['io.modelcontextprotocol/events'] !== undefined, 'declares the events extension');
+const anyResult = z.object({}).passthrough();
+const evList = await modern.request({ method: 'events/list', params: {} }, anyResult);
+check(evList.events?.map((e) => e.name).join(',') === 'component.updated,component.removed'
+  && evList.events.every((e) => e.delivery.join() === 'poll'), 'events/list: two poll-only event types',
+  evList.events?.map((e) => e.name).join(', '));
+const watchIds = [hookId].filter(Boolean);
+const first = await modern.request({ method: 'events/poll', params: { name: 'component.updated', arguments: { ids: watchIds }, cursor: null } }, anyResult);
+check(Array.isArray(first.events) && first.events.length === 0 && /^seq:\d+$/.test(first.cursor) && first.nextPollMs > 0,
+  'events/poll with a null cursor starts from now', JSON.stringify(first).slice(0, 160));
+const next = await modern.request({ method: 'events/poll', params: { name: 'component.removed', arguments: { ids: watchIds }, cursor: first.cursor } }, anyResult);
+check(next.cursor === first.cursor && next.truncated === false, 'events/poll with its own cursor', JSON.stringify(next).slice(0, 160));
+let unknownEvent = null;
+try { await modern.request({ method: 'events/poll', params: { name: 'component.published', arguments: { ids: watchIds } } }, anyResult); } catch (e) { unknownEvent = e; }
+check(unknownEvent?.code === -32023, 'unknown event -> NotFound (-32023)', String(unknownEvent?.code));
 await modern.close();
 
 // Form elicitation (2026-07-28 multi-round-trip): a broad search with no type asks the user to narrow it.
