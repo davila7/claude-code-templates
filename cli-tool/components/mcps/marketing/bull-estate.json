@@ -5,5 +5,321 @@
       "type": "http",
       "url": "https://app.bullestate.co/mcp"
     }
+  },
+  "mcpTools": {
+    "bull-estate": [
+      {
+        "name": "mcp_ui_action",
+        "title": "UI Actions",
+        "description": "Route Bull Estate UI-only actions, including strict video approval, video render mode, job notifications, and narrowly scoped UI diagnostics.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_image",
+        "title": "Generate Image",
+        "description": "Generate or edit images using AI models.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_video",
+        "title": "Generate Video",
+        "description": "Generate a video clip from text or references, animate a photo, or edit and extend footage.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_speech",
+        "title": "Generate Speech",
+        "description": "Generate speech from text.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_music",
+        "title": "Generate Music",
+        "description": "Generate a music track (a bed under narration, an intro or outro sting, a full instrumental or a song) and return a permanent audio URL with an inline player.",
+        "readOnly": false
+      },
+      {
+        "name": "transcribe",
+        "title": "Transcribe",
+        "description": "Transcribe audio or video to text with Scribe.",
+        "readOnly": false
+      },
+      {
+        "name": "trim_video",
+        "title": "Trim Video",
+        "description": "Cut one continuous time range from either a video or an audio file.",
+        "readOnly": false
+      },
+      {
+        "name": "scale_video",
+        "title": "Scale Video",
+        "description": "Queue a video resize and return a job ID immediately.",
+        "readOnly": false
+      },
+      {
+        "name": "add_subtitles",
+        "title": "Add Subtitles",
+        "description": "Auto-transcribe and burn karaoke-style subtitles onto a video.",
+        "readOnly": false
+      },
+      {
+        "name": "extract_frames",
+        "title": "Extract Frames",
+        "description": "Queue frame extraction from a video and return a job ID immediately.",
+        "readOnly": false
+      },
+      {
+        "name": "merge_media",
+        "title": "Merge Media",
+        "description": "Join media files end to end, in order, into one file.",
+        "readOnly": false
+      },
+      {
+        "name": "add_audio_to_video",
+        "title": "Add Audio To Video",
+        "description": "Put a new audio track, such as narration from generate_speech or music from generate_music, on a video.",
+        "readOnly": false
+      },
+      {
+        "name": "overlay_images",
+        "title": "Overlay Images",
+        "description": "Burn 1 to 8 still images, such as a logo, watermark, or copyright notice, onto a video for its full duration.",
+        "readOnly": false
+      },
+      {
+        "name": "stitch_clips",
+        "title": "Stitch Clips",
+        "description": "Stitch 1 to 25 existing images and video clips, in order, into one video.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_motion_graphics",
+        "title": "Generate Motion Graphics",
+        "description": "Make a designed motion-graphics video with the Bull Estate motion-graphics agent.",
+        "readOnly": false
+      },
+      {
+        "name": "load_image",
+        "title": "Load Image",
+        "description": "Load an image from a URL and return it as base64 so you can see it in your context.",
+        "readOnly": true
+      },
+      {
+        "name": "list_models",
+        "title": "List Models",
+        "description": "List available AI models, filtered by category or search query.",
+        "readOnly": true
+      },
+      {
+        "name": "get_model_params",
+        "title": "Get Model Params",
+        "description": "Get all available input parameters for a specific AI model.",
+        "readOnly": true
+      },
+      {
+        "name": "estimate_generation",
+        "title": "Estimate Generation",
+        "description": "Estimate the credit cost of one generation before submitting it, and compare that estimate with the current user's balance.",
+        "readOnly": true
+      },
+      {
+        "name": "check_job",
+        "title": "Check Job",
+        "description": "Check the status of a generation job.",
+        "readOnly": false
+      },
+      {
+        "name": "import_media",
+        "title": "Import Media",
+        "description": "Open an interactive upload UI for the user to choose images, videos, audio, PDFs, fonts, or ZIP archives from their device.",
+        "readOnly": false
+      },
+      {
+        "name": "search_assets",
+        "title": "Search Assets",
+        "description": "Search your media library.",
+        "readOnly": true
+      },
+      {
+        "name": "show_media",
+        "title": "Show media",
+        "description": "Display existing Bull Estate images, videos, and audio in one scrollable gallery with playback, fullscreen navigation, downloads, and Use this media.",
+        "readOnly": true
+      },
+      {
+        "name": "create_3d_model",
+        "title": "Create 3d Model",
+        "description": "Create an empty hosted Blender 3D model (revision 0) for a property: a house, apartment or room built from floor plans, renders or a description.",
+        "readOnly": false
+      },
+      {
+        "name": "get_3d_model",
+        "title": "Get 3d Model",
+        "description": "Read a hosted 3D model.",
+        "readOnly": true
+      },
+      {
+        "name": "run_3d_python",
+        "title": "Run 3d Python",
+        "description": "Run Blender Python (bpy, Blender 5.2, headless, metres, Z up) against a hosted 3D model's head revision.",
+        "readOnly": false
+      },
+      {
+        "name": "show_3d_model",
+        "title": "Show 3d Model",
+        "description": "Show a hosted 3D model to the user in an interactive viewer (move, turn, zoom, and a button per VIEW_ camera that flies to that room) at its head revision or a given one.",
+        "readOnly": true
+      },
+      {
+        "name": "render_3d_video",
+        "title": "Render 3d Video",
+        "description": "Render a committed revision's tour cameras to video on GPUs (Blender Cycles path tracing), and show the clips to the user with buttons to use them in a video project or make them photoreal.",
+        "readOnly": false
+      },
+      {
+        "name": "update_asset",
+        "title": "Update Asset",
+        "description": "Organize a media asset by setting its name, tags, or description.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_asset",
+        "title": "Delete Asset",
+        "description": "Permanently remove an asset's stored file from Bull Estate storage and hide its library record.",
+        "readOnly": false
+      },
+      {
+        "name": "upload_asset",
+        "title": "Upload Asset",
+        "description": "Import a direct file URL into your asset library.",
+        "readOnly": false
+      },
+      {
+        "name": "get_upload_url",
+        "title": "Get Upload URL",
+        "description": "Get a presigned URL for uploading local file bytes directly to storage.",
+        "readOnly": false
+      },
+      {
+        "name": "confirm_upload",
+        "title": "Confirm Upload",
+        "description": "Confirm that a file has been uploaded via the presigned URL from get_upload_url.",
+        "readOnly": false
+      },
+      {
+        "name": "create_character",
+        "title": "Create Character",
+        "description": "Create a Character: a reusable persona with a name, description, and reference image for generate_image, generate_video, and generate_speech.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_character",
+        "title": "Delete Character",
+        "description": "Permanently delete a Character, only when the user asks to.",
+        "readOnly": false
+      },
+      {
+        "name": "update_character",
+        "title": "Update Character",
+        "description": "Update a saved Character by id.",
+        "readOnly": false
+      },
+      {
+        "name": "clone_voice",
+        "title": "Clone Voice",
+        "description": "Create a private voice clone of the user's own voice for speech generation.",
+        "readOnly": false
+      },
+      {
+        "name": "design_voice",
+        "title": "Design Voice",
+        "description": "Design a new synthetic voice for a Character from a text description, with ElevenLabs Voice Design.",
+        "readOnly": false
+      },
+      {
+        "name": "search_characters",
+        "title": "Search Characters",
+        "description": "Find a Character: our stock presenters and narrators (each with a character sheet and a voice, English on ElevenLabs and Hebrew on Deepdub) plus the user's own Characters.",
+        "readOnly": true
+      },
+      {
+        "name": "list_speech_pronunciations",
+        "title": "List Speech Pronunciations",
+        "description": "List saved pronunciation text replacements in the current workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "add_speech_pronunciations",
+        "title": "Add Speech Pronunciations",
+        "description": "Save a batch of pronunciation text replacements in the current workspace.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_speech_pronunciations",
+        "title": "Delete Speech Pronunciations",
+        "description": "Delete saved pronunciation entries by the IDs returned by list_speech_pronunciations, from the current workspace only.",
+        "readOnly": false
+      },
+      {
+        "name": "create_video_project",
+        "title": "Create Video Project",
+        "description": "Start a property video project and open its project view.",
+        "readOnly": false
+      },
+      {
+        "name": "update_video_project",
+        "title": "Update Video Project",
+        "description": "Edit a film: the plan (logline, scenes, defaults, shots with prompts and inputs), cast, which take each shot uses, or restore a saved version.",
+        "readOnly": false
+      },
+      {
+        "name": "get_video_project",
+        "title": "Get Video Project",
+        "description": "Load a video project and show its preview (cast, script, shots, assembled cut).",
+        "readOnly": true
+      },
+      {
+        "name": "list_video_projects",
+        "title": "List Video Projects",
+        "description": "List your video projects (newest first).",
+        "readOnly": true
+      },
+      {
+        "name": "delete_video_project",
+        "title": "Delete Video Project",
+        "description": "Permanently delete a Video project and its script/shot list, only after the user explicitly confirms.",
+        "readOnly": false
+      },
+      {
+        "name": "assemble_video",
+        "title": "Assemble Video",
+        "description": "Assemble an existing Video project by joining its rendered shot clips in order and mixing its soundtrack tracks over their audio.",
+        "readOnly": false
+      },
+      {
+        "name": "render_video_shots",
+        "title": "Render film shots",
+        "description": "Make storyboards, clips or dialogue audio for a film's shots from its saved plan, many shots at once.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_feedback",
+        "title": "Submit Feedback",
+        "description": "Report product feedback about Bull Estate: bugs, generation-quality issues, missing capabilities, confusing flows, or praise.",
+        "readOnly": false
+      },
+      {
+        "name": "manage_account",
+        "title": "Manage Account",
+        "description": "View the user's Bull Estate account: connected email, workspace balance, credit activity (charges and refunds), recent generation previews, output URLs and costs, and generation preferences.",
+        "readOnly": true
+      },
+      {
+        "name": "get_credits_balance",
+        "title": "Get Credits Balance",
+        "description": "Check credit balance and estimate costs.",
+        "readOnly": true
+      }
+    ]
   }
 }
