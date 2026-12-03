@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27941,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28057,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30210,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30405,7 +30405,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30713,6 +30713,39 @@
       }
     },
     {
+      "name": "improvado",
+      "path": "marketing/improvado.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Query advertising, web analytics and CRM data connected to your Improvado workspace. The default endpoint is for accounts created at ai.improvado.io. Existing customers should replace the host with report.improvado.io or their organization's Improvado domain. Sign in with OAuth. Paid plans are available. Setup guide: https://improvado.io/docs-section-topic/improvado-mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "ac174636c27384be",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
       "name": "lemlist",
       "path": "marketing/lemlist.json",
       "category": "marketing",
@@ -30845,7 +30878,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31004,7 +31037,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31056,7 +31089,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31101,6 +31134,39 @@
         "hash": "0563a2148aac83f9",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "socialseal",
+      "path": "marketing/socialseal.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "A hosted MCP server for social content discovery: see what people search for on TikTok, Instagram, YouTube, Xiaohongshu and AI answers, which brands and creators they find, and where a brand is missing. Sign in with your SocialSeal account; there is no key to paste. Reads are free; paid actions show their US$ price first and are charged only on success.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "d0b9337e15eb1ed1",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
       }
     },
     {
@@ -31227,7 +31293,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31507,6 +31573,39 @@
       }
     },
     {
+      "name": "taskade",
+      "path": "productivity/taskade.json",
+      "category": "productivity",
+      "type": "mcp",
+      "description": "Official Taskade MCP server: read and edit projects and tasks, run and manage AI agents, create and run automations, build an app with Taskade EVE, and find and copy App Kits. The hosted server uses Streamable HTTP with OAuth sign-in, and it needs a paid Taskade plan to reach a workspace. Source: https://github.com/taskade/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b0949fa5cd51d1c1",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
       "name": "tote",
       "path": "productivity/tote.json",
       "category": "productivity",
@@ -31606,7 +31705,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31810,7 +31909,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31856,7 +31955,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:25:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -83957,7 +84056,7 @@
         "score": 12,
         "severity": "LOW",
         "recommendation": "CAUTION",
-        "issueCount": 9,
+        "issueCount": 10,
         "analysis": "partial",
         "findings": [
           {
@@ -83966,16 +84065,16 @@
             "severity": "MEDIUM",
             "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
             "file": "SKILL.md",
-            "line": 21,
-            "count": 9
+            "line": 20,
+            "count": 10
           }
         ],
         "categories": {
-          "MCP Rug Pull": 9
+          "MCP Rug Pull": 10
         },
-        "hash": "a27d2c71727816bf",
+        "hash": "05c5126217ed7231",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-03T18:24:58Z"
       },
       "harness": {
         "agents": [
@@ -84017,8 +84116,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "a27d2c71727816bf"
+        "checkedAt": "2026-12-03T18:25:15Z",
+        "hash": "05c5126217ed7231"
       }
     },
     {
@@ -148036,6 +148135,75 @@
         "hash": "76a58c767003402b",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "household-quality-advisor",
+      "path": "productivity/household-quality-advisor",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.",
+      "author": "zhujb60-eng",
+      "repo": "https://github.com/zhujb60-eng/household-quality-advisor",
+      "version": "1.2.0",
+      "license": "MIT",
+      "keywords": [
+        "agent-skill",
+        "claude-code",
+        "shopping",
+        "household",
+        "daily-essentials",
+        "llm-prompts",
+        "chinese"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/household-quality-advisor",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "LICENSE",
+        "PROMPT.en.md",
+        "PROMPT.md",
+        "SKILL.md",
+        "docs/social-preview.png",
+        "examples/面膜-敏感肌.md",
+        "references/templates.md"
+      ],
+      "contains": {
+        "skills": [
+          "household-quality-advisor"
+        ]
+      },
+      "source": {
+        "repo": "zhujb60-eng/household-quality-advisor",
+        "path": "",
+        "commit": "8790669d3026ed950f1562741977fc14d89f20eb",
+        "license": "MIT",
+        "url": "https://github.com/zhujb60-eng/household-quality-advisor/tree/8790669d3026ed950f1562741977fc14d89f20eb"
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "README.md",
+            "line": 109,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 1
+        },
+        "hash": "9f061d401c4b4d71",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
       }
     },
     {
