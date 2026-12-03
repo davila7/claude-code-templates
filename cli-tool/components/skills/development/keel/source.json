@@ -1,0 +1,19 @@
+{
+  "repo": "broomva/skills",
+  "path": "skills/governance/keel",
+  "commit": "6617a934bfc5e39de4e298eaeb9288fe89cd053a",
+  "license": "MIT",
+  "author": "Broomva",
+  "include": [
+    "SKILL.md",
+    "README.md",
+    "SECURITY.md",
+    "package.json",
+    "scripts",
+    "schemas",
+    "references",
+    "probes",
+    "templates",
+    "design"
+  ]
+}
