@@ -1,7 +1,6 @@
 {
   "ok": [
     "microsoft-learn-github",
-    "anthropic-academy",
     "openai-academy",
     "vercel-academy",
     "nvidia-certification",
@@ -61,360 +60,6 @@
         "platform": "Microsoft Learn"
       }
     ],
-    "anthropic-academy": [
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-101",
-        "kind": "course",
-        "title": "Claude 101",
-        "description": "Learn how to use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning on other topics.",
-        "url": "https://anthropic.skilljar.com/claude-101"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-code-101",
-        "kind": "course",
-        "title": "Claude Code 101",
-        "description": "Learn how to use Claude Code effectively in your daily development workflow.",
-        "url": "https://anthropic.skilljar.com/claude-code-101"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-platform-101",
-        "kind": "course",
-        "title": "Claude Platform 101",
-        "description": "This course teaches developers to build on the Claude Platform from the ground up, whether you've made a few API calls or have only used Claude through a chat window.",
-        "url": "https://anthropic.skilljar.com/claude-platform-101"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-introduction-to-claude-cowork",
-        "kind": "course",
-        "title": "Introduction to Claude Cowork",
-        "description": "Learn to work alongside Claude on your real files and projects. This hands-on course covers the Cowork task loop, plugins and skills, file and research workflows, and how to steer multi-step work responsibly — so you're productive in your first week.",
-        "url": "https://anthropic.skilljar.com/introduction-to-claude-cowork"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-code-in-action",
-        "kind": "course",
-        "title": "Claude Code in Action",
-        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
-        "url": "https://anthropic.skilljar.com/claude-code-in-action"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-framework-foundations",
-        "kind": "course",
-        "title": "AI Fluency: Framework & Foundations",
-        "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely",
-        "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-with-the-anthropic-api",
-        "kind": "course",
-        "title": "Building with the Claude API",
-        "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API",
-        "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-introduction-to-model-context-protocol",
-        "kind": "course",
-        "title": "Introduction to Model Context Protocol",
-        "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services",
-        "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-educators",
-        "kind": "course",
-        "title": "AI Fluency for educators",
-        "description": "This course empowers faculty, instructional designers, and educational leaders to apply AI Fluency into their own teaching practice and institutional strategy.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-educators"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-students",
-        "kind": "course",
-        "title": "AI Fluency for students",
-        "description": "This course empowers students to develop AI Fluency skills that enhance learning, career planning, and academic success through responsible AI collaboration.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-students"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-model-context-protocol-advanced-topics",
-        "kind": "course",
-        "title": "Model Context Protocol: Advanced Topics",
-        "description": "Discover advanced Model Context Protocol implementation patterns including sampling, notifications, file system access, and transport mechanisms for production MCP server development.",
-        "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-in-amazon-bedrock",
-        "kind": "course",
-        "title": "Claude with Amazon Bedrock",
-        "description": "As part of an accreditation program created for AWS, Anthropic launched a first-of-its-kind training for AWS employees. Here's the full course so you can follow along.",
-        "url": "https://anthropic.skilljar.com/claude-in-amazon-bedrock"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-claude-with-google-vertex",
-        "kind": "course",
-        "title": "Claude on Google Cloud",
-        "description": "This comprehensive course covers the full spectrum of working with Anthropic models on Google Cloud.",
-        "url": "https://anthropic.skilljar.com/claude-with-google-vertex"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-teaching-ai-fluency",
-        "kind": "course",
-        "title": "Teaching AI Fluency",
-        "description": "This course empowers academic faculty, instructional designers, and others to teach and assess AI Fluency in instructor-led settings.",
-        "url": "https://anthropic.skilljar.com/teaching-ai-fluency"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-nonprofits",
-        "kind": "course",
-        "title": "AI Fluency for nonprofits",
-        "description": "This course empowers nonprofit professionals to develop AI fluency in order to increase organizational impact and efficiency while staying true to their mission and values.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-nonprofits"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-introduction-to-agent-skills",
-        "kind": "course",
-        "title": "Introduction to agent skills",
-        "description": "Learn how to build, configure, and share Skills in Claude Code — reusable markdown instructions that Claude automatically applies to the right tasks at the right time.",
-        "url": "https://anthropic.skilljar.com/introduction-to-agent-skills"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-introduction-to-subagents",
-        "kind": "course",
-        "title": "Introduction to subagents",
-        "description": "Learn how to use and create sub-agents in Claude Code to manage context, delegate tasks, and build specialized workflows that keep your main conversation clean and focused.",
-        "url": "https://anthropic.skilljar.com/introduction-to-subagents"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-capabilities-and-limitations",
-        "kind": "course",
-        "title": "AI Capabilities and Limitations",
-        "description": "An introductory course about how AI works",
-        "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-small-businesses",
-        "kind": "course",
-        "title": "AI Fluency for Small Businesses",
-        "description": "This course empowers small businesses to develop AI fluency in order to increase organizational impact and efficiency while staying true to their mission and values.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-small-businesses"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-builders",
-        "kind": "course",
-        "title": "AI Fluency for Builders",
-        "description": "This course empowers builders to develop AI fluency — increasing impact and efficiency while staying true to what it means to own the full arc from problem to shipped solution.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-builders"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-ai-fluency-for-creative-work",
-        "kind": "course",
-        "title": "AI Fluency for Creative Work",
-        "description": "This course empowers creative professionals to develop AI fluency, making intentional, analysis-driven decisions about AI use in their creative practice while protecting what makes their work theirs.",
-        "url": "https://anthropic.skilljar.com/ai-fluency-for-creative-work"
-      },
-      {
-        "provider": "Anthropic",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [],
-        "source": "anthropic-academy",
-        "platform": "Skilljar",
-        "price": null,
-        "id": "anthropic-deploying-claude-enterprise-with-confidence",
-        "kind": "course",
-        "title": "Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout",
-        "description": "Make the five decisions that shape how Claude works for your organization — Structure & Identity, Access, Governance, Spend, Visibility — and record them in the rollout plan you keep.",
-        "url": "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
-      }
-    ],
     "openai-academy": [
       {
         "provider": "OpenAI",
@@ -423,10 +68,10 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI basics",
-          "Large language models",
-          "ChatGPT",
-          "Responsible use"
+          "AI",
+          "Foundations",
+          "Large Language Models",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -443,9 +88,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Workflow design",
-          "ChatGPT",
-          "Task automation"
+          "Applied AI",
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -463,8 +108,8 @@
         "eligibility": "public",
         "topics": [
           "Agents",
-          "Workflow improvement",
-          "Task delegation"
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -481,8 +126,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI opportunities",
-          "Solution planning"
+          "AI Solutions",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -499,8 +144,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI evaluation",
-          "Quality assurance"
+          "Evaluation",
+          "AI Applications",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -517,8 +163,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agent design",
-          "Safe handoffs"
+          "Agentic Systems",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -535,8 +181,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval pipelines",
-          "Quality evolution"
+          "Retrieval-Augmented Generation",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -553,8 +199,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Performance optimization",
-          "Production evidence"
+          "Performance Optimization",
+          "AI Applications",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -572,7 +219,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Task verification"
+          "Getting Started"
         ],
         "source": "openai-academy",
         "price": null,
@@ -590,7 +237,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Workflow governance"
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -607,8 +254,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Scaling Codex",
-          "Integration of outputs"
+          "Codex",
+          "Scaling"
         ],
         "source": "openai-academy",
         "price": null,
@@ -625,16 +272,16 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI strategy",
           "Leadership",
-          "Business priorities"
+          "AI",
+          "Business Strategy"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-leadership-kaf7k",
         "kind": "course",
         "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption. You’ll strengthen your judgment around evidence, plan clear next actions, and build an AI Strategy Brief Pack others can use to move the work forward.",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
         "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
       },
       {
@@ -644,16 +291,16 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Teaching materials",
-          "ChatGPT",
-          "Lesson planning"
+          "Educators",
+          "Teaching",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-educators-lc8j1",
         "kind": "course",
         "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll use your own materials to plan lessons, create activities or assessments, and review responses to decide what belongs in your teaching.",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
         "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
       },
       {
@@ -663,16 +310,16 @@
         ],
         "eligibility": "public",
         "topics": [
-          "College success",
-          "Study planning",
-          "Career preparation"
+          "Students",
+          "ChatGPT",
+          "Study Skills"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-college-students-gxgmr",
         "kind": "course",
         "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews, guided by your own judgment and your institution’s rules.",
+        "description": "Learn how to use ChatGPT for practical study and career tasks.",
         "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
@@ -702,7 +349,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -1150,7 +797,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power and Cooling"
+          "AI Power",
+          "AI Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1167,7 +815,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1185,7 +833,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -1254,7 +902,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "Multimodal AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1271,7 +920,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model Development"
+          "AI Models",
+          "Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
