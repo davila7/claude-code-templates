@@ -108,13 +108,15 @@ def simple_commands(command):
 def signing_verb(rest):
     """Index of send/mktx (or its alias s/m) among the words after `cast`, or None.
 
-    An alias counts only where cast's subcommand can stand: after nothing but
-    options and their values. Any word right after an option is taken as a
-    possible value, so an unknown option with a value can't hide the alias.
+    The verb counts only where cast's subcommand can stand: after nothing but
+    options and their values, and not as the value of a known option
+    (`cast --account s call`). Any other word right after an option is taken
+    as a possible value, so an unknown option with a value can't hide the verb.
     """
     prefix_ok, after_option = True, False
     for j, word in enumerate(rest):
-        if word in VERBS or (word in ALIASES and prefix_ok):
+        is_value = j > 0 and rest[j - 1] in VALUE_FLAGS
+        if (word in VERBS or word in ALIASES) and prefix_ok and not is_value:
             return j
         if word.startswith("-"):
             after_option = "=" not in word
