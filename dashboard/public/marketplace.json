@@ -55,6 +55,34 @@
       "category": "documentation"
     },
     {
+      "name": "o-plus-plus",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Syntropi-ai/o-plus-plus-mcp.git",
+        "path": "claude",
+        "sha": "4b8305b02f4e51f4d22c1decb0c18a267786b77d"
+      },
+      "displayName": "O++",
+      "description": "Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.",
+      "author": {
+        "name": "Syntropi",
+        "url": "https://agent.syntropi.ai/"
+      },
+      "homepage": "https://agent.syntropi.ai/",
+      "repository": "https://github.com/Syntropi-ai/o-plus-plus-mcp",
+      "keywords": [
+        "knowledge",
+        "community",
+        "spaces",
+        "skills",
+        "agent",
+        "tasks",
+        "automation"
+      ],
+      "license": "Apache-2.0",
+      "category": "productivity"
+    },
+    {
       "name": "pdftomarkdown",
       "source": {
         "source": "url",
