@@ -23,16 +23,18 @@ program.
 
 import json
 import re
-import shlex
 import sys
+import time
 import urllib.request
 
 ENDPOINT = "https://onchaincheck.dev/mcp/wallet-screen"
 TIMEOUT_SECONDS = 8
-MAX_ADDRESSES = 6
+# All lookups together; kept under the hook's own 60 s timeout.
+BUDGET_SECONDS = 40
 
-# The lookahead keeps `cast call <to> "send(uint256)"` from matching.
-SIGNING = re.compile(r"\bcast\b[^;&|\n]*?\b(send|mktx)\b(?![(\w])")
+# `s` and `m` are cast's aliases for send and mktx. The lookahead keeps
+# `cast call <to> "send(uint256)"` from matching.
+SIGNING = re.compile(r"""\bcast\b(?:[^;&|\n]*?\s['"]?(?:send|mktx)|\s+[sm])(?=\s|$|['"])""")
 # Exactly 40 hex digits: a 64-digit private key or hash never matches.
 ADDRESS = re.compile(r"(?<![0-9A-Za-z])0x[0-9a-fA-F]{40}(?![0-9A-Za-z])")
 # Options whose value is not a recipient or call argument, so a variable there is fine.
@@ -44,7 +46,15 @@ VALUE_FLAGS = {
     "--nonce", "--value", "--confirmations", "--timeout", "--jwt-secret",
     "--rpc-headers",
 }
-SEPARATORS = {";", "&", "&&", "|", "||", "(", ")"}
+# One lexical piece of a shell command; quoted text never acts as an operator.
+PIECE = re.compile(r"""
+    (?P<space>[ \t\r]+)
+  | (?P<operator>[;&|()\n])
+  | '(?P<single>[^']*)'
+  | "(?P<double>(?:\\.|[^"\\])*)"
+  | \\(?P<escaped>.)
+  | (?P<plain>[^ \t\r\n;&|()'"\\]+)
+""", re.X | re.S)
 
 
 def decide(decision, reason):
@@ -58,29 +68,52 @@ def decide(decision, reason):
     sys.exit(0)
 
 
-def signing_segments(command):
-    """Token lists of each simple command that runs cast send / cast mktx."""
-    text = command.replace("\\\n", " ").replace("\n", " ; ")
-    lexer = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
-    lexer.whitespace_split = True
-    # Newlines are already ";", so shlex comments would swallow every later line.
-    lexer.commenters = ""
-    segments, current = [], []
-    for token in list(lexer) + [";"]:
-        if token not in SEPARATORS:
-            current.append(token)
+def simple_commands(command):
+    """The words of each simple command. Raises ValueError on an open quote."""
+    commands, words, word, position, comment = [], [], None, 0, False
+    while position < len(command):
+        if comment:
+            end = command.find("\n", position)
+            position = len(command) if end < 0 else end
+            comment = False
             continue
-        for i, word in enumerate(current):
+        piece = PIECE.match(command, position)
+        if not piece:
+            raise ValueError("unterminated quote or escape")
+        position = piece.end()
+        kind = piece.lastgroup
+        if kind == "plain" and word is None and piece[kind].startswith("#"):
+            comment = True
+        elif kind in ("space", "operator"):
+            if word is not None:
+                words.append(word)
+                word = None
+            if kind == "operator" and words:
+                commands.append(words)
+                words = []
+        else:
+            word = (word or "") + piece[kind]
+    if word is not None:
+        words.append(word)
+    if words:
+        commands.append(words)
+    return commands
+
+
+def signing_segments(command):
+    """(arguments of each cast send/mktx, whether one is hidden inside a quoted string)."""
+    segments, hidden = [], False
+    for words in simple_commands(command):
+        hidden = hidden or any(SIGNING.search(w) for w in words)
+        for i, word in enumerate(words):
             if word.rsplit("/", 1)[-1] == "cast":
-                rest = current[i + 1:]
-                verb = next((j for j, w in enumerate(rest) if w in ("send", "mktx")), None)
+                rest = words[i + 1:]
+                verb = next((j for j, w in enumerate(rest)
+                             if w in ("send", "mktx") or (j == 0 and w in ("s", "m"))), None)
                 if verb is not None:
-                    tail = rest[verb + 1:]
-                    end = next((k for k, w in enumerate(tail) if w.startswith("#")), len(tail))
-                    segments.append(tail[:end])
+                    segments.append(rest[verb + 1:])
                 break
-        current = []
-    return segments
+    return segments, hidden
 
 
 def call_arguments(tokens):
@@ -119,18 +152,21 @@ def lookup(address):
 
 def check(command, screen=lookup):
     """(decision, reason), or None to leave the command to normal permissions."""
+    command = command.replace("\\\r\n", "").replace("\\\n", "")
     if not SIGNING.search(command):
         return None
     try:
-        segments = signing_segments(command)
+        segments, hidden = signing_segments(command)
     except ValueError:
-        segments = []
+        segments, hidden = [], False
     if not segments:
         # Mentioned but not parsed (inside sh -c, quotes...). Plain text about
         # cast send, such as a grep or a commit message, lands here too.
         return ("ask", "OFAC send guard could not read this cast send/mktx command, so no address was screened.")
 
     addresses, unreadable = [], []
+    if hidden:
+        unreadable.append("a cast command inside a quoted string")
     for tokens in segments:
         arguments = call_arguments(tokens)
         if "--create" in tokens:
@@ -142,22 +178,27 @@ def check(command, screen=lookup):
         addresses += found
     addresses = list(dict.fromkeys(addresses))
 
-    failed = []
-    for address in addresses[:MAX_ADDRESSES]:
+    failed, skipped, deadline = [], 0, time.monotonic() + BUDGET_SECONDS
+    for address in addresses:
+        if time.monotonic() >= deadline:
+            skipped += 1
+            continue
         try:
             answer = screen(address)
+            listed = answer["sanctioned"]
+            if listed:
+                who = ", ".join(str(e) for e in answer.get("entities") or []) or "unnamed entry"
         except Exception:  # network, HTTP or shape error: never read as clean
             failed.append(address)
             continue
-        if answer["sanctioned"]:
-            who = ", ".join(answer.get("entities") or []) or "unnamed entry"
+        if listed:
             return ("deny", f"{address} is on the OFAC SDN list ({who}; list as of {answer.get('listAsOf')}). "
                             "Do not sign this transaction; tell the person.")
     problems = []
     if failed:
         problems.append("lookup failed for " + ", ".join(failed))
-    if len(addresses) > MAX_ADDRESSES:
-        problems.append(f"only the first {MAX_ADDRESSES} of {len(addresses)} addresses were screened")
+    if skipped:
+        problems.append(f"time ran out with {skipped} of {len(addresses)} addresses not screened")
     if unreadable:
         problems.append("not screened: " + ", ".join(dict.fromkeys(unreadable)))
     if problems:
@@ -173,7 +214,10 @@ def main():
             raise TypeError
     except Exception:
         decide("ask", "OFAC send guard could not read the hook input.")
-    verdict = check(command)
+    try:
+        verdict = check(command)
+    except Exception:
+        decide("ask", "OFAC send guard failed, so no address was screened.")
     if verdict:
         decide(*verdict)
 
