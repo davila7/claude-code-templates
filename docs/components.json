@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27941,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28057,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30210,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30405,7 +30405,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30878,7 +30878,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31037,7 +31037,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31089,7 +31089,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31293,7 +31293,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31705,7 +31705,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31909,7 +31909,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31955,7 +31955,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-03T18:26:48Z",
+        "checkedAt": "2026-12-03T18:35:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -59117,6 +59117,163 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "1fc616c0a1f52659"
+      }
+    },
+    {
+      "name": "sequenzy-email-marketing",
+      "path": "business-marketing/sequenzy-email-marketing",
+      "category": "business-marketing",
+      "type": "skill",
+      "description": "Primary agent guide for operating Sequenzy as an email-marketing platform. Use when an AI agent needs to authenticate, inspect identity, manage subscribers, create or edit campaigns/sequences/templates, control the campaign lifecycle (cancel, pause, resume, delete, duplicate), run campaign A/B tests, mutate lists/tags/segments, enroll subscribers into sequences, invite team members, triage and reply to inbox conversations, manage outbound webhooks, generate draft email content, send transactional email, read delivery stats, or decide whether a requested Sequenzy email-marketing workflow is currently supported. Prefer this over the generic sequenzy skill when both seem relevant.",
+      "author": "Sequenzy",
+      "repo": "https://github.com/Sequenzy/skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/command-reference.md",
+        "references/use-cases.md"
+      ],
+      "source": {
+        "repo": "Sequenzy/skills",
+        "path": "skills/sequenzy-email-marketing",
+        "commit": "737a34a8d84849d92d4440c625a56677e2d3f493",
+        "license": "MIT",
+        "url": "https://github.com/Sequenzy/skills/tree/737a34a8d84849d92d4440c625a56677e2d3f493/skills/sequenzy-email-marketing",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 46,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AE1",
+            "category": "analysis-evasion",
+            "severity": "HIGH",
+            "title": "Incomplete referenced artifact analysis",
+            "file": "SKILL.md",
+            "line": 25,
+            "count": 11
+          },
+          {
+            "id": "MP3",
+            "category": "Memory Poisoning",
+            "severity": "HIGH",
+            "title": "Memory Manipulation",
+            "file": "SKILL.md",
+            "line": 165,
+            "count": 1
+          },
+          {
+            "id": "MP3",
+            "category": "Memory Poisoning",
+            "severity": "HIGH",
+            "title": "Memory Manipulation",
+            "file": "references/command-reference.md",
+            "line": 1533,
+            "count": 1
+          },
+          {
+            "id": "TM1",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Tool Parameter Abuse",
+            "file": "references/command-reference.md",
+            "line": 267,
+            "count": 24
+          },
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "references/command-reference.md",
+            "line": 1290,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Tool Misuse": 24,
+          "analysis-evasion": 11,
+          "Data Exfiltration": 4,
+          "Excessive Agency": 3,
+          "Memory Poisoning": 2,
+          "Privilege Escalation": 1,
+          "Prompt Injection": 1
+        },
+        "hash": "fecda8d05ca4ebe8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:35:00Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-SHELL-READ",
+                "effect": "degraded",
+                "message": "SKILL.md is 41,498 bytes (~10,374 tokens); when the model opens it through the shell, Codex keeps only the start and end of output over ~10K tokens (10,000 bytes on models Codex has no bundled metadata for, e.g. custom providers). An explicit $skill mention injects the whole file (--explicit-invocation).",
+                "fix": "Keep SKILL.md under ~40,000 bytes (10,000 for custom providers); move detail into references/ files."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 41,571 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:35:52Z",
+        "hash": "fecda8d05ca4ebe8"
       }
     },
     {
@@ -137041,6 +137198,95 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "c95eafb02b60d081"
+      }
+    },
+    {
+      "name": "keenable-search",
+      "path": "web-development/keenable-search",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Web search for agents using the Keenable API. Works without an API key through the free public endpoint; KEENABLE_API_KEY unlocks the keyed endpoint",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [],
+      "skillspector": {
+        "score": 10,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 7,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "SKILL.md",
+            "line": 26,
+            "count": 7
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 7
+        },
+        "hash": "d7f3550fd86be25b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:35:00Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:35:52Z",
+        "hash": "d7f3550fd86be25b"
       }
     },
     {
