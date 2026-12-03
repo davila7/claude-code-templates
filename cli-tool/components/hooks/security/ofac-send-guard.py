@@ -32,9 +32,14 @@ TIMEOUT_SECONDS = 8
 # All lookups together; kept under the hook's own 60 s timeout.
 BUDGET_SECONDS = 40
 
-# `s` and `m` are cast's aliases for send and mktx. The lookahead keeps
-# `cast call <to> "send(uint256)"` from matching.
-SIGNING = re.compile(r"""\bcast\b(?:[^;&|\n]*?\s['"]?(?:send|mktx)|\s+[sm])(?=\s|$|['"])""")
+CAST = re.compile(r"\bcast\b")
+# Raw-text form of cast send/mktx, used only for text the parser can't split
+# (a quoted `sh -c "..."`, an open quote). `s` and `m` are cast's aliases for
+# send and mktx and may follow cast's own options (`cast -v s`, `cast --json m`).
+# The lookahead keeps `cast call <to> "send(uint256)"` from matching.
+SIGNING = re.compile(r"""\bcast\b(?:[^;&|\n]*?\s['"]?(?:send|mktx)|(?:\s+-\S+(?:\s+[^\s;&|]+)?)*?\s+['"]?[sm]['"]?)(?=\s|$|['"])""")
+VERBS = {"send", "mktx"}
+ALIASES = {"s", "m"}
 # Exactly 40 hex digits: a 64-digit private key or hash never matches.
 ADDRESS = re.compile(r"(?<![0-9A-Za-z])0x[0-9a-fA-F]{40}(?![0-9A-Za-z])")
 # Options whose value is not a recipient or call argument, so a variable there is fine.
@@ -100,6 +105,26 @@ def simple_commands(command):
     return commands
 
 
+def signing_verb(rest):
+    """Index of send/mktx (or its alias s/m) among the words after `cast`, or None.
+
+    An alias counts only where cast's subcommand can stand: after nothing but
+    options and their values. Any word right after an option is taken as a
+    possible value, so an unknown option with a value can't hide the alias.
+    """
+    prefix_ok, after_option = True, False
+    for j, word in enumerate(rest):
+        if word in VERBS or (word in ALIASES and prefix_ok):
+            return j
+        if word.startswith("-"):
+            after_option = "=" not in word
+        elif after_option:
+            after_option = False
+        else:
+            prefix_ok = False
+    return None
+
+
 def signing_segments(command):
     """(arguments of each cast send/mktx, whether one is hidden inside a quoted string)."""
     segments, hidden = [], False
@@ -108,8 +133,7 @@ def signing_segments(command):
         for i, word in enumerate(words):
             if word.rsplit("/", 1)[-1] == "cast":
                 rest = words[i + 1:]
-                verb = next((j for j, w in enumerate(rest)
-                             if w in ("send", "mktx") or (j == 0 and w in ("s", "m"))), None)
+                verb = signing_verb(rest)
                 if verb is not None:
                     segments.append(rest[verb + 1:])
                 break
@@ -153,12 +177,14 @@ def lookup(address):
 def check(command, screen=lookup):
     """(decision, reason), or None to leave the command to normal permissions."""
     command = command.replace("\\\r\n", "").replace("\\\n", "")
-    if not SIGNING.search(command):
+    if not CAST.search(command):
         return None
     try:
         segments, hidden = signing_segments(command)
     except ValueError:
-        segments, hidden = [], False
+        segments, hidden = [], bool(SIGNING.search(command))
+    if not segments and not hidden:
+        return None  # cast, but not send/mktx (cast call, cast balance...)
     if not segments:
         # Mentioned but not parsed (inside sh -c, quotes...). Plain text about
         # cast send, such as a grep or a commit message, lands here too.
