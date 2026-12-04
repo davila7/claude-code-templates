@@ -7,7 +7,7 @@ anti-spoofing) and, when CLOUDFLARE_API_TOKEN is set and a host is behind
 Cloudflare, reads the zone settings and the last hours of TLS traffic.
 
 It never changes anything: every network call is a TLS handshake, an HTTP
-GET/HEAD, a DNS-over-HTTPS lookup, a Cloudflare API GET or a GraphQL *query*.
+GET, a DNS-over-HTTPS lookup, a Cloudflare API GET or a GraphQL *query*.
 Python 3.9+ standard library only.
 
 Usage:
@@ -20,6 +20,7 @@ import argparse
 import datetime as dt
 import hashlib
 import http.client
+import ipaddress
 import json
 import os
 import secrets
@@ -35,6 +36,7 @@ import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 TIMEOUT = 8
+TLS_PORT = 443  # change only to test against a local server
 UA = "site-protection-check/1.0 (read-only)"
 CF_API = "https://api.cloudflare.com/client/v4"
 DOH = "https://dns.google/resolve"
@@ -62,9 +64,17 @@ def check(cid, level, status, title, evidence, fix=""):
     }
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # a redirect becomes an HTTPError, so a token never follows one
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
 def http_json(url, headers=None, data=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})}, data=data)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with _OPENER.open(req, timeout=TIMEOUT) as r:
         return json.load(r)
 
 
@@ -108,7 +118,7 @@ def probe_version(host, version):
     except (ValueError, ssl.SSLError):
         return None
     try:
-        with socket.create_connection((host, 443), timeout=TIMEOUT) as s:
+        with socket.create_connection((host, TLS_PORT), timeout=TIMEOUT) as s:
             with ctx.wrap_socket(s, server_hostname=host) as t:
                 return t.version() is not None
     except ssl.SSLError as e:
@@ -123,7 +133,7 @@ def probe_version(host, version):
 def certificate(host):
     ctx = ssl.create_default_context()
     try:
-        with socket.create_connection((host, 443), timeout=TIMEOUT) as s:
+        with socket.create_connection((host, TLS_PORT), timeout=TIMEOUT) as s:
             with ctx.wrap_socket(s, server_hostname=host) as t:
                 cert = t.getpeercert()
                 cipher = t.cipher()
@@ -199,14 +209,16 @@ def _recv(sock, n):
 def probe_pq(host):
     """Returns {'pq': True|False|None, 'group': name, 'detail': str}."""
     try:
-        with socket.create_connection((host, 443), timeout=TIMEOUT) as s:
+        with socket.create_connection((host, TLS_PORT), timeout=TIMEOUT) as s:
             s.sendall(_client_hello(host))
             rtype, _, length = struct.unpack("!BHH", _recv(s, 5))
             rec = _recv(s, length)
     except (OSError, ConnectionError) as e:
         return {"pq": None, "group": None, "detail": f"no answer: {e}"}
     if rtype == 0x15:
-        return {"pq": False, "group": None, "detail": f"server refused the hybrid key share (alert {rec[1] if len(rec) > 1 else '?'})"}
+        alert = rec[1] if len(rec) > 1 else None
+        why = "server does not speak TLS 1.3" if alert == 70 else f"server refused the hybrid key share (TLS alert {alert})"
+        return {"pq": False, "group": None, "detail": why}
     if rtype != 0x16 or not rec or rec[0] != 0x02:
         return {"pq": None, "group": None, "detail": "unexpected answer"}
     try:
@@ -233,6 +245,24 @@ def probe_pq(host):
     return {"pq": False, "group": name, "detail": ("server asked for a classical group instead" if hrr else "server answered without the hybrid group")}
 
 
+TLS_OBSERVED = ("certificate", "certificate-expiry", "no-legacy-tls", "tls13", "tls12-still-accepted", "pq-key-exchange")
+
+
+def tls_interceptor():
+    """Issuer name if a TLS-inspecting proxy answers instead of real servers, else None.
+
+    Corporate proxies, antivirus "web shields" and sandboxed agent containers
+    re-terminate TLS, so the certificate, TLS versions and key exchange seen
+    here would be the proxy's, not the server's.
+    """
+    c = certificate("www.google.com")
+    if c.get("valid") and "google" not in (c.get("issuer") or "").lower():
+        return c.get("issuer") or "unknown issuer"
+    if c.get("valid") is False:
+        return "a CA this machine does not trust"
+    return None
+
+
 # ---------------------------------------------------------- HTTP probes
 
 
@@ -248,6 +278,10 @@ def http_redirect(host):
         return {"open": False}
     except OSError as e:
         return {"open": None, "error": str(e)}
+
+
+def _same_site(a, b):
+    return a.split(".")[-2:] == b.lower().split(".")[-2:]
 
 
 def https_headers(host):
@@ -270,6 +304,9 @@ def https_headers(host):
             nxt = urllib.parse.urljoin(url, hdrs["location"])
             if not nxt.startswith("https://"):
                 return {"first": first, "final": {"status": r.status, "headers": hdrs, "url": url}, "downgrade": nxt}
+            if not _same_site(host, urllib.parse.urlsplit(nxt).hostname or ""):
+                # never visit third-party sites; judge the headers we already have
+                return {"first": first, "final": {"status": r.status, "headers": hdrs, "url": url}, "offsite": nxt}
             url = nxt
             continue
         return {"first": first, "final": {"status": r.status, "headers": hdrs, "url": url}}
@@ -379,7 +416,7 @@ def host_checks(host):
     out.append(check("pq-key-exchange", 4, {True: "pass", False: "fail", None: "unknown"}[pq["pq"]],
                      "Post-quantum key exchange for visitors (X25519MLKEM768)",
                      pq["detail"] + (f" (group {pq['group']})" if pq["group"] else ""),
-                     "Serve TLS with a stack that supports X25519MLKEM768: OpenSSL 3.5+, BoringSSL, Go 1.24+, rustls 0.23.18+, or a CDN that already does (Cloudflare, Fastly, Akamai, Google Cloud). Old clients keep working; they just negotiate a classical group."))
+                     "Serve TLS with a stack that supports X25519MLKEM768: OpenSSL 3.5+, BoringSSL, Go 1.24+, recent rustls, or a CDN that already does (Cloudflare does by default). Old clients keep working; they just negotiate a classical group."))
 
     redirect = http_redirect(host)
     if redirect.get("open") is False:
@@ -404,6 +441,8 @@ def host_checks(host):
     out.append(check("hsts", 2, "pass" if max_age >= 15552000 else "fail", "HSTS tells browsers to use only HTTPS",
                      hsts or "no Strict-Transport-Security header",
                      "Send Strict-Transport-Security: max-age=15552000 (6 months) or more. Add includeSubDomains only when every subdomain serves HTTPS, and preload only after that has run for a while."))
+    if h.get("offsite"):
+        out.append(check("offsite-redirect", 2, "info", "Redirects to another site", f"{h['offsite']} (not visited; page headers judged on the redirect)"))
     if h.get("downgrade"):
         out.append(check("no-downgrade", 2, "fail", "HTTPS never redirects back to HTTP", f"redirects to {h['downgrade']}", "Make every redirect target https://."))
     is_html = "text/html" in final.get("content-type", "")
@@ -435,6 +474,10 @@ def host_checks(host):
 
 
 class CF:
+    """The only Cloudflare client. Calls: GET /zones, /zones/{id}/settings/ssl,
+    /zones/{id}/cache/origin_post_quantum_encryption, the managed-WAF entrypoint
+    GET, GET /user, and the single GraphQL query TRAFFIC_Q."""
+
     def __init__(self, token):
         self.token = token
 
@@ -528,7 +571,7 @@ def cloudflare_checks(cf, apex, hours):
             "clientsBelowTls13": [{"count": g["count"], **g["dimensions"]} for g in z["legacy"]],
         }
     except Exception as e:
-        traffic = {"error": f"traffic not readable: {e}", "fix": "Add Analytics:Read to the token. Free plans keep about 1 day of adaptive analytics; try --hours 24."}
+        traffic = {"error": f"traffic not readable: {e}", "fix": "Add Analytics:Read to the token. Lower plans keep less history; try --hours 24."}
     return out, traffic
 
 
@@ -550,9 +593,24 @@ def run(hosts, hours, token):
     report = {"generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "readOnly": True, "hosts": [], "zones": {}}
     cf = CF(token) if token else None
     seen_zones = {}
+    interceptor = tls_interceptor()
+    if interceptor:
+        report["tlsInterception"] = interceptor
     for host in hosts:
         host = host.strip().lower().removeprefix("https://").removeprefix("http://").split("/")[0]
+        try:
+            ipaddress.ip_address(host)
+            sys.exit(f"{host}: give a hostname, not an IP address")
+        except ValueError:
+            pass
+        if "." not in host or ":" in host:
+            sys.exit(f"{host}: give a public hostname such as example.com")
         checks, cert, behind_cf = host_checks(host)
+        if interceptor:
+            for c in checks:
+                if c["id"] in TLS_OBSERVED:
+                    c.update(status="unknown", evidence=f"not observable here: a TLS-inspecting proxy ({interceptor}) answers instead of the server",
+                             fix="Run the check from a machine without a TLS-inspecting proxy (your laptop off the corporate VPN, or a CI runner).")
         apex = zone_apex(host) or host
         if apex not in seen_zones:
             zchecks = dns_checks(apex, apex) if apex != host else []
@@ -566,7 +624,7 @@ def run(hosts, hours, token):
             seen_zones[apex]["cloudflare"], seen_zones[apex]["traffic"] = cloudflare_checks(cf, apex, hours)
         if behind_cf and seen_zones[apex]["cloudflare"]:
             checks += [dict(c) for c in seen_zones[apex]["cloudflare"]]
-        lvl = level_of(checks)
+        lvl = None if interceptor else level_of(checks)
         blocking = sorted((c for c in checks if c["status"] == "fail"), key=lambda c: c["level"])
         report["hosts"].append({
             "host": host,
@@ -574,16 +632,17 @@ def run(hosts, hours, token):
             "behindCloudflare": bool(behind_cf),
             "cloudflareApi": bool(behind_cf and cf),
             "level": lvl,
-            "levelName": LEVELS[lvl],
-            "nextLevel": lvl + 1 if lvl < 4 else None,
-            "toReachNextLevel": [c["id"] for c in blocking if c["level"] <= lvl + 1],
+            "levelName": LEVELS[lvl] if lvl is not None else "not determined (TLS interception)",
+            "nextLevel": lvl + 1 if lvl is not None and lvl < 4 else None,
+            "toReachNextLevel": [c["id"] for c in blocking if lvl is not None and c["level"] <= lvl + 1],
             "checks": checks,
         })
     for apex, z in seen_zones.items():
         if z["traffic"]:
             report["zones"][apex] = {"traffic": z["traffic"]}
-    report["overallLevel"] = min((h["level"] for h in report["hosts"]), default=0)
-    report["overallLevelName"] = LEVELS[report["overallLevel"]]
+    levels = [h["level"] for h in report["hosts"]]
+    report["overallLevel"] = None if interceptor or not levels else min(levels)
+    report["overallLevelName"] = LEVELS[report["overallLevel"]] if report["overallLevel"] is not None else "not determined"
     return report
 
 
@@ -591,10 +650,14 @@ ICON = {"pass": "OK  ", "fail": "FAIL", "warn": "WARN", "unknown": "??  ", "info
 
 
 def print_text(report):
-    print(f"Overall: level {report['overallLevel']}/4 - {report['overallLevelName']}\n")
+    if report.get("tlsInterception"):
+        print(f"WARNING: a TLS-inspecting proxy ({report['tlsInterception']}) sits between this machine and the internet.\n"
+              "Certificate, TLS version and post-quantum results are marked unknown. Run from another machine for those.\n")
+    lv = report["overallLevel"]
+    print(f"Overall: level {lv if lv is not None else '?'}/4 - {report['overallLevelName']}\n")
     for h in report["hosts"]:
         cf = " (Cloudflare" + (", API read" if h["cloudflareApi"] else ", no API token") + ")" if h["behindCloudflare"] else ""
-        print(f"== {h['host']}{cf}: level {h['level']}/4 - {h['levelName']}")
+        print(f"== {h['host']}{cf}: level {h['level'] if h['level'] is not None else '?'}/4 - {h['levelName']}")
         for c in sorted(h["checks"], key=lambda c: (c["level"], c["id"])):
             print(f"  [{ICON[c['status']]}] L{c['level']} {c['title']}: {c['evidence']}")
             if c["fix"]:
