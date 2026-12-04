@@ -13,7 +13,7 @@
  * The grid scrolls in its own `overflowY="scroll"` Box under a fixed header and tab row.
  *
  * Pictures: each share card is downloaded once per session with `curl` (https only, PNG checked) into
- * the session scratchpad and drawn from that file (`{ file, format: 'png' }`), so no pixel crosses `$`.
+ * the session scratchpad (else the plugin's data folder) and drawn from that file (`{ file, format: 'png' }`), so no pixel crosses `$`.
  * Once the first picture is mounted, one `$.ui.blit` of the same source asks the terminal whether it
  * really drew it. kitty and Ghostty read the file. iTerm2 3.5+ (fullscreen), tmux and a terminal
  * on another machine draw only bytes: their deny says so, and the pane switches to `{ png }` base64
@@ -143,6 +143,13 @@ export const register: Register = (on, options) => {
       platform = info?.platform ?? 'unknown'
       isWindows = platform === 'windows'
       if (info?.scratchpadDir) cacheDir = `${info.scratchpadDir.replace(/[\\/]+$/, '')}/aitmpl-gallery`
+      // most sessions have no scratchpad: then this plugin's own data folder (per user, made by the call)
+      if (!cacheDir) {
+        const env = await $.process.hookEnv().catch(() => undefined)
+        const data = env?.CLAUDE_PLUGIN_DATA
+        if (data) cacheDir = `${data.replace(/[\\/]+$/, '')}/og-cache`
+      }
+      if (!cacheDir) $.ui.log('gallery: no scratchpad or plugin data folder, so text cards', { to: 'debug' })
     }
     await $.ui.open({ id: PANE, title: 'aitmpl gallery', focus: true, columns })
     $.ui.invalidate('ui.render')
@@ -170,7 +177,7 @@ export const register: Register = (on, options) => {
     const repaint = () => $.ui.invalidate('ui.render')
     const grid = gridFor(e.props.bodyColumns - 1)
     const { W } = grid
-    const drawPictures = isTerminal && wantPictures && picturesWork !== false
+    const drawPictures = isTerminal && wantPictures && picturesWork !== false && cacheDir !== undefined
 
     // --- data: one file, fetched from the hook's own closure, cached for the session
     if (!gallery && !loadingData && !dataError && !dataUrl) dataError = 'siteUrl must be an https origin (http only for localhost)'
@@ -232,6 +239,8 @@ export const register: Register = (on, options) => {
             pictureMode = 'bytes'
             probeTries = 0
             for (const k of pictures.keys()) loadBytes(k)
+          } else if (/not asked yet/i.test(r.deny)) {
+            // the engine asks the terminal what it draws only once an Image is up: its answer comes later
           } else if (/draws its alt/i.test(r.deny)) {
             picturesWork = false
             pictureNote = 'this terminal draws no pictures (kitty, Ghostty, iTerm2 3.5+ in /tui fullscreen do)'

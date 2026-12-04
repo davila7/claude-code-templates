@@ -126,8 +126,9 @@ type Calls = { opened: unknown[]; urls: string[]; ran: string[][]; blits: unknow
 
 // blitDeny: one deny for every blit, or a function of the blit's source (undefined = drawn)
 type BlitAnswer = string | ((source: Record<string, unknown>, n: number) => string | undefined)
-function fakeHost(on: On, calls: Calls, blitDeny?: BlitAnswer, hangInstall = false) {
+function fakeHost(on: On, calls: Calls, blitDeny?: BlitAnswer, hangInstall = false, scratchpad = true) {
   const clock = mock.clock(on)
+  on('process.hookEnv', () => ({ value: { CLAUDE_PLUGIN_DATA: '/home/u/.claude/plugins/data/gallery-inline' } }))
   on('ui.open', (_$, e) => {
     calls.opened.push(e)
     return { value: { isPlaced: true as const } }
@@ -142,7 +143,7 @@ function fakeHost(on: On, calls: Calls, blitDeny?: BlitAnswer, hangInstall = fal
     const deny = typeof blitDeny === 'function' ? blitDeny(source, calls.blits.length) : blitDeny
     return { value: deny ? { deny } : {} }
   })
-  on('session.info', () => ({ value: { transcriptPath: '/t.jsonl', scratchpadDir: '/s/pad/', platform: 'linux' as const } }))
+  on('session.info', () => ({ value: { transcriptPath: '/t.jsonl', ...(scratchpad ? { scratchpadDir: '/s/pad/' } : {}), platform: 'linux' as const } }))
   on('fs.read', () => ({ value: { base64: PNG } }))
   on('http.fetch', (_$, e) => {
     calls.urls.push(e.url)
@@ -202,6 +203,34 @@ describe('the gallery', () => {
     expect(calls.blits.length).toBeGreaterThan(0)
     expect(await ui.find({ type: 'Image' })).toBeUndefined()
     expect(await ui.find({ key: 'gallery:card:skills:creative-design/frontend-design' })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('a session without a scratchpad downloads into the plugin data folder (most sessions have none)', async ($, on) => {
+    const calls = newCalls()
+    fakeHost(on, calls, undefined, false, false)
+    await openPane($)
+    const ui = await $.ui.mount({ plugin: 'gallery', surface: 'terminal', component: 'Pane', requestId: 'gallery', props: PANE_PROPS })
+    for (let i = 0; i < 3; i++) await ui.redraw()
+    const curl = calls.ran.find(a => a[0] === 'curl')
+    expect(curl?.[curl.indexOf('-o') + 1]).toBe('/home/u/.claude/plugins/data/gallery-inline/og-cache/skills~creative-design~frontend-design.png')
+    expect(await ui.find({ type: 'Image', key: 'img:skills:creative-design/frontend-design' })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('"not asked yet" (the engine has not heard from the terminal) is asked again', async ($, on) => {
+    const calls = newCalls()
+    const clock = fakeHost(on, calls, (_s, n) =>
+      n === 1 ? 'the Image draws its alt here: the terminal draws neither kitty placeholder images (env: terminal=ghostty, not asked yet, no answer) nor iTerm2 inline images (no answer)' : undefined,
+    )
+    await openPane($)
+    const ui = await $.ui.mount({ plugin: 'gallery', surface: 'terminal', component: 'Pane', requestId: 'gallery', props: PANE_PROPS })
+    for (let i = 0; i < 8; i++) {
+      await ui.redraw()
+      await clock.advance(300)
+    }
+    expect(calls.blits.length).toBe(2)
+    expect(await ui.find({ type: 'Image' })).toBeDefined()
     await ui.unmount()
   })
 
