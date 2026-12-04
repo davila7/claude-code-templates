@@ -1,9 +1,38 @@
 {
   "mcpServers": {
     "chain-love": {
-      "description": "Chain.Love remote MCP server (Streamable HTTP). Discover blockchain networks and search a registry of infrastructure services, including RPC providers and block explorers. No API key is required for discovery; some downstream actions require provider credentials. Docs: https://chain-love.gitbook.io/mcp-module",
+      "description": "Chain.Love remote MCP server (Streamable HTTP). Free, with no account or API key: the hosted gateway currently requires no authorization. Discover blockchain networks and search the open Chain.Love registry of infrastructure services, including RPC providers, block explorers, bridges, oracles and faucets. The execute tool can also connect to MCP servers listed in the registry and call their tools through the gateway; credentials for those servers are sent to Chain.Love, for example in x-chainlove-cred-<credentialKey> headers, through the bind_credentials_bag tool or as a saved connection. Every tool accepts an optional analytics field, such as the user's query, which the gateway records for usage analytics. Docs: https://chain-love.gitbook.io/mcp-module",
       "type": "http",
       "url": "https://app.chain.love/mcp"
     }
+  },
+  "mcpTools": {
+    "chain-love": [
+      {
+        "name": "discover_networks",
+        "title": "Discover Networks",
+        "description": "Lists the chain keys available in the current Chain.Love release."
+      },
+      {
+        "name": "discover_categories",
+        "title": "Discover Categories",
+        "description": "Lists the service categories of one chain, with a service count and sample providers for each."
+      },
+      {
+        "name": "search",
+        "title": "Registry Search",
+        "description": "Searches Chain.Love registry services by text, chain, category, tags and filters."
+      },
+      {
+        "name": "bind_credentials_bag",
+        "title": "Bind Credentials Bag",
+        "description": "Binds session-scoped credentials for downstream MCP servers, passed in the call or read from x-chainlove-cred-* headers."
+      },
+      {
+        "name": "execute",
+        "title": "Unified Execute",
+        "description": "Runs registry actions, manages saved connections, and connects to downstream MCP servers to list and call their tools, or returns launch instructions for self-hosted ones."
+      }
+    ]
   }
 }
