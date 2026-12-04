@@ -61,7 +61,8 @@ a token the public checks still run.
 **Privacy.** The hosts receive normal visits identified as
 `post-quantum-cryptography-check/1.0 (read-only)`; DNS lookups go to `dns.google`; one
 handshake goes to `www.google.com` to detect TLS interception. Redirects are
-followed only within the same domain, so no third-party site is visited.
+followed only inside the host's DNS zone (found by its SOA record, so
+`a.github.io` never follows to `b.github.io`), so no third-party site is visited.
 Hostnames only: IP addresses are refused. With a token, the traffic section
 lists visitor user agents and hostnames from Cloudflare analytics; mention that
 before the user pastes the report somewhere public.
@@ -70,14 +71,16 @@ before the user pastes the report somewhere public.
 
 `overallLevel` is the lowest level of all hosts. Each host has `level`,
 `toReachNextLevel` (check ids) and `checks` (`status`: pass, fail, warn,
-unknown, info; only `fail` blocks a level).
+unknown, info). A host reaches a level when no check up to it fails and at
+least one check at that level passes; `unknown`, `warn` and `info` never count
+as a pass.
 
-| Level | Name | No check up to it fails |
+| Level | Name | Checks at this level |
 |---|---|---|
 | 0 | Unprotected | no valid HTTPS certificate |
 | 1 | Basic | valid certificate; Cloudflare login has 2FA and SSL mode is not Flexible (if read) |
-| 2 | Standard | TLS 1.0/1.1 off, TLS 1.3 on, HTTP redirects to HTTPS, HSTS of 6 months or more, certificate 14+ days from expiry, Cloudflare SSL Full (strict) |
-| 3 | Hardened | DNSSEC, CAA, SPF + DMARC quarantine/reject, nosniff, no framing and a CSP (both HTML pages only; a report-only CSP is a warning, not a fail), Cloudflare managed WAF (behind Cloudflare) |
+| 2 | Standard | TLS 1.0/1.1 off, TLS 1.3 on, HTTP redirects to HTTPS (port 80 closed is only a warning), HSTS of 6 months or more, certificate 14+ days from expiry, Cloudflare SSL Full (strict) |
+| 3 | Hardened | DNSSEC, CAA, SPF ending in -all or ~all + DMARC quarantine/reject, nosniff, no framing and a CSP (both HTML pages only; a report-only CSP is a warning, not a fail), Cloudflare managed WAF (behind Cloudflare) |
 | 4 | Post-quantum ready | X25519MLKEM768 to visitors, and Cloudflare to origin when read |
 
 **`tlsInterception` set:** a corporate proxy, antivirus or sandboxed container
