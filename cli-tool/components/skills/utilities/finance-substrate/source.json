@@ -1,0 +1,17 @@
+{
+  "repo": "broomva/skills",
+  "path": "skills/finance/finance-substrate",
+  "commit": "6546129ffc558831c20e276f38db8aa2ac40feb4",
+  "license": "MIT",
+  "author": "Broomva",
+  "include": [
+    "SKILL.md",
+    "skill.json",
+    "pyproject.toml",
+    "scripts",
+    "parsers",
+    "importers",
+    "templates",
+    "references"
+  ]
+}
