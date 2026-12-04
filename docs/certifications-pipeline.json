@@ -69,9 +69,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations",
-          "Large Language Models",
-          "ChatGPT"
+          "Beginners",
+          "Large Language Models"
         ],
         "source": "openai-academy",
         "price": null,
@@ -88,9 +87,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Applied AI",
-          "Workflows",
-          "ChatGPT"
+          "AI",
+          "Intermediate",
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -107,9 +106,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agents",
-          "Workflows",
-          "ChatGPT"
+          "AI",
+          "Intermediate",
+          "Agents"
         ],
         "source": "openai-academy",
         "price": null,
@@ -126,8 +125,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Solutions",
-          "OpenAI API"
+          "AI",
+          "OpenAI API",
+          "Solution Planning"
         ],
         "source": "openai-academy",
         "price": null,
@@ -144,9 +144,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Evaluation",
-          "AI Applications",
-          "OpenAI API"
+          "AI",
+          "OpenAI API",
+          "Evaluation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -163,8 +163,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic Systems",
-          "OpenAI API"
+          "AI",
+          "OpenAI API",
+          "Agent Systems"
         ],
         "source": "openai-academy",
         "price": null,
@@ -181,8 +182,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval-Augmented Generation",
-          "OpenAI API"
+          "AI",
+          "OpenAI API",
+          "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -199,9 +201,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Performance Optimization",
-          "AI Applications",
-          "OpenAI API"
+          "AI",
+          "OpenAI API",
+          "Performance Optimization"
         ],
         "source": "openai-academy",
         "price": null,
@@ -218,8 +220,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Getting Started"
+          "Code Management"
         ],
         "source": "openai-academy",
         "price": null,
@@ -236,6 +239,7 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
           "Workflows"
         ],
@@ -254,8 +258,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Scaling"
+          "Team Coordination"
         ],
         "source": "openai-academy",
         "price": null,
@@ -272,9 +277,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Leadership",
           "AI",
-          "Business Strategy"
+          "Leadership",
+          "Strategy"
         ],
         "source": "openai-academy",
         "price": null,
@@ -291,9 +296,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Educators",
-          "Teaching",
-          "ChatGPT"
+          "Teaching"
         ],
         "source": "openai-academy",
         "price": null,
@@ -310,8 +315,8 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Students",
-          "ChatGPT",
           "Study Skills"
         ],
         "source": "openai-academy",
@@ -349,7 +354,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -797,15 +802,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power",
-          "AI Cooling"
+          "AI Power and Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Power and Cooling",
-        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories.",
+        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
       {
@@ -815,7 +819,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -833,7 +837,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -902,8 +906,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Multimodal AI"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -920,15 +923,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Models",
-          "Application Development"
+          "AI Model and Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Model and Application Development",
-        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform.",
+        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
       {
