@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27941,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28057,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30210,7 +30210,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30405,7 +30405,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30713,6 +30713,39 @@
       }
     },
     {
+      "name": "improvado",
+      "path": "marketing/improvado.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Query advertising, web analytics and CRM data connected to your Improvado workspace. The default endpoint is for accounts created at ai.improvado.io. Existing customers should replace the host with report.improvado.io or their organization's Improvado domain. Sign in with OAuth. Paid plans are available. Setup guide: https://improvado.io/docs-section-topic/improvado-mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "ac174636c27384be",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
       "name": "lemlist",
       "path": "marketing/lemlist.json",
       "category": "marketing",
@@ -30845,7 +30878,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31004,7 +31037,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31056,7 +31089,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31101,6 +31134,39 @@
         "hash": "0563a2148aac83f9",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "socialseal",
+      "path": "marketing/socialseal.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "A hosted MCP server for social content discovery: see what people search for on TikTok, Instagram, YouTube, Xiaohongshu and AI answers, which brands and creators they find, and where a brand is missing. Sign in with your SocialSeal account; there is no key to paste. Reads are free; paid actions show their US$ price first and are charged only on success.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "d0b9337e15eb1ed1",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
       }
     },
     {
@@ -31227,7 +31293,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31507,6 +31573,39 @@
       }
     },
     {
+      "name": "taskade",
+      "path": "productivity/taskade.json",
+      "category": "productivity",
+      "type": "mcp",
+      "description": "Official Taskade MCP server: read and edit projects and tasks, run and manage AI agents, create and run automations, build an app with Taskade EVE, and find and copy App Kits. The hosted server uses Streamable HTTP with OAuth sign-in, and it needs a paid Taskade plan to reach a workspace. Source: https://github.com/taskade/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b0949fa5cd51d1c1",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
       "name": "tote",
       "path": "productivity/tote.json",
       "category": "productivity",
@@ -31606,7 +31705,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31810,7 +31909,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31856,7 +31955,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-03T03:18:16Z",
+        "checkedAt": "2026-12-03T18:41:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -34715,6 +34814,61 @@
         "hash": "930de7cc0cc1c8b8",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "ccx-handoff-statusline",
+      "path": "statusline/ccx-handoff-statusline.json",
+      "category": "statusline",
+      "type": "setting",
+      "description": "Status line for people who move a task between Claude Code and Codex with ccx (macOS). Shows the model, how much of Claude's and Codex's current 5-hour window is used, and whether this conversation is linked to a Codex thread and has progress Codex hasn't picked up yet. Suggests /to-codex when Claude is above 90%. Claude's usage comes from Claude Code's own rate_limits when present; Codex's usage and the link state come from the local `ccx usage --json` and `ccx info --json` commands (2-second timeout each, no network, nothing written). Without ccx it shows the model and an install hint. Requires ccx: https://github.com/aaronwong1999/ccx",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 16,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "ccx-handoff-statusline.py",
+            "line": 45,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "74e665838cf55c5c",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:39:24Z"
       }
     },
     {
@@ -59018,6 +59172,163 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "1fc616c0a1f52659"
+      }
+    },
+    {
+      "name": "sequenzy-email-marketing",
+      "path": "business-marketing/sequenzy-email-marketing",
+      "category": "business-marketing",
+      "type": "skill",
+      "description": "Primary agent guide for operating Sequenzy as an email-marketing platform. Use when an AI agent needs to authenticate, inspect identity, manage subscribers, create or edit campaigns/sequences/templates, control the campaign lifecycle (cancel, pause, resume, delete, duplicate), run campaign A/B tests, mutate lists/tags/segments, enroll subscribers into sequences, invite team members, triage and reply to inbox conversations, manage outbound webhooks, generate draft email content, send transactional email, read delivery stats, or decide whether a requested Sequenzy email-marketing workflow is currently supported. Prefer this over the generic sequenzy skill when both seem relevant.",
+      "author": "Sequenzy",
+      "repo": "https://github.com/Sequenzy/skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/command-reference.md",
+        "references/use-cases.md"
+      ],
+      "source": {
+        "repo": "Sequenzy/skills",
+        "path": "skills/sequenzy-email-marketing",
+        "commit": "737a34a8d84849d92d4440c625a56677e2d3f493",
+        "license": "MIT",
+        "url": "https://github.com/Sequenzy/skills/tree/737a34a8d84849d92d4440c625a56677e2d3f493/skills/sequenzy-email-marketing",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 46,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AE1",
+            "category": "analysis-evasion",
+            "severity": "HIGH",
+            "title": "Incomplete referenced artifact analysis",
+            "file": "SKILL.md",
+            "line": 25,
+            "count": 11
+          },
+          {
+            "id": "MP3",
+            "category": "Memory Poisoning",
+            "severity": "HIGH",
+            "title": "Memory Manipulation",
+            "file": "SKILL.md",
+            "line": 165,
+            "count": 1
+          },
+          {
+            "id": "MP3",
+            "category": "Memory Poisoning",
+            "severity": "HIGH",
+            "title": "Memory Manipulation",
+            "file": "references/command-reference.md",
+            "line": 1533,
+            "count": 1
+          },
+          {
+            "id": "TM1",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Tool Parameter Abuse",
+            "file": "references/command-reference.md",
+            "line": 267,
+            "count": 24
+          },
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "references/command-reference.md",
+            "line": 1290,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Tool Misuse": 24,
+          "analysis-evasion": 11,
+          "Data Exfiltration": 4,
+          "Excessive Agency": 3,
+          "Memory Poisoning": 2,
+          "Privilege Escalation": 1,
+          "Prompt Injection": 1
+        },
+        "hash": "fecda8d05ca4ebe8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:35:00Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-SHELL-READ",
+                "effect": "degraded",
+                "message": "SKILL.md is 41,498 bytes (~10,374 tokens); when the model opens it through the shell, Codex keeps only the start and end of output over ~10K tokens (10,000 bytes on models Codex has no bundled metadata for, e.g. custom providers). An explicit $skill mention injects the whole file (--explicit-invocation).",
+                "fix": "Keep SKILL.md under ~40,000 bytes (10,000 for custom providers); move detail into references/ files."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 41,571 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:35:52Z",
+        "hash": "fecda8d05ca4ebe8"
       }
     },
     {
@@ -83957,7 +84268,7 @@
         "score": 12,
         "severity": "LOW",
         "recommendation": "CAUTION",
-        "issueCount": 9,
+        "issueCount": 10,
         "analysis": "partial",
         "findings": [
           {
@@ -83966,16 +84277,16 @@
             "severity": "MEDIUM",
             "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
             "file": "SKILL.md",
-            "line": 21,
-            "count": 9
+            "line": 20,
+            "count": 10
           }
         ],
         "categories": {
-          "MCP Rug Pull": 9
+          "MCP Rug Pull": 10
         },
-        "hash": "a27d2c71727816bf",
+        "hash": "05c5126217ed7231",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-03T18:24:58Z"
       },
       "harness": {
         "agents": [
@@ -84017,8 +84328,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "a27d2c71727816bf"
+        "checkedAt": "2026-12-03T18:25:15Z",
+        "hash": "05c5126217ed7231"
       }
     },
     {
@@ -88613,6 +88924,522 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "9cbb81a77aa53b6c"
+      }
+    },
+    {
+      "name": "smart-glasses",
+      "path": "development/smart-glasses",
+      "category": "development",
+      "type": "skill",
+      "description": "Build apps for smart glasses and AI glasses across brands - Even Realities G2 (Even Hub), Meta Ray-Ban Display (Wearables Device Access Toolkit and Web Apps), Rokid Glasses, Vuzix Z100, audio-only glasses such as Ray-Ban Meta and Oakley Meta, USB-C display glasses such as XREAL and VITURE, and standalone Android glasses such as RayNeo X3 Pro, with pointers for Android XR, MentraOS, Brilliant Labs and Snap Spectacles. Use when the user wants to choose which glasses to build for or ship on, show text or a HUD on glasses, fall back when there is no SDK, handle input from taps, rings or touchpads, play speech or hints through glasses speakers, capture audio, test a glasses app without owning the glasses, or check whether a glasses app can be published today. Use it even for quick questions about glasses platforms, because SDKs and store rules change monthly and model memory is often out of date. Not for VR or MR headsets such as Meta Quest or Apple Vision Pro, and not for regular phone UI.",
+      "author": "Hinty",
+      "repo": "https://github.com/hinty-eu/smart-glasses-skills",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/audio-routing.md",
+        "references/brands/android-xr.md",
+        "references/brands/brilliant-labs.md",
+        "references/brands/even-g2.md",
+        "references/brands/mentra.md",
+        "references/brands/meta-audio-glasses.md",
+        "references/brands/meta-display.md",
+        "references/brands/notification-glasses.md",
+        "references/brands/rokid.md",
+        "references/brands/snap-spectacles.md",
+        "references/brands/standalone-android-glasses.md",
+        "references/brands/usb-c-displays.md",
+        "references/brands/vuzix-z100.md",
+        "references/choose-target.md",
+        "references/display-text-ladder.md",
+        "references/input.md",
+        "references/platforms.md",
+        "references/publishing.md",
+        "references/testing-without-hardware.md",
+        "references/troubleshooting.md",
+        "references/ui-small-screens.md"
+      ],
+      "source": {
+        "repo": "hinty-eu/smart-glasses-skills",
+        "path": "skills/smart-glasses",
+        "commit": "f7d2ec85b511dcaa607aa841aee400172a15377f",
+        "license": "Apache-2.0",
+        "url": "https://github.com/hinty-eu/smart-glasses-skills/tree/f7d2ec85b511dcaa607aa841aee400172a15377f/skills/smart-glasses",
+        "requires": [
+          "development/smart-glasses-live-captions",
+          "development/smart-glasses-rokid",
+          "development/smart-glasses-vuzix"
+        ]
+      },
+      "skillspector": {
+        "score": 23,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 21,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "references/brands/meta-display.md",
+            "line": 260,
+            "count": 1
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "references/publishing.md",
+            "line": 81,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "SKILL.md",
+            "line": 76,
+            "count": 5
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "references/brands/android-xr.md",
+            "line": 87,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "references/brands/even-g2.md",
+            "line": 5,
+            "count": 3
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 19,
+          "Rogue Agent": 2
+        },
+        "hash": "aa235977a4c0f323",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:39:24Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:40:00Z",
+        "hash": "aa235977a4c0f323"
+      }
+    },
+    {
+      "name": "smart-glasses-live-captions",
+      "path": "development/smart-glasses-live-captions",
+      "category": "development",
+      "type": "skill",
+      "description": "Live captions, translation and real-time hints on smart glasses - capture speech on the phone or the glasses, stream it to speech-to-text, turn partial and final results into lines that fit each glasses display, keep end-to-end latency low, and fall back to a short hint or voice in the ear. Covers Even Realities G2, Meta Ray-Ban Display (Web Apps and DAT), Rokid Glasses, Vuzix Z100, USB-C display glasses, phone notifications and audio-only glasses, with a runnable example (Node caption server, glasses web page, Even Hub plugin). Use when building subtitles for deaf or hard-of-hearing users, a live translator, a teleprompter, meeting captions or an AI assistant that shows or speaks text on glasses, or when captions on glasses lag, flicker, wrap badly or drop characters. Not for offline video subtitling or meeting transcription that never reaches glasses.",
+      "author": "Hinty",
+      "repo": "https://github.com/hinty-eu/smart-glasses-skills",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/latency.md",
+        "references/line-fitting.md",
+        "references/pipeline.md",
+        "references/scripts-and-fonts.md",
+        "references/short-hints.md",
+        "references/stt-options.md"
+      ],
+      "source": {
+        "repo": "hinty-eu/smart-glasses-skills",
+        "path": "skills/smart-glasses-live-captions",
+        "commit": "f7d2ec85b511dcaa607aa841aee400172a15377f",
+        "license": "Apache-2.0",
+        "url": "https://github.com/hinty-eu/smart-glasses-skills/tree/f7d2ec85b511dcaa607aa841aee400172a15377f/skills/smart-glasses-live-captions",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "fafc71acbb9c895e",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:39:24Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 16,437 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:40:00Z",
+        "hash": "fafc71acbb9c895e"
+      }
+    },
+    {
+      "name": "smart-glasses-rokid",
+      "path": "development/smart-glasses-rokid",
+      "category": "development",
+      "type": "skill",
+      "description": "Rokid Glasses apps driven from an Android phone with Rokid's public CXR-L SDK - authorise once in the Hi Rokid companion app (Global or China build), open a custom view on the green display and update its text, stream the glasses microphone as 16 kHz PCM, survive pauses for the Rokid assistant, and fall back to phone notifications mirrored by Hi Rokid (also on iPhone) when the SDK path is not an option. Covers Maven setup, CXR-L versus CXR-M and CXR-S, R8 rules, iOS notes, input limits and real community issues. Use when the user mentions Rokid, Rokid Glasses, RV101, CXR, CXR-L, CXR-M, CXR-S, Hi Rokid, Rokid AI App or YodaOS-Sprite and wants a phone app to put text on the glasses or read their microphone. Not for apps that run on the glasses themselves (see RealComputer/GlassKit or Rokid's bare-metal docs), not for AIUI agents (use the yodaos-project/aiui skill), and not for Rokid Max or other USB-C display glasses (use the smart-glasses skill).",
+      "author": "Hinty",
+      "repo": "https://github.com/hinty-eu/smart-glasses-skills",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/audio.md",
+        "references/display.md",
+        "references/input.md",
+        "references/notifications.md",
+        "references/setup.md",
+        "references/troubleshooting.md"
+      ],
+      "source": {
+        "repo": "hinty-eu/smart-glasses-skills",
+        "path": "skills/smart-glasses-rokid",
+        "commit": "f7d2ec85b511dcaa607aa841aee400172a15377f",
+        "license": "Apache-2.0",
+        "url": "https://github.com/hinty-eu/smart-glasses-skills/tree/f7d2ec85b511dcaa607aa841aee400172a15377f/skills/smart-glasses-rokid",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 19,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 4,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "references/setup.md",
+            "line": 168,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "SKILL.md",
+            "line": 44,
+            "count": 2
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "references/input.md",
+            "line": 76,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 3,
+          "Rogue Agent": 1
+        },
+        "hash": "c0b7516071b597e0",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:39:24Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 17,751 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:40:00Z",
+        "hash": "c0b7516071b597e0"
+      }
+    },
+    {
+      "name": "smart-glasses-vuzix",
+      "path": "development/smart-glasses-vuzix",
+      "category": "development",
+      "type": "skill",
+      "description": "Vuzix Z100 apps on Android and iOS with the Vuzix Ultralite SDK - bind through Vuzix Connect on Android or link the glasses inside your own app on iOS, request and release control of the display, draw text on the 640x480 monochrome green canvas, run live captions with LiveText, send notifications without control, and handle 1 to 3 taps on the frame. Covers JitPack, Swift Package Manager and CocoaPods setup, the SDK licence, background behaviour and the missing microphone and speaker. The Z100 is no longer sold, so this is for apps that serve existing owners. Use when the user mentions Vuzix, Z100, Ultralite, UltraliteSDK, Vuzix Connect or the Mentra Mach1 (same hardware), even for small tasks such as mapping taps to actions, because taps only arrive while the app holds control with a tap count set. Not for Vuzix Blade, Blade 2, M400 or M4000, which run Android on the glasses themselves, and not for writing MentraOS miniapps.",
+      "author": "Hinty",
+      "repo": "https://github.com/hinty-eu/smart-glasses-skills",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/android.md",
+        "references/display.md",
+        "references/input.md",
+        "references/ios.md",
+        "references/troubleshooting.md"
+      ],
+      "source": {
+        "repo": "hinty-eu/smart-glasses-skills",
+        "path": "skills/smart-glasses-vuzix",
+        "commit": "f7d2ec85b511dcaa607aa841aee400172a15377f",
+        "license": "Apache-2.0",
+        "url": "https://github.com/hinty-eu/smart-glasses-skills/tree/f7d2ec85b511dcaa607aa841aee400172a15377f/skills/smart-glasses-vuzix",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 13,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "SKILL.md",
+            "line": 151,
+            "count": 2
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "references/ios.md",
+            "line": 46,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Rogue Agent": 3
+        },
+        "hash": "a79d93512a443e27",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:39:24Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 18,862 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:40:00Z",
+        "hash": "a79d93512a443e27"
       }
     },
     {
@@ -136945,6 +137772,95 @@
       }
     },
     {
+      "name": "keenable-search",
+      "path": "web-development/keenable-search",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Web search for agents using the Keenable API. Works without an API key through the free public endpoint; KEENABLE_API_KEY unlocks the keyed endpoint",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [],
+      "skillspector": {
+        "score": 10,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 7,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "SKILL.md",
+            "line": 26,
+            "count": 7
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 7
+        },
+        "hash": "d7f3550fd86be25b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:35:00Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-03T18:35:52Z",
+        "hash": "d7f3550fd86be25b"
+      }
+    },
+    {
       "name": "nextjs-app-router-patterns",
       "path": "web-development/nextjs-app-router-patterns",
       "category": "web-development",
@@ -148036,6 +148952,75 @@
         "hash": "76a58c767003402b",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "household-quality-advisor",
+      "path": "productivity/household-quality-advisor",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.",
+      "author": "zhujb60-eng",
+      "repo": "https://github.com/zhujb60-eng/household-quality-advisor",
+      "version": "1.2.0",
+      "license": "MIT",
+      "keywords": [
+        "agent-skill",
+        "claude-code",
+        "shopping",
+        "household",
+        "daily-essentials",
+        "llm-prompts",
+        "chinese"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/household-quality-advisor",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "LICENSE",
+        "PROMPT.en.md",
+        "PROMPT.md",
+        "SKILL.md",
+        "docs/social-preview.png",
+        "examples/面膜-敏感肌.md",
+        "references/templates.md"
+      ],
+      "contains": {
+        "skills": [
+          "household-quality-advisor"
+        ]
+      },
+      "source": {
+        "repo": "zhujb60-eng/household-quality-advisor",
+        "path": "",
+        "commit": "8790669d3026ed950f1562741977fc14d89f20eb",
+        "license": "MIT",
+        "url": "https://github.com/zhujb60-eng/household-quality-advisor/tree/8790669d3026ed950f1562741977fc14d89f20eb"
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "README.md",
+            "line": 109,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 1
+        },
+        "hash": "9f061d401c4b4d71",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-03T18:24:58Z"
       }
     },
     {
