@@ -1,5 +1,5 @@
 // Run with: claude plugin test ui/gallery
-import { describe, expect, test } from 'claude-code/testing'
+import { describe, expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
 import {
@@ -9,6 +9,7 @@ import {
   curlArgv,
   dataUrlFor,
   isPngBase64,
+  isWholePngBase64,
   gridFor,
   growthLabel,
   installArgv,
@@ -19,6 +20,9 @@ import {
   webUrlFor,
   type Card,
 } from '../hooks/data.ts'
+
+// a whole 1x1 PNG, IHDR to IEND
+const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGO4WR7+HwAGewKn6Yi8IAAAAABJRU5ErkJggg=='
 
 const TRENDING = JSON.stringify({
   rising: [
@@ -56,6 +60,13 @@ describe('data', () => {
 
   test('a body that is not JSON throws instead of drawing an empty gallery', () => {
     expect(() => parseGallery('<html>')).toThrow()
+  })
+
+  test('only a whole PNG goes in as bytes: a cut one would make the engine skip the pane', () => {
+    expect(isWholePngBase64(PNG)).toBe(true)
+    expect(isWholePngBase64(PNG.slice(0, 40))).toBe(false)
+    expect(isWholePngBase64(PNG.slice(0, -8) + 'AAAAAAA=')).toBe(false)
+    expect(isWholePngBase64('PGh0bWw+' + PNG)).toBe(false)
   })
 
   test('growth reads as a percentage, new when last week had none', () => {
@@ -113,7 +124,10 @@ const PANE_PROPS = {
 
 type Calls = { opened: unknown[]; urls: string[]; ran: string[][]; blits: unknown[] }
 
-function fakeHost(on: On, calls: Calls, blitDeny?: string, hangInstall = false) {
+// blitDeny: one deny for every blit, or a function of the blit's source (undefined = drawn)
+type BlitAnswer = string | ((source: Record<string, unknown>, n: number) => string | undefined)
+function fakeHost(on: On, calls: Calls, blitDeny?: BlitAnswer, hangInstall = false) {
+  const clock = mock.clock(on)
   on('ui.open', (_$, e) => {
     calls.opened.push(e)
     return { value: { isPlaced: true as const } }
@@ -124,10 +138,12 @@ function fakeHost(on: On, calls: Calls, blitDeny?: string, hangInstall = false) 
   on('ui.toast', () => ({ value: undefined }))
   on('ui.blit', (_$, e) => {
     calls.blits.push(e)
-    return { value: blitDeny ? { deny: blitDeny } : {} }
+    const source = (e as { source?: Record<string, unknown> }).source ?? {}
+    const deny = typeof blitDeny === 'function' ? blitDeny(source, calls.blits.length) : blitDeny
+    return { value: deny ? { deny } : {} }
   })
   on('session.info', () => ({ value: { transcriptPath: '/t.jsonl', scratchpadDir: '/s/pad/', platform: 'linux' as const } }))
-  on('fs.read', () => ({ value: { base64: 'iVBORw0KGgoAAAANSUhEUg==' } }))
+  on('fs.read', () => ({ value: { base64: PNG } }))
   on('http.fetch', (_$, e) => {
     calls.urls.push(e.url)
     return { value: { status: 200, ok: true, headers: {}, text: TRENDING } }
@@ -138,6 +154,7 @@ function fakeHost(on: On, calls: Calls, blitDeny?: string, hangInstall = false) 
     if (hangInstall && e.argv[0] === 'npx') return new Promise<never>(() => undefined)
     return { value: { exitCode: 0, stdout: '', stderr: '' } }
   })
+  return clock
 }
 
 async function openPane($: Engine, args = '') {
@@ -175,13 +192,48 @@ describe('the gallery', () => {
 
   test('a denied blit switches the terminal to text cards', async ($, on) => {
     const calls = newCalls()
-    fakeHost(on, calls, 'the Image draws its alt here')
+    const clock = fakeHost(on, calls, 'the Image draws its alt here: the terminal draws neither kitty placeholder images (x) nor iTerm2 inline images (y)')
     await openPane($)
     const ui = await $.ui.mount({ plugin: 'gallery', surface: 'terminal', component: 'Pane', requestId: 'gallery', props: PANE_PROPS })
-    for (let i = 0; i < 4; i++) await ui.redraw()
+    for (let i = 0; i < 6; i++) {
+      await ui.redraw()
+      await clock.advance(300)
+    }
     expect(calls.blits.length).toBeGreaterThan(0)
     expect(await ui.find({ type: 'Image' })).toBeUndefined()
     expect(await ui.find({ key: 'gallery:card:skills:creative-design/frontend-design' })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('a blit before the Image is mounted is asked again, never read as "no pictures"', async ($, on) => {
+    const calls = newCalls()
+    const clock = fakeHost(on, calls, (_s, n) => (n === 1 ? 'no Image of its own is mounted under key "img:x" in gallery' : undefined))
+    await openPane($)
+    const ui = await $.ui.mount({ plugin: 'gallery', surface: 'terminal', component: 'Pane', requestId: 'gallery', props: PANE_PROPS })
+    for (let i = 0; i < 8; i++) {
+      await ui.redraw()
+      await clock.advance(300)
+    }
+    expect(calls.blits.length).toBe(2)
+    expect(await ui.find({ type: 'Image', key: 'img:skills:creative-design/frontend-design' })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('a terminal that draws only bytes (iTerm2, tmux, ssh) gets the same pictures as png base64', async ($, on) => {
+    const calls = newCalls()
+    const clock = fakeHost(on, calls, s =>
+      'file' in s ? 'the Image draws its alt here: iTerm2 inline images carry bytes and read no file or shared-memory name; send the picture as png or rgba bytes to draw it here' : undefined,
+    )
+    await openPane($)
+    const ui = await $.ui.mount({ plugin: 'gallery', surface: 'terminal', component: 'Pane', requestId: 'gallery', props: PANE_PROPS })
+    for (let i = 0; i < 8; i++) {
+      await ui.redraw()
+      await clock.advance(300)
+    }
+    const img = await ui.find({ type: 'Image', key: 'img:skills:creative-design/frontend-design' })
+    expect(img).toBeDefined()
+    expect((img!.props.source as { png: string }).png).toBe(PNG)
+    expect(await ui.find({ key: 'note' })).toBeUndefined()
     await ui.unmount()
   })
 

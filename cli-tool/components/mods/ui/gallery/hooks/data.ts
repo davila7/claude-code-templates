@@ -188,6 +188,19 @@ export function isPngBase64(base64: string): boolean {
   return base64.startsWith('iVBORw0KGgo')
 }
 
+/** A whole PNG as base64, checked before it goes in a tree: the engine refuses (and skips the whole
+ *  render of) a `{ png }` without its IHDR header, so a cut download must never reach it. The
+ *  signature then IHDR's length and name open it; IEND's empty chunk closes it. */
+export function isWholePngBase64(base64: string): boolean {
+  if (!base64.startsWith('iVBORw0KGgoAAAANSUhEU') || base64.length < 64 || base64.length % 4 !== 0) return false
+  try {
+    const tail = atob(base64.slice(-24))
+    return tail.endsWith('\x00\x00\x00\x00IEND\xae\x42\x60\x82')
+  } catch {
+    return false
+  }
+}
+
 /** Where a card's picture is kept for the session: one flat file name per component; `~` never
  * appears in a safe path, so two paths never share a name. */
 export function cacheFileName(card: Card): string {
