@@ -27,10 +27,13 @@ TypeScript types; runs in Node 22.12+, browsers, Deno, Bun, Next.js Server and C
 
 ## Install
 
-Use the project's package manager:
+With the project's package manager:
 
 ```sh
-pnpm add @gvelasquez760/chile-kit   # or npm install / yarn add / bun add
+pnpm add @gvelasquez760/chile-kit
+npm install @gvelasquez760/chile-kit
+yarn add @gvelasquez760/chile-kit
+bun add @gvelasquez760/chile-kit
 ```
 
 Import from the subpath you need (`/rut`, `/clp`, `/iva`, `/phone`, `/wa`, `/name`, `/date`, `/regions`,
@@ -61,8 +64,12 @@ REGIONS.map((r) => r.name); // 16 regions, north to south
 
 getBank("012")?.shortName; // "BancoEstado" (CMF code 012)
 
-const uf = await getIndicator("uf"); // { code: "uf", value: 39643.59, date: "2026-12-04", ... }
-formatChileDateTime(new Date()); // "04-12-2026 14:05" in Santiago time on any server
+try {
+  const uf = await getIndicator("uf"); // { code: "uf", value: 39643.59, date: "2026-12-04", ... }
+} catch {
+  // mindicador.cl unreachable or no value for that day: show a cached value or a message
+}
+formatChileDateTime("2026-12-04T17:05:00Z"); // "04-12-2026 14:05": Santiago time on any server
 ```
 
 ## Rules
@@ -81,5 +88,5 @@ formatChileDateTime(new Date()); // "04-12-2026 14:05" in Santiago time on any s
 ## For agents without a codebase
 
 The same functions are available as MCP tools through `@gvelasquez760/chile-kit-mcp`
-(`claude mcp add chile-kit -- npx -y @gvelasquez760/chile-kit-mcp`). Full API reference for models:
+(`claude mcp add chile-kit -- npx -y @gvelasquez760/chile-kit-mcp@1.0.0`, pinned to a tested version). Full API reference for models:
 https://gvelasquez760.github.io/chile-kit/llms-full.txt
