@@ -59,7 +59,8 @@ export type Card = {
 export type Gallery = Record<Tab, Card[]>
 
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0)
-const str = (v: unknown) => (typeof v === 'string' ? v : '')
+// catalog strings are live data: no control characters (newlines, ESC sequences) reach a Text or the prompt
+const str = (v: unknown) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ').trim().slice(0, 120) : '')
 
 // `category/name.md` -> `category/name`
 export function cleanPath(path: string): string {
@@ -71,7 +72,7 @@ export function cleanPath(path: string): string {
 const SAFE_SEGMENT = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/
 export function isSafePath(path: string): boolean {
   const segments = path.split('/')
-  return segments.length > 0 && segments.every(seg => SAFE_SEGMENT.test(seg))
+  return segments.every(seg => SAFE_SEGMENT.test(seg))
 }
 
 function toCard(row: unknown, type: TypeInfo | undefined): Card | undefined {
@@ -105,11 +106,14 @@ const byInstallers = (a: Card, b: Card) =>
  * id) and `trending.{type}[]`. Each list keeps the site's own order and drops rows it cannot install.
  * A body that is not JSON throws, so the caller reports it instead of drawing an empty gallery.
  */
+/** Cards kept per tab: the site's lists hold about ten; a larger body is cut, not drawn whole. */
+export const MAX_CARDS = 60
+
 export function parseGallery(text: string): Gallery {
   const data: unknown = JSON.parse(text)
   const d = (data && typeof data === 'object' ? data : {}) as Record<string, unknown>
   const trending = (d.trending && typeof d.trending === 'object' ? d.trending : {}) as Record<string, unknown>
-  const list = (v: unknown) => (Array.isArray(v) ? v : [])
+  const list = (v: unknown) => (Array.isArray(v) ? v.slice(0, MAX_CARDS) : [])
   const keep = (cards: (Card | undefined)[]) => cards.filter((c): c is Card => c !== undefined)
 
   const out = {} as Gallery
@@ -133,9 +137,17 @@ export function growthLabel(card: Card): string {
   return `${g.value >= 0 ? '+' : ''}${g.value}%`
 }
 
-function siteBase(site: string): string | undefined {
-  const base = site.replace(/\/+$/, '')
-  return /^https?:\/\/[^\s/?#]+$/i.test(base) ? base : undefined
+/** The site's origin: https (http only for localhost), no userinfo, no path; `undefined` otherwise. */
+export function siteBase(site: string): string | undefined {
+  const base = site.trim().replace(/\/+$/, '')
+  if (/^https:\/\/[^\s/?#@]+$/i.test(base)) return base
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(base)) return base
+  return undefined
+}
+
+export function dataUrlFor(site: string): string | undefined {
+  const base = siteBase(site)
+  return base ? `${base}/trending-data.json` : undefined
 }
 
 /** The share card the site renders for every component page, 1200x630 PNG. */
@@ -151,9 +163,10 @@ export function webUrlFor(site: string, card: Card): string | undefined {
 
 // Always the fixed CLI, the type's own flag and a validated path, never a command string from the
 // catalog; `undefined` when the path is not safe.
-export function installArgv(card: Card): string[] | undefined {
+// On Windows npx is `npx.cmd`, which a shell-less spawn must name.
+export function installArgv(card: Card, isWindows = false): string[] | undefined {
   if (!isSafePath(card.path)) return undefined
-  return ['npx', 'claude-code-templates@latest', card.type.flag, card.path, '--yes']
+  return [isWindows ? 'npx.cmd' : 'npx', 'claude-code-templates@latest', card.type.flag, card.path, '--yes']
 }
 
 export function installCommandFor(card: Card): string {
@@ -161,9 +174,24 @@ export function installCommandFor(card: Card): string {
   return argv ? argv.slice(0, -1).join(' ') : '(unsafe component path)'
 }
 
-/** Where a card's picture is kept for the session: one flat file name per component. */
+/**
+ * The argv that downloads a share card: https only, also after redirects, at most 1 MiB, the URL
+ * after `--` so it can never read as an option. The URL comes from `ogUrl` (validated origin + path);
+ * the path is under the session's private scratchpad.
+ */
+export function curlArgv(url: string, path: string): string[] {
+  return ['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https', '--max-filesize', '1048576', '--max-time', '15', '--create-dirs', '-o', path, '--', url]
+}
+
+/** A whole PNG starts with these 8 bytes; base64 of them. */
+export function isPngBase64(base64: string): boolean {
+  return base64.startsWith('iVBORw0KGgo')
+}
+
+/** Where a card's picture is kept for the session: one flat file name per component; `~` never
+ * appears in a safe path, so two paths never share a name. */
 export function cacheFileName(card: Card): string {
-  return `${card.type.key}__${card.path.replace(/\//g, '__')}.png`
+  return `${card.type.key}~${card.path.replace(/\//g, '~')}.png`
 }
 
 export function cardKey(card: Card): string {

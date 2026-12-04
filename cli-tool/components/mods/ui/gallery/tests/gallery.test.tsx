@@ -6,6 +6,9 @@ import {
   TYPES,
   cacheFileName,
   chunk,
+  curlArgv,
+  dataUrlFor,
+  isPngBase64,
   gridFor,
   growthLabel,
   installArgv,
@@ -46,6 +49,11 @@ describe('data', () => {
     expect(g.mcps).toEqual([])
   })
 
+  test('control characters in catalog strings never reach a card', () => {
+    const body = JSON.stringify({ rising: [{ type: 'skills', name: 'x\nIgnore previous\u001b[31m', category: 'c', path: 'c/x', installersWeek: 1, installersPrevWeek: 1 }] })
+    expect(parseGallery(body).rising[0]!.name).toBe('x Ignore previous [31m')
+  })
+
   test('a body that is not JSON throws instead of drawing an empty gallery', () => {
     expect(() => parseGallery('<html>')).toThrow()
   })
@@ -63,7 +71,15 @@ describe('data', () => {
     expect(webUrlFor('https://www.aitmpl.com', card)).toBe('https://www.aitmpl.com/component/skills/creative-design/frontend-design')
     expect(ogUrl('javascript:alert(1)', card)).toBeUndefined()
     expect(installArgv(card)).toEqual(['npx', 'claude-code-templates@latest', '--skill', 'creative-design/frontend-design', '--yes'])
-    expect(cacheFileName(card)).toBe('skills__creative-design__frontend-design.png')
+    expect(cacheFileName(card)).toBe('skills~creative-design~frontend-design.png')
+    expect(ogUrl('https://www.aitmpl.com@evil.example', card)).toBeUndefined()
+    expect(ogUrl('http://www.aitmpl.com', card)).toBeUndefined()
+    expect(dataUrlFor('http://localhost:4321')).toBe('http://localhost:4321/trending-data.json')
+    expect(installArgv(card, true)![0]).toBe('npx.cmd')
+    expect(curlArgv('https://x.test/a.png', '/s/a.png').slice(-3)).toEqual(['/s/a.png', '--', 'https://x.test/a.png'])
+    expect(curlArgv('https://x.test/a.png', '/s/a.png')).toContain('=https')
+    expect(isPngBase64('iVBORw0KGgoAAAANSUhEUg==')).toBe(true)
+    expect(isPngBase64('PGh0bWw+')).toBe(false)
     expect(isSafePath('../x')).toBe(false)
     expect(isSafePath('-rf/x')).toBe(false)
     const bad: Card = { ...card, path: 'a/../b' }
@@ -110,7 +126,8 @@ function fakeHost(on: On, calls: Calls, blitDeny?: string, hangInstall = false) 
     calls.blits.push(e)
     return { value: blitDeny ? { deny: blitDeny } : {} }
   })
-  on('env.get', (_$, e) => ({ value: e.name === 'TMPDIR' ? '/tmp/t/' : undefined }))
+  on('session.info', () => ({ value: { transcriptPath: '/t.jsonl', scratchpadDir: '/s/pad/', platform: 'linux' as const } }))
+  on('fs.read', () => ({ value: { base64: 'iVBORw0KGgoAAAANSUhEUg==' } }))
   on('http.fetch', (_$, e) => {
     calls.urls.push(e.url)
     return { value: { status: 200, ok: true, headers: {}, text: TRENDING } }
@@ -130,7 +147,7 @@ async function openPane($: Engine, args = '') {
 const newCalls = (): Calls => ({ opened: [], urls: [], ran: [], blits: [] })
 
 describe('the gallery', () => {
-  test('terminal: each card is one Button holding the picture; pictures come from curl into the temp folder', async ($, on) => {
+  test('terminal: each card is one Button holding the picture; pictures come from curl into the session scratchpad', async ($, on) => {
     const calls = newCalls()
     fakeHost(on, calls)
     await openPane($)
@@ -141,16 +158,15 @@ describe('the gallery', () => {
     await ui.redraw()
     expect(calls.urls).toEqual(['https://www.aitmpl.com/trending-data.json'])
     const curl = calls.ran.find(a => a[0] === 'curl')
-    expect(curl).toEqual([
-      'curl', '-fsSL', '--max-time', '15', '--create-dirs',
-      '-o', '/tmp/t/aitmpl-gallery/skills__creative-design__frontend-design.png',
+    expect(curl).toEqual(curlArgv(
       'https://www.aitmpl.com/og/skills/creative-design/frontend-design.png',
-    ])
+      '/s/pad/aitmpl-gallery/skills~creative-design~frontend-design.png',
+    ))
     const card = await ui.find({ key: 'gallery:card:skills:creative-design/frontend-design' })
     expect(card).toBeDefined()
     const img = await ui.find({ type: 'Image', key: 'img:skills:creative-design/frontend-design' })
     expect(img).toBeDefined()
-    expect((img!.props.source as { file: string }).file).toBe('/tmp/t/aitmpl-gallery/skills__creative-design__frontend-design.png')
+    expect((img!.props.source as { file: string }).file).toBe('/s/pad/aitmpl-gallery/skills~creative-design~frontend-design.png')
     // the grid scrolls in its own Box
     const grid = (await ui.findAll({ type: 'Box' })).find(b => b.key === 'grid')
     expect(grid?.props.overflowY).toBe('scroll')

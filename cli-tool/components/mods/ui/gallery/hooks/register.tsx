@@ -12,7 +12,7 @@
  *
  * The grid scrolls in its own `overflowY="scroll"` Box under a fixed header and tab row.
  *
- * Pictures: each share card is downloaded once per session with `curl` into the temp folder and
+ * Pictures: each share card is downloaded once per session with `curl` (https only, PNG checked) into the session scratchpad and
  * drawn from that file (`{ file, format: 'png' }`), so no pixel crosses `$`. A terminal that draws
  * pictures (kitty, Ghostty, iTerm2 3.5+ in fullscreen, tmux with passthrough) shows them; anywhere
  * else the first `$.ui.blit` is denied and the pane switches to text cards. Claude Desktop and
@@ -34,12 +34,15 @@ import {
   cacheFileName,
   cardKey,
   chunk,
+  curlArgv,
+  dataUrlFor,
   formatCount,
   gridFor,
   growth,
   growthLabel,
   installArgv,
   installCommandFor,
+  isPngBase64,
   nbsp,
   ogUrl,
   parseGallery,
@@ -71,9 +74,14 @@ let picturesWork: boolean | undefined
 let pictureNote: string | undefined
 let probing = false
 let cacheDir: string | undefined
+let isWindows = false
+let platform: string | undefined
 // card key -> absolute PNG path once downloaded; a failed download is not retried this session
 const pictures = new Map<string, string>()
 const fetching = new Set<string>()
+// downloads wait here so a long list never starts more than MAX_DOWNLOADS curls at once
+const queue: (() => void)[] = []
+const MAX_DOWNLOADS = 4
 const noPicture = new Set<string>()
 const installed = new Set<string>()
 let install: Install | undefined
@@ -85,7 +93,7 @@ export const register: Register = (on, options) => {
   const columns =
     typeof options.columns === 'number' && options.columns >= 40 && options.columns <= 160 ? Math.floor(options.columns) : 72
   const wantPictures = options.pictures !== false
-  const dataUrl = `${siteUrl.replace(/\/+$/, '')}/trending-data.json`
+  const dataUrl = dataUrlFor(siteUrl)
 
   on('session.start', async ($, e, next) => {
     const r = await next(e)
@@ -114,9 +122,12 @@ export const register: Register = (on, options) => {
       dataError = undefined
       gallery = undefined
     }
-    if (!cacheDir) {
-      const tmp = (await $.env.get('TMPDIR')) ?? (await $.env.get('TEMP')) ?? (await $.env.get('TMP')) ?? '/tmp'
-      cacheDir = `${tmp.replace(/[\\/]+$/, '')}/aitmpl-gallery`
+    if (!platform) {
+      // the session's own scratchpad, never a shared temp folder another user could plant links in
+      const info = await $.session.info().catch(() => undefined)
+      platform = info?.platform ?? 'unknown'
+      isWindows = platform === 'windows'
+      if (info?.scratchpadDir) cacheDir = `${info.scratchpadDir.replace(/[\\/]+$/, '')}/aitmpl-gallery`
     }
     await $.ui.open({ id: PANE, title: 'aitmpl gallery', focus: true, columns })
     $.ui.invalidate('ui.render')
@@ -147,7 +158,8 @@ export const register: Register = (on, options) => {
     const drawPictures = isTerminal && wantPictures && picturesWork !== false
 
     // --- data: one file, fetched from the hook's own closure, cached for the session
-    if (!gallery && !loadingData && !dataError) {
+    if (!gallery && !loadingData && !dataError && !dataUrl) dataError = 'siteUrl must be an https origin (http only for localhost)'
+    if (!gallery && !loadingData && !dataError && dataUrl) {
       loadingData = true
       $.http
         .fetch(dataUrl)
@@ -194,28 +206,35 @@ export const register: Register = (on, options) => {
       if (!url || !cacheDir || pictures.has(key) || fetching.has(key) || noPicture.has(key)) return
       fetching.add(key)
       const path = `${cacheDir}/${cacheFileName(card)}`
-      $.process
-        .run(['curl', '-fsSL', '--max-time', '15', '--create-dirs', '-o', path, url], { timeoutMs: 20_000 })
-        .then(res => {
-          if (res.exitCode !== 0) throw new Error(`curl exited ${res.exitCode}`)
-          pictures.set(key, path)
-        })
-        .catch(err => {
-          noPicture.add(key)
-          $.ui.log(`gallery: no picture for ${key}: ${message(err)}`)
-        })
-        .finally(() => {
-          fetching.delete(key)
-          repaint()
-          const done = pictures.get(key)
-          if (done) probe(card, done)
-        })
+      const start = () =>
+        $.process
+          .run(curlArgv(url, path), { timeoutMs: 20_000 })
+          .then(async res => {
+            if (res.exitCode !== 0) throw new Error(`curl exited ${res.exitCode}`)
+            // only a real PNG reaches the terminal: a server that answered HTML is dropped here
+            const head = await $.fs.read(path, { as: 'bytes', length: 16 })
+            if (!isPngBase64(head.base64)) throw new Error('not a PNG')
+            pictures.set(key, path)
+          })
+          .catch(err => {
+            noPicture.add(key)
+            $.ui.log(`gallery: no picture for ${key}: ${message(err)}`)
+          })
+          .finally(() => {
+            fetching.delete(key)
+            queue.shift()?.()
+            repaint()
+            const done = pictures.get(key)
+            if (done) probe(card, done)
+          })
+      if (fetching.size <= MAX_DOWNLOADS) void start()
+      else queue.push(() => void start())
     }
 
     // --- actions
     const runInstall = (card: Card) => {
       if (install?.state === 'running') return
-      const argv = installArgv(card)
+      const argv = installArgv(card, isWindows)
       if (!argv) return
       const key = cardKey(card)
       install = { key, state: 'running' }
@@ -239,24 +258,17 @@ export const register: Register = (on, options) => {
     }
     const toPrompt = (card: Card) => {
       $.prompt
-        .fill({ text: `Install the ${card.type.noun} "${card.name}" from aitmpl.com by running: ${installCommandFor(card)}` })
+        .fill({ text: `Install the ${card.type.noun} ${card.path} from aitmpl.com by running: ${installCommandFor(card)}` })
         .catch(err => $.ui.log(`gallery: prompt.fill failed: ${message(err)}`))
     }
-    // the platform's opener, each an argv without a shell; the URL was validated as http(s)
+    // the platform's opener, an argv without a shell; the URL was validated. explorer.exe answers 1
+    // even when it opened the page, so its exit code is not read.
     const openUrl = (url: string) => {
-      $.env
-        .get('OS')
-        .then(os => {
-          const openers: string[][] = /windows/i.test(os ?? '') ? [['explorer.exe', url]] : [['open', url], ['xdg-open', url]]
-          return openers.reduce<Promise<void>>(
-            (chain, argv) =>
-              chain.catch(() =>
-                $.process.run(argv, { timeoutMs: 10_000 }).then(r => {
-                  if (r.exitCode !== 0) throw new Error(`${argv[0]} exited ${r.exitCode}`)
-                }),
-              ),
-            Promise.reject(new Error('no opener')),
-          )
+      const argv = isWindows ? ['explorer.exe', url] : platform === 'macos' ? ['open', url] : ['xdg-open', url]
+      $.process
+        .run(argv, { timeoutMs: 10_000 })
+        .then(r => {
+          if (!isWindows && r.exitCode !== 0) throw new Error(`${argv[0]} exited ${r.exitCode}`)
         })
         .catch(err => $.ui.log(`gallery: could not open ${url}: ${message(err)}`))
     }

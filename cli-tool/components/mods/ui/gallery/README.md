@@ -47,8 +47,11 @@ aitmpl gallery                                    refresh  close
 Pictures show in terminals that can draw them: kitty, Ghostty, iTerm2 3.5 or
 later in fullscreen mode (`/tui fullscreen`), and tmux with
 `allow-passthrough` and `focus-events` on. Each share card (about 55 KB) is
-downloaded once per session with `curl` into `$TMPDIR/aitmpl-gallery/`, and
-the terminal reads it from there.
+downloaded once per session with `curl` (https only, at most 1 MiB, checked to
+be a PNG) into the session's own scratchpad folder, and the terminal reads it
+from there; at most four downloads run at once. A session without a scratchpad
+gets text cards. The data and pictures come from `siteUrl`, which must be an
+https origin (http only for localhost).
 
 Everywhere else the cards have no picture: in Terminal.app or a terminal that
 cannot draw pictures (the mod notices after the first card and switches),
@@ -70,7 +73,8 @@ Set them in your user settings under
 
 - Claude Code **2.1.337** or later (picture cards, scrolling boxes and the
   progress spinner are new in that release).
-- `curl` on the PATH for pictures (macOS, Linux and Windows 10+ ship it).
+- `curl` on the PATH for pictures (macOS, Linux and Windows 10+ ship it), and
+  `npx` (Node.js) for Install here.
 - Install: `npx claude-code-templates@latest --mod ui/gallery`, then open
   `claude` in a trusted project, or copy the folder to `~/.claude/skills/gallery/`.
 
