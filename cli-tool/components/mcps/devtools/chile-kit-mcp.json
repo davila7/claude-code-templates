@@ -1,9 +1,12 @@
 {
   "mcpServers": {
     "chile-kit": {
-      "description": "Chilean data and formatting tools for agents: validate and format RUTs, format CLP amounts, compute 19% IVA, search Chile's 346 communes and 16 regions with official CUT codes, list CMF bank codes, fetch live UF/UTM/dólar/euro from mindicador.cl and format dates in America/Santiago. Stdio, no API key.",
+      "description": "Chilean data and formatting tools for agents: validate and format RUTs and compute check digits, format CLP amounts, compute 19% IVA, search Chile's 346 communes and 16 regions with official CUT codes, list CMF bank codes, fetch live UF/UTM/dólar/euro from mindicador.cl and format dates in America/Santiago. Stdio, no API key.",
       "command": "npx",
-      "args": ["-y", "@gvelasquez760/chile-kit-mcp@1.0.2"]
+      "args": [
+        "-y",
+        "chile-kit-mcp@1.1.0"
+      ]
     }
   },
   "mcpTools": {
@@ -15,6 +18,10 @@
       {
         "name": "format_rut",
         "description": "Format a Chilean RUT for display ('12.345.678-5') and give its canonical storage form ('123456785')."
+      },
+      {
+        "name": "rut_check_digit",
+        "description": "Compute the verifier digit (0-9 or K) of a Chilean RUT body with modulo 11, plus the full formatted RUT: 12345678 → '5', '12.345.678-5'."
       },
       {
         "name": "format_clp",
@@ -30,7 +37,7 @@
       },
       {
         "name": "search_communes",
-        "description": "Search Chile's 346 communes (comunas) by name, ignoring accents and case ('nunoa' finds 'Ñuñoa'), prefix matches first. Returns official CUT codes, slugs and region."
+        "description": "Search Chile's 346 communes (comunas) by name, ignoring accents and case ('nunoa' finds 'Ñuñoa'), prefix matches first. Returns { communes } with official CUT codes, slugs and region."
       },
       {
         "name": "get_region",
