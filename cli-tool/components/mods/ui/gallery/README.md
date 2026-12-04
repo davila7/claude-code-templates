@@ -48,12 +48,12 @@ Pictures show in terminals that can draw them: kitty, Ghostty, iTerm2 3.5 or
 later in fullscreen mode (`/tui fullscreen`), and tmux with
 `allow-passthrough` and `focus-events` on. Each share card (about 55 KB) is
 downloaded once per session with `curl` (https only, at most 1 MiB, checked to
-be a PNG) into the session's own scratchpad folder; at most four downloads run
+be a PNG) into the session's scratchpad, or else the plugin's own data folder
+(`~/.claude/plugins/data/…/og-cache`); at most four downloads run
 at once. kitty and Ghostty read the file. iTerm2, tmux and a terminal on another
 machine (ssh) take only bytes, so there the mod sends each picture as PNG bytes
 read from the same file, up to about 33 pictures in one view (the engine allows
-2 MiB of pictures per pane; the rest show their name). A session without a
-scratchpad gets text cards. The data and pictures come from `siteUrl`, which
+2 MiB of pictures per pane; the rest show their name). The data and pictures come from `siteUrl`, which
 must be an https origin (http only for localhost).
 
 Once the first picture is on screen the mod asks the terminal whether it drew
