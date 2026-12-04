@@ -1,6 +1,7 @@
 ---
 name: site-protection-check
 description: Read-only check of how well a project's public site, API or MCP endpoint is protected in transit, with a protection level from 0 to 4 and what to do next. Covers the certificate, TLS versions, post-quantum key exchange (X25519MLKEM768), HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, plus Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks "is my site protected", "check my TLS", "am I post-quantum ready", "can I require TLS 1.3", or wants a security posture check of their domains. Changes nothing.
+allowed-tools: Read, Grep, Glob, Bash(python3 .claude/skills/site-protection-check/scripts/protection_check.py *)
 metadata:
   author: davila7
   version: "1.0"
