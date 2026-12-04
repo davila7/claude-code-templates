@@ -3,7 +3,7 @@
     "chile-kit": {
       "description": "Chilean data and formatting tools for agents: validate and format RUTs, format CLP amounts, compute 19% IVA, search Chile's 346 communes and 16 regions with official CUT codes, list CMF bank codes, fetch live UF/UTM/dólar/euro from mindicador.cl and format dates in America/Santiago. Stdio, no API key.",
       "command": "npx",
-      "args": ["-y", "@gvelasquez760/chile-kit-mcp@1.0.0"]
+      "args": ["-y", "@gvelasquez760/chile-kit-mcp@1.0.2"]
     }
   },
   "mcpTools": {
@@ -22,7 +22,7 @@
       },
       {
         "name": "normalize_phone",
-        "description": "Normalize a Chilean mobile number in any common format to E.164 ('+56912345678') and a display form ('+56 9 1234 5678'). Returns valid=false for landlines and malformed numbers."
+        "description": "Normalize a Chilean mobile number written as '9 1234 5678', '+56 9 1234 5678', '56912345678' or similar to E.164 ('+56912345678') and a display form ('+56 9 1234 5678'). Returns valid=false for landlines and malformed numbers."
       },
       {
         "name": "whatsapp_link",
@@ -50,11 +50,11 @@
       },
       {
         "name": "get_indicators",
-        "description": "Live Chilean economic indicators in pesos from mindicador.cl: UF, UTM, dólar observado (dolar) and euro. Latest value, or the value for a given date."
+        "description": "Live Chilean economic indicators in pesos from mindicador.cl: UF, UTM, dólar observado (dolar) and euro, latest or for a given date. Returns the values that answered plus an error per indicator that did not."
       },
       {
         "name": "format_date_chile",
-        "description": "Format an instant in Chile's time zone (America/Santiago), whatever the server time zone. Returns the Chilean calendar date, time and es-CL text forms."
+        "description": "Format an instant or a 'YYYY-MM-DD' date in Chile's time zone (America/Santiago), whatever the server time zone. Returns the Chilean calendar date, time and es-CL text forms."
       }
     ]
   }
