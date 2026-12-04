@@ -280,11 +280,12 @@ def http_redirect(host):
         return {"open": None, "error": str(e)}
 
 
-def _same_site(a, b):
-    return a.split(".")[-2:] == b.lower().split(".")[-2:]
+def _same_site(apex, b):
+    b = b.lower().rstrip(".")
+    return b == apex or b.endswith("." + apex)
 
 
-def https_headers(host):
+def https_headers(host, apex):
     """First response (for HSTS) and final same-site response (for page headers)."""
     first = None
     url = f"https://{host}/"
@@ -304,7 +305,7 @@ def https_headers(host):
             nxt = urllib.parse.urljoin(url, hdrs["location"])
             if not nxt.startswith("https://"):
                 return {"first": first, "final": {"status": r.status, "headers": hdrs, "url": url}, "downgrade": nxt}
-            if not _same_site(host, urllib.parse.urlsplit(nxt).hostname or ""):
+            if not _same_site(apex, urllib.parse.urlsplit(nxt).hostname or ""):
                 # never visit third-party sites; judge the headers we already have
                 return {"first": first, "final": {"status": r.status, "headers": hdrs, "url": url}, "offsite": nxt}
             url = nxt
@@ -348,7 +349,7 @@ def dns_checks(host, apex):
     except Exception as e:
         out.append(check("dnssec", 3, "unknown", "DNSSEC signs the domain", f"lookup failed: {e}", "Check again later."))
     # CAA: closest name with CAA records between host and apex.
-    caa, where = [], None
+    caa, where, failed = [], None, False
     labels = host.split(".")
     apex_len = len(apex.split("."))
     for i in range(0, len(labels) - apex_len + 1):
@@ -356,11 +357,11 @@ def dns_checks(host, apex):
         try:
             ans = [a for a in doh(name, "CAA").get("Answer", []) if a.get("type") == 257]
         except Exception:
-            ans = []
+            ans, failed = [], True
         if ans:
             caa, where = [a["data"] for a in ans], name
             break
-    out.append(check("caa", 3, "pass" if caa else "fail", "CAA limits who can issue certificates",
+    out.append(check("caa", 3, "pass" if caa else ("unknown" if failed else "fail"), "CAA limits who can issue certificates",
                      f"{where}: issuers " + ", ".join(sorted({c.split('"')[1].split(";")[0] for c in caa if '"' in c})) if caa else "no CAA record",
                      "Add CAA 'issue' records for the CAs you actually use (find them in Certificate Transparency logs, e.g. crt.sh). Behind Cloudflare, it adds its own CAs automatically."))
     # Email spoofing: SPF + DMARC on the apex.
@@ -387,7 +388,7 @@ def dns_checks(host, apex):
 # ------------------------------------------------------- host checks
 
 
-def host_checks(host):
+def host_checks(host, apex):
     out = []
     cert = certificate(host)
     if cert["valid"] is True:
@@ -429,7 +430,7 @@ def host_checks(host):
     else:
         out.append(check("https-redirect", 2, "unknown", "Plain HTTP goes to HTTPS", redirect.get("error", "no answer"), "Check by hand: curl -I http://HOST/"))
 
-    h = https_headers(host)
+    h = https_headers(host, apex)
     first = (h.get("first") or {}).get("headers", {})
     final = (h.get("final") or {}).get("headers", {})
     hsts = first.get("strict-transport-security", "")
@@ -438,9 +439,13 @@ def host_checks(host):
         k, _, v = part.strip().partition("=")
         if k.lower() == "max-age" and v.strip().strip('"').isdigit():
             max_age = int(v.strip().strip('"'))
-    out.append(check("hsts", 2, "pass" if max_age >= 15552000 else "fail", "HSTS tells browsers to use only HTTPS",
-                     hsts or "no Strict-Transport-Security header",
-                     "Send Strict-Transport-Security: max-age=15552000 (6 months) or more. Add includeSubDomains only when every subdomain serves HTTPS, and preload only after that has run for a while."))
+    if not first:
+        out.append(check("hsts", 2, "unknown", "HSTS tells browsers to use only HTTPS",
+                         h.get("error", "no HTTPS response"), "Check again when the host answers over HTTPS."))
+    else:
+        out.append(check("hsts", 2, "pass" if max_age >= 15552000 else "fail", "HSTS tells browsers to use only HTTPS",
+                         hsts or "no Strict-Transport-Security header",
+                         "Send Strict-Transport-Security: max-age=15552000 (6 months) or more. Add includeSubDomains only when every subdomain serves HTTPS, and preload only after that has run for a while."))
     if h.get("offsite"):
         out.append(check("offsite-redirect", 2, "info", "Redirects to another site", f"{h['offsite']} (not visited; page headers judged on the redirect)"))
     if h.get("downgrade"):
@@ -457,9 +462,12 @@ def host_checks(host):
                          final.get("x-content-type-options", "missing"), "Send X-Content-Type-Options: nosniff on every response."))
         csp = final.get("content-security-policy", "")
         csp_ro = final.get("content-security-policy-report-only", "")
-        framing = "frame-ancestors" in csp or final.get("x-frame-options", "").upper() in ("DENY", "SAMEORIGIN")
+        fa = next((d.strip().split()[1:] for d in csp.split(";") if d.strip().lower().startswith("frame-ancestors")), None)
+        broad = {"*", "https:", "http:", "https://*", "http://*"}
+        framing = (fa is not None and not broad.intersection(x.lower() for x in fa)) or \
+            (fa is None and final.get("x-frame-options", "").upper() in ("DENY", "SAMEORIGIN"))
         out.append(check("clickjacking", 3, "pass" if framing else "fail", "Pages cannot be framed by other sites",
-                         "frame-ancestors in CSP" if "frame-ancestors" in csp else (final.get("x-frame-options") or "no X-Frame-Options / frame-ancestors"),
+                         ("frame-ancestors " + " ".join(fa)) if fa is not None else (final.get("x-frame-options") or "no X-Frame-Options / frame-ancestors"),
                          "Send Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: DENY)."))
         out.append(check("csp", 3, "pass" if csp else ("warn" if csp_ro else "fail"), "Content-Security-Policy is enforced",
                          "enforced" if csp else ("report-only (not enforced yet)" if csp_ro else "missing"),
@@ -526,8 +534,9 @@ def cloudflare_checks(cf, apex, hours):
                          "Set SSL/TLS to Full (strict). 'Flexible' sends visitor traffic to your origin in plain HTTP; 'Full' encrypts but accepts any origin certificate."))
     try:
         pqe = cf.get(f"/zones/{zid}/cache/origin_post_quantum_encryption")["result"]["value"]
-        out.append(check("cf-origin-pq", 4, {"preferred": "pass", "supported": "warn"}.get(pqe, "fail"),
-                         "Post-quantum between Cloudflare and your origin", f"origin_pqe: {pqe}",
+        out.append(check("cf-origin-pq", 4, {"preferred": "info", "supported": "warn"}.get(pqe, "fail"),
+                         "Post-quantum between Cloudflare and your origin",
+                         f"origin_pqe: {pqe}" + (" (Cloudflare offers it first; whether your origin accepts it is not visible here: run this check against the origin host itself)" if pqe == "preferred" else ""),
                          "Set 'Post-quantum to origin' to preferred (SSL/TLS > Origin Server). It only helps if the origin supports X25519MLKEM768; otherwise Cloudflare falls back."))
     except Exception:
         out.append(check("cf-origin-pq", 4, "unknown", "Post-quantum between Cloudflare and your origin", "not readable", "Add Zone Settings:Read to the token."))
@@ -605,21 +614,20 @@ def run(hosts, hours, token):
             pass
         if "." not in host or ":" in host:
             sys.exit(f"{host}: give a public hostname such as example.com")
-        checks, cert, behind_cf = host_checks(host)
+        apex = zone_apex(host) or host
+        checks, cert, behind_cf = host_checks(host, apex)
         if interceptor:
             for c in checks:
                 if c["id"] in TLS_OBSERVED:
                     c.update(status="unknown", evidence=f"not observable here: a TLS-inspecting proxy ({interceptor}) answers instead of the server",
                              fix="Run the check from a machine without a TLS-inspecting proxy (your laptop off the corporate VPN, or a CI runner).")
-        apex = zone_apex(host) or host
         if apex not in seen_zones:
-            zchecks = dns_checks(apex, apex) if apex != host else []
-            seen_zones[apex] = {"checks": zchecks, "cloudflare": None, "traffic": None}
+            seen_zones[apex] = {"checks": dns_checks(apex, apex), "cloudflare": None, "traffic": None}
         if apex != host:
             checks += [c for c in dns_checks(host, apex) if c["id"] in ("dnssec", "caa")]
-            checks += [c for c in seen_zones[apex]["checks"] if c["id"] == "email-spoofing"]
+            checks += [dict(c) for c in seen_zones[apex]["checks"] if c["id"] == "email-spoofing"]
         else:
-            checks += dns_checks(host, apex)
+            checks += [dict(c) for c in seen_zones[apex]["checks"]]
         if behind_cf and cf and seen_zones[apex]["cloudflare"] is None:
             seen_zones[apex]["cloudflare"], seen_zones[apex]["traffic"] = cloudflare_checks(cf, apex, hours)
         if behind_cf and seen_zones[apex]["cloudflare"]:
