@@ -1,0 +1,27 @@
+{
+  "repo": "broomva/skills",
+  "path": "skills/knowledge/colombia-conflict",
+  "commit": "6546129ffc558831c20e276f38db8aa2ac40feb4",
+  "license": "MIT",
+  "author": "Broomva",
+  "include": [
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "data",
+    "scripts",
+    "sources",
+    "references/synthesis.md",
+    "references/lexicon.md",
+    "references/knowledge-index.md",
+    "references/digests",
+    "references/fulltext/01-Convocatoria-a-la-paz-grande.txt.gz",
+    "references/fulltext/02-Hallazgos-y-recomendaciones.txt.gz",
+    "references/fulltext/03-No-mataras-narrativa-historica.txt.gz",
+    "references/fulltext/04-Hasta-la-guerra-tiene-limites-violaciones.txt.gz",
+    "references/fulltext/06-Sufrir-la-guerra-y-rehacer-la-vida-impactos.txt.gz",
+    "references/fulltext/08-Resistir-no-es-aguantar-pueblos-etnicos.txt.gz",
+    "references/fulltext/09-Mi-cuerpo-es-la-verdad-mujeres-y-LGBTIQ.txt.gz",
+    "references/fulltext/10-No-es-un-mal-menor-ninos-ninas-adolescentes.txt.gz"
+  ]
+}
