@@ -1,0 +1,10 @@
+{
+  "repo": "DeadInternetStudios/100x-engineer-skill",
+  "path": "skills/prove-it",
+  "commit": "db02a0f8886351f0966e69018f2a276c4c498a12",
+  "license": "MIT",
+  "author": "DeadInternetStudios",
+  "include": [
+    "SKILL.md"
+  ]
+}
