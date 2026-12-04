@@ -274,7 +274,7 @@ def http_redirect(host):
         loc = r.getheader("Location") or ""
         c.close()
         return {"open": True, "status": r.status, "location": loc}
-    except (ConnectionRefusedError, socket.timeout, TimeoutError):
+    except ConnectionRefusedError:
         return {"open": False}
     except OSError as e:
         return {"open": None, "error": str(e)}
@@ -378,10 +378,11 @@ def dns_checks(host, apex):
                 k, _, v = part.strip().partition("=")
                 if k.lower() == "p":
                     policy = v.strip().lower()
-        ok = bool(spf_rec) and policy in ("quarantine", "reject")
+        spf_all = next((t for t in (spf_rec or "").lower().split() if t.lstrip("+-~?") == "all"), None)
+        ok = spf_all in ("-all", "~all") and policy in ("quarantine", "reject")
         out.append(check("email-spoofing", 3, "pass" if ok else "fail", "Nobody can send email as your domain",
                          f"SPF: {spf_rec or 'none'} | DMARC: {dm or 'none'}",
-                         "Publish SPF (or 'v=spf1 -all' if the domain sends no mail) and DMARC with p=quarantine or p=reject. Start at p=none with a rua address only to watch reports, then tighten."))
+                         "Publish SPF ending in -all or ~all (just 'v=spf1 -all' if the domain sends no mail; +all or ?all lets anyone send) and DMARC with p=quarantine or p=reject. Start at p=none with a rua address only to watch reports, then tighten."))
     return out
 
 
@@ -410,8 +411,8 @@ def host_checks(host, apex):
                      ("accepts " + ", ".join(legacy)) if legacy else ("could not test " + ", ".join(untested) + " from this machine" if untested else "refused"),
                      "Set the minimum TLS version to 1.2. Before going to 1.3, look at who still connects with 1.2 (see the traffic section)."))
     out.append(check("tls13", 2, "pass" if versions["TLS 1.3"] else ("unknown" if versions["TLS 1.3"] is None else "fail"),
-                     "TLS 1.3 is on", "accepted" if versions["TLS 1.3"] else "not accepted", "Enable TLS 1.3 on the server or CDN."))
-    out.append(check("tls12-still-accepted", 2, "info", "TLS 1.2 accepted", "yes" if versions["TLS 1.2"] else "no (TLS 1.3 only)"))
+                     "TLS 1.3 is on", "accepted" if versions["TLS 1.3"] else ("could not test" if versions["TLS 1.3"] is None else "not accepted"), "Enable TLS 1.3 on the server or CDN."))
+    out.append(check("tls12-still-accepted", 2, "info", "TLS 1.2 accepted", "yes" if versions["TLS 1.2"] else ("could not test" if versions["TLS 1.2"] is None else ("no (TLS 1.3 only)" if versions["TLS 1.3"] else "no"))))
 
     pq = probe_pq(host)
     out.append(check("pq-key-exchange", 4, {True: "pass", False: "fail", None: "unknown"}[pq["pq"]],
@@ -421,7 +422,8 @@ def host_checks(host, apex):
 
     redirect = http_redirect(host)
     if redirect.get("open") is False:
-        out.append(check("https-redirect", 2, "pass", "Plain HTTP goes to HTTPS", "port 80 closed"))
+        out.append(check("https-redirect", 2, "warn", "Plain HTTP goes to HTTPS", "port 80 closed: no plaintext is served, but nothing redirects either",
+                         "Optional: answer on port 80 with a 301 to https:// so people who type the bare domain land on the site."))
     elif redirect.get("open"):
         ok = redirect["status"] in (301, 302, 307, 308) and redirect["location"].startswith("https://")
         out.append(check("https-redirect", 2, "pass" if ok else "fail", "Plain HTTP goes to HTTPS",
