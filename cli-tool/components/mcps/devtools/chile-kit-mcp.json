@@ -10,7 +10,7 @@
     "chile-kit": [
       {
         "name": "validate_rut",
-        "description": "Check a Chilean RUT (national ID / tax number) with the modulo-11 verifier digit. Accepts any format: '12.345.678-5', '123456785', '12345678-5'. Syntactic check only, no registry lookup."
+        "description": "Check a Chilean RUT (national ID / tax number) with the modulo-11 verifier digit, in any format ('12.345.678-5', '123456785', '12345678-5'). Syntactic check only, no registry lookup."
       },
       {
         "name": "format_rut",
@@ -22,7 +22,7 @@
       },
       {
         "name": "normalize_phone",
-        "description": "Normalize a Chilean mobile number to E.164 ('+56912345678') and a display form ('+56 9 1234 5678'). Accepts '912345678', '9 1234 5678', '+56 9 1234 5678'. Returns valid=false for landlines and malformed numbers."
+        "description": "Normalize a Chilean mobile number in any common format to E.164 ('+56912345678') and a display form ('+56 9 1234 5678'). Returns valid=false for landlines and malformed numbers."
       },
       {
         "name": "whatsapp_link",
@@ -30,11 +30,11 @@
       },
       {
         "name": "search_communes",
-        "description": "Search Chile's 346 communes (comunas) by name, ignoring accents and case ('nunoa' finds 'Ñuñoa'). Returns official CUT codes, slugs and region. Prefix matches first."
+        "description": "Search Chile's 346 communes (comunas) by name, ignoring accents and case ('nunoa' finds 'Ñuñoa'), prefix matches first. Returns official CUT codes, slugs and region."
       },
       {
         "name": "get_region",
-        "description": "Get one of Chile's 16 regions with its provinces and communes. Accepts a CUT code ('13'), id ('RM'), ISO code ('CL-RM'), legal abbreviation or name ('Biobío', 'Región de Ñuble'). Also accepts a commune name and returns its region."
+        "description": "Get one of Chile's 16 regions with its provinces and communes, by CUT code ('13'), id ('RM'), ISO code ('CL-RM'), legal abbreviation or name ('Biobío'). Also accepts a commune name and returns its region."
       },
       {
         "name": "list_banks",
