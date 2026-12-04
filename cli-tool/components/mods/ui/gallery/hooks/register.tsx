@@ -12,11 +12,14 @@
  *
  * The grid scrolls in its own `overflowY="scroll"` Box under a fixed header and tab row.
  *
- * Pictures: each share card is downloaded once per session with `curl` (https only, PNG checked) into the session scratchpad and
- * drawn from that file (`{ file, format: 'png' }`), so no pixel crosses `$`. A terminal that draws
- * pictures (kitty, Ghostty, iTerm2 3.5+ in fullscreen, tmux with passthrough) shows them; anywhere
- * else the first `$.ui.blit` is denied and the pane switches to text cards. Claude Desktop and
- * VS Code have no `Image` for mods and always get text cards.
+ * Pictures: each share card is downloaded once per session with `curl` (https only, PNG checked) into
+ * the session scratchpad and drawn from that file (`{ file, format: 'png' }`), so no pixel crosses `$`.
+ * Once the first picture is mounted, one `$.ui.blit` of the same source asks the terminal whether it
+ * really drew it. kitty and Ghostty read the file. iTerm2 3.5+ (fullscreen), tmux and a terminal
+ * on another machine draw only bytes: their deny says so, and the pane switches to `{ png }` base64
+ * read from the same file, kept under the 2 MiB a tree may hold. Any other deny that says the Image
+ * draws its alt switches to text cards. Claude Desktop and VS Code have no `Image` for mods and
+ * always get text cards.
  *
  * Order: the site's own trending lists (`trending-data.json`), never anything paid.
  *
@@ -28,7 +31,7 @@
  *   columns:  number   width asked for the docked pane (default 72)
  *   pictures: boolean  download and draw share cards (default true); false keeps text cards
  */
-import type { Register, RenderElement } from 'claude-code'
+import type { ImageSource, Register, RenderElement } from 'claude-code'
 import {
   TABS,
   cacheFileName,
@@ -43,6 +46,7 @@ import {
   installArgv,
   installCommandFor,
   isPngBase64,
+  isWholePngBase64,
   nbsp,
   ogUrl,
   parseGallery,
@@ -73,6 +77,17 @@ let dataError: string | undefined
 let picturesWork: boolean | undefined
 let pictureNote: string | undefined
 let probing = false
+let probeTries = 0
+// one picture check waits for its frame at a time, so repaints never queue several
+let probeScheduled = false
+const MAX_PROBES = 6
+// how a picture reaches the terminal: a file it reads, or base64 bytes (iTerm2, tmux, ssh)
+let pictureMode: 'file' | 'bytes' = 'file'
+// card key -> the PNG as base64, read only in bytes mode
+const pictureBytes = new Map<string, string>()
+const readingBytes = new Set<string>()
+// the most picture bytes one tree may hold is 2 MiB decoded; leave room for the detail picture
+const BYTES_BUDGET = 1_900_000
 let cacheDir: string | undefined
 let isWindows = false
 let platform: string | undefined
@@ -176,22 +191,52 @@ export const register: Register = (on, options) => {
         })
     }
 
-    // Is a drawn picture really a picture here? The first blit of a mounted card answers; a deny means
-    // the terminal draws the alt, and the pane switches to text cards for the session.
-    const probe = (card: Card, path: string) => {
-      if (picturesWork !== undefined || probing) return
-      probing = true
-      $.ui
-        .blit({ requestId: PANE, key: `img:${cardKey(card)}`, source: { file: path, format: 'png' } })
+    // Is a drawn picture really a picture here? Asked once an Image is mounted (a blit of an unmounted
+    // key is denied for that reason alone): the terminal swaps in the same source and answers.
+    const loadBytes = (key: string) => {
+      const path = pictures.get(key)
+      if (!path || pictureBytes.has(key) || readingBytes.has(key)) return
+      readingBytes.add(key)
+      $.fs
+        .read(path, { as: 'bytes' })
         .then(r => {
-          if (!r.deny) picturesWork = true
-          else if (r.fix === 'tmux-passthrough') {
-            picturesWork = false
-            pictureNote = 'tmux holds pictures back: set allow-passthrough and focus-events on'
-          } else if (!/not mounted|no-surface|nothing/i.test(r.deny)) {
-            picturesWork = false
-            pictureNote = 'this terminal does not draw pictures; text cards instead'
+          if (isWholePngBase64(r.base64)) pictureBytes.set(key, r.base64)
+          else noPicture.add(key)
+        })
+        .catch(err => {
+          noPicture.add(key)
+          $.ui.log(`gallery: could not read ${key}: ${message(err)}`)
+        })
+        .finally(() => {
+          readingBytes.delete(key)
+          repaint()
+        })
+    }
+    const probe = (key: string, source: ImageSource) => {
+      if (!isOpen || picturesWork !== undefined || probing || probeTries >= MAX_PROBES) return
+      probing = true
+      probeTries++
+      $.ui
+        .blit({ requestId: PANE, key, source })
+        .then(r => {
+          if (!r.deny) {
+            picturesWork = true
+            return
           }
+          $.ui.log(`gallery: picture check: ${r.deny}`, { to: 'debug' })
+          if (r.fix === 'tmux-passthrough') {
+            picturesWork = false
+            pictureNote = 'tmux holds pictures back: set allow-passthrough and focus-events on, then refresh'
+          } else if (pictureMode === 'file' && /carry bytes|cannot read files/i.test(r.deny)) {
+            // iTerm2, tmux or a terminal across ssh: the same pictures, sent as bytes
+            pictureMode = 'bytes'
+            probeTries = 0
+            for (const k of pictures.keys()) loadBytes(k)
+          } else if (/draws its alt/i.test(r.deny)) {
+            picturesWork = false
+            pictureNote = 'this terminal draws no pictures (kitty, Ghostty, iTerm2 3.5+ in /tui fullscreen do)'
+          }
+          // anything else (not mounted yet, another size, too many blits) is asked again at a later frame
         })
         .catch(() => undefined)
         .finally(() => {
@@ -215,6 +260,7 @@ export const register: Register = (on, options) => {
             const head = await $.fs.read(path, { as: 'bytes', length: 16 })
             if (!isPngBase64(head.base64)) throw new Error('not a PNG')
             pictures.set(key, path)
+            if (pictureMode === 'bytes') loadBytes(key)
           })
           .catch(err => {
             noPicture.add(key)
@@ -224,8 +270,6 @@ export const register: Register = (on, options) => {
             fetching.delete(key)
             queue.shift()?.()
             repaint()
-            const done = pictures.get(key)
-            if (done) probe(card, done)
           })
       if (fetching.size <= MAX_DOWNLOADS) void start()
       else queue.push(() => void start())
@@ -279,13 +323,34 @@ export const register: Register = (on, options) => {
     }
 
     // --- pieces
+    // the first Image of this frame is the one the picture check blits, after the frame is drawn
+    let firstImage: { key: string; source: ImageSource } | undefined
+    let bytesLeft = BYTES_BUDGET
+    const sourceFor = (card: Card): ImageSource | undefined => {
+      const id = cardKey(card)
+      const path = pictures.get(id)
+      if (!path) return undefined
+      if (pictureMode === 'file') return { file: path, format: 'png' }
+      const png = pictureBytes.get(id)
+      if (!png) {
+        loadBytes(id)
+        return undefined
+      }
+      const size = Math.ceil((png.length * 3) / 4)
+      if (size > bytesLeft) return undefined
+      bytesLeft -= size
+      return { png }
+    }
     const picture = (card: Card, cols: number, rows: number, key: string) => {
-      const path = pictures.get(cardKey(card))
-      if (path && Image) return <Image key={key} source={{ file: path, format: 'png' }} columns={cols} rows={rows} alt={`${card.name} share card`} />
+      const source = Image ? sourceFor(card) : undefined
+      if (source && Image) {
+        firstImage ??= { key, source }
+        return <Image key={key} source={source} columns={cols} rows={rows} alt={`${card.name} share card`} />
+      }
       // the picture's box while it downloads (or when it has none): the same size, so nothing jumps
       return (
         <Box key={key} width={cols} height={rows} backgroundColor="#1c1b19" justifyContent="center" alignItems="center">
-          <Text color={MUTED}>{noPicture.has(cardKey(card)) ? card.name : 'loading…'}</Text>
+          <Text color={MUTED}>{noPicture.has(cardKey(card)) || pictures.has(cardKey(card)) ? card.name : 'loading…'}</Text>
         </Box>
       )
     }
@@ -312,12 +377,29 @@ export const register: Register = (on, options) => {
             gallery = undefined
             dataError = undefined
             noPicture.clear()
+            if (picturesWork === false) {
+              picturesWork = undefined
+              pictureNote = undefined
+              pictureMode = 'file'
+            }
+            probeTries = 0
             repaint()
           }} />
           <Button key="gallery:close" label="close" dimColor onPress={() => void $.ui.close({ id: PANE })} />
         </Box>
       </Box>
     )
+
+    // ask the terminal about the first mounted picture once this frame is on screen
+    const checkAfterFrame = () => {
+      const first = firstImage
+      if (!first || picturesWork !== undefined || probing || probeScheduled || probeTries >= MAX_PROBES) return
+      probeScheduled = true
+      $.clock.after(250, () => {
+        probeScheduled = false
+        probe(first.key, first.source)
+      })
+    }
 
     // ------------------------------------------------------------- detail
     if (view.kind === 'detail') {
@@ -326,6 +408,8 @@ export const register: Register = (on, options) => {
       const big = gridFor(e.props.bodyColumns - 1, W, 1)
       const mine = install?.key === cardKey(card) ? install : undefined
       if (drawPictures) fetchPicture(card)
+      const pic = drawPictures ? picture(card, big.W, big.imageRows + 2, `img:${cardKey(card)}`) : null
+      checkAfterFrame()
       return (
         <Box flexDirection="column" width={W}>
           {header}
@@ -337,7 +421,7 @@ export const register: Register = (on, options) => {
           </Box>
           {drawPictures ? (
             <Box key="pic" marginTop={1}>
-              {picture(card, big.W, big.imageRows + 2, `img:${cardKey(card)}`)}
+              {pic}
             </Box>
           ) : null}
           <Box key="name" marginTop={1} flexDirection="row" width={W}>
@@ -444,6 +528,7 @@ export const register: Register = (on, options) => {
     // header (1) + tabs (1 to 2) + margins (2) + the note line
     const fixedRows = 5 + (pictureNote ? 1 : 0)
     const gridRows = Math.max(6, e.props.scroll.bodyRows - fixedRows)
+    checkAfterFrame()
 
     return (
       <Box flexDirection="column" width={W}>

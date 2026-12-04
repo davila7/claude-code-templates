@@ -48,15 +48,21 @@ Pictures show in terminals that can draw them: kitty, Ghostty, iTerm2 3.5 or
 later in fullscreen mode (`/tui fullscreen`), and tmux with
 `allow-passthrough` and `focus-events` on. Each share card (about 55 KB) is
 downloaded once per session with `curl` (https only, at most 1 MiB, checked to
-be a PNG) into the session's own scratchpad folder, and the terminal reads it
-from there; at most four downloads run at once. A session without a scratchpad
-gets text cards. The data and pictures come from `siteUrl`, which must be an
-https origin (http only for localhost).
+be a PNG) into the session's own scratchpad folder; at most four downloads run
+at once. kitty and Ghostty read the file. iTerm2, tmux and a terminal on another
+machine (ssh) take only bytes, so there the mod sends each picture as PNG bytes
+read from the same file, up to about 33 pictures in one view (the engine allows
+2 MiB of pictures per pane; the rest show their name). A session without a
+scratchpad gets text cards. The data and pictures come from `siteUrl`, which
+must be an https origin (http only for localhost).
 
-Everywhere else the cards have no picture: in Terminal.app or a terminal that
-cannot draw pictures (the mod notices after the first card and switches),
-and always in Claude Desktop and VS Code, which do not draw pictures for mods.
-Those text cards show the category where the picture would be.
+Once the first picture is on screen the mod asks the terminal whether it drew
+it, and switches to bytes or to text cards from the answer. Text cards (with a
+one-line note above the grid) are what you get in Terminal.app, in iTerm2 outside
+fullscreen mode, in tmux without passthrough, and always in Claude Desktop and
+VS Code, which do not draw pictures for mods. They show the category where the
+picture would be. After fixing the terminal (for example `/tui fullscreen` in
+iTerm2), press `r` in the pane to check again.
 
 ## Options
 
