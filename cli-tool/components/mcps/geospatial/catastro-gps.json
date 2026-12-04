@@ -8,7 +8,7 @@
         "catastro-gps-mcp@2.2.2"
       ],
       "env": {
-        "CATASTROGPS_API_KEY": "<YOUR_CATASTROGPS_API_KEY>"
+        "CATASTROGPS_API_KEY": "${CATASTROGPS_API_KEY}"
       }
     }
   }
