@@ -29,6 +29,8 @@ TypeScript types; runs in Node 22.12+, browsers, Deno, Bun, Next.js Server and C
 
 With the project's package manager:
 
+Run exactly one of these, for the package manager the project already uses (its lockfile tells you):
+
 ```sh
 pnpm add @gvelasquez760/chile-kit
 npm install @gvelasquez760/chile-kit
