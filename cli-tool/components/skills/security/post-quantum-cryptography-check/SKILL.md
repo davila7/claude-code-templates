@@ -1,15 +1,23 @@
 ---
-name: site-protection-check
-description: Read-only check of how well a project's public site, API or MCP endpoint is protected in transit, with a protection level from 0 to 4 and what to do next. Covers the certificate, TLS versions, post-quantum key exchange (X25519MLKEM768), HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, plus Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks "is my site protected", "check my TLS", "am I post-quantum ready", "can I require TLS 1.3", or wants a security posture check of their domains. Changes nothing.
+name: post-quantum-cryptography-check
+description: Read-only check of whether a project's public site, API or MCP endpoint is ready for post-quantum cryptography and protected in transit, with a level from 0 to 4 and what to do next. Tests the hybrid post-quantum key exchange X25519MLKEM768 directly, plus the certificate, TLS versions, HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, and Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks "am I post-quantum ready", "is my site quantum safe", "check my TLS", "can I require TLS 1.3", "is my site protected", or reacts to news about quantum computing breaking encryption. Changes nothing.
 metadata:
   author: davila7
   version: "1.0"
 ---
 
-# Site protection check
+# Post-quantum cryptography check
 
-Tell the user, for each public host of their project, which protection level it
-is at and the few changes that would raise it. Everything here only reads: a TLS
+Tell the user, for each public host of their project, whether visitors already
+get post-quantum key exchange, which protection level the host is at, and the
+few changes that would raise it. Post-quantum readiness is level 4: levels 1 to
+3 are the transport basics it sits on.
+
+Why it matters now: traffic recorded today can be decrypted once a large enough
+quantum computer exists ("harvest now, decrypt later"). The fix for TLS is a
+hybrid key exchange (X25519MLKEM768, standardized from NIST's ML-KEM, FIPS 203)
+that current browsers already offer; the server side is usually a library or
+CDN setting. Everything here only reads: a TLS
 handshake, an HTTP GET, a public DNS lookup, and (optional) Cloudflare API GETs
 and GraphQL queries. You never change a setting, a DNS record or a file while
 using this skill, even if the user's token would allow it. If the user asks you
@@ -33,7 +41,7 @@ authorized to assess it.
 ## 2. Run the check
 
 ```bash
-python3 .claude/skills/site-protection-check/scripts/protection_check.py example.com www.example.com api.example.com --json
+python3 .claude/skills/post-quantum-cryptography-check/scripts/pqc_check.py example.com www.example.com api.example.com --json
 ```
 
 The script sits in `scripts/` next to this file (adjust the path if the skill
@@ -51,7 +59,7 @@ token into the chat: they export it in the shell that runs the script. Without
 a token the public checks still run.
 
 **Privacy.** The hosts receive normal visits identified as
-`site-protection-check/1.0 (read-only)`; DNS lookups go to `dns.google`; one
+`post-quantum-cryptography-check/1.0 (read-only)`; DNS lookups go to `dns.google`; one
 handshake goes to `www.google.com` to detect TLS interception. Redirects are
 followed only within the same domain, so no third-party site is visited.
 Hostnames only: IP addresses are refused. With a token, the traffic section

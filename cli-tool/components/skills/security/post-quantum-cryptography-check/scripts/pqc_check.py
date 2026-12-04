@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only protection check for the public hosts of a project.
+"""Read-only post-quantum cryptography and transport-security check for a project's public hosts.
 
 Checks what any visitor can observe (TLS versions, certificate, post-quantum
 key exchange, HTTPS redirect, security headers, DNSSEC, CAA, email
@@ -11,7 +11,7 @@ GET, a DNS-over-HTTPS lookup, a Cloudflare API GET or a GraphQL *query*.
 Python 3.9+ standard library only.
 
 Usage:
-  python3 protection_check.py example.com www.example.com [--json] [--hours 24]
+  python3 pqc_check.py example.com www.example.com [--json] [--hours 24]
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 TIMEOUT = 8
 TLS_PORT = 443  # change only to test against a local server
-UA = "site-protection-check/1.0 (read-only)"
+UA = "post-quantum-cryptography-check/1.0 (read-only)"
 CF_API = "https://api.cloudflare.com/client/v4"
 DOH = "https://dns.google/resolve"
 
@@ -688,7 +688,7 @@ def print_text(report):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Read-only protection check for your public hosts.")
+    ap = argparse.ArgumentParser(description="Read-only post-quantum cryptography check for your public hosts.")
     ap.add_argument("hosts", nargs="+", help="hostnames you operate, e.g. example.com www.example.com")
     ap.add_argument("--json", action="store_true", help="print the full report as JSON")
     ap.add_argument("--hours", type=int, default=24, help="Cloudflare traffic window (default 24)")
