@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "agentrail": {
+      "description": "Agentrail's MCP server. Lets Claude Code see how AI agents discover, choose and use your product: list and review simulation runs of coding agents, check agent readiness scans, read agent feedback, and work with your competitors, topics, preference prompts and Brand Vault. Sign in with OAuth once; a read-only endpoint is at https://mcp.agentrail.co/mcp/readonly.",
+      "type": "http",
+      "url": "https://mcp.agentrail.co/mcp"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
