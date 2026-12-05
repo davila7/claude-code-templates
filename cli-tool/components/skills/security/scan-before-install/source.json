@@ -1,0 +1,7 @@
+{
+  "repo": "spellwarden-ai/agent-plugin",
+  "path": "skills/scan-before-install",
+  "commit": "f9b725e3b11d770fe191c85000c0210e0a658edc",
+  "license": "Apache-2.0",
+  "author": "Spellwarden"
+}
