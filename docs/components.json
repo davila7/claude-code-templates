@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29948,22 +29948,6 @@
         "hash": "40908b4399f68a93",
         "version": "2.12.0",
         "scannedAt": "2026-11-29T15:16:59Z"
-      },
-      "serverCard": {
-        "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-01T15:11:35Z",
-        "valid": false,
-        "errors": [
-          "/$schema 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
-          "/description 'Zero-install public read-only Streamable HTTP MCP gateway and local 24-tool HFT execution SDK for the FeraTerra headless exchange protocol.' is too long"
-        ],
-        "endpointMatches": true,
-        "name": "io.github.FeraTerra/feraterra-sdk",
-        "version": "4.9.5",
-        "title": "FeraTerra Sovereign HFT & Read-Only Market Telemetry MCP",
-        "websiteUrl": null,
-        "repository": "https://github.com/FeraTerra/feraterra-mcp",
-        "protocolVersions": []
       }
     },
     {
@@ -30309,7 +30293,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30504,7 +30488,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30977,7 +30961,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31136,7 +31120,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31188,7 +31172,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31392,7 +31376,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31804,7 +31788,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32008,7 +31992,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32054,7 +32038,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-05T18:52:06Z",
+        "checkedAt": "2026-12-05T23:03:07Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33587,6 +33571,39 @@
         "hash": "11e695204adb8500",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "force-terminal-images",
+      "path": "environment/force-terminal-images.json",
+      "category": "environment",
+      "type": "setting",
+      "description": "Only for terminals that support kitty's Unicode placeholders (undocumented variable, checked on Claude Code 2.1.337, user or local settings). Makes Claude Code draw pictures in a terminal it does not recognise: by default it draws them only in kitty and Ghostty, so in Rex or another libghostty-based terminal, pictures from mods such as ui/gallery show as text. In a terminal without placeholder support you get stray characters instead; remove the variable to undo it.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "3a92e966762dab2a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T23:03:04Z"
       }
     },
     {
