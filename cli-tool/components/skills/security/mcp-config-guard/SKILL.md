@@ -16,7 +16,7 @@ Targets inspected by `CraftCamp1/mcp-config-guard`:
 - Project and client MCP server definitions (Cursor, VS Code, Claude Code, Claude Desktop, and YAML MCP manifests)
 - Repository AI agent rule and instruction documents
 
-Rule coverage (`MCP001`â€“`MCP016`):
+Rule coverage (`MCP001`-`MCP016`):
 - Hardcoded API keys, bearer tokens, and private credentials in environment or header blocks
 - Unpinned `npx`/`uvx` package invocations (supply-chain drift)
 - Unencrypted `http://` remote MCP endpoints on non-loopback hosts
