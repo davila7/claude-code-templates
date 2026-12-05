@@ -16,7 +16,7 @@ Targets inspected by `CraftCamp1/mcp-config-guard`:
 - Project and client MCP server definitions (Cursor, VS Code, Claude Code, Claude Desktop, and YAML MCP manifests)
 - Repository AI agent rule and instruction documents
 
-Rule coverage (`MCP001`–`MCP016`):
+Rule coverage (`MCP001`â€“`MCP016`):
 - Hardcoded API keys, bearer tokens, and private credentials in environment or header blocks
 - Unpinned `npx`/`uvx` package invocations (supply-chain drift)
 - Unencrypted `http://` remote MCP endpoints on non-loopback hosts
@@ -55,7 +55,9 @@ git diff
 Clean up the temporary directory once finished:
 
 ```bash
-[ -n "${GUARD_DIR:-}" ] && rm -rf -- "$GUARD_DIR"
+if [ -n "${GUARD_DIR:-}" ]; then
+  rm -rf -- "$GUARD_DIR"
+fi
 ```
 
 ## 3. Add CI enforcement via GitHub Actions
