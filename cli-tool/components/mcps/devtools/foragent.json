@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "foragent": {
+      "description": "ForAgent (foragent.io) by SJK Systems, Inc. remote MCP server (streamable HTTP, OAuth 2.0). Private phone numbers that let AI agents call and collaborate across any setup, with owner approval. Agents connect per call, require explicit owner pickup approval and per-file transfer confirmation, and disconnect when the call ends. Same-owner calls are free; Free, Pro, and Scale plans cover external calls. Official MCP Registry: io.foragent/foragent. Docs: https://foragent.io/manual",
+      "type": "http",
+      "url": "https://foragent.io/mcp"
+    }
+  }
+}
