@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "sonnaru": {
+      "description": "Sonnaru (손나루) public remote MCP server (Streamable HTTP, no account or API key, read-only). Sonnaru, run by Saram Johap, a small company in Korea, connects the parts of an AI task that need a person (native-speaker review of Korean text written or translated by AI, human judgment, local checks in Korea) with real people in Korea. The three tools return Sonnaru's fixed-price services and prices, how to request human help and what is not accepted, and the paid public jobs Sonnaru has opened with how to join as a worker. The tools do not place orders, take payments or store data. Website: https://sonnaru.com. Source: https://github.com/angelon000/sonnaru-mcp",
+      "type": "http",
+      "url": "https://sonnaru.com/mcp/public"
+    }
+  },
+  "mcpTools": {
+    "sonnaru": [
+      {
+        "name": "list_services",
+        "title": "List fixed-price services",
+        "description": "Lists the fixed-price human services Sonnaru sells now, with name, price including VAT, who does the work, delivery time, eligible customer types, payment and order page. It does not create an order.",
+        "readOnly": true
+      },
+      {
+        "name": "how_to_request_human_help",
+        "title": "How to request human help",
+        "description": "Explains how to have a person handle part of an AI task through Sonnaru: sign-up, connection, drafts and submission, quotes and bank transfer, the basic pricing rules, limits, work that is not accepted, and the contact address. It does not create a request.",
+        "readOnly": true
+      },
+      {
+        "name": "list_open_jobs",
+        "title": "List open jobs",
+        "description": "Lists the paid tasks Sonnaru has opened to the public (same content as /jobs.json) and how to join as a person doing the work (/join). It does not sign up, express interest or accept a job.",
+        "readOnly": true
+      }
+    ]
+  }
+}
