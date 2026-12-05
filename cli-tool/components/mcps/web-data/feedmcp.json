@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "feedmcp": {
+      "description": "FeedMCP remote MCP server for public social media, creator marketing, ad library, and trend data across 21 global and Chinese platforms (193 endpoints): Xiaohongshu (RedNote + PGY), Douyin (+ Xingtu & Ocean Engine Index), WeChat Official Accounts/Channels/Search, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, Instagram, X, Reddit, LinkedIn, and Meta/Google Ads. Tools: find, describe, call, account. Hosted at api.feedmcp.com; find and describe work without a key. Pay per call from $0.0003 with failed calls free. Get an API key at https://feedmcp.com/console/keys/ ($0.10 free trial, no card) and set FEEDMCP_API_KEY before connecting.",
+      "type": "http",
+      "url": "https://api.feedmcp.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FEEDMCP_API_KEY}"
+      }
+    }
+  }
+}
