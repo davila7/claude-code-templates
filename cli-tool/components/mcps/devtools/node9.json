@@ -1,0 +1,85 @@
+{
+  "mcpServers": {
+    "node9": {
+      "description": "Official node9 MCP server. node9 is an open-source (Apache-2.0) access-control CLI for AI coding agents, and this server lets Claude read it from inside the conversation: the protection status and mode, the active rules and shields, the local audit log, past agent sessions, an activity report, a 0-100 posture score for the machine, and a dry run that explains how a tool call would be judged. It can also add protection: enable a shield, add a block or review rule, turn on outbound network control, deny a host. Requests that weaken protection (disable a shield, change an approval channel) are refused over MCP by default and have to be run by a person in the CLI. Runs locally over stdio via npx, needs Node.js 22+, and uses no account or API key. It reads and writes node9's files under ~/.node9 and reads the session history that coding agents keep on this machine. This server does not gate tool calls itself: that is node9's hook, which `npm install -g node9-ai` followed by `node9` sets up. The hosted team dashboard (`node9 login`) is optional and has paid plans. Source: https://github.com/node9-ai/node9-proxy",
+      "command": "npx",
+      "args": ["-y", "node9-ai@2.83.0", "mcp-server"]
+    }
+  },
+  "mcpTools": {
+    "node9": [
+      {
+        "name": "node9_status",
+        "description": "Shows the protection status: mode, daemon and pause state, active shields, and which agents have node9 hooks wired."
+      },
+      {
+        "name": "node9_config_get",
+        "description": "Reads the merged node9 configuration: security mode, approval channels, timeouts, DLP settings and the number of active rules."
+      },
+      {
+        "name": "node9_shield_list",
+        "description": "Lists the available shields (rule sets for services such as postgres, aws, github and the filesystem) and which ones are active."
+      },
+      {
+        "name": "node9_shield_enable",
+        "description": "Enables a shield. Shields only add protection."
+      },
+      {
+        "name": "node9_shield_disable",
+        "description": "Disables a shield. Refused over MCP by default: a person has to run it from the CLI."
+      },
+      {
+        "name": "node9_approver_list",
+        "description": "Lists the channels node9 uses to ask a person for approval (OS popup, browser, cloud, terminal) and whether each one is enabled."
+      },
+      {
+        "name": "node9_approver_set",
+        "description": "Enables or disables one approval channel in ~/.node9/config.json. Treated as a weakening action and refused over MCP by default."
+      },
+      {
+        "name": "node9_audit_get",
+        "description": "Reads recent entries from the local audit log (~/.node9/audit.log): time, outcome, tool, command and the rule that fired."
+      },
+      {
+        "name": "node9_policy_get",
+        "description": "Shows every active rule in detail: name, tool, verdict, conditions and reason."
+      },
+      {
+        "name": "node9_scan",
+        "description": "Scans the session history of the coding agents on this machine (Claude Code, Gemini, Codex, Copilot, Antigravity) and reports what node9 would have blocked or flagged."
+      },
+      {
+        "name": "node9_report",
+        "description": "Shows an activity and security report for a chosen period: tool calls, blocks, DLP findings, agent cost and daily trends."
+      },
+      {
+        "name": "node9_session",
+        "description": "Lists recent agent sessions with their tool calls, cost, modified files and blocked operations, or the full tool trace of one session."
+      },
+      {
+        "name": "node9_posture",
+        "description": "Scores how exposed this machine is to a compromised agent (isolation, egress, secrets on disk, supply chain, privilege) and names a fix for each finding."
+      },
+      {
+        "name": "node9_explain",
+        "description": "Shows how node9 would judge a tool call (allow, review or block) and why, without running it."
+      },
+      {
+        "name": "node9_rule_add",
+        "description": "Adds a rule to ~/.node9/config.json that blocks a matching command or sends it for human review. Allow rules are not accepted, and rules cannot be removed over MCP."
+      },
+      {
+        "name": "node9_egress_status",
+        "description": "Shows outbound network control: whether it is on, the mode (off, review or block), and the allow and deny host lists."
+      },
+      {
+        "name": "node9_egress_protect",
+        "description": "Turns on or strengthens outbound network control, to review or block unknown hosts. It only adds protection."
+      },
+      {
+        "name": "node9_egress_deny",
+        "description": "Adds a host to the outbound deny list."
+      }
+    ]
+  }
+}
