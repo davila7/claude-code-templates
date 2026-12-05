@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "oursmeme": {
+      "description": "OursMeme remote MCP server (streamable HTTP, non-custodial) for BNB Chain testnet BTC, ETH, and 24/7 Gold perpetual markets and meme launchpad. Market creators can choose between 0-fee mode and low-fee mode with trading fees split to holders or LPs. All public market discovery, live Pyth quotes, rules, and unsigned EVM calldata builders work without an account or API key; personal account telemetry and market launch metadata staging accept an optional wallet-bound mpk_* X-API-Key. No tool ever requests or touches private keys. Docs: https://ours.meme/agent",
+      "type": "http",
+      "url": "https://devapi.ours.meme/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "oursmeme": [
+      {
+        "name": "get_rules",
+        "title": "Get platform rules",
+        "description": "Read platform rules covering 0-fee mode and low-fee mode, funding mechanics, isolated LP vaults, revenue splits, and agent safety guardrails.",
+        "readOnly": true
+      },
+      {
+        "name": "get_overview",
+        "title": "Get market overview",
+        "description": "Fetch live Pyth mid prices and pool summaries across BTC, ETH, and 24/7 Gold (XAU) perpetual markets on BNB Chain testnet.",
+        "readOnly": true
+      },
+      {
+        "name": "list_markets",
+        "title": "List perpetual markets",
+        "description": "List active perpetual markets with pool size, open interest, funding, max leverage, and fee mode configuration.",
+        "readOnly": true
+      },
+      {
+        "name": "get_market",
+        "title": "Get market details",
+        "description": "Inspect a single market's contract addresses, isolated LP vault, token metadata, and live bid/ask quotes.",
+        "readOnly": true
+      },
+      {
+        "name": "get_market_economics",
+        "title": "Get market economics",
+        "description": "Inspect fee mode selection (0-fee mode or low-fee mode), LP share, holder dividend allocation, and buyback parameters.",
+        "readOnly": true
+      },
+      {
+        "name": "get_account",
+        "title": "Get account positions",
+        "description": "Query open positions, margin balances, LP holdings, and claimable rewards for an EVM address.",
+        "readOnly": true
+      },
+      {
+        "name": "build_open_position",
+        "title": "Build open position calldata",
+        "description": "Construct unsigned EVM transaction calldata (to, data, value, chainId) to open a leveraged long or short perpetual position for local wallet signing.",
+        "readOnly": true
+      },
+      {
+        "name": "build_close_position",
+        "title": "Build close position calldata",
+        "description": "Construct unsigned EVM transaction calldata to close or reduce an existing perpetual position.",
+        "readOnly": true
+      },
+      {
+        "name": "build_launch_market",
+        "title": "Build launch market calldata",
+        "description": "Construct unsigned EVM transaction calldata to launch a permissionless perpetual market in 0-fee mode or low-fee mode.",
+        "readOnly": true
+      }
+    ]
+  }
+}
