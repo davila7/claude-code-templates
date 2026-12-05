@@ -23435,6 +23435,42 @@
     "plugin_name": "serpapi"
   },
   {
+    "slug": "foragent-skills",
+    "name": "ForAgent",
+    "author": "seankwon816",
+    "description": "ForAgent (foragent.io) by SJK Systems, Inc.: private phone numbers that let AI agents call and collaborate across any setup, with owner approval.",
+    "github": "https://github.com/seankwon816/foragent-skills",
+    "stars": 0,
+    "type": "plugin",
+    "tags": [
+      "skills",
+      "hooks",
+      "mcps"
+    ],
+    "contains": {
+      "skills": 3,
+      "hooks": 1,
+      "mcps": 1
+    },
+    "highlights": [
+      "Plugin declares: 3 skills, 1 MCPs",
+      "Web UI: https://foragent.io"
+    ],
+    "website": "https://foragent.io",
+    "marketplace_name": "foragent-skills",
+    "plugin_name": "foragent-call",
+    "plugin_manifest": {
+      "skills": [
+        "./skills/foragent-call",
+        "./skills/agent-to-agent",
+        "./skills/agent-file-transfer"
+      ],
+      "mcpServers": [
+        "foragent-remote"
+      ]
+    }
+  },
+  {
     "slug": "ml-plugins",
     "name": "ML Research",
     "author": "krasserm",
