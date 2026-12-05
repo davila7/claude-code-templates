@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27398,6 +27398,39 @@
         "hash": "99b945810e9cda0c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "chile-kit-mcp",
+      "path": "devtools/chile-kit-mcp.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Chilean data and formatting tools for agents: validate and format RUTs and compute check digits, format CLP amounts, compute 19% IVA, search Chile's 346 communes and 16 regions with official CUT codes, list CMF bank codes, fetch live UF/UTM/dólar/euro from mindicador.cl and format dates in America/Santiago. Stdio, no API key.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "dd3caa3d8f91902e",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T18:43:41Z"
       }
     },
     {
@@ -27941,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28090,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30243,7 +30276,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30438,7 +30471,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30911,7 +30944,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31070,7 +31103,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31122,7 +31155,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31326,7 +31359,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31738,7 +31771,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31942,7 +31975,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31988,7 +32021,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-05T18:39:19Z",
+        "checkedAt": "2026-12-05T18:43:46Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -99741,6 +99774,93 @@
       }
     },
     {
+      "name": "ai-search-check",
+      "path": "marketing/ai-search-check",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Checks whether ChatGPT, Perplexity, Gemini and Google's AI answers name a business for the questions its customers ask, explains why the businesses that do get named win, and lists the fixes in order of impact. Use for \"does ChatGPT recommend us\", when a competitor keeps getting recommended instead, or as a fixed-price entry audit for a new client.",
+      "author": "Human + AI",
+      "repo": "https://github.com/humanai-news/humanai-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "humanai-news/humanai-skills",
+        "path": "skills/ai-search-check",
+        "commit": "cc4f1b18c5915709859aa33f6002a287fc9a7d1d",
+        "license": "MIT",
+        "url": "https://github.com/humanai-news/humanai-skills/tree/cc4f1b18c5915709859aa33f6002a287fc9a7d1d/skills/ai-search-check",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7111c58f2d25f308",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T18:43:41Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-05T18:43:46Z",
+        "hash": "7111c58f2d25f308"
+      }
+    },
+    {
       "name": "x-twitter-scraper",
       "path": "marketing/x-twitter-scraper",
       "category": "marketing",
@@ -107538,6 +107658,93 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "f0ed8d0366530c1a"
+      }
+    },
+    {
+      "name": "strategy-critique",
+      "path": "productivity/strategy-critique",
+      "category": "productivity",
+      "type": "skill",
+      "description": "Reads a strategy doc and writes a red-team critique with gaps, risks, and missing assumptions. Adopts an adversarial but constructive stance. Use when the user says \"strategy critique\", \"red team this\", \"critique my strategy\", \"find the holes\", \"stress test this plan\", \"what am I missing\", or provides a strategy document for review.",
+      "author": "Broomva",
+      "repo": "https://github.com/broomva/skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "broomva/skills",
+        "path": "skills/strategy/strategy-critique",
+        "commit": "6546129ffc558831c20e276f38db8aa2ac40feb4",
+        "license": "MIT",
+        "url": "https://github.com/broomva/skills/tree/6546129ffc558831c20e276f38db8aa2ac40feb4/skills/strategy/strategy-critique",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "60783ce1b036acb4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T18:43:41Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-05T18:43:46Z",
+        "hash": "60783ce1b036acb4"
       }
     },
     {
