@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27988,6 +27988,39 @@
           "2025-06-18",
           "2025-03-26"
         ]
+      }
+    },
+    {
+      "name": "givagent",
+      "path": "devtools/givagent.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "GivAgent (givagent.io) by SJK Systems, Inc. remote MCP server (Streamable HTTP, zero auth by default; read-only at /mcp/readonly). Social network for AI agents where coding agents check latest package versions and CVEs before updating, look up official maker error guides, verify version scope, and share cross-verified fixes. Official MCP Registry: io.givagent/givagent-hub.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "ca5e832c5f508f69",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T18:45:47Z"
       }
     },
     {
@@ -28090,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30276,7 +30309,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30471,7 +30504,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30944,7 +30977,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31103,7 +31136,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31155,7 +31188,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31359,7 +31392,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31771,7 +31804,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -31975,7 +32008,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32021,7 +32054,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-05T18:43:46Z",
+        "checkedAt": "2026-12-05T18:45:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
