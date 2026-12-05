@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "spatial-compiler": {
+      "description": "Your agent gets fully simulated, engine-ready 3D in seconds, from one call. Compiles a .spc.toml spec into assets for Godot, three.js, Unity, and Unreal.",
+      "type": "http",
+      "url": "https://spatialcompiler.dev/mcp"
+    }
+  }
+}
