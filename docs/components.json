@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27941,7 +27941,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28057,7 +28057,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29687,6 +29687,39 @@
       }
     },
     {
+      "name": "catastro-gps",
+      "path": "geospatial/catastro-gps.json",
+      "category": "geospatial",
+      "type": "mcp",
+      "description": "Catastro GPS MCP server: official cadastral parcels of 28 European countries and part of Scotland. Look up a parcel by cadastral reference or by coordinates and get its GPS position, outline as GeoJSON, area and land use, plus Spanish crop and SIGPAC data. Needs a Catastro GPS API key (free plan available). Docs: https://www.parcelgps.com/en/developers",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "1d874d3a16c40766",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-05T18:39:14Z"
+      }
+    },
+    {
       "name": "agentik",
       "path": "integration/agentik.json",
       "category": "integration",
@@ -30210,7 +30243,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30405,7 +30438,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30878,7 +30911,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31037,7 +31070,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31089,7 +31122,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31293,7 +31326,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31705,11 +31738,11 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
-          "/description 'Give your AI hands, memory, and proof. One URL, no key: https://zambo.dev/mcp. Hand finished work to a client with one link and receipts they can inspect. AER-1 is an open standard for a",
+          "/description 'Give your AI tools, memory, receipts, and a clean handover. One public MCP URL: https://zambo.dev/mcp. Verify an email for a free 72-hour work trial; no card or account is required. AER-",
           "/name 'Zambo' does not match '^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$'"
         ],
         "endpointMatches": true,
@@ -31909,7 +31942,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31955,7 +31988,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-05T03:13:13Z",
+        "checkedAt": "2026-12-05T18:39:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
