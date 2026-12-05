@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30309,7 +30309,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30504,7 +30504,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30977,7 +30977,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31136,7 +31136,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31188,7 +31188,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31392,7 +31392,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31804,7 +31804,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32008,7 +32008,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32054,7 +32054,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-05T18:47:17Z",
+        "checkedAt": "2026-12-05T18:52:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -147744,7 +147744,7 @@
       "description": "/gallery opens a side pane of picture cards for the aitmpl.com catalog: Rising, This week and one tab per type. Each card is one button holding the component's share card picture, its name, type, unique installers this week and the week-on-week change; pressing it opens the detail with Install here (the fixed CLI argv, no shell, with a progress spinner), put the command in the prompt and open on aitmpl.com. Terminals that cannot draw pictures, Claude Desktop and VS Code get text cards. Order comes from the site's trending lists only. Needs Claude Code 2.1.337 or later.",
       "author": "claude-code-templates",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "keywords": [
         "mod",
@@ -147844,9 +147844,9 @@
           "MCP Least Privilege": 1,
           "Privilege Escalation": 1
         },
-        "hash": "b5ddebe4a5a3f787",
+        "hash": "856a655c9a2173b4",
         "version": "2.12.0",
-        "scannedAt": "2026-12-04T21:11:00Z"
+        "scannedAt": "2026-12-05T18:51:58Z"
       }
     },
     {
