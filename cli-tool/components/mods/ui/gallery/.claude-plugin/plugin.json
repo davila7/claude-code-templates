@@ -1,6 +1,6 @@
 {
   "name": "gallery",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "/gallery opens a side pane of picture cards for the aitmpl.com catalog: Rising, This week and one tab per type. Each card is one button holding the component's share card picture, its name, type, unique installers this week and the week-on-week change; pressing it opens the detail with Install here (the fixed CLI argv, no shell, with a progress spinner), put the command in the prompt and open on aitmpl.com. Terminals that cannot draw pictures, Claude Desktop and VS Code get text cards. Order comes from the site's trending lists only. Needs Claude Code 2.1.337 or later.",
   "author": {
     "name": "claude-code-templates",
