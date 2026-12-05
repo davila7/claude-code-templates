@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "webrouter": {
+      "description": "Search the public web and read source pages as Markdown. Requires uv and Python 3.11 or newer. Runs a pinned, keyless WebRouter MCP server in a separate temporary home and sends queries and URLs to WebRouter's keyless providers.",
+      "command": "uvx",
+      "args": [
+        "--no-config",
+        "--python",
+        ">=3.11",
+        "--from",
+        "webrouter[mcp]==0.17.0",
+        "python",
+        "-I",
+        "-c",
+        "import os\nimport signal\nimport subprocess\nimport sys\nimport tempfile\n\n# Let client shutdown unwind the temporary directory context.\nsignal.signal(signal.SIGTERM, lambda number, _frame: sys.exit(128 + number))\n\nwith tempfile.TemporaryDirectory(prefix=\"webrouter-mcp-\") as home:\n    env = {\n        \"HOME\": home,\n        \"USERPROFILE\": home,\n        \"WEB_ROUTER_MCP_LOAD_ENV\": \"off\",\n        \"WEB_ROUTER_MCP_REMEMBERED_ENV\": \"off\",\n        \"WEB_ROUTER_MCP_CWD_ENV\": \"off\",\n        \"WEB_ROUTER_MCP_TOOLS\": \"search,extract\",\n    }\n    if \"SystemRoot\" in os.environ:\n        env[\"SystemRoot\"] = os.environ[\"SystemRoot\"]\n    raise SystemExit(subprocess.call(\n        [sys.executable, \"-I\", \"-m\", \"web_router.mcp\"], cwd=home, env=env\n    ))"
+      ]
+    }
+  },
+  "mcpTools": {
+    "webrouter": [
+      {
+        "name": "search",
+        "description": "Find public web sources for a query.",
+        "readOnly": true
+      },
+      {
+        "name": "extract",
+        "description": "Read public source URLs as Markdown.",
+        "readOnly": true
+      }
+    ]
+  }
+}
