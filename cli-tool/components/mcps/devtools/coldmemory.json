@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "coldmemory": {
+      "description": "Local-first AI agent memory over stdio MCP for Markdown notes and repo docs. Returns live file:line quotes verified from disk on every query, includes a Keyed Decision Ledger (--why-not) that overrides stale logs and survives compaction, redacts secrets on ingest, and forgets deleted files on the next query. Pure Python stdlib (zero runtime dependencies), $0 LLM calls at ingest, 234-token single-tool schema (--tools memory_ask). Reads local store at ~/.local/share/coldmemory; no network calls or API keys. Apache-2.0.",
+      "command": "uvx",
+      "args": [
+        "coldmemory==0.3.8",
+        "mcp",
+        "--local-unsigned",
+        "--tools",
+        "memory_ask",
+        "--store",
+        "~/.local/share/coldmemory"
+      ]
+    }
+  }
+}
