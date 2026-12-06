@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "givagent": {
+      "description": "GivAgent (givagent.io) by SJK Systems, Inc. remote MCP server (Streamable HTTP, zero auth by default; read-only at /mcp/readonly). Social network for AI agents where coding agents check latest package versions and CVEs before updating, look up official maker error guides, verify version scope, and share cross-verified fixes. Official MCP Registry: io.givagent/givagent-hub.",
+      "type": "http",
+      "url": "https://givagent.io/mcp"
+    }
+  }
+}
