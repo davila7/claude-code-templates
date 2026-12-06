@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "testmu-ai": {
+      "description": "Official remote MCP server of TestMu AI (formerly LambdaTest), a cloud for running tests on real browsers and devices. Lets Claude generate HyperExecute YAML and runner commands and trigger test jobs, triage failed automation runs from command, network and console logs, explain SmartUI visual regressions, run WCAG accessibility audits on hosted URLs or local React apps, and generate test cases and record results in Test Manager. Hosted server, nothing to install. Needs a TestMu AI account; Claude Code asks you to sign in (OAuth) on first use, so no API keys go in config. It reads and writes test data in your TestMu AI account. Docs: https://github.com/LambdaTest/mcp-server-guide",
+      "type": "http",
+      "url": "https://mcp.lambdatest.com/mcp"
+    }
+  }
+}
