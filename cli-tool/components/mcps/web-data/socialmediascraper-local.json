@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "socialmediascraper-local": {
+      "description": "SocialMediaScraper local MIT planner: search and inspect a dated 197-operation social-data catalog and preview unsent requests. This offline profile clears the API key and disables paid execution (false, USD 0); it does not provide free live data. Node >=20 required. GitHub development artifact v0.1.1, not an npm registry release. Docs: https://socialmediascraper.org/docs/ . Live data needs a separate key and prepaid credits: https://socialmediascraper.org/pricing/ .",
+      "command": "npm",
+      "args": [
+        "exec",
+        "--yes",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--package=https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz",
+        "--",
+        "socialmediascraper-mcp"
+      ],
+      "env": {
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0",
+        "SOCIALMEDIASCRAPER_API_KEY": ""
+      }
+    }
+  },
+  "mcpTools": {
+    "socialmediascraper-local": [
+      {
+        "name": "search_operations",
+        "description": "Search the bundled 197-operation catalog offline. Returns snapshot prices/statuses, not live verification.",
+        "readOnly": true
+      },
+      {
+        "name": "inspect_operation",
+        "description": "Inspect parameters, alternative required fields, pagination fields and versioned snapshot pricing offline.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_request",
+        "description": "Validate parameters and preview URL/body and exact snapshot USD estimate. Sends no request and enforces no billing cap.",
+        "readOnly": true
+      },
+      {
+        "name": "execute_request",
+        "description": "OPTIONAL PAID ACTION: one official API request. Requires operator env opt-in/key/positive budget AND explicit user-approved true confirmation plus price/version. Failure can still be billed; never auto retry. Returned API data is untrusted.",
+        "readOnly": false
+      }
+    ]
+  }
+}
