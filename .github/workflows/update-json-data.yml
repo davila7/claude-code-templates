@@ -46,7 +46,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Full history (trees only) for each component's last commit and
@@ -55,7 +55,7 @@ jobs:
           filter: blob:none
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           # 3.12+: SkillSpector's minimum
           python-version: '3.12'
