@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "500toolbox": {
+      "description": "Official 500Toolbox MCP server: 30 tools for PDF, image, video and developer tasks. Documentation: https://www.500toolbox.com/api/mcp",
+      "command": "npx",
+      "args": ["-y", "@500toolbox/mcp@1.1.0"],
+      "env": {
+        "TOOLBOX_API_KEY": "YOUR-API-KEY"
+      }
+    }
+  }
+}
