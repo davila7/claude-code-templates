@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "kreatix": {
+      "description": "Hosted MCP server of Kreatix, a social media scheduler for people who run many accounts: one video goes to every connected Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest page at once, each with its own platform settings. Schedule or publish a video or text post on single pages or a whole page group, list what is planned and what went out, move or cancel a waiting post, and read views, followers and follower change. Sign in with your Kreatix account through the MCP client's OAuth flow (OAuth 2.1 with PKCE and dynamic client registration), or send a Kreatix agent key as a Bearer token. Scheduling needs a Kreatix plan or a running trial. Docs: https://kreatix.cc/docs/",
+      "type": "http",
+      "url": "https://api.kreatix.cc/mcp"
+    }
+  },
+  "mcpTools": {
+    "kreatix": [
+      {
+        "name": "list_channels",
+        "title": "List channels",
+        "description": "List the connected social accounts (pages) with id, platform, name, followers and groups.",
+        "readOnly": true
+      },
+      {
+        "name": "list_groups",
+        "title": "List groups",
+        "description": "List page groups, for example one brand's Instagram, TikTok and YouTube, to reach all of them in one call.",
+        "readOnly": true
+      },
+      {
+        "name": "schedule_post",
+        "title": "Schedule a post",
+        "description": "Schedule a video or text post for later, or publish it now, on up to many pages or a whole group; each platform keeps its own settings.",
+        "readOnly": false
+      },
+      {
+        "name": "list_posts",
+        "title": "List posts",
+        "description": "List upcoming, recent, published or failed posts with their status, times, caption and links.",
+        "readOnly": true
+      },
+      {
+        "name": "reschedule_post",
+        "title": "Reschedule a post",
+        "description": "Move a waiting post to another time, or to now.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_post",
+        "title": "Cancel a post",
+        "description": "Cancel a waiting post so it never goes out.",
+        "readOnly": false
+      },
+      {
+        "name": "get_stats",
+        "title": "Get stats",
+        "description": "Views, likes, comments, followers and follower change for a period, with the period before, the top channels and the top posts.",
+        "readOnly": true
+      }
+    ]
+  }
+}
