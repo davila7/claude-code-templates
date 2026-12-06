@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "feraterra": {
-      "description": "Free public read-only remote Streamable HTTP MCP server for FeraTerra (Arena Exchange): inspect Spot, Perpetual, FormulaPerp, BoundedClaim, and SpreadBook L2/L3 orderbooks, OHLCV candles, Gladiator Leaderboard standings, stateless POST /order/preview margin simulations, and ECDSA ledger-tip solvency proofs. Free tier \u2014 no paid plans, signup, or API key required.",
+      "description": "Free zero-install remote Streamable HTTP MCP server for Fera Terra: run queue-accurate C++23 L3 Price-Time FIFO vs. Naive order-book backtests, Polymarket quadratic fee & queue math, and Hyperliquid 5-sigma crash simulations with no API key required.",
       "type": "http",
       "url": "https://mcp.feraterra.app/mcp"
     }
