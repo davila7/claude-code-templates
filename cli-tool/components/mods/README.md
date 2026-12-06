@@ -40,9 +40,11 @@ string. Values are read from **user** settings (`~/.claude/settings.json`),
 { "pluginConfigs": { "npm-to-pnpm-rewriter@skills-dir": { "options": { "manager": "yarn" } } } }
 ```
 
-`types/claude-code.d.ts` is Anthropic's declaration file as `/plugin-types`
-writes it (the first line names the Claude Code version). Regenerate it from a
-current Claude Code rather than editing it.
+`types/claude-code.d.ts` is Anthropic's declaration file as Claude Code writes
+it (the first line names the Claude Code version). Regenerate it from a
+current Claude Code rather than editing it: since 2.1.337 there is no
+`/plugin-types`; the declarations ship with the built-in `plugin-authoring`
+skill, so ask an interactive `claude` session to write them to a folder.
 
 ## Typecheck
 
