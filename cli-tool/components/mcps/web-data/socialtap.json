@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "socialtap": {
+      "description": "Remote MCP server for public social media data: profiles, posts, comments, transcripts and ad library results from TikTok, Instagram, YouTube, Facebook, X, LinkedIn, Reddit, Threads and more, in one schema. Send a link, a handle or a search. Public, logged-out data only. Sign in with OAuth in the browser or send an x-api-key header; failed calls are free, free credits on signup, no card.",
+      "type": "http",
+      "url": "https://socialtap.dev/mcp"
+    }
+  }
+}
