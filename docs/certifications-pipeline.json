@@ -69,7 +69,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations"
+          "Large Language Models",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -86,8 +87,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Applied AI",
-          "Workflows"
+          "AI",
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -105,7 +107,8 @@
         "eligibility": "public",
         "topics": [
           "Agents",
-          "Workflows"
+          "Workflows",
+          "AI"
         ],
         "source": "openai-academy",
         "price": null,
@@ -122,8 +125,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "AI Solutions"
+          "AI Solutions",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -140,8 +143,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Evaluations"
+          "AI Applications",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -158,8 +161,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Agentic Systems"
+          "Agentic Systems",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -176,8 +179,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Retrieval-Augmented Generation"
+          "Retrieval-Augmented Generation",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -194,8 +197,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI API",
-          "Performance"
+          "AI Performance",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -213,7 +216,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Getting Started"
+          "AI"
         ],
         "source": "openai-academy",
         "price": null,
@@ -249,7 +252,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Scaling"
+          "Governed Teams"
         ],
         "source": "openai-academy",
         "price": null,
@@ -266,8 +269,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Leadership",
-          "AI Strategy"
+          "AI",
+          "Leadership"
         ],
         "source": "openai-academy",
         "price": null,
@@ -284,9 +287,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Education",
-          "Educators"
+          "ChatGPT",
+          "Educators",
+          "Teaching"
         ],
         "source": "openai-academy",
         "price": null,
@@ -303,9 +306,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Education",
-          "College Students"
+          "ChatGPT",
+          "College Students",
+          "Study"
         ],
         "source": "openai-academy",
         "price": null,
@@ -342,7 +345,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -703,7 +706,10 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Infrastructure",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-infrastructure-professional",
@@ -718,7 +724,10 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Operations",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-operations-professional",
@@ -733,7 +742,10 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Networking",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-networking-professional",
@@ -748,7 +760,10 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Rack",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-rack-and-interconnect-professional",
@@ -763,7 +778,10 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Infrastructure",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-infrastructure-operations-associate",
@@ -778,13 +796,16 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Power",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Power and Cooling",
-        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories.",
+        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
       {
@@ -793,7 +814,10 @@
           "Data & Analytics"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Data Science",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "role": "Data",
         "level": "Advanced",
@@ -809,7 +833,10 @@
           "Data & Analytics"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Data Science",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "role": "Data",
         "level": "Entry",
@@ -825,13 +852,16 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Generative AI",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Generative AI LLMs",
-        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies.",
+        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
       {
@@ -840,7 +870,10 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Agentic AI",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-agentic-ai-professional",
@@ -855,13 +888,16 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Generative AI",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI LLM",
-        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs.",
+        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate"
       },
       {
@@ -870,7 +906,10 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "Generative AI",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
@@ -885,13 +924,16 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "AI Model Development",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Model and Application Development",
-        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform.",
+        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
       {
@@ -900,7 +942,10 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "OpenUSD",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-openusd-development-professional",
@@ -915,7 +960,10 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [],
+        "topics": [
+          "OpenUSD",
+          "Certification"
+        ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
