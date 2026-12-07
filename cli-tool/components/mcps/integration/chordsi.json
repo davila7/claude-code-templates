@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "chordsi": {
+      "description": "ChordSI remote MCP server (streamable HTTP): Chord's store of web3 Agent Skills. Search, read and install skills for token safety checks, holders, trending tokens, charts, smart money, wallet PnL, approval and scam checks, market maps, yields, swaps and cross-chain moves. Search, read and install need no key; get_usage and add_credit need a ChordSI API key. The skills never sign and never ask for private keys: trade skills prepare an unsigned transaction for the user's own wallet. Docs: https://chordsi.xyz/agents",
+      "type": "http",
+      "url": "https://chordsi.xyz/mcp"
+    }
+  },
+  "mcpTools": {
+    "chordsi": [
+      {
+        "name": "search_skills",
+        "title": "Search ChordSI skills",
+        "description": "Find Chord's web3 agent skills by what they should do (for example: is this token safe, what smart money buys, swap on Monad).",
+        "readOnly": true
+      },
+      {
+        "name": "get_skill",
+        "title": "Read one skill",
+        "description": "One skill: what it does, which Chord endpoints it calls, what a call costs, an example, and its SKILL.md.",
+        "readOnly": true
+      },
+      {
+        "name": "install_skill",
+        "title": "Install a skill",
+        "description": "Returns every file of the skill (SKILL.md and its script) with the folder to write them to; always free.",
+        "readOnly": false
+      },
+      {
+        "name": "get_usage",
+        "title": "Credit, free calls and limits",
+        "description": "This key's ChordSI credit, free calls and questions left in the trailing 30 days, the owner's limits, and approvals waiting.",
+        "readOnly": true
+      },
+      {
+        "name": "add_credit",
+        "title": "Top up the credit",
+        "description": "Add credit to a ChordSI key with one signed USDC transfer (x402, EIP-3009).",
+        "readOnly": false
+      },
+      {
+        "name": "request_approval",
+        "title": "Ask the owner first",
+        "description": "Before a task you estimate above the owner's per-task limit (get_usage shows it), ask.",
+        "readOnly": false
+      },
+      {
+        "name": "check_approval",
+        "title": "Read an approval",
+        "description": "The owner's answer to a request: pending, approved or declined.",
+        "readOnly": true
+      }
+    ]
+  }
+}
