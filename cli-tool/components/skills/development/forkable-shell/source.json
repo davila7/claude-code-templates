@@ -1,15 +1,13 @@
 {
   "repo": "broomva/skills",
   "path": "skills/compute/forkable-shell",
-  "commit": "e3130c6ce73b78babe516746959d59aedcfb0a67",
+  "commit": "f0e6777d46bb90245c9ca9e1ed0f9b46631c4374",
   "license": "MIT",
   "author": "Broomva",
   "include": [
     "SKILL.md",
     "package.json",
     "package-lock.json",
-    "scripts",
-    "tests/unit",
-    "tests/integration"
+    "scripts"
   ]
 }
