@@ -1,0 +1,85 @@
+{
+  "mcpServers": {
+    "pipeyield": {
+      "description": "Pipeyield is an AI Google Ads analyst that works inside Claude. It reviews your Google Ads search terms and shows the spend on searches it suggests excluding. The hosted MCP server uses Streamable HTTP with OAuth sign-in. Connect Google Ads on Pipeyield's sign-in page. Nothing in your Google Ads account changes unless you switch on changes in Claude. Claude can add negatives from your weekly review only after you confirm the list. If you're eligible, your first connected review starts a free 14-day trial with no card required. Pipeyield checks eligibility per company and Google Ads account over 365 days. Claude Code plugin at https://github.com/Pipeyield/pipeyield-review and setup docs at https://pipeyield.com/claude",
+      "type": "http",
+      "url": "https://app.pipeyield.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "pipeyield": [
+      {
+        "name": "review_search_terms",
+        "title": "Review Google Ads search terms",
+        "description": "Reviews search terms in a connected Google Ads account. A first connected review can start a 14-day trial for an eligible user without a trial or paid plan.",
+        "readOnly": false
+      },
+      {
+        "name": "find_wasted_search_spend",
+        "title": "Find wasted search spend",
+        "description": "Reports spend on searches that could be excluded and counts the searches to exclude, check and keep. A first connected review can start a 14-day trial for an eligible user without a trial or paid plan.",
+        "readOnly": false
+      },
+      {
+        "name": "get_search_terms_review",
+        "title": "Get the search terms review",
+        "description": "Gets a finished search terms review: how many searches to exclude, check and keep, the spend on searches to exclude, and a link to the full review.",
+        "readOnly": true
+      },
+      {
+        "name": "get_plan",
+        "title": "Get my Pipeyield plan",
+        "description": "Gets your Pipeyield plan status and, when available, how many Google Ads accounts you use and your plan covers.",
+        "readOnly": true
+      },
+      {
+        "name": "list_accounts",
+        "title": "List my Google Ads accounts",
+        "description": "Lists the Google Ads accounts reachable through your connection, or the accounts on your Pipeyield plan if Google Ads is disconnected.",
+        "readOnly": true
+      },
+      {
+        "name": "get_weekly_review",
+        "title": "Get this week's weekly review",
+        "description": "Gets this week's Google Ads search terms review for your Pipeyield account, as sent in the weekly email.",
+        "readOnly": true
+      },
+      {
+        "name": "apply_negatives",
+        "title": "Add negatives to Google Ads",
+        "description": "Previews negatives from a weekly Pipeyield review and the campaigns they would be added to. It adds them as negative keywords after changes are enabled in Claude and the list is confirmed.",
+        "readOnly": false
+      },
+      {
+        "name": "undo_apply",
+        "title": "Undo a change in Google Ads",
+        "description": "Lists past changes and can remove negatives Pipeyield can verify it added. Removal requires Pipeyield sign-in, a connected Google Ads account, changes enabled in Claude, a retained change record and a confirmation code.",
+        "readOnly": false
+      },
+      {
+        "name": "get_spend",
+        "title": "Get Google Ads spend",
+        "description": "Returns the account's spend, clicks, conversions and cost per conversion for a period, in the account's currency.",
+        "readOnly": true
+      },
+      {
+        "name": "list_campaigns",
+        "title": "List Google Ads campaigns",
+        "description": "Returns the account's campaigns with status, budget, spend, clicks, conversions and impression share lost to budget for a period.",
+        "readOnly": true
+      },
+      {
+        "name": "list_keywords",
+        "title": "List Google Ads keywords",
+        "description": "Returns the keywords in a campaign or ad group with match type, status, spend, clicks and conversions for a period.",
+        "readOnly": true
+      },
+      {
+        "name": "list_search_terms",
+        "title": "List Google Ads search terms",
+        "description": "Returns the searches that triggered the account's ads in a period, with keyword, campaign, spend, clicks and conversions.",
+        "readOnly": true
+      }
+    ]
+  }
+}
