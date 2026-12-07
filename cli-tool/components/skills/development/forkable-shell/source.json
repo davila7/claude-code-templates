@@ -8,6 +8,8 @@
     "SKILL.md",
     "package.json",
     "package-lock.json",
-    "scripts"
+    "scripts",
+    "tests/unit",
+    "tests/integration"
   ]
 }
