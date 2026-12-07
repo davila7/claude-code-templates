@@ -178,7 +178,16 @@ function shortHash(parts) {
  * paragraph, without markup.
  */
 function shortDescription(text) {
-  const plain = String(text || '').replace(/\\n/g, '\n').split(/<example>|\n\s*\n/)[0].replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+  const first = String(text || '').replace(/\\n/g, '\n').split(/<example>|\n\s*\n/)[0];
+  // Drop everything between angle brackets, and the brackets themselves.
+  let out = '';
+  let depth = 0;
+  for (const ch of first) {
+    if (ch === '<') depth++;
+    else if (ch === '>') depth = Math.max(0, depth - 1);
+    else if (depth === 0) out += ch;
+  }
+  const plain = out.replace(/\s+/g, ' ').trim();
   return plain.length > 500 ? `${plain.slice(0, 499)}…` : plain;
 }
 
