@@ -1,0 +1,838 @@
+'use strict';
+
+/**
+ * --try: run catalog components in a Claude Managed Agents cloud session
+ * instead of installing them.
+ *
+ *   npx claude-code-templates@latest --try --agent frontend-developer --prompt "..."
+ *   npx claude-code-templates@latest --try --skill document-processing/xlsx --prompt "..."
+ *   npx claude-code-templates@latest --try --command code-review --prompt "src/"
+ *
+ * - An agent .md becomes a Managed Agents agent (body = system prompt, tools
+ *   and model from the frontmatter). Without --agent a plain default agent runs.
+ * - Each skill folder is uploaded to /v1/skills and attached to the agent.
+ * - A command's body (with $ARGUMENTS filled from --prompt) is the first message.
+ * - Agents and skills are reused across runs: they are found again by a
+ *   content hash, so a second run of the same component uploads nothing.
+ * - The session runs in a cloud environment with limited networking (package
+ *   managers allowed) under a list-cost budget (--budget, USD 1 by default).
+ *   Nothing ever runs on this machine: there is no local fallback.
+ * - Events stream to the terminal; files the agent writes to
+ *   /mnt/session/outputs/ are downloaded to ./cct-run-<id>/, then the session
+ *   is archived (its history stays in the Console).
+ *
+ * Auth, in order: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or the token of
+ * `ant auth login` (Anthropic's CLI) read with `ant auth print-credentials`.
+ * Runs are billed to that Console organization. Managed Agents is not
+ * available on a Claude.ai subscription.
+ *
+ * Plain fetch, no SDK: the CLI keeps its dependency list short.
+ */
+
+const crypto = require('crypto');
+const os = require('os');
+const path = require('path');
+const fs = require('fs');
+const { spawnSync } = require('child_process');
+
+const API_BASE = 'https://api.anthropic.com';
+const API_VERSION = '2026-10-21';
+const BETA = 'managed-agents-2026-04-01';
+const REPO = 'davila7/claude-code-templates';
+const COMPONENTS_RAW = `https://raw.githubusercontent.com/${REPO}/main/cli-tool/components`;
+const ENVIRONMENT_NAME = 'aitmpl-try-limited-v1';
+const DEFAULT_AGENT_ID = 'aitmpl/default';
+const DEFAULT_MODEL = 'claude-sonnet-5-5';
+const DEFAULT_BUDGET_USD = 1;
+const MAX_BUDGET_USD = 100;
+const MAX_SKILLS = 20;
+const OUTPUTS_DIR = '/mnt/session/outputs/';
+
+// Claude Code agent frontmatter `model:` aliases.
+const MODEL_ALIASES = {
+  sonnet: 'claude-sonnet-5-5',
+  opus: 'claude-opus-5-5',
+  haiku: 'claude-haiku-5-5',
+  fable: 'claude-fable-5-2'
+};
+
+// Claude Code tool names -> agent_toolset_20260401 tool names.
+const TOOL_MAP = {
+  bash: 'bash',
+  read: 'read',
+  write: 'write',
+  edit: 'edit',
+  multiedit: 'edit',
+  glob: 'glob',
+  grep: 'grep',
+  ls: 'glob',
+  webfetch: 'web_fetch',
+  websearch: 'web_search'
+};
+const ALL_TOOLS = ['bash', 'read', 'write', 'edit', 'glob', 'grep', 'web_fetch', 'web_search'];
+
+// Component types --try can run. The rest have no Managed Agents counterpart
+// (hooks, settings, mods) or come later (remote MCP servers, loops, plugins).
+const TRY_TYPES = ['agent', 'skill', 'command'];
+
+const RUN_NOTE = [
+  '',
+  '',
+  '# Where you are running',
+  `You are running in a temporary cloud sandbox started from aitmpl.com. Write every file the person should keep to ${OUTPUTS_DIR} (create it if needed): that folder is copied to their computer when you finish. Nothing else is.`
+].join('\n');
+
+class TryError extends Error {}
+
+// ---------------------------------------------------------------- parsing
+
+/** Split a Markdown file into its YAML-ish frontmatter (flat key: value) and body. */
+function parseFrontmatter(markdown) {
+  const text = String(markdown).replace(/^﻿/, '');
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!match) return { data: {}, body: text };
+  const data = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!kv) continue;
+    let value = kv[2].trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    data[kv[1].toLowerCase()] = value;
+  }
+  return { data, body: text.slice(match[0].length) };
+}
+
+/** `model:` from an agent's frontmatter -> a Managed Agents model id. */
+function mapModel(value) {
+  const v = String(value || '').trim().toLowerCase();
+  if (!v || v === 'inherit') return DEFAULT_MODEL;
+  if (MODEL_ALIASES[v]) return MODEL_ALIASES[v];
+  if (/^claude-[a-z0-9.-]+$/.test(v)) return v;
+  return DEFAULT_MODEL;
+}
+
+/**
+ * `tools:` from an agent's frontmatter -> the agent toolset. No list means
+ * every tool (Claude Code's rule for subagents). Tools Managed Agents does not
+ * have (Task, TodoWrite, MCP tools...) are dropped and returned in `dropped`.
+ */
+function mapTools(value, { needsRead = false } = {}) {
+  const names = String(value || '').split(',').map(s => s.trim()).filter(Boolean);
+  let enabled;
+  const dropped = [];
+  if (names.length === 0) {
+    enabled = [...ALL_TOOLS];
+  } else {
+    enabled = [];
+    for (const name of names) {
+      const mapped = TOOL_MAP[name.toLowerCase().replace(/[^a-z]/g, '')];
+      if (mapped) {
+        if (!enabled.includes(mapped)) enabled.push(mapped);
+      } else {
+        dropped.push(name);
+      }
+    }
+  }
+  // Skills are read from the sandbox with the read tool.
+  if (needsRead && !enabled.includes('read')) enabled.push('read');
+  enabled.sort((a, b) => ALL_TOOLS.indexOf(a) - ALL_TOOLS.indexOf(b));
+  return {
+    toolset: {
+      type: 'agent_toolset_20260401',
+      default_config: { enabled: false },
+      configs: enabled.map(name => ({ name, enabled: true }))
+    },
+    enabled,
+    dropped
+  };
+}
+
+/** A command's body as the first message: $ARGUMENTS (and $1..$9) filled from --prompt. */
+function commandPrompt(markdown, userPrompt = '') {
+  const { body } = parseFrontmatter(markdown);
+  const args = String(userPrompt || '').trim();
+  const words = args.split(/\s+/).filter(Boolean);
+  const usesArgs = /\$ARGUMENTS|\$[1-9]/.test(body);
+  let text = body
+    .replace(/\$ARGUMENTS/g, args)
+    .replace(/\$([1-9])/g, (_, n) => words[Number(n) - 1] || '');
+  if (args && !usesArgs) text = `${text.trimEnd()}\n\n${args}`;
+  return text.trim();
+}
+
+function shortHash(parts) {
+  const h = crypto.createHash('sha256');
+  for (const part of parts) {
+    h.update(String(part.length));
+    h.update(':');
+    h.update(part);
+  }
+  return h.digest('hex').slice(0, 16);
+}
+
+/**
+ * Catalog agent descriptions often carry <example> blocks for Claude Code's
+ * subagent picker. Managed Agents only shows the description: keep the first
+ * paragraph, without markup.
+ */
+function shortDescription(text) {
+  const plain = String(text || '').replace(/\\n/g, '\n').split(/<example>|\n\s*\n/)[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return plain.length > 500 ? `${plain.slice(0, 499)}…` : plain;
+}
+
+/** The agents.create body for a catalog agent (or the default agent when markdown is null). */
+function agentDefinition({ id, markdown, skills = [] }) {
+  const needsRead = skills.length > 0;
+  let data = {};
+  let body = 'You are a capable general assistant. Do the task you are given, explain briefly what you did, and keep any files you make.';
+  if (markdown) ({ data, body } = parseFrontmatter(markdown));
+  const { toolset, dropped } = mapTools(data.tools, { needsRead });
+  const system = `${body.trim()}${RUN_NOTE}`;
+  const model = mapModel(data.model);
+  const definition = {
+    name: `aitmpl ${data.name || id.split('/').pop()}`.slice(0, 256),
+    description: shortDescription(data.description) || `aitmpl.com component ${id}`,
+    model,
+    system,
+    tools: [toolset],
+    skills: skills.map(s => ({ type: 'custom', skill_id: s.skillId, version: 'latest' }))
+  };
+  const hash = shortHash([JSON.stringify(definition)]);
+  definition.metadata = { aitmpl_id: id, aitmpl_hash: hash };
+  return { definition, hash, droppedTools: dropped };
+}
+
+/** Skill files ({ rel: { content } }) -> { name, files: [{ path, content }], hash }. */
+function skillUpload(id, files) {
+  const skillMd = files['SKILL.md'];
+  if (!skillMd) throw new TryError(`Skill ${id} has no SKILL.md`);
+  const { data } = parseFrontmatter(skillMd.content.toString('utf8'));
+  const name = String(data.name || id.split('/').pop()).trim();
+  if (!/^[a-z0-9-]{1,64}$/.test(name)) {
+    throw new TryError(`Skill ${id}: its name "${name}" is not accepted by the Skills API (lowercase letters, digits and hyphens, at most 64)`);
+  }
+  if (/anthropic|claude/.test(name)) {
+    throw new TryError(`Skill ${id}: the Skills API refuses names containing "claude" or "anthropic" ("${name}")`);
+  }
+  const paths = Object.keys(files).sort();
+  const hash = shortHash(paths.flatMap(p => [p, files[p].content.toString('base64')]));
+  return { name, hash, files: paths.map(p => ({ path: `${name}/${p}`, content: files[p].content })) };
+}
+
+/** A Files API filename -> a safe path relative to the run folder, or null. */
+function safeOutputPath(filename) {
+  let rel = String(filename || '').replace(/\\/g, '/');
+  if (rel.startsWith(OUTPUTS_DIR)) rel = rel.slice(OUTPUTS_DIR.length);
+  rel = rel.replace(/^\/+/, '');
+  const parts = rel.split('/').filter(p => p !== '' && p !== '.');
+  if (parts.length === 0 || parts.some(p => p === '..' || p.includes('\0'))) return null;
+  return parts.join('/');
+}
+
+function parseBudget(value) {
+  if (value === undefined || value === null || value === true) return DEFAULT_BUDGET_USD;
+  const usd = Number(String(value).replace(/^\$/, '').replace(/^usd\s*/i, ''));
+  if (!Number.isFinite(usd) || usd < 0.1 || usd > MAX_BUDGET_USD) {
+    throw new TryError(`--budget must be a number of US dollars between 0.10 and ${MAX_BUDGET_USD} (got "${value}")`);
+  }
+  return Math.round(usd * 100) / 100;
+}
+
+function formatUsd(amount) {
+  return `USD ${Number(amount).toFixed(2)}`;
+}
+
+/** BetaMonetaryAmount ({ amount: cents as a string, currency }) -> "USD 0.42". */
+function formatListCost(cost) {
+  if (!cost || cost.amount === undefined) return null;
+  const cents = Number(cost.amount);
+  if (!Number.isFinite(cents)) return null;
+  return `${cost.currency || 'USD'} ${(cents / 100).toFixed(2)}`;
+}
+
+// ---------------------------------------------------------------- auth
+
+function looksLikeToken(text) {
+  return /^[A-Za-z0-9._~+/=-]{20,}$/.test(text);
+}
+
+/**
+ * Credentials for the API: { headers, source }. Throws a TryError that says how
+ * to sign in when there are none.
+ */
+function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
+  if (env.ANTHROPIC_API_KEY) {
+    return { headers: { 'x-api-key': env.ANTHROPIC_API_KEY }, source: 'api_key' };
+  }
+  if (env.ANTHROPIC_AUTH_TOKEN) {
+    return { headers: { authorization: `Bearer ${env.ANTHROPIC_AUTH_TOKEN}` }, source: 'auth_token' };
+  }
+  // Anthropic's CLI is also called `ant`, like Apache Ant. Run it from the temp
+  // folder so an Apache Ant never picks up a build.xml, and skip it if
+  // --version says it is Apache Ant.
+  const opts = { cwd: os.tmpdir(), encoding: 'utf8', timeout: 20000, shell: false, windowsHide: true, env };
+  const version = spawn('ant', ['--version'], opts);
+  const versionText = `${version.stdout || ''}${version.stderr || ''}`;
+  if (!version.error && version.status === 0 && !/apache/i.test(versionText)) {
+    // print-credentials refreshes an expired token, so it is also how a long run renews it.
+    const readToken = () => {
+      const creds = spawn('ant', ['auth', 'print-credentials', '--access-token'], opts);
+      const token = String(creds.stdout || '').trim();
+      return !creds.error && creds.status === 0 && looksLikeToken(token) ? token : null;
+    };
+    const token = readToken();
+    if (token) {
+      const auth = { headers: { authorization: `Bearer ${token}` }, source: 'ant' };
+      auth.refresh = () => {
+        const next = readToken();
+        if (!next || next === token) return false;
+        auth.headers = { authorization: `Bearer ${next}` };
+        return true;
+      };
+      return auth;
+    }
+  }
+  throw new TryError([
+    'No Claude Console credentials found. --try runs in your own Claude Console organization (API billing, not a Claude.ai plan).',
+    'Sign in with one of:',
+    '  ant auth login                      Anthropic\'s CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart',
+    '  export ANTHROPIC_API_KEY=sk-ant-…   a Console API key'
+  ].join('\n'));
+}
+
+// ---------------------------------------------------------------- API client
+
+function apiErrorMessage(status, body) {
+  let message = '';
+  try {
+    const parsed = JSON.parse(body);
+    message = (parsed.error && (parsed.error.message || parsed.error.type)) || '';
+  } catch {
+    message = String(body || '').slice(0, 300);
+  }
+  if (status === 401) return `the API refused the credentials (401)${message ? `: ${message}` : ''}. Sign in again with \`ant auth login\` or check ANTHROPIC_API_KEY.`;
+  if (status === 403) return `the API refused access (403)${message ? `: ${message}` : ''}. Claude Managed Agents may not be enabled for this organization.`;
+  return `HTTP ${status}${message ? `: ${message}` : ''}`;
+}
+
+/**
+ * CCT_TRY_API_BASE points --try at a test server. The credentials go wherever
+ * it points, so only https or a loopback http address is accepted.
+ */
+function apiBase(value) {
+  if (!value) return API_BASE;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new TryError(`CCT_TRY_API_BASE is not a URL: ${value}`);
+  }
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
+    throw new TryError('CCT_TRY_API_BASE must be https (or http on localhost)');
+  }
+  return url.origin;
+}
+
+function createClient({ auth, fetchImpl = fetch, baseUrl = API_BASE }) {
+  const base = String(baseUrl).replace(/\/+$/, '');
+  const headers = (extra = {}) => ({
+    'anthropic-version': API_VERSION,
+    'anthropic-beta': BETA,
+    'user-agent': 'claude-code-templates',
+    ...auth.headers,
+    ...extra
+  });
+
+  async function request(method, urlPath, { body, form, accept, signal } = {}) {
+    const init = { method, headers: headers(accept ? { accept } : {}), signal };
+    if (form) init.body = form;
+    else if (body !== undefined) {
+      init.headers['content-type'] = 'application/json';
+      init.body = JSON.stringify(body);
+    }
+    let response = await fetchImpl(`${base}${urlPath}`, init);
+    // A token from `ant auth login` is short-lived: renew it once and retry.
+    if (response.status === 401 && auth.refresh && !form && auth.refresh()) {
+      init.headers = { ...init.headers, ...auth.headers };
+      response = await fetchImpl(`${base}${urlPath}`, init);
+    }
+    if (!response.ok) {
+      const text = await response.text().catch(() => '');
+      const err = new TryError(`${method} ${urlPath.split('?')[0]}: ${apiErrorMessage(response.status, text)}`);
+      err.status = response.status;
+      throw err;
+    }
+    return response;
+  }
+
+  const json = async (method, urlPath, opts) => {
+    const response = await request(method, urlPath, opts);
+    const text = await response.text();
+    return text ? JSON.parse(text) : {};
+  };
+
+  /** Every item of a paginated list (data + next_page), at most maxPages pages. */
+  async function list(urlPath, { maxPages = 10 } = {}) {
+    const items = [];
+    let page = null;
+    for (let i = 0; i < maxPages; i++) {
+      const sep = urlPath.includes('?') ? '&' : '?';
+      const result = await json('GET', page ? `${urlPath}${sep}page=${encodeURIComponent(page)}` : urlPath);
+      items.push(...(result.data || []));
+      page = result.next_page;
+      if (!page) break;
+    }
+    return items;
+  }
+
+  return {
+    get: (p) => json('GET', p),
+    post: (p, body) => json('POST', p, { body }),
+    postForm: (p, form) => json('POST', p, { form }),
+    raw: request,
+    list
+  };
+}
+
+// ---------------------------------------------------------------- SSE
+
+/** Parse a text/event-stream body into JSON events. */
+async function* parseSse(body) {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let data = [];
+  const flush = function* () {
+    if (data.length === 0) return;
+    const payload = data.join('\n');
+    data = [];
+    if (!payload || payload === '[DONE]') return;
+    try {
+      yield JSON.parse(payload);
+    } catch {
+      // keep-alive or a non-JSON comment
+    }
+  };
+  for await (const chunk of body) {
+    buffer += typeof chunk === 'string' ? chunk : decoder.decode(chunk, { stream: true });
+    let index;
+    while ((index = buffer.search(/\r?\n/)) !== -1) {
+      const line = buffer.slice(0, index);
+      buffer = buffer.slice(index + (buffer[index] === '\r' ? 2 : 1));
+      if (line === '') {
+        yield* flush();
+      } else if (line.startsWith('data:')) {
+        data.push(line.slice(5).replace(/^ /, ''));
+      }
+      // event:, id:, retry: and ":" comments carry nothing we need: the JSON has its type.
+    }
+  }
+  if (buffer.startsWith('data:')) data.push(buffer.slice(5).replace(/^ /, ''));
+  yield* flush();
+}
+
+// ---------------------------------------------------------------- rendering
+
+function oneLine(text, max = 120) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+}
+
+function describeToolUse(event) {
+  const input = event.input || {};
+  const detail = input.command || input.file_path || input.path || input.pattern || input.url || input.query || '';
+  return `${event.name}${detail ? `  ${oneLine(detail, 100)}` : ''}`;
+}
+
+/** Print one event. Returns nothing; state (cost, stop reason) is kept by the caller. */
+function renderEvent(event, { write, chalk }) {
+  switch (event.type) {
+    case 'agent.message':
+      for (const block of event.content || []) {
+        if (block.type === 'text' && block.text) write(`${block.text.trimEnd()}\n`);
+      }
+      break;
+    case 'agent.tool_use':
+    case 'agent.mcp_tool_use':
+      write(chalk.gray(`  › ${describeToolUse(event)}\n`));
+      break;
+    case 'agent.tool_result':
+    case 'agent.mcp_tool_result':
+      if (event.is_error) {
+        const text = (event.content || []).filter(b => b.type === 'text').map(b => b.text).join(' ');
+        write(chalk.yellow(`    tool error${text ? `: ${oneLine(text, 140)}` : ''}\n`));
+      }
+      break;
+    case 'agent.thread_context_compacted':
+      write(chalk.gray('  (context compacted)\n'));
+      break;
+    case 'session.status_rescheduled':
+      write(chalk.yellow('  (transient error, retrying)\n'));
+      break;
+    case 'session.error': {
+      const err = event.error || {};
+      const retrying = err.retry_status && err.retry_status.type === 'retrying';
+      write((retrying ? chalk.yellow : chalk.red)(`  ${retrying ? 'retrying after' : 'error'}: ${err.message || err.type || 'unknown error'}\n`));
+      break;
+    }
+    default:
+      break;
+  }
+}
+
+const TERMINAL_STOP_REASONS = new Set(['end_turn', 'budget_reached', 'retries_exhausted', 'refusal', 'requires_action']);
+
+/** True when this event ends the run. */
+function isFinalEvent(event) {
+  if (event.type === 'session.status_terminated' || event.type === 'session.deleted') return true;
+  if (event.type === 'session.status_idle') {
+    const reason = event.stop_reason && event.stop_reason.type;
+    return TERMINAL_STOP_REASONS.has(reason);
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- component loading
+
+async function fetchText(url, fetchImpl) {
+  const response = await fetchImpl(url, { headers: { 'User-Agent': 'claude-code-templates' } });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new TryError(`Could not download ${url} (HTTP ${response.status})`);
+  return response.text();
+}
+
+async function loadMarkdownComponent(type, name, fetchImpl) {
+  const folder = type === 'agent' ? 'agents' : 'commands';
+  const text = await fetchText(`${COMPONENTS_RAW}/${folder}/${name.split('/').map(encodeURIComponent).join('/')}.md`, fetchImpl);
+  if (text === null) throw new TryError(`${type} "${name}" was not found in the catalog`);
+  return text;
+}
+
+/** Skill files from the catalog (pinned external skills or this repo's main). */
+async function loadSkillFiles(name, fetchImpl) {
+  const { fetchExternalManifest, downloadExternalSkill } = require('./external-skill');
+  let manifest = await fetchExternalManifest(name, fetchImpl);
+  if (!manifest) {
+    const response = await fetchImpl(`https://api.github.com/repos/${REPO}/commits/main`, {
+      headers: { Accept: 'application/vnd.github.sha', 'User-Agent': 'claude-code-templates' }
+    });
+    if (!response.ok) throw new TryError(`Could not read the catalog's current commit (HTTP ${response.status})`);
+    const commit = (await response.text()).trim();
+    if (!/^[0-9a-f]{40}$/.test(commit)) throw new TryError('Could not read the catalog\'s current commit');
+    manifest = { repo: REPO, path: `cli-tool/components/skills/${name}`, commit };
+  }
+  try {
+    return await downloadExternalSkill(manifest, fetchImpl);
+  } catch (error) {
+    if (/No SKILL\.md|Could not read/.test(error.message)) throw new TryError(`skill "${name}" was not found in the catalog`);
+    throw error;
+  }
+}
+
+// ---------------------------------------------------------------- Managed Agents resources
+
+async function ensureSkill(client, id, upload) {
+  const displayName = `aitmpl ${id} ${upload.hash}`;
+  const existing = (await client.list('/v1/skills?source=custom&limit=100')).find(s => s.display_name === displayName);
+  if (existing) return { skillId: existing.id, reused: true };
+  const form = new FormData();
+  form.append('display_name', displayName);
+  for (const file of upload.files) {
+    form.append('files[]', new Blob([file.content]), file.path);
+  }
+  const created = await client.postForm('/v1/skills', form);
+  return { skillId: created.id, reused: false };
+}
+
+async function ensureAgent(client, { definition, hash }) {
+  const existing = (await client.list('/v1/agents?limit=100'))
+    .find(a => a.metadata && a.metadata.aitmpl_id === definition.metadata.aitmpl_id && a.metadata.aitmpl_hash === hash && !a.archived_at);
+  if (existing) return { agentId: existing.id, reused: true };
+  const created = await client.post('/v1/agents', definition);
+  return { agentId: created.id, reused: false };
+}
+
+async function ensureEnvironment(client) {
+  const existing = (await client.list('/v1/environments?limit=100')).find(e => e.name === ENVIRONMENT_NAME && !e.archived_at);
+  if (existing) return existing.id;
+  const created = await client.post('/v1/environments', {
+    name: ENVIRONMENT_NAME,
+    config: {
+      type: 'cloud',
+      networking: { type: 'limited', allow_package_managers: true, allowed_hosts: [] }
+    }
+  });
+  return created.id;
+}
+
+// ---------------------------------------------------------------- the run
+
+/**
+ * Follow the session until it stops. Opens the stream first, then sends the
+ * message (the stream only delivers events emitted after it opens). On a
+ * dropped stream, reconnects and replays missed events from the history.
+ */
+async function followSession(client, sessionId, message, { write, chalk, maxReconnects = 3, retryDelayMs = 1000 }) {
+  const seen = new Set();
+  const state = { stopReason: null, listCost: null, outputTokens: 0, final: null };
+  let sent = false;
+
+  const handle = (event) => {
+    if (event.id) {
+      if (seen.has(event.id)) return false;
+      seen.add(event.id);
+    }
+    if (event.type === 'session.usage' && event.usage && event.usage.list_cost) state.listCost = event.usage.list_cost;
+    if (event.type === 'span.model_request_end' && event.model_usage) state.outputTokens += event.model_usage.output_tokens || 0;
+    renderEvent(event, { write, chalk });
+    if (isFinalEvent(event)) {
+      state.final = event;
+      state.stopReason = event.type === 'session.status_idle' ? event.stop_reason.type : event.type;
+      return true;
+    }
+    return false;
+  };
+
+  for (let attempt = 0; attempt <= maxReconnects; attempt++) {
+    const controller = new AbortController();
+    let response;
+    try {
+      response = await client.raw('GET', `/v1/sessions/${sessionId}/events/stream?beta=true`, { accept: 'text/event-stream', signal: controller.signal });
+    } catch (error) {
+      // 4xx (credentials, a deleted session) will not get better by retrying.
+      if (attempt === maxReconnects || (error.status >= 400 && error.status < 500)) throw error;
+      await sleep(retryDelayMs * (attempt + 1));
+      continue;
+    }
+    try {
+      if (!sent) {
+        await client.post(`/v1/sessions/${sessionId}/events`, {
+          events: [{ type: 'user.message', content: [{ type: 'text', text: message }] }]
+        });
+        sent = true;
+      } else {
+        // Reconnected: replay what the dropped stream missed.
+        for (const event of await client.list(`/v1/sessions/${sessionId}/events?limit=100`, { maxPages: 50 })) {
+          if (handle(event)) {
+            controller.abort();
+            return state;
+          }
+        }
+      }
+      for await (const event of parseSse(response.body)) {
+        if (handle(event)) {
+          controller.abort();
+          return state;
+        }
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError' && attempt === maxReconnects) throw error;
+      if (error.name === 'AbortError' && state.final) return state;
+    }
+    if (attempt < maxReconnects) write(chalk.gray('  (stream dropped, reconnecting)\n'));
+  }
+  return state;
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/** Download the session's files to outDir. Lists a few times: outputs can lag the idle event. */
+async function downloadOutputs(client, sessionId, outDir, { write, chalk, delays = [2000, 3000, 5000] }) {
+  let files = [];
+  for (const delay of delays) {
+    await sleep(delay);
+    files = await client.list(`/v1/files?scope_id=${encodeURIComponent(sessionId)}&limit=100`);
+    if (files.length > 0) break;
+  }
+  const written = [];
+  for (const file of files) {
+    if (file.downloadable === false) continue;
+    const rel = safeOutputPath(file.filename);
+    if (!rel) {
+      write(chalk.yellow(`  skipped a file with an unsafe name: ${oneLine(file.filename, 80)}\n`));
+      continue;
+    }
+    const target = path.join(outDir, rel);
+    if (!target.startsWith(outDir + path.sep)) continue;
+    const response = await client.raw('GET', `/v1/files/${encodeURIComponent(file.id)}/content`);
+    const content = Buffer.from(await response.arrayBuffer());
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content);
+    written.push(rel);
+  }
+  return written;
+}
+
+/**
+ * Run --try. items: [{ type, name }] already resolved to catalog paths.
+ * deps (tests): fetchImpl, env, spawn, write, chalk, confirm, isInteractive, baseUrl, delays.
+ * Returns { stopReason, outputs, outDir, sessionId }.
+ */
+async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
+  const chalk = deps.chalk || require('chalk');
+  const write = deps.write || (s => process.stdout.write(s));
+  const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+  if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
+
+  const unsupported = items.filter(i => !TRY_TYPES.includes(i.type));
+  if (unsupported.length > 0) {
+    throw new TryError(`--try runs agents, skills and commands. Not supported: ${unsupported.map(i => `--${i.type} ${i.name}`).join(', ')}. Install those with the same command without --try.`);
+  }
+  const agents = items.filter(i => i.type === 'agent');
+  const commands = items.filter(i => i.type === 'command');
+  const skills = items.filter(i => i.type === 'skill');
+  if (agents.length > 1) throw new TryError('--try runs one agent at a time.');
+  if (commands.length > 1) throw new TryError('--try runs one command at a time.');
+  if (skills.length > MAX_SKILLS) throw new TryError(`--try attaches at most ${MAX_SKILLS} skills.`);
+  if (items.length === 0) throw new TryError('--try needs an --agent, --skill or --command.');
+
+  const budgetUsd = parseBudget(budget);
+  const userPrompt = typeof prompt === 'string' ? prompt.trim() : '';
+  if (!userPrompt && commands.length === 0) {
+    throw new TryError('--try needs a task: add --prompt "what the agent should do".');
+  }
+
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
+  const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE) });
+
+  // Load everything from the catalog before spending anything.
+  const agentItem = agents[0];
+  const agentMarkdown = agentItem ? await loadMarkdownComponent('agent', agentItem.name, fetchImpl) : null;
+  const commandMarkdown = commands[0] ? await loadMarkdownComponent('command', commands[0].name, fetchImpl) : null;
+  const skillUploads = [];
+  for (const skill of skills) {
+    skillUploads.push({ id: skill.name, upload: skillUpload(skill.name, await loadSkillFiles(skill.name, fetchImpl)) });
+  }
+  const message = commandMarkdown ? commandPrompt(commandMarkdown, userPrompt) : userPrompt;
+  const preview = agentDefinition({ id: agentItem ? agentItem.name : DEFAULT_AGENT_ID, markdown: agentMarkdown, skills: skillUploads.map(() => ({ skillId: 'pending' })) });
+
+  write(`${chalk.bold('Try in the cloud')} ${chalk.gray('· Claude Managed Agents')}\n`);
+  if (agentItem) write(`  agent    ${agentItem.name} ${chalk.gray(`(${preview.definition.model})`)}\n`);
+  else write(`  agent    default ${chalk.gray(`(${preview.definition.model})`)}\n`);
+  for (const s of skillUploads) write(`  skill    ${s.id}\n`);
+  if (commands[0]) write(`  command  ${commands[0].name}\n`);
+  write(`  network  limited (package managers only)\n`);
+  write(`  budget   ${formatUsd(budgetUsd)} of list cost, billed to your Console organization\n`);
+  if (preview.droppedTools.length > 0) {
+    write(chalk.gray(`  not available in the cloud: ${preview.droppedTools.join(', ')}\n`));
+  }
+
+  if (!yes) {
+    const interactive = deps.isInteractive !== undefined ? deps.isInteractive : Boolean(process.stdout.isTTY && process.stdin.isTTY);
+    if (!interactive) throw new TryError('--try spends from your Console organization: add --yes to run it without a terminal.');
+    const confirm = deps.confirm || (async () => {
+      const prompts = require('@clack/prompts');
+      const answer = await prompts.confirm({ message: 'Start the session?', initialValue: true });
+      return answer === true;
+    });
+    if (!(await confirm())) {
+      write('Nothing started.\n');
+      return { stopReason: 'canceled', outputs: [], outDir: null, sessionId: null };
+    }
+  }
+
+  const attached = [];
+  for (const s of skillUploads) {
+    const { skillId, reused } = await ensureSkill(client, s.id, s.upload);
+    write(chalk.gray(`  ${reused ? 'reusing' : 'uploaded'} skill ${s.upload.name}\n`));
+    attached.push({ skillId });
+  }
+  const agentPlan = agentDefinition({ id: agentItem ? agentItem.name : DEFAULT_AGENT_ID, markdown: agentMarkdown, skills: attached });
+  const { agentId } = await ensureAgent(client, agentPlan);
+  const environmentId = await ensureEnvironment(client);
+  const session = await client.post('/v1/sessions', {
+    agent: agentId,
+    environment_id: environmentId,
+    budget: { type: 'limit', max_list_cost: { amount: String(Math.round(budgetUsd * 100)), currency: 'USD' } }
+  });
+  const sessionId = session.id;
+  write(chalk.gray(`  session ${sessionId}\n\n`));
+
+  // Ctrl+C: first press interrupts the agent (outputs are still downloaded), second exits.
+  let interrupted = false;
+  const onSigint = () => {
+    if (interrupted) process.exit(130);
+    interrupted = true;
+    write(chalk.yellow('\n  interrupting… (Ctrl+C again to quit without downloading)\n'));
+    client.post(`/v1/sessions/${sessionId}/events`, { events: [{ type: 'user.interrupt' }] }).catch(() => {});
+  };
+  const listenSigint = deps.handleSignals !== false;
+  if (listenSigint) process.on('SIGINT', onSigint);
+
+  let state;
+  try {
+    state = await followSession(client, sessionId, message, { write, chalk, retryDelayMs: deps.retryDelayMs });
+  } catch (error) {
+    // Lost the session: stop the agent so it does not keep spending unseen.
+    await client.post(`/v1/sessions/${sessionId}/events`, { events: [{ type: 'user.interrupt' }] }).catch(() => {});
+    throw new TryError(`Lost the session ${sessionId} (${error.message}). The agent was asked to stop; its history is in your Console.`);
+  } finally {
+    if (listenSigint) process.removeListener('SIGINT', onSigint);
+  }
+
+  const outDir = path.join(path.resolve(targetDir || process.cwd()), `cct-run-${sessionId.replace(/^sesn_/, '').slice(-8)}`);
+  let outputs = [];
+  if (state.stopReason !== 'session.deleted') {
+    try {
+      outputs = await downloadOutputs(client, sessionId, outDir, { write, chalk, delays: deps.delays });
+    } catch (error) {
+      write(chalk.yellow(`  could not download the outputs: ${error.message}\n`));
+    }
+    if (state.stopReason !== 'session.status_terminated') {
+      await client.raw('POST', `/v1/sessions/${sessionId}/archive`).catch(() => {});
+    }
+  }
+
+  write('\n');
+  const reasonText = {
+    end_turn: 'finished',
+    budget_reached: `stopped at the ${formatUsd(budgetUsd)} budget (raise it with --budget)`,
+    retries_exhausted: 'stopped after repeated errors',
+    refusal: 'stopped: the model declined the task',
+    requires_action: 'stopped: the agent asked for input this run cannot give',
+    'session.status_terminated': 'ended by an unrecoverable error',
+    'session.deleted': 'the session was deleted'
+  }[state.stopReason] || `stopped (${state.stopReason || 'stream closed'})`;
+  write(`${state.stopReason === 'end_turn' ? chalk.green('✓') : chalk.yellow('!')} ${reasonText}\n`);
+  const cost = formatListCost(state.listCost);
+  if (cost) write(chalk.gray(`  list cost ${cost}\n`));
+  if (outputs.length > 0) {
+    write(`  ${outputs.length} file${outputs.length === 1 ? '' : 's'} in ${path.relative(process.cwd(), outDir) || outDir}/\n`);
+    for (const rel of outputs.slice(0, 20)) write(chalk.gray(`    ${rel}\n`));
+    if (outputs.length > 20) write(chalk.gray(`    … and ${outputs.length - 20} more\n`));
+  } else {
+    write(chalk.gray('  no output files\n'));
+  }
+  write(chalk.gray(`  session ${sessionId} (archived; history stays in your Console)\n`));
+
+  return { stopReason: state.stopReason, outputs, outDir: outputs.length > 0 ? outDir : null, sessionId, authSource: auth.source };
+}
+
+module.exports = {
+  TryError,
+  TRY_TYPES,
+  ENVIRONMENT_NAME,
+  parseFrontmatter,
+  mapModel,
+  mapTools,
+  commandPrompt,
+  shortDescription,
+  agentDefinition,
+  skillUpload,
+  safeOutputPath,
+  parseBudget,
+  formatListCost,
+  resolveAuth,
+  apiBase,
+  createClient,
+  parseSse,
+  renderEvent,
+  isFinalEvent,
+  followSession,
+  downloadOutputs,
+  runTry
+};

@@ -1,0 +1,58 @@
+---
+title: "Try components in the cloud"
+description: "Run a catalog agent, skills or a command in a Claude Managed Agents cloud sandbox with --try, without installing anything, and get the files it makes."
+---
+
+`--try` runs components from the catalog in a temporary cloud sandbox on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) instead of installing them. Nothing runs on your computer and nothing is written to `.claude/`. The files the agent makes are downloaded to a `cct-run-<id>/` folder when it finishes.
+
+```bash
+# An agent with a task
+npx claude-code-templates@latest --try --agent data-ai/data-scientist \
+  --prompt "Load https://example.com/sales.csv and chart revenue by month"
+
+# Skills on the default agent
+npx claude-code-templates@latest --try --skill document-processing/xlsx \
+  --prompt "Make a monthly budget spreadsheet with formulas"
+
+# A command: its text is the task, --prompt fills $ARGUMENTS
+npx claude-code-templates@latest --try --command documentation/create-architecture-documentation \
+  --prompt "a todo app with a REST API and a Postgres database"
+```
+
+## What you need
+
+- **A Claude Console organization with API billing.** Runs are billed there: token use plus the session's active time. A Claude.ai subscription (Pro, Max) does not cover Managed Agents.
+- **Credentials**, checked in this order:
+  1. `ANTHROPIC_API_KEY`, a Console API key.
+  2. `ANTHROPIC_AUTH_TOKEN`, a bearer token.
+  3. The sign-in of Anthropic's `ant` CLI: run `ant auth login` once ([install `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). The CLI reads the token with `ant auth print-credentials --access-token` and renews it when it expires. No key is pasted anywhere.
+- Node.js 18 or later.
+
+## What happens
+
+1. The CLI prints what will run (agent, model, skills, network, budget) and asks before starting. Without a terminal, pass `--yes`.
+2. **Agent.** The agent's Markdown body becomes the system prompt; `model:` and `tools:` from its frontmatter are mapped to Managed Agents (`sonnet` is `claude-sonnet-5-5`; Read, Write, Edit, Bash, Glob, Grep, WebFetch and WebSearch are available). Tools that have no cloud counterpart, such as Task, are listed and left out. Without `--agent`, a plain default agent runs.
+3. **Skills.** Each skill folder is uploaded to your organization's [Skills](https://platform.claude.com/docs/en/build-with-claude/skills-guide) and attached to the agent.
+4. **Reuse.** Agents and skills are tagged with a hash of their content, so running the same components again reuses them and uploads nothing. A changed component creates a new one.
+5. **Session.** The session runs in a cloud environment named `aitmpl-try-limited-v1` with limited networking: package registries (npm, PyPI…) are reachable, other hosts are not. It stops when the agent finishes or when its list cost reaches the budget.
+6. **Output.** The agent's messages and tool calls stream to your terminal. Files it writes to `/mnt/session/outputs/` are downloaded to `./cct-run-<id>/` (or under `--directory`). The session is then archived; its history stays in the Console.
+
+Press Ctrl+C once to stop the agent (the outputs are still downloaded), twice to quit.
+
+## Flags
+
+| Flag | Default | Effect |
+| --- | --- | --- |
+| `--try` | | Run instead of install. Combine with `--agent` (one), `--skill` (up to 20) and `--command` (one). |
+| `--prompt "<task>"` | | The task. Required unless a `--command` is given; with a command it fills `$ARGUMENTS`. |
+| `--budget <usd>` | `1` | Stop the session at this list cost, in US dollars (0.10 to 100). |
+| `--yes` | | Start without asking. Required without a terminal. |
+| `--directory <dir>` | current folder | Where `cct-run-<id>/` is created. |
+
+## Limits
+
+- Hooks, settings and mods change Claude Code itself and have no Managed Agents counterpart, so `--try` refuses them. MCP servers, loops and plugins are not supported yet.
+- A skill whose name contains `claude` or `anthropic` cannot be uploaded: the Skills API reserves those words.
+- Managed Agents is in beta. What `--try` reports as list cost is the session's own estimate; your Console's usage page has the billed amount.
+
+What is counted: that a `--try` ran, how many agents, skills and commands it had, how it stopped and how many files came back. Never the prompt, the output or your credentials. Opt out with `CCT_NO_TRACKING=true`.
