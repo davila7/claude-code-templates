@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,12 +28123,12 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "co.huggingface/mcp",
-        "version": "0.5.4",
+        "version": "0.5.5",
         "title": "Hugging Face",
         "websiteUrl": "https://huggingface.co/mcp",
         "repository": null,
@@ -29267,6 +29267,51 @@
       }
     },
     {
+      "name": "shipvet",
+      "path": "devtools/shipvet.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Zero-dependency local-first AI code security, 7-ecosystem slopsquatting, copyleft license & SBOM, AI context token-cost budget, OpenAPI, IaC, and MCP config pre-flight gate. Stdio, no API key required; MIT Free Core with optional Pro tools. Official MCP Registry: io.github.bradley0710/shipvet.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 33,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS2",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "MCP Config Access",
+            "file": "shipvet.json",
+            "line": 23,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "989709b1159f77ed",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-07T16:04:06Z"
+      }
+    },
+    {
       "name": "solidping",
       "path": "devtools/solidping.json",
       "category": "devtools",
@@ -29951,7 +29996,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -29959,7 +30004,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "1.0.6",
+        "version": "1.0.8",
         "title": "Fera Terra — Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30309,7 +30354,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30504,7 +30549,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30977,7 +31022,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31136,7 +31181,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31188,7 +31233,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31392,7 +31437,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31804,7 +31849,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32008,7 +32053,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32054,7 +32099,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-07T03:18:15Z",
+        "checkedAt": "2026-12-07T16:04:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -105865,6 +105910,153 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "71ddb9ea2dcb009d"
+      }
+    },
+    {
+      "name": "podcast-to-notion",
+      "path": "productivity/podcast-to-notion",
+      "category": "productivity",
+      "type": "skill",
+      "description": "Local-first Apple Silicon Podwise-style podcast automation skill. Use when the user shares a podcast episode link (Xiaoyuzhou, Apple Podcasts, RSS, Spotify, YouTube) or local audio file and wants full speaker-diarized transcription (local MLX + CoreML, zero external ASR/LLM APIs), optional English-Chinese bilingual translation, Podwise-style structured notes (Summary, Takeaways, Q&A, Keywords, Highlights, Mindmap, chaptered Transcript), and direct Notion sync via Notion MCP.",
+      "author": "JinghaoZhao",
+      "repo": "https://github.com/JinghaoZhao/podcast-to-notion-skill",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "config/notion.example.json",
+        "prompts/podwise_synthesis.md",
+        "pyproject.toml",
+        "src/podcast_pipeline/__init__.py",
+        "src/podcast_pipeline/audio.py",
+        "src/podcast_pipeline/diarize.py",
+        "src/podcast_pipeline/ingest.py",
+        "src/podcast_pipeline/render_notion_md.py",
+        "src/podcast_pipeline/schema.py",
+        "src/podcast_pipeline/transcribe.py"
+      ],
+      "source": {
+        "repo": "JinghaoZhao/podcast-to-notion-skill",
+        "path": "",
+        "commit": "d8eb9076eb99eddfd27463801e64aee2387dcdb9",
+        "license": "MIT",
+        "url": "https://github.com/JinghaoZhao/podcast-to-notion-skill/tree/d8eb9076eb99eddfd27463801e64aee2387dcdb9",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 29,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 15,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "src/podcast_pipeline/audio.py",
+            "line": 45,
+            "count": 4
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "src/podcast_pipeline/ingest.py",
+            "line": 512,
+            "count": 4
+          },
+          {
+            "id": "AST7",
+            "category": "Dangerous Code Execution",
+            "severity": "LOW",
+            "title": "Dynamic attribute access via getattr()",
+            "file": "src/podcast_pipeline/__init__.py",
+            "line": 40,
+            "count": 1
+          },
+          {
+            "id": "SC4",
+            "category": "Supply Chain",
+            "severity": "LOW",
+            "title": "Unverifiable Dependency: numpy has 16 known advisory(ies) (CVE-2014-1859 (Numpy arbitrary file write via symlink attack); CVE-2021-41495 (NumPy NULL Pointer Dereference); CVE-2021-33430 (NumPy Buffer Overflow (Disputed)) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+            "file": "pyproject.toml",
+            "line": 14,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 9,
+          "Supply Chain": 5,
+          "MCP Least Privilege": 1
+        },
+        "hash": "408f244a271f2134",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-07T16:04:06Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-07T16:04:43Z",
+        "hash": "408f244a271f2134"
       }
     },
     {
