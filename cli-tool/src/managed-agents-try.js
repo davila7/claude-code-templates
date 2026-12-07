@@ -673,10 +673,6 @@ async function downloadOutputs(client, sessionId, outDir, { write, chalk, delays
  * Returns { stopReason, outputs, outDir, sessionId }.
  */
 async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
-  const chalk = deps.chalk || require('chalk');
-  const write = deps.write || (s => process.stdout.write(s));
-  const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
-  if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
   const unsupported = items.filter(i => !TRY_TYPES.includes(i.type));
   if (unsupported.length > 0) {
@@ -695,6 +691,11 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   if (!userPrompt && commands.length === 0) {
     throw new TryError('--try needs a task: add --prompt "what the agent should do".');
   }
+
+  const chalk = deps.chalk || require('chalk');
+  const write = deps.write || (s => process.stdout.write(s));
+  const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+  if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
   const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE) });
