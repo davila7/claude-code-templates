@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-06T03:17:16.407752+00:00",
-  "totalJobs": 1273,
+  "lastUpdated": "2026-12-07T03:17:16.638420+00:00",
+  "totalJobs": 1306,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,262 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "gr-celonis-8173186003",
+      "company": "Celonis",
+      "position": "Lead Deployment Engineer",
+      "location": "Raleigh, US, North Carolina",
+      "locations": [
+        "Raleigh, US, North Carolina"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173186003?gh_jid=8173186003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173186003?gh_jid=8173186003",
+      "postedAt": "2026-12-06T15:23:58-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-celonis-7686200003",
+      "company": "Celonis",
+      "position": "Senior Deployment Engineer - Public Sector",
+      "location": "Remote, US, Washington DC",
+      "locations": [
+        "Remote, US, Washington DC"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/7686200003?gh_jid=7686200003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7686200003?gh_jid=7686200003",
+      "postedAt": "2026-12-06T15:23:53-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-celonis-8173273003",
+      "company": "Celonis",
+      "position": "Senior Deployment Engineer - Hi Tech",
+      "location": "Redwood City, US, California",
+      "locations": [
+        "Redwood City, US, California"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173273003?gh_jid=8173273003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173273003?gh_jid=8173273003",
+      "postedAt": "2026-12-06T15:23:46-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-celonis-8173340003",
+      "company": "Celonis",
+      "position": "Senior Deployment Engineer - Health and Life Sciences",
+      "location": "New York, US, New York",
+      "locations": [
+        "New York, US, New York"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173340003?gh_jid=8173340003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173340003?gh_jid=8173340003",
+      "postedAt": "2026-12-06T15:23:37-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-celonis-8173282003",
+      "company": "Celonis",
+      "position": "Senior Deployment Engineer - Financial Services",
+      "location": "New York, US, New York",
+      "locations": [
+        "New York, US, New York"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173282003?gh_jid=8173282003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173282003?gh_jid=8173282003",
+      "postedAt": "2026-12-06T15:23:34-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-celonis-8209130003",
+      "company": "Celonis",
+      "position": "Senior Deployment Engineer - Supply Chain",
+      "location": "Raleigh, US, North Carolina",
+      "locations": [
+        "Raleigh, US, North Carolina"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8209130003?gh_jid=8209130003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8209130003?gh_jid=8209130003",
+      "postedAt": "2026-12-06T15:05:54-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Clera-231f6fbe-5105-431e-a61f-75fbced73a02",
+      "company": "Clera",
+      "position": "Founders Associate, Customer Growth",
+      "location": "Munich",
+      "locations": [
+        "Munich"
+      ],
+      "remote": false,
+      "salary": "€48K – €65K",
+      "description": "ABOUT THE ROLE\n\nJoin an early-stage AI visibility and content software team as the technical point of contact for enterprise customers. You will guide clients from strategy through implementation, connecting business goals with technical work and measuring the impact on conversions.\n\n\nWHAT YOU'LL...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/231f6fbe-5105-431e-a61f-75fbced73a02",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/231f6fbe-5105-431e-a61f-75fbced73a02",
+      "postedAt": "2026-12-05T22:03:42.657+00:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Clera-de6a8e39-4938-4251-83b0-7ea65989bda2",
+      "company": "Clera",
+      "position": "Product Engineer, Consumer Products",
+      "location": "Palo Alto",
+      "locations": [
+        "Palo Alto"
+      ],
+      "remote": true,
+      "salary": "$200K – $350K",
+      "description": "ABOUT THE ROLE\n\nOwn the full lifecycle of consumer products, from identifying user opportunities to shipping polished experiences and measuring their impact. This product engineering role combines product strategy, design, and full-stack development, with a focus on building useful products and...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/de6a8e39-4938-4251-83b0-7ea65989bda2",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/de6a8e39-4938-4251-83b0-7ea65989bda2",
+      "postedAt": "2026-12-05T21:37:19.089+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-director-strategy-operations-urrly-1138628",
+      "company": "Urrly",
+      "position": "Director, Strategy & Operations",
+      "location": "Remote (US Only)",
+      "locations": [
+        "US Only"
+      ],
+      "remote": true,
+      "salary": "$155k–$185k",
+      "description": "The opportunity Help build the hiring infrastructure that growing companies rely on for their most important hires. You’ll start by working alongside the CEO and COO to learn how the business serves clients and makes money. From there, you’ll build the team and operating practices that allow the...",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-director-strategy-operations-urrly-1138628",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-director-strategy-operations-urrly-1138628",
+      "postedAt": "2026-12-05T15:20:04+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Go",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-forward-deployed-engineer-brisbane-assignar-1138623",
+      "company": "Assignar",
+      "position": "Forward Deployed Engineer (Brisbane)",
+      "location": "Remote (Oceania)",
+      "locations": [
+        "Oceania"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Forward Deployed Engineer Full time Location: Brisbane, Queensland. Hybrid / remote friendly Level: Senior / Mid-level This isn't a traditional engineering role. We're looking for someone who lives at the intersection of AI, customer obsession, and shipping: someone who believes the future of...",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-forward-deployed-engineer-brisbane-assignar-1138623",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-forward-deployed-engineer-brisbane-assignar-1138623",
+      "postedAt": "2026-12-05T13:40:04+00:00",
+      "tags": [
+        "Claude Code",
+        "React Native",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Supabase",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "rok-remote-senior-back-end-java-engineer-cx-domain-miratech-1138619",
+      "company": "Miratech",
+      "position": "Senior Back-End Java Engineer (CX domain)",
+      "location": "Remote (Canada Only)",
+      "locations": [
+        "Canada Only"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Company Description Miratech helps visionaries change the world. We are a global IT services and consulting company that brings together enterprise and start-up innovation. Today, we support digital transformation for some of the world's largest enterprises. By partnering with both large and small...",
+      "applyUrl": "https://remoteOK.com/remote-jobs/remote-senior-back-end-java-engineer-cx-domain-miratech-1138619",
+      "source": "RemoteOK",
+      "sourceUrl": "https://remoteok.com/remote-jobs/remote-senior-back-end-java-engineer-cx-domain-miratech-1138619",
+      "postedAt": "2026-12-05T12:20:04+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "AWS",
+        "Kubernetes",
+        "Copilot",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "gr-aircallioinc-4401266009",
       "company": "Aircall.io, Inc.",
@@ -1966,6 +2222,31 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-xntltd-5049693101",
+      "company": "EXANTE",
+      "position": "Senior Infrastructure Engineer",
+      "location": "Serbia",
+      "locations": [
+        "Serbia"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5049693101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5049693101",
+      "postedAt": "2026-12-04T06:51:09-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Ruby"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-opswat-4533753005",
       "company": "OPSWAT",
       "position": "AI-Native Software Engineer (Back-end, Go)",
@@ -2226,6 +2507,26 @@
         "Java",
         "Redis",
         "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5043795101",
+      "company": "EXANTE",
+      "position": "Content Operations Lead",
+      "location": "Serbia",
+      "locations": [
+        "Serbia"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5043795101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5043795101",
+      "postedAt": "2026-12-04T03:21:37-05:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -3464,28 +3765,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-celonis-8173282003",
-      "company": "Celonis",
-      "position": "Senior Deployment Engineer - Financial Services",
-      "location": "New York, US, New York",
-      "locations": [
-        "New York, US, New York"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173282003?gh_jid=8173282003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173282003?gh_jid=8173282003",
-      "postedAt": "2026-12-03T07:57:29-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-bitwarden-8005324003",
       "company": "Bitwarden",
       "position": "Staff Software Engineer (Provider/Business Unit Portals)",
@@ -3536,25 +3815,6 @@
       "companyIcon": ""
     },
     {
-      "id": "rok-remote-ai-marketer-sermo-1138497",
-      "company": "Sermo",
-      "position": "AI Marketer",
-      "location": "Remote",
-      "locations": [],
-      "remote": true,
-      "salary": "$130k–$160k",
-      "description": "We are looking for a builder who reaches for AI first. Your job is to find where marketing loses time and money to manual, repetitive work and replace it with AI workflows, agents and automations. This is hands-on: you spot the opportunity, build the fix and measure the impact. You'll report to a...",
-      "applyUrl": "https://remoteOK.com/remote-jobs/remote-ai-marketer-sermo-1138497",
-      "source": "RemoteOK",
-      "sourceUrl": "https://remoteok.com/remote-jobs/remote-ai-marketer-sermo-1138497",
-      "postedAt": "2026-12-03T06:18:51+00:00",
-      "tags": [
-        "Claude Code",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-bounteous-0649f16a-66a2-47d0-b629-1402eaa0c621",
       "company": "Bounteous",
       "position": "Lead Forward Deployed Engineer",
@@ -3575,6 +3835,26 @@
         "Python",
         "AWS",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5012918101",
+      "company": "EXANTE",
+      "position": "L0 Service Desk Onboarding & Support Specialist",
+      "location": "Armenia",
+      "locations": [
+        "Armenia"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5012918101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5012918101",
+      "postedAt": "2026-12-03T05:53:05-05:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -3653,19 +3933,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-fivetran-7980977003",
+      "id": "gr-fivetran-8017186003",
       "company": "Fivetran",
       "position": "Senior Software Engineer, Orchestration",
-      "location": "Ontario, Canada",
+      "location": "USA - Austin (dbt)",
       "locations": [
-        "Ontario, Canada"
+        "USA - Austin (dbt)"
       ],
       "remote": false,
       "salary": "",
       "description": "From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer data arrives in their warehouses, canonical and ready to query, with no engineering or maintenance required. We’re proud that more...",
-      "applyUrl": "https://www.fivetran.com/careers/job?gh_jid=7980977003",
+      "applyUrl": "https://www.fivetran.com/careers/job?gh_jid=8017186003",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7980977003",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8017186003",
       "postedAt": "2026-12-02T23:45:45-05:00",
       "tags": [
         "Claude Code",
@@ -4418,6 +4698,27 @@
       "companyIcon": ""
     },
     {
+      "id": "as-Clera-433b6607-4339-416d-91a0-28a4fc50a2df",
+      "company": "Clera",
+      "position": "Product Engineer",
+      "location": "Berlin",
+      "locations": [
+        "Berlin"
+      ],
+      "remote": false,
+      "salary": "€80K – €120K",
+      "description": "ABOUT THE ROLE\n\nJoin a small product engineering team building software for the energy retail sector. You will work directly with customers and own solutions from discovery through production, helping make complex energy challenges easier to solve.\n\n\nWHAT YOU'LL DO\n\n - Work with customers to...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/433b6607-4339-416d-91a0-28a4fc50a2df",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/433b6607-4339-416d-91a0-28a4fc50a2df",
+      "postedAt": "2026-12-02T17:05:25.159+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-voyagertechnologiesinc-4444047009",
       "company": "Voyager Technologies, Inc.",
       "position": "Principal Product Manager (Velocity)",
@@ -4438,6 +4739,32 @@
         "AWS",
         "Azure",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-irgventuresllc-4526470009",
+      "company": "IRG Ventures LLC",
+      "position": "Staff Engineer, AI Ops",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Who Is Aid Finder, LLC? Aid Finder was created from lived experience. Our President evacuated his family during the Palisades Fire and spent over a year navigating a confusing, inconsistent aftermath where no clear path to aid existed. That firsthand struggle mirrors what millions of survivors...",
+      "applyUrl": "https://job-boards.greenhouse.io/irgventuresllc/jobs/4526470009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/irgventuresllc/jobs/4526470009",
+      "postedAt": "2026-12-02T16:35:18-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Go",
+        "PostgreSQL",
+        "AWS"
       ],
       "companyIcon": ""
     },
@@ -5363,19 +5690,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-8359997",
+      "id": "gr-samsara-8359994",
       "company": "Samsara",
       "position": "Lead Design Engineer",
-      "location": "Remote - Canada",
+      "location": "Remote - US",
       "locations": [
-        "Remote - Canada"
+        "Remote - US"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/8359997?gh_jid=8359997",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8359994?gh_jid=8359994",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/8359997?gh_jid=8359997",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8359994?gh_jid=8359994",
       "postedAt": "2026-12-02T10:47:46-05:00",
       "tags": [
         "Claude Code",
@@ -5463,19 +5790,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-8109358",
+      "id": "gr-samsara-7752678",
       "company": "Samsara",
       "position": "Staff Software Engineer, DevEx",
-      "location": "Remote - Canada",
+      "location": "Remote - US",
       "locations": [
-        "Remote - Canada"
+        "Remote - US"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
       "postedAt": "2026-12-02T10:47:46-05:00",
       "tags": [
         "Claude Code",
@@ -5594,6 +5921,30 @@
         "Docker",
         "Kubernetes",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Omnea-2cee6c5d-dfe7-479b-894b-a76ac890a6b1",
+      "company": "Omnea",
+      "position": "The Catalyst: Fast-Track Programme",
+      "location": "London",
+      "locations": [
+        "London"
+      ],
+      "remote": false,
+      "salary": "£85K – £110K • Offers Equity",
+      "description": "OUR MISSION:\n\nOmnea is the agentic operating system for procurement.\n\nProcurement touches every pound a business spends, yet requests still stall for weeks and approvals get lost in inboxes. Our AI-first platform changes that: our agents capture requests, route approvals, onboard suppliers, flag...",
+      "applyUrl": "https://jobs.ashbyhq.com/Omnea/2cee6c5d-dfe7-479b-894b-a76ac890a6b1",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Omnea/2cee6c5d-dfe7-479b-894b-a76ac890a6b1",
+      "postedAt": "2026-12-02T08:24:53.096+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "AWS"
       ],
       "companyIcon": ""
     },
@@ -5835,6 +6186,29 @@
         "Anthropic"
       ],
       "companyIcon": "https://www.anthropic.com/favicon.ico"
+    },
+    {
+      "id": "le-auxia-312cbd5c-c7ae-4cec-9fd0-53b587a4c55e",
+      "company": "Auxia",
+      "position": "GTM Engineer",
+      "location": "Palo Alto",
+      "locations": [
+        "Palo Alto"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About Auxia\nAuxia is an agentic marketing platform that empowers teams with AI agents that plan, build, and ship campaigns end-to-end across your existing stack, drawing on all your first-party data to personalize every customer interaction in real time, within the guardrails you set.\nEnterprises...",
+      "applyUrl": "https://jobs.lever.co/auxia/312cbd5c-c7ae-4cec-9fd0-53b587a4c55e",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/auxia/312cbd5c-c7ae-4cec-9fd0-53b587a4c55e",
+      "postedAt": "2026-12-02T01:27:48.847000+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
     },
     {
       "id": "gr-fspco-op012325-8911245002",
@@ -8743,6 +9117,26 @@
       "companyIcon": "https://gusto.com/favicon.ico"
     },
     {
+      "id": "gr-xntltd-5021449101",
+      "company": "EXANTE",
+      "position": "Business Analyst / Project Manager",
+      "location": "Serbia",
+      "locations": [
+        "Serbia"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5021449101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5021449101",
+      "postedAt": "2026-12-01T09:22:17-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "le-sonarsource-2b4785f0-9fea-4a0a-952b-30f030904b20",
       "company": "Sonarsource",
       "position": "Sr. Information Security Governance Manager",
@@ -8811,6 +9205,30 @@
         "Python",
         "Go",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5044283101",
+      "company": "EXANTE",
+      "position": "Chief Technology Officer",
+      "location": "Armenia · Cyprus · Georgia · Kazakhstan · Serbia",
+      "locations": [
+        "Armenia",
+        "Cyprus",
+        "Georgia",
+        "Kazakhstan",
+        "Serbia"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5044283101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5044283101",
+      "postedAt": "2026-12-01T06:23:32-05:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -8968,6 +9386,46 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-xntltd-4903343101",
+      "company": "EXANTE",
+      "position": "Principal Trader",
+      "location": "Cyprus",
+      "locations": [
+        "Cyprus"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/4903343101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/4903343101",
+      "postedAt": "2026-11-30T21:10:41-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5039550101",
+      "company": "EXANTE",
+      "position": "Head of White Label Platform ",
+      "location": "Poland",
+      "locations": [
+        "Poland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5039550101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5039550101",
+      "postedAt": "2026-11-30T20:41:32-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-chime-8932327002",
       "company": "Chime Financial, Inc",
       "position": "Tech Lead Manager, Human Agent Tooling",
@@ -9039,6 +9497,52 @@
         "AWS",
         "Cursor",
         "Ruby"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5044173101",
+      "company": "EXANTE",
+      "position": "Head of Banking & Payment Partnerships",
+      "location": "Cyprus - Remote · Hong Kong - Remote · Malta - Remote · Mauritius · United Arab Emirates - Remote",
+      "locations": [
+        "Cyprus - Remote",
+        "Hong Kong - Remote",
+        "Malta - Remote",
+        "Mauritius",
+        "United Arab Emirates - Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5044173101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5044173101",
+      "postedAt": "2026-11-30T20:17:58-05:00",
+      "tags": [
+        "Claude Code",
+        "Swift",
+        "Rails"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5043148101",
+      "company": "EXANTE",
+      "position": "Fixed Income & Structured Products Trader",
+      "location": "Switzerland",
+      "locations": [
+        "Switzerland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5043148101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5043148101",
+      "postedAt": "2026-11-30T20:12:18-05:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -9199,6 +9703,31 @@
       "source": "Lever",
       "sourceUrl": "https://jobs.lever.co/ro/634062a2-f126-4dce-83d2-db88befcbe82",
       "postedAt": "2026-11-30T19:04:03.898000+00:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-xntltd-5036711101",
+      "company": "EXANTE",
+      "position": "Chief Operations Officer",
+      "location": "Cyprus · Czech Republic · Georgia · Ireland · Malta · Poland",
+      "locations": [
+        "Cyprus",
+        "Czech Republic",
+        "Georgia",
+        "Ireland",
+        "Malta",
+        "Poland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Who we are We are a global wealth-tech company powering the next generation of trading. We deliver cutting-edge centralised trading solutions and robust B2B financial infrastructure. Our proprietary trading platform offers clients seamless access to stocks, ETFs, bonds, futures, options, swaps,...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5036711101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/5036711101",
+      "postedAt": "2026-11-30T19:02:42-05:00",
       "tags": [
         "Claude Code"
       ],
@@ -9716,134 +10245,28 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-celonis-7928952003",
+      "id": "gr-celonis-8173249003",
       "company": "Celonis",
       "position": "Lead Deployment Architect - AI",
-      "location": "Munich, Germany",
+      "location": "Redwood City, US, California",
       "locations": [
-        "Munich, Germany"
+        "Redwood City, US, California"
       ],
       "remote": false,
       "salary": "",
       "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/7928952003?gh_jid=7928952003",
+      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173249003?gh_jid=8173249003",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7928952003?gh_jid=7928952003",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173249003?gh_jid=8173249003",
       "postedAt": "2026-11-30T06:47:27-05:00",
       "tags": [
         "Claude Code",
+        "TypeScript",
+        "JavaScript",
         "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-celonis-7683435003",
-      "company": "Celonis",
-      "position": "Lead Deployment Engineer",
-      "location": "Munich, Germany",
-      "locations": [
-        "Munich, Germany"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/7683435003?gh_jid=7683435003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7683435003?gh_jid=7683435003",
-      "postedAt": "2026-11-30T06:47:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-celonis-8042510003",
-      "company": "Celonis",
-      "position": "Principal Deployment Engineer ",
-      "location": "Tokyo, Japan",
-      "locations": [
-        "Tokyo, Japan"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8042510003?gh_jid=8042510003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8042510003?gh_jid=8042510003",
-      "postedAt": "2026-11-30T06:47:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-celonis-8007989003",
-      "company": "Celonis",
-      "position": "Senior Data & AI Consultant",
-      "location": "Amsterdam, Netherlands",
-      "locations": [
-        "Amsterdam, Netherlands"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8007989003?gh_jid=8007989003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8007989003?gh_jid=8007989003",
-      "postedAt": "2026-11-30T06:47:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-celonis-8207711003",
-      "company": "Celonis",
-      "position": " Senior Deployment Engineer",
-      "location": "Madrid, Spain",
-      "locations": [
-        "Madrid, Spain"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8207711003?gh_jid=8207711003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8207711003?gh_jid=8207711003",
-      "postedAt": "2026-11-30T06:47:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-celonis-8173340003",
-      "company": "Celonis",
-      "position": "Senior Deployment Engineer - Health and Life Sciences",
-      "location": "New York, US, New York",
-      "locations": [
-        "New York, US, New York"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI's operational blind spots into...",
-      "applyUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173340003?gh_jid=8173340003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8173340003?gh_jid=8173340003",
-      "postedAt": "2026-11-30T06:47:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
+        "Go",
+        "Cursor",
+        "Java"
       ],
       "companyIcon": ""
     },
@@ -11237,47 +11660,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mattermost-5379251008",
-      "company": "Mattermost",
-      "position": "Senior Full Stack Engineer",
-      "location": "United States",
-      "locations": [
-        "United States"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Mattermost is the leading collaborative workflow platform for defense, intelligence, security, and critical infrastructure. Trusted by the U.S. Department of War and Fortune 500s, our platform runs on-premises and in private clouds, delivering secure messaging, file sharing, workflow automation,...",
-      "applyUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5379251008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5379251008",
-      "postedAt": "2026-11-25T13:32:18-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Copilot",
-        "Redis",
-        "MCP"
-      ],
-      "companyIcon": "https://mattermost.com/favicon.ico"
-    },
-    {
-      "id": "gr-mattermost-5405811008",
+      "id": "gr-mattermost-5405812008",
       "company": "Mattermost",
       "position": "Staff Full Stack Engineer",
-      "location": "United States",
+      "location": "Toronto, Ontario, Canada",
       "locations": [
-        "United States"
+        "Toronto, Ontario, Canada"
       ],
       "remote": false,
-      "salary": "$172,724 – $227,135",
+      "salary": "$195,001 – $238,965",
       "description": "Mattermost is the leading collaborative workflow platform for defense, intelligence, security, and critical infrastructure. Trusted by the U.S. Department of War and Fortune 500s, our platform runs on-premises and in private clouds, delivering secure messaging, file sharing, workflow automation,...",
-      "applyUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5405811008",
+      "applyUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5405812008",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5405811008",
+      "sourceUrl": "https://job-boards.greenhouse.io/mattermost/jobs/5405812008",
       "postedAt": "2026-11-25T13:32:18-05:00",
       "tags": [
         "Claude Code",
@@ -11831,6 +12226,32 @@
       "companyIcon": ""
     },
     {
+      "id": "le-eleks-2f176cb9-2036-44cf-84af-c82e36e3e17e",
+      "company": "Eleks",
+      "position": "(sport domain), Senior iOS Developer, JR1001, JR1003, JR1024",
+      "location": "Remote (Poland)",
+      "locations": [
+        "Remote (Poland)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ELEKS Software Engineering and Development Office is looking for a Senior iOS Developer in Ukraine or Poland.\n \nABOUT PROJECT\nA large production fitness and lifestyle app (bookings, payments, social, video, embedded web apps) with a modular Swift codebase in active migration from UIKit to SwiftUI.\n...",
+      "applyUrl": "https://jobs.lever.co/eleks/2f176cb9-2036-44cf-84af-c82e36e3e17e",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/eleks/2f176cb9-2036-44cf-84af-c82e36e3e17e",
+      "postedAt": "2026-11-24T17:16:33.566000+00:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript",
+        "Firebase",
+        "Azure",
+        "Cursor",
+        "Copilot",
+        "Swift"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-cardata-4516708009",
       "company": "Cardata",
       "position": "Full-Stack Software Engineer, Integrations ",
@@ -11853,6 +12274,60 @@
         "PostgreSQL",
         "AWS",
         "Cursor",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-eleks-86120cbe-b456-4d02-b8fd-2a548a1aca3c",
+      "company": "Eleks",
+      "position": "(sport domain), Senior Android Developer, JR1000, JR1004, JR1025, JR1026",
+      "location": "Remote (Poland)",
+      "locations": [
+        "Remote (Poland)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ELEKS Software Engineering and Development Office is looking for a Senior Android Developer in Ukraine or Poland.\n \nABOUT PROJECT\nA large production fitness and lifestyle app (bookings, payments, social, video, embedded web apps) with a multi-module Kotlin codebase in active migration from Views to...",
+      "applyUrl": "https://jobs.lever.co/eleks/86120cbe-b456-4d02-b8fd-2a548a1aca3c",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/eleks/86120cbe-b456-4d02-b8fd-2a548a1aca3c",
+      "postedAt": "2026-11-24T16:50:20.111000+00:00",
+      "tags": [
+        "Claude Code",
+        "Firebase",
+        "Azure",
+        "Cursor",
+        "Copilot",
+        "Kotlin"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-eleks-b60a3929-f9b6-463e-9a53-bdd112e1bb37",
+      "company": "Eleks",
+      "position": "(health, sport), Senior Software Developer Java, JR999, JR1005, JR1006, JR1027",
+      "location": "Remote (Ukraine)",
+      "locations": [
+        "Remote (Ukraine)"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ELEKS Software Engineering & Development Office is looking for a Senior Software Developer (Java) in Poland, Croatia and Ukraine.\n \nABOUT PROJECT\nOur client is Europe's leading health, sport, and leisure group, operating more than 100 clubs across the UK, Ireland, and mainland Europe.\nThe project...",
+      "applyUrl": "https://jobs.lever.co/eleks/b60a3929-f9b6-463e-9a53-bdd112e1bb37",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/eleks/b60a3929-f9b6-463e-9a53-bdd112e1bb37",
+      "postedAt": "2026-11-24T16:42:05.309000+00:00",
+      "tags": [
+        "Claude Code",
+        "PostgreSQL",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "Cursor",
+        "Copilot",
+        "Java",
         "Redis"
       ],
       "companyIcon": ""
@@ -12163,6 +12638,30 @@
       "postedAt": "2026-11-24T10:25:03-05:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-dnb-ce04ce55-c974-4735-bec5-24730866049a",
+      "company": "Dnb",
+      "position": "AI Software Engineer (R-20210)",
+      "location": "Dublin - Ireland",
+      "locations": [
+        "Dublin - Ireland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": " Key Responsibilities Design, build, test, and deploy AI agents and agent-based applications. Develop AI-enabled solutions using LangChain, LangGraph, and related orchestration frameworks. Integrate AI applications with external systems, APIs, databases, tools, and enterprise services. Build and...",
+      "applyUrl": "https://jobs.lever.co/dnb/ce04ce55-c974-4735-bec5-24730866049a",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/dnb/ce04ce55-c974-4735-bec5-24730866049a",
+      "postedAt": "2026-11-24T10:23:13.677000+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "Azure",
+        "MCP"
       ],
       "companyIcon": ""
     },
@@ -13353,6 +13852,32 @@
       "postedAt": "2026-11-23T09:56:30.268000+00:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-controlup-a17563dc-4c31-49a9-b30d-61737069660c",
+      "company": "Controlup",
+      "position": "Scala Team Leader",
+      "location": "Poland",
+      "locations": [
+        "Poland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "ControlUp is a leader in Digital Employee Experience (DEX), evolving IT operations with agentic AI to deliver Autonomous Endpoint Management (AEM) and a digital workspace that runs itself. \nOur platform transforms millions of real-time signals into intelligent action, bridging the gap between deep...",
+      "applyUrl": "https://jobs.lever.co/controlup/a17563dc-4c31-49a9-b30d-61737069660c",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/controlup/a17563dc-4c31-49a9-b30d-61737069660c",
+      "postedAt": "2026-11-23T09:56:19.643000+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "Copilot"
       ],
       "companyIcon": ""
     },
@@ -19722,6 +20247,34 @@
       "companyIcon": ""
     },
     {
+      "id": "le-controlup-ca8a9ffc-8e92-48de-a749-e32dfc20961e",
+      "company": "Controlup",
+      "position": "AI Security Product Engineer",
+      "location": "Poland",
+      "locations": [
+        "Poland"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ControlUp is a leader in Digital Employee Experience (DEX), evolving IT operations with agentic AI to deliver Autonomous Endpoint Management (AEM) and a digital workspace that runs itself.\nOur platform transforms millions of real-time signals into intelligent action, bridging the gap between deep...",
+      "applyUrl": "https://jobs.lever.co/controlup/ca8a9ffc-8e92-48de-a749-e32dfc20961e",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/controlup/ca8a9ffc-8e92-48de-a749-e32dfc20961e",
+      "postedAt": "2026-11-09T10:49:00.968000+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Python",
+        "Go",
+        "Node.js",
+        "AWS",
+        "Azure",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-simplisafe-8360284",
       "company": "SimpliSafe",
       "position": "Senior Software Engineer",
@@ -20942,6 +21495,71 @@
         "PostgreSQL",
         "Supabase",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-raidium-cc860ee6-7209-4a93-bbb8-07c681f1deb7",
+      "company": "Raidium",
+      "position": "Machine Learning Internship - Foundation Models for Radiology",
+      "location": "Paris",
+      "locations": [
+        "Paris"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Foundation models are pre-trained on large amounts of data and can be adapted to many downstream tasks with few or no labels. At Raidium, we build our own foundation models for radiology, for 3D CT and MRI imaging.\nWe released Curia, a state-of-the-art vision encoder for CT and MRI, trained on...",
+      "applyUrl": "https://jobs.lever.co/raidium/cc860ee6-7209-4a93-bbb8-07c681f1deb7",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/raidium/cc860ee6-7209-4a93-bbb8-07c681f1deb7",
+      "postedAt": "2026-11-04T09:15:09.762000+00:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-controlup-7445e1a5-c0ea-4756-9f2c-1ab28112c00f",
+      "company": "Controlup",
+      "position": "Technical Relationship Manager (EMEA)",
+      "location": "EMEA,",
+      "locations": [
+        "EMEA,"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ControlUp is a leader in Digital Employee Experience (DEX), evolving IT operations with agentic AI to deliver Autonomous Endpoint Management (AEM) and a digital workspace that runs itself.\nOur platform transforms millions of real-time signals into intelligent action, bridging the gap between deep...",
+      "applyUrl": "https://jobs.lever.co/controlup/7445e1a5-c0ea-4756-9f2c-1ab28112c00f",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/controlup/7445e1a5-c0ea-4756-9f2c-1ab28112c00f",
+      "postedAt": "2026-11-04T08:59:12.810000+00:00",
+      "tags": [
+        "Claude Code",
+        "Azure",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-controlup-4df3424f-6560-4c83-bde6-76c55dbdd614",
+      "company": "Controlup",
+      "position": "Technical Relationship Manager (USA)",
+      "location": "USA",
+      "locations": [
+        "USA"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "ControlUp is a leader in Digital Employee Experience (DEX), evolving IT operations with agentic AI to deliver Autonomous Endpoint Management (AEM) and a digital workspace that runs itself.\nOur platform transforms millions of real-time signals into intelligent action, bridging the gap between deep...",
+      "applyUrl": "https://jobs.lever.co/controlup/4df3424f-6560-4c83-bde6-76c55dbdd614",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/controlup/4df3424f-6560-4c83-bde6-76c55dbdd614",
+      "postedAt": "2026-11-04T08:55:43.156000+00:00",
+      "tags": [
+        "Claude Code",
+        "Azure",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -26633,6 +27251,35 @@
       "companyIcon": ""
     },
     {
+      "id": "le-auxia-43e03371-5390-461d-9f8d-f8a7e109d94c",
+      "company": "Auxia",
+      "position": "Senior Software Engineer",
+      "location": "Tokyo",
+      "locations": [
+        "Tokyo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About Auxia\nAuxia is an agentic AI platform that helps enterprises deliver personalized 1:1 customer journeys. Our Decision Agent determines the optimal message, timing, channel, and incentive for each individual user — processing 3B+ events/day, 25K+ queries/second, and 1B+ decisions/day at...",
+      "applyUrl": "https://jobs.lever.co/auxia/43e03371-5390-461d-9f8d-f8a7e109d94c",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/auxia/43e03371-5390-461d-9f8d-f8a7e109d94c",
+      "postedAt": "2026-10-09T08:28:31.638000+00:00",
+      "tags": [
+        "Claude Code",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Kotlin",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-rematiq-gmbh-51cd3e31-ac8e-4b8e-88d5-a12c6e8464ba",
       "company": "Rematiq Gmbh",
       "position": "Forward Deployed Engineer",
@@ -28349,6 +28996,27 @@
       "companyIcon": "https://harvey.ai/favicon.ico"
     },
     {
+      "id": "le-auxia-ebad4eb8-fe33-48cb-a671-d1b2d0260933",
+      "company": "Auxia",
+      "position": "Senior Data Scientist",
+      "location": "Tokyo",
+      "locations": [
+        "Tokyo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About Auxia\nAuxia is an agentic AI platform that helps enterprises deliver personalized 1:1 customer journeys. Our Decision Agent determines the optimal message, timing, channel, and incentive for each individual user — processing 3B+ events/day, 25K+ queries/second, and 1B+ decisions/day at...",
+      "applyUrl": "https://jobs.lever.co/auxia/ebad4eb8-fe33-48cb-a671-d1b2d0260933",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/auxia/ebad4eb8-fe33-48cb-a671-d1b2d0260933",
+      "postedAt": "2026-09-09T00:41:06.600000+00:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-lightsage-06e781bf-5949-417e-9256-4af8fe737f13",
       "company": "Lightsage",
       "position": "Founding GTM / AE",
@@ -28774,6 +29442,31 @@
         "Azure",
         "Cursor",
         "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Omnea-c8116dae-c206-4cc3-9355-1f9a18ad6d40",
+      "company": "Omnea",
+      "position": "Frontend Engineering Lead",
+      "location": "London",
+      "locations": [
+        "London"
+      ],
+      "remote": false,
+      "salary": "£140K – £180K • Offers Equity",
+      "description": "OUR MISSION:\n\nOmnea is the agentic operating system for procurement.\n\nProcurement touches every pound a business spends, yet requests still stall for weeks and approvals get lost in inboxes. Our AI-first platform changes that: our agents capture requests, route approvals, onboard suppliers, flag...",
+      "applyUrl": "https://jobs.ashbyhq.com/Omnea/c8116dae-c206-4cc3-9355-1f9a18ad6d40",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Omnea/c8116dae-c206-4cc3-9355-1f9a18ad6d40",
+      "postedAt": "2026-08-27T10:29:30.976+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "AWS"
       ],
       "companyIcon": ""
     },
@@ -29344,6 +30037,30 @@
       "companyIcon": ""
     },
     {
+      "id": "as-Clera-2e5c0f56-070f-4343-b98d-0a00e2114f72",
+      "company": "Clera",
+      "position": "Founding Design Engineer",
+      "location": "San Francisco",
+      "locations": [
+        "San Francisco"
+      ],
+      "remote": false,
+      "salary": "$180,000 – $220,000",
+      "description": "ABOUT THE ROLE\n\nThis is a founding-level, high-ownership position sitting at the intersection of design and engineering. You'll be the sole bar-raiser for frontend UX across a fast-moving, early-stage B2B SaaS company building an AI-powered pricing optimization platform. Your work will ensure that...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/2e5c0f56-070f-4343-b98d-0a00e2114f72",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/2e5c0f56-070f-4343-b98d-0a00e2114f72",
+      "postedAt": "2026-08-01T14:03:41.701+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Cursor",
+        "Tailwind"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-nous-1f7dee70-3fc1-441a-b868-f27454ecf9d6",
       "company": "Nous",
       "position": "Product Builder",
@@ -29846,6 +30563,31 @@
       "companyIcon": ""
     },
     {
+      "id": "as-Omnea-1adfb275-0882-4b2e-9044-2b735a5d2e2d",
+      "company": "Omnea",
+      "position": "Product Engineer",
+      "location": "London",
+      "locations": [
+        "London"
+      ],
+      "remote": false,
+      "salary": "£85K – £200K • Offers Equity",
+      "description": "OUR MISSION:\n\nOmnea is the agentic operating system for procurement.\n\nProcurement touches every pound a business spends, yet requests still stall for weeks and approvals get lost in inboxes. Our AI-first platform changes that: our agents capture requests, route approvals, onboard suppliers, flag...",
+      "applyUrl": "https://jobs.ashbyhq.com/Omnea/1adfb275-0882-4b2e-9044-2b735a5d2e2d",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Omnea/1adfb275-0882-4b2e-9044-2b735a5d2e2d",
+      "postedAt": "2026-06-24T14:25:59.923+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "AWS"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-Superhuman%20Platform%20Inc-3f302551-87a1-4087-ac81-8841c99ce317",
       "company": "Superhuman Platform Inc",
       "position": "Senior Design Technologist, AI Tooling",
@@ -30194,6 +30936,35 @@
       "tags": [
         "Claude Code",
         "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Clera-92549653-5f67-498e-9adf-c2bacb89089f",
+      "company": "Clera",
+      "position": "Founding Engineer",
+      "location": "San Francisco",
+      "locations": [
+        "San Francisco"
+      ],
+      "remote": false,
+      "salary": "$120,000 – $250,000",
+      "description": "ABOUT THE ROLE\n\nA YC-backed enterprise AI SaaS startup is looking for a Founding Engineer to join their small, high-output team in San Francisco. The company is building an agentic operating system for the enterprise, with thousands of agents already deployed at scale-up startups and enterprise...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/92549653-5f67-498e-9adf-c2bacb89089f",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/92549653-5f67-498e-9adf-c2bacb89089f",
+      "postedAt": "2026-06-03T22:59:48.274+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Go",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -30798,6 +31569,34 @@
       "postedAt": "2026-03-12T13:50:45.106+00:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-auxia-228d9d4c-67e7-4ee2-9447-c55679b57b8e",
+      "company": "Auxia",
+      "position": "Staff Software Engineer",
+      "location": "Bengaluru",
+      "locations": [
+        "Bengaluru"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Software Engineer — Bengaluru, India\nAbout Auxia\nAuxia is an agentic AI platform that helps enterprises deliver personalized 1:1 customer journeys. Our Decision Agent determines the optimal message, timing, channel, and incentive for each individual user — processing 3B+ events/day, 25K+...",
+      "applyUrl": "https://jobs.lever.co/auxia/228d9d4c-67e7-4ee2-9447-c55679b57b8e",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/auxia/228d9d4c-67e7-4ee2-9447-c55679b57b8e",
+      "postedAt": "2026-02-23T11:59:21.855000+00:00",
+      "tags": [
+        "Claude Code",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Kotlin"
       ],
       "companyIcon": ""
     },
