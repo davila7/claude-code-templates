@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "shipvet": {
+      "description": "Zero-dependency local-first AI code security, 7-ecosystem slopsquatting, copyleft license & SBOM, AI context token-cost budget, OpenAPI, IaC, and MCP config pre-flight gate. Stdio, no API key required; MIT Free Core with optional Pro tools. Official MCP Registry: io.github.bradley0710/shipvet.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "shipvet@1.3.1",
+        "mcp"
+      ]
+    }
+  },
+  "mcpTools": {
+    "shipvet": [
+      {
+        "name": "shipvet_scan",
+        "description": "Run full local pre-flight audit for hardcoded secrets, AI footguns, BiDi/zero-width prompt injections, 7-ecosystem slopsquatting (npm, PyPI, Go, Rust, Ruby, PHP, Java), IaC/K8s/GHA, OpenAPI 3.x, and MCP configs."
+      },
+      {
+        "name": "shipvet_audit_context",
+        "description": "Audit CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, and mcp.json for always-on token bloat, duplicate instructions, MCP schema overhead, and estimated monthly API cost."
+      },
+      {
+        "name": "shipvet_audit_licenses",
+        "description": "Audit package-lock.json, pnpm-lock.yaml, yarn.lock, pyproject.toml, Cargo.toml, and go.mod for viral copyleft licenses (GPL/AGPL/SSPL/BUSL, LGPL/MPL/EPL) and unknown licenses."
+      },
+      {
+        "name": "shipvet_check_dependencies",
+        "description": "Audit declared manifests across 7 ecosystems (npm, PyPI, Go, Rust, Ruby, PHP, Java) for offline typosquatting and live registry slopsquatting."
+      },
+      {
+        "name": "shipvet_audit_mcp_config",
+        "description": "Audit .mcp.json and claude_desktop_config.json for plaintext env tokens, dangerous shell/pipe runners, broad host mounts, and plaintext HTTP remote endpoints."
+      },
+      {
+        "name": "shipvet_verify_pin",
+        "description": "Verify SHA-256 hashes of MCP configs and AI instruction files against .shipvet-pin.json to catch rug-pull mutations."
+      },
+      {
+        "name": "shipvet_audit_openapi",
+        "description": "Audit OpenAPI 3.0/3.1 JSON specs for broken $ref links, unauthenticated mutating operations, missing path params, and plaintext HTTP servers."
+      },
+      {
+        "name": "shipvet_validate_payload",
+        "description": "Deterministically validate a JSON payload against a JSON Schema locally with zero dependencies."
+      },
+      {
+        "name": "shipvet_diff_contract",
+        "description": "[Optional Pro] Detect breaking API contract changes between old and new OpenAPI 3.x specifications."
+      },
+      {
+        "name": "shipvet_generate_remediation",
+        "description": "[Optional Pro] Generate deterministic git-apply unified-diff auto-remediation patches and deduplicated AI context compression plans."
+      }
+    ]
+  }
+}
