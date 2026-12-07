@@ -7,7 +7,6 @@
   "include": [
     "SKILL.md",
     "README.md",
-    "package.json",
     "src"
   ]
 }
