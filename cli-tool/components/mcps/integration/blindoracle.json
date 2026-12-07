@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blindoracle": {
+      "description": "BlindOracle MCP server — verifiable agent commerce: ERC-8004 agent passports, x402 payments settled in USDC on Base, delegation-proof chains, MASSAT security audits. Remote streamable HTTP; no account or API key to connect or browse (list_services is free). Paid tools return an x402 payment-required result with the live price; the caller pays from its own wallet in USDC on Base, and the server never moves the caller's funds. Source (Apache-2.0): https://github.com/craigmbrown/blindoracle-mcp",
+      "type": "http",
+      "url": "https://api.craigmbrown.com/v2/?src=davila7_claude_code_templates"
+    }
+  }
+}
