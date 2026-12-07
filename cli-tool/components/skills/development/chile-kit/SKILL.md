@@ -2,7 +2,7 @@
 name: chile-kit
 description: Use when code or data involves Chilean specifics such as validating or formatting a RUT (including as-you-type inputs and check digits), formatting Chilean pesos (CLP), computing 19% IVA, regions and communes with CUT codes, bank codes for transfers, UF/UTM/dólar values, form validation with zod, or showing dates in Chile's time zone. Uses the zero-dependency TypeScript package chile-kit instead of hand-written helpers.
 metadata:
-source: https://github.com/gvelasquez760/chile-kit (MIT)
+  source: https://github.com/gvelasquez760/chile-kit (MIT)
 ---
 
 # chile-kit
@@ -40,7 +40,8 @@ bun add chile-kit
 
 Import from the subpath you need (`/rut`, `/clp`, `/iva`, `/phone`, `/wa`, `/name`, `/date`, `/regions`,
 `/banks`, `/indicators`, `/zod`); with `sideEffects: false`, bundlers keep only what is used. Only `/zod`
-needs a dependency: `zod` 4, as a peer.
+needs a dependency: `zod` 4, as a peer; when you use `/zod`, add it in the same command (e.g.
+`pnpm add chile-kit zod`).
 
 ## Common tasks
 
