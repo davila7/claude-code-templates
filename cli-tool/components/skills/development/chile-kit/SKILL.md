@@ -1,5 +1,4 @@
 ---
-
 name: chile-kit
 description: Use when code or data involves Chilean specifics such as validating or formatting a RUT (including as-you-type inputs and check digits), formatting Chilean pesos (CLP), computing 19% IVA, regions and communes with CUT codes, bank codes for transfers, UF/UTM/dólar values, form validation with zod, or showing dates in Chile's time zone. Uses the zero-dependency TypeScript package chile-kit instead of hand-written helpers.
 metadata:
