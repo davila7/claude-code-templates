@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "humancalls": {
+      "description": "HumanCalls has a real, trained person phone a US or Canadian business for Claude Code, ask your questions and return typed answers, a summary, the recording and a transcript. Remote MCP server (Streamable HTTP) with OAuth 2.1 and PKCE: after installing, run /mcp, pick humancalls and sign in with your email and a six-digit code. Seven tools: request_call, get_call, list_calls, cancel_call, answer_question, add_details, get_account. Callers say who they are calling for and that the call is recorded, and never buy, book or agree to anything you did not authorize. $1 per connected minute; unanswered calls cost nothing; 10 free minutes for a new workspace. Docs: https://humancalls.ai/docs",
+      "type": "http",
+      "url": "https://humancalls.ai/mcp"
+    }
+  }
+}
