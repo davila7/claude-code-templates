@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29072,6 +29072,39 @@
       }
     },
     {
+      "name": "proofscene",
+      "path": "devtools/proofscene.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Proofscene remote MCP server for company logos in a project: finds a company's official logo from its website with SVG, PNG, PDF and EPS downloads (white or transparent background), shows a logo turning in 3D with the link that makes a 3D logo animation video, spinning GIF, intro, STL/3MF 3D-print file or 3D card mockup, and explains interactive 3D proofs for print shops. Three read-only tools. Hosted at https://proofscene.com/api/mcp (nothing runs locally), no sign-in or API key.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "15bced6e048f57e9",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-07T18:22:19Z"
+      }
+    },
+    {
       "name": "pulumi",
       "path": "devtools/pulumi.json",
       "category": "devtools",
@@ -29996,7 +30029,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30004,7 +30037,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "1.0.8",
+        "version": "1.0.9",
         "title": "Fera Terra — Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30354,7 +30387,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30549,7 +30582,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31022,7 +31055,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31181,7 +31214,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31233,7 +31266,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31437,7 +31470,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31849,7 +31882,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32053,7 +32086,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32099,7 +32132,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-07T16:06:42Z",
+        "checkedAt": "2026-12-07T18:22:23Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32387,6 +32420,60 @@
         "hash": "0bc0db6fc8349612",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "feedmcp",
+      "path": "web-data/feedmcp.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "FeedMCP remote MCP server for read-only public social media, creator marketing, ad library, and search trend data across 21 global and Chinese platforms (193 endpoints): Xiaohongshu (RedNote + PGY), Douyin (+ Xingtu & Ocean Engine Index), WeChat Official Accounts/Channels/Search, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, Instagram, X, Reddit, LinkedIn, and Meta/Google Ads. Tools: find, describe, call, account. Hosted at https://api.feedmcp.com/mcp (nothing runs locally). Supports OAuth 2.1 dynamic client registration directly in Claude Code; find and describe are free, paid calls start at $0.0003 with failed calls free ($0.10 free trial, no card).",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 3,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 1
+          },
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "feedmcp.json",
+            "line": 4,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 3
+        },
+        "hash": "109ccc842b95e0e9",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-07T18:22:19Z"
       }
     },
     {
