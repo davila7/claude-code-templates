@@ -178,7 +178,7 @@ function shortHash(parts) {
  * paragraph, without markup.
  */
 function shortDescription(text) {
-  const plain = String(text || '').replace(/\\n/g, '\n').split(/<example>|\n\s*\n/)[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const plain = String(text || '').replace(/\\n/g, '\n').split(/<example>|\n\s*\n/)[0].replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
   return plain.length > 500 ? `${plain.slice(0, 499)}…` : plain;
 }
 

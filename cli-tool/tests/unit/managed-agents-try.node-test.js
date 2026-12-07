@@ -422,4 +422,5 @@ test('shortDescription keeps the first paragraph without <example> blocks', () =
   assert.equal(t.shortDescription('Builds UIs <commentary>skip</commentary> fast'), 'Builds UIs skip fast');
   assert.equal(t.shortDescription('x'.repeat(600)).length, 500);
   assert.equal(t.shortDescription(undefined), '');
+  assert.doesNotMatch(t.shortDescription('a <scr<script>ipt> b'), /[<>]/);
 });
