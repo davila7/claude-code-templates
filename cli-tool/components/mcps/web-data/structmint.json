@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "structmint": {
+      "description": "StructMint pay-per-use automation & media MCP server hosted on Apify (Streamable HTTP, OAuth via Apify or APIFY_TOKEN). Exposes 8 production Actors: PDF structured table & OCR extraction, Whisper podcast/video transcription, bulk WebP/ZIP/R2/S3 asset downloader, Google Sheets sync, CSV/Excel lead dedupe, PageSpeed/Lighthouse CWV audits, and sitemap security diffing. Official MCP Registry: io.github.stqnbapxao-source/structmint-media-pdf-mcp.",
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=structmint/pdf-structured-tables-watch,structmint/pdf-image-ocr-text-extractor,structmint/audio-podcast-transcriber,structmint/bulk-file-media-downloader,structmint/google-sheets-dataset-sync,structmint/dataset-lead-dedupe-normalizer,structmint/pagespeed-lighthouse-cwv-auditor,structmint/sitemap-diff-crawl-security-audit"
+    }
+  }
+}
