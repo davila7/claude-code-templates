@@ -8,7 +8,8 @@
     "SKILL.md",
     "LICENSE",
     "assets",
-    "references",
+    "references/csv-formats.md",
+    "references/sidekick-prompt.md",
     "scripts"
   ]
 }
