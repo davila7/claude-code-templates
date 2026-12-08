@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "sentry-issue-to-green-pr-workflow",
+      "title": "From Sentry Issue to Green PR in Claude Code: MCP and Two Skills",
+      "description": "Combine the Sentry MCP server with the Find Bugs and Iterate PR skills so Claude Code reads the real production error, audits its own fix, and keeps pushing until CI is green.",
+      "url": "sentry-issue-to-green-pr-workflow/",
+      "image": "assets/sentry-issue-to-green-pr-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-08",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "Skills",
+        "Sentry",
+        "Code Review"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 32
+    },
+    {
       "id": "safe-supabase-migrations-workflow",
       "title": "Safe Supabase Migrations in Claude Code: MCP, Command and Hook",
       "description": "Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.",
@@ -629,11 +649,11 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-11-24",
-    "totalArticles": 32,
+    "lastUpdated": "2026-12-08",
+    "totalArticles": 34,
     "difficultyLevels": {
       "basic": 15,
-      "intermediate": 12,
+      "intermediate": 14,
       "advanced": 5
     }
   }
