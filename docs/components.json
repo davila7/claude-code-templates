@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29171,6 +29171,39 @@
       }
     },
     {
+      "name": "repoforai",
+      "path": "devtools/repoforai.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "RepoForAI remote MCP server (Streamable HTTP, no account or API key). Live open-source AI GitHub intelligence: 24h/7d star velocity from 6-hour snapshots, deterministic 0-100 Engineering Health Scores, SPDX commercial license checks (MIT/Apache-2.0 vs AGPL/copyleft), head-to-head repo comparisons, open-source alternatives to proprietary AI tools, and structured .md architecture briefings. Strictly read-only; nothing on your machine is read. Open-source MIT stdio bridge also available. Docs: https://repoforai.com/developers | Source: https://github.com/repoforai/repoforai-mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "41fdde2e37d94762",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-08T22:23:21Z"
+      }
+    },
+    {
       "name": "sentry-local",
       "path": "devtools/sentry-local.json",
       "category": "devtools",
@@ -30029,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30037,8 +30070,8 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "1.1.1",
-        "title": "Fera Terra — Polymarket & Hyperliquid Orderbook Backtester",
+        "version": "1.3.0",
+        "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
         "protocolVersions": []
@@ -30181,7 +30214,7 @@
       "path": "integration/levea.json",
       "category": "integration",
       "type": "mcp",
-      "description": "Levea remote MCP server (Streamable HTTP, OAuth 2.1 sign-in or Bearer API key at livecore.ai; free tier and paid plans). Autonomous AI video editor that turns natural-language prompts or long recordings into finished videos: viral clips, 280+ animated caption templates, 9:16 speaker reframing, silence cleanup, B-roll, motion graphics, voiceover, brand kits, and cloud MP4 exports. Guide: https://github.com/brajendrak00068/agentic-ai-video-production/blob/main/mcp-server/README.md",
+      "description": "Levea remote MCP server (Streamable HTTP, OAuth 2.1 sign-in or Bearer API key at livecore.ai; free tier and paid plans). Autonomous AI video editor that turns natural-language prompts or long recordings into finished videos: viral clips, 200+ animated caption templates, 6-mode 9:16 speaker reframing, silence cleanup, B-roll, After Effects motion graphics & 3D rigs, Keylight chroma key, voiceover, brand kits, and 10-bit cloud MP4 exports. Guide: https://github.com/brajendrak00068/agentic-ai-video-production/blob/main/mcp-server/README.md",
       "author": "",
       "repo": "",
       "version": "",
@@ -30216,9 +30249,9 @@
         "categories": {
           "Data Exfiltration": 1
         },
-        "hash": "f4915438d7e2b614",
+        "hash": "49e4d8fe81902e06",
         "version": "2.12.0",
-        "scannedAt": "2026-11-20T01:14:24Z"
+        "scannedAt": "2026-12-08T22:23:21Z"
       }
     },
     {
@@ -30387,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30582,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30668,6 +30701,71 @@
       }
     },
     {
+      "name": "databuddy",
+      "path": "marketing/databuddy.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Databuddy web and product analytics: traffic, pages, referrers, funnels, goals, errors, Web Vitals, session replays, and investigations that show why a metric moved. Can also manage goals, funnels, annotations, feature flags and short links, with a preview before every change. Sign in with your Databuddy account when the server asks (OAuth). Free plan with 10,000 events a month; paid plans for more. Docs: https://www.databuddy.cc/docs/api/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 5,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "databuddy.json",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1
+        },
+        "hash": "4c4543263ffdb052",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-08T22:23:21Z"
+      },
+      "serverCard": {
+        "url": "https://api.databuddy.cc/v1/mcp/server-card",
+        "checkedAt": "2026-12-08T22:23:26Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "cc.databuddy/databuddy",
+        "version": "1824edd",
+        "title": "Databuddy",
+        "websiteUrl": "https://www.databuddy.cc",
+        "repository": null,
+        "protocolVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26",
+          "2024-11-05",
+          "2024-10-07"
+        ]
+      }
+    },
+    {
       "name": "datacircle",
       "path": "marketing/datacircle.json",
       "category": "marketing",
@@ -30710,6 +30808,60 @@
         "hash": "6f2e46f9ce2befe2",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "ecommerce-toolkit-mcp",
+      "path": "marketing/ecommerce-toolkit-mcp.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce tools locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): GS1 GTIN check-digit validation, Schema.org Product JSON-LD verification, Google/Meta shopping feed QA, Pareto ABC inventory & reorder planning, 2026-2027 retail calendar (.ics export), and TikTok/Reels/Shorts ad safe-zone checks. No API key required. Official MCP Registry: dev.gmv/ecommerce-toolkit-mcp@1.0.0. Source: https://github.com/gmvdotdev/ecommerce-toolkit-mcp.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 11,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "ecommerce-toolkit-mcp.json",
+            "line": 4,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 2
+        },
+        "hash": "5d77edfe435898f2",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-08T22:23:21Z"
       }
     },
     {
@@ -31055,12 +31207,12 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "com.pageree/landing-pages",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "title": "Pageree",
         "websiteUrl": "https://pageree.com",
         "repository": "https://github.com/Pageree/mcp-server",
@@ -31214,7 +31366,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31266,7 +31418,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31470,7 +31622,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31780,6 +31932,19 @@
         "hash": "b0949fa5cd51d1c1",
         "version": "2.12.0",
         "scannedAt": "2026-12-03T18:24:58Z"
+      },
+      "serverCard": {
+        "url": "https://www.taskade.com/mcp/server-card",
+        "checkedAt": "2026-12-08T22:23:26Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "io.github.taskade/mcp-server",
+        "version": "1.0.0",
+        "title": "Taskade MCP",
+        "websiteUrl": "https://www.taskade.com/mcp",
+        "repository": "https://github.com/taskade/mcp",
+        "protocolVersions": []
       }
     },
     {
@@ -31882,7 +32047,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32086,7 +32251,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32132,7 +32297,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-08T03:13:58Z",
+        "checkedAt": "2026-12-08T22:23:26Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
