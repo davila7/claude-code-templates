@@ -1,9 +1,61 @@
 {
   "mcpServers": {
     "structmint": {
-      "description": "StructMint pay-per-use automation & media MCP server hosted on Apify first-party OAuth endpoint (no credentials sent to third-party domains). Exposes 8 production Actors: structured PDF table extraction & diffs, scanned PDF/image OCR, Whisper audio/podcast transcription, Google Sheets sync, CSV/Excel lead dedupe, 2x/4x AI image upscaling, bulk PageSpeed/Lighthouse CWV audits, and bulk media downloading (SSRF/private-IP blocked and size-capped inside isolated Apify LIMITED_PERMISSIONS containers; Pay-Per-Event pricing from $0.00005 start with caller maxTotalChargeUsd caps). MIT client kit & n8n/Dify templates: https://stqnbapxao-source.github.io/structmint-b2b-automation-kit/.",
+      "description": "StructMint automation and media MCP tools exposed via Apify hosted OAuth 2.1 MCP server (third-party StructMint Actors executed under the caller's Apify account). Exposes 8 pay-per-event Actors: PDF table extraction & diffs, scanned PDF/image OCR, Whisper audio/podcast transcription, bulk media downloading, Google Sheets sync, CSV/Excel lead dedupe, 2x/4x AI image upscaling, and PageSpeed/Lighthouse CWV audits (from $0.00005 start + per-unit fees, configurable maxTotalChargeUsd limits). MIT client kit & workflow docs: https://stqnbapxao-source.github.io/structmint-b2b-automation-kit/",
       "type": "http",
       "url": "https://mcp.apify.com?tools=structmint/pdf-structured-tables-watch,structmint/pdf-image-ocr-text-extractor,structmint/audio-podcast-transcriber,structmint/bulk-file-media-downloader,structmint/google-sheets-dataset-sync,structmint/dataset-lead-dedupe-normalizer,structmint/ai-image-upscaler-2x-4x-batch,structmint/pagespeed-lighthouse-cwv-auditor"
     }
+  },
+  "mcpTools": {
+    "structmint": [
+      {
+        "name": "structmint--pdf-structured-tables-watch",
+        "title": "PDF Table Extractor & Change Watch",
+        "description": "Extract structured JSON and CSV tables from text-based PDFs, emit page-cited RAG Markdown chunks, and diff cell-level table changes across document editions.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--pdf-image-ocr-text-extractor",
+        "title": "PDF & Image OCR Extractor",
+        "description": "Extract text and Markdown from scanned PDFs, rotated pages, receipts, and PNG/JPEG/WebP images using local ONNX OCR with digital-PDF fast paths.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--audio-podcast-transcriber",
+        "title": "Audio & Podcast Whisper Transcriber",
+        "description": "Transcribe public audio files, MP3/WAV/OGG streams, and podcast RSS feeds into timestamped text, SRT, VTT, and Markdown chunks.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--bulk-file-media-downloader",
+        "title": "Bulk File & Image Downloader",
+        "description": "Download public media files in batch, optionally convert images to WebP/AVIF or ZIP archives, and upload outputs to S3-compatible buckets such as S3, R2, or B2.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--google-sheets-dataset-sync",
+        "title": "Google Sheets Dataset Sync",
+        "description": "Export, upsert, or import Apify datasets and structured JSON records to and from Google Sheets with automatic backoff retries.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--dataset-lead-dedupe-normalizer",
+        "title": "Dataset Merger & Deduplicator",
+        "description": "Merge Apify datasets, CSV, JSON, and JSONL inputs up to 50,000 rows, deduplicate by SKU/URL/custom keys, and export CSV or XLSX.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--ai-image-upscaler-2x-4x-batch",
+        "title": "AI Image Upscaler (2x / 4x)",
+        "description": "Upscale batch raster images 2x or 4x via ONNX super-resolution while preserving alpha channels and exporting WebP, PNG, or ZIP archives.",
+        "readOnly": false
+      },
+      {
+        "name": "structmint--pagespeed-lighthouse-cwv-auditor",
+        "title": "PageSpeed & Lighthouse CWV Auditor",
+        "description": "Audit Core Web Vitals (LCP, CLS, TBT), performance, accessibility, and SEO scores across URL lists or XML sitemaps and export CSV/regression diffs.",
+        "readOnly": false
+      }
+    ]
   }
 }
