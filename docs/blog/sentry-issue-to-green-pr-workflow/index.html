@@ -251,8 +251,11 @@ graph LR
 
                 <h3>Step 2: Sign in</h3>
 
-                <pre><code class="language-bash">claude
-&gt; /mcp</code></pre>
+                <pre><code class="language-bash">claude</code></pre>
+
+                <p>Inside Claude Code, type:</p>
+
+                <pre><code class="language-bash">/mcp</code></pre>
 
                 <p>The first time, Claude Code asks you to approve the project server from <code>.mcp.json</code>. Then pick <code>sentry</code> in the <code>/mcp</code> menu and finish the login in your browser. Claude Code stores the token and refreshes it for you. The same menu lists the tools the server offers.</p>
 
@@ -260,26 +263,28 @@ graph LR
 
                 <p>Create a branch, then ask about the issue in your own words:</p>
 
-                <pre><code class="language-bash">&gt; Look at the unresolved Sentry issues from the last 24 hours in the checkout flow. Pick the one that affects the most users, show me the stack trace and find the code that causes it.</code></pre>
+                <pre><code class="language-text">Look at the unresolved Sentry issues from the last 24 hours in the checkout flow. Pick the one that affects the most users, show me the stack trace and find the code that causes it.</code></pre>
 
-                <p>Claude queries Sentry, matches the stack frames to files in your repository and explains the cause. Ask it to write the fix and a test that reproduces the error.</p>
+                <p>Claude queries Sentry, matches the stack frames to files in your repository and explains the cause. Ask it to write the fix and a test that reproduces the error, and to commit both.</p>
 
                 <h3>Step 4: Audit the fix</h3>
 
-                <pre><code class="language-bash">&gt; /find-bugs</code></pre>
+                <p>Find Bugs reads the committed changes of the branch (<code>git diff master...HEAD</code>), so the fix has to be committed first. Uncommitted edits are not reviewed.</p>
 
-                <p>Each finding comes with a file and line, a severity, the evidence that it is real and a concrete fix. If the skill finds nothing significant it says so. Tell Claude which findings to fix, then commit.</p>
+                <pre><code class="language-bash">/find-bugs</code></pre>
+
+                <p>Each finding comes with a file and line, a severity, the evidence that it is real and a concrete fix. If the skill finds nothing significant it says so. Tell Claude which findings to fix, then commit again.</p>
 
                 <h3>Step 5: Open the pull request</h3>
 
-                <pre><code class="language-bash">&gt; ! git push -u origin fix/checkout-null-cart
-&gt; ! gh pr create --fill</code></pre>
+                <pre><code class="language-bash">! git push -u origin fix/checkout-null-cart
+! gh pr create --fill</code></pre>
 
                 <p>A command typed with <code>!</code> runs directly in your shell. You can also ask Claude to open the pull request for you.</p>
 
                 <h3>Step 6: Iterate until CI is green</h3>
 
-                <pre><code class="language-bash">&gt; /iterate-pr</code></pre>
+                <pre><code class="language-bash">/iterate-pr</code></pre>
 
                 <p>The skill stops when every check passes and no review feedback is left unanswered. It also stops and asks you when the same failure survives three attempts, when a reviewer's comment needs a decision, or when the failure has nothing to do with your branch.</p>
 
