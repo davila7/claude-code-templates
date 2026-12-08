@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "estadoclaro": {
-      "description": "EstadoClaro public read-only remote MCP server (Streamable HTTP) for Chilean civic transparency data: Ley 20.880 asset and interest declarations (InfoProbidad, 18,900+ declarants), Mercado Público (ChileCompra) procurement cross-references, Servel campaign filings, 345 municipal reports (Informes Comunales), and weekly transparency updates. No authentication or API key required. Docs: https://github.com/rodrigooig/estadoclaro-mcp",
+      "description": "EstadoClaro read-only remote MCP server (Streamable HTTP + OAuth 2.1 with Dynamic Client Registration) for Chilean civic transparency data: Ley 20.880 asset and interest declarations (InfoProbidad, 18,900+ declarants), Mercado Público (ChileCompra) procurement cross-references, Servel campaign filings, 345 municipal reports (Informes Comunales), and weekly transparency updates. Sign in with a free EstadoClaro account via OAuth 2.1 (no API key). Docs: https://github.com/rodrigooig/estadoclaro-mcp",
       "type": "http",
       "url": "https://mcp.estadoclaro.cl/mcp"
     }
