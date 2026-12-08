@@ -1,9 +1,12 @@
 {
   "mcpServers": {
     "structmint": {
-      "description": "StructMint pay-per-use automation & media MCP server hosted on Apify (Streamable HTTP, OAuth via Apify or APIFY_TOKEN). Exposes 8 production Actors: PDF structured table & OCR extraction, Whisper podcast/video transcription, bulk WebP/ZIP/R2/S3 asset downloader, Google Sheets sync, CSV/Excel lead dedupe, PageSpeed/Lighthouse CWV audits, and sitemap security diffing. Official MCP Registry: io.github.stqnbapxao-source/structmint-media-pdf-mcp.",
+      "description": "StructMint Automation MCP hosted on Cloudflare Workers (MIT source: stqnbapxao-source/structmint-b2b-automation-kit; Official MCP Registry: io.github.stqnbapxao-source/structmint-media-pdf-mcp v1.2.0). Exposes 8 tools: PDF table extraction & diffs, scanned PDF/image OCR, Whisper audio/podcast transcription, Google Sheets sync, CSV/Excel lead dedupe, 2x/4x AI image upscaling, bulk PageSpeed/Lighthouse CWV audits, and bulk media downloading (SSRF/private-IP blocked and size-capped inside isolated Apify LIMITED_PERMISSIONS containers). Free zero-auth tool discovery (initialize & tools/list); tools/call uses your APIFY_TOKEN with Apify Pay-Per-Event billing (from $0.00005 start + per-unit fees, strict pre-dispatch maxTotalChargeUsd cap and runId/runUrl tracking).",
       "type": "http",
-      "url": "https://mcp.apify.com?tools=structmint/pdf-structured-tables-watch,structmint/pdf-image-ocr-text-extractor,structmint/audio-podcast-transcriber,structmint/bulk-file-media-downloader,structmint/google-sheets-dataset-sync,structmint/dataset-lead-dedupe-normalizer,structmint/pagespeed-lighthouse-cwv-auditor,structmint/sitemap-diff-crawl-security-audit"
+      "url": "https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
     }
   }
 }
