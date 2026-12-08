@@ -1,0 +1,51 @@
+{
+ "slug": "firecrawl",
+ "name": "Firecrawl",
+ "description": "Claude Code components for Firecrawl: web scraping, crawling and search through its MCP server and API.",
+ "website": "https://www.firecrawl.dev",
+ "github": "firecrawl",
+ "accent": "#fa5d19",
+ "logo": "/companies/logos/firecrawl.svg",
+ "relationship": null,
+ "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
+ "components": 3,
+ "official": 2,
+ "installs": 1097,
+ "counts": {
+  "skills": 2,
+  "mcps": 1
+ },
+ "lastAdded": "2026-11-30",
+ "members": [
+  {
+   "type": "mcps",
+   "path": "devtools/firecrawl",
+   "name": "firecrawl",
+   "description": "A Model Context Protocol (MCP) server implementation that integrates with Firecrawl for web scraping capabilities.",
+   "installs": 655,
+   "official": true,
+   "signal": "package firecrawl-mcp",
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "skills",
+   "path": "web-data/firecrawl",
+   "name": "firecrawl",
+   "description": "Any live-web task via the Firecrawl CLI — including ordinary web research: searching the web, reading or extracting pages, gathering sources, discovering site URLs, bulk extraction, downloading a site, change alerts, or pages needing clicks/login — web only; local files route to firecrawl-parse. For US legal or regulatory questions use gov; for papers use firecrawl-research-index; for library, API, error, or bug questions use firecrawl-developer-index.",
+   "installs": 0,
+   "official": true,
+   "signal": "repo github.com/firecrawl/skills",
+   "addedAt": "2026-11-30"
+  },
+  {
+   "type": "skills",
+   "path": "web-development/firecrawl-scraper",
+   "name": "firecrawl-scraper",
+   "description": "Deep web scraping, screenshots, PDF parsing, and website crawling using Firecrawl API",
+   "installs": 442,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  }
+ ]
+}

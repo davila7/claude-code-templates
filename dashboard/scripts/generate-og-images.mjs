@@ -2,7 +2,8 @@
 // one per component page (public/og/{type}/{path}.png), the site card used by
 // every other page (public/og/site.png), the /trending card
 // (public/og/trending.png) and one per shareable trending entry
-// (public/og/trending/{type}/{path}.png, from public/trending-data.json).
+// (public/og/trending/{type}/{path}.png, from public/trending-data.json),
+// and one per blog article (public/og/blog/{slug}.png, from src/blog/).
 //
 // Runs before `astro build` (see package.json). The output is a build
 // artifact (gitignored): CI regenerates it on every deploy from the catalog
@@ -19,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
 import { shareEntries, formatName, pctChange } from '../src/lib/trending-share.ts';
+import { parseArticle, articleComponents, typesFromTags, parseIndex, listItems, localSlug } from '../src/lib/blog.ts';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
@@ -30,6 +32,7 @@ const HEIGHT = 630;
 const DESIGN_VERSION = '2';
 const SITE_DESIGN_VERSION = '1';
 const TRENDING_DESIGN_VERSION = '1';
+const BLOG_DESIGN_VERSION = '1';
 
 // Stat label per type: "Subagent" is Claude Code's own name for agents.
 const TYPE_LABEL = {
@@ -177,6 +180,65 @@ function siteCard({ stats, bar, legend }) {
     h('div', { display: 'flex', height: 16, width: WIDTH }, bar.map(([share, color]) =>
       h('div', { display: 'flex', height: 16, width: Math.round(share * WIDTH), backgroundColor: color }))),
   ]);
+}
+
+// Blog card: the article title with the catalog components it installs, as
+// the same tiles the blog banner draws on the site (BlogBanner.astro).
+const BLOG_LABEL = {
+  agents: 'Agent', commands: 'Command', hooks: 'Hook', mcps: 'MCP', settings: 'Setting',
+  skills: 'Skill', mods: 'Mod', plugins: 'Plugin', loops: 'Loop',
+};
+function blogTile({ type, name }, first) {
+  return h('div', {
+    display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '14px 22px', marginRight: 14,
+    backgroundColor: first ? '#FBF1EC' : '#F0EEE6', border: `1.5px solid ${first ? '#D97757' : '#E8E6DC'}`, borderRadius: 14,
+  }, [
+    h('div', { display: 'flex', fontSize: 17, fontWeight: 600, letterSpacing: 1.5, color: first ? '#C6613F' : C.faint, textTransform: 'uppercase' }, BLOG_LABEL[type] ?? type),
+    ...(name ? [h('div', { display: 'flex', fontFamily: 'Geist Mono', fontSize: 22, color: C.ink, marginTop: 4, maxWidth: 330, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }, name)] : []),
+  ]);
+}
+
+function blogCard({ category, title, tiles, more }) {
+  const size = title.length <= 48 ? 62 : title.length <= 80 ? 52 : 44;
+  return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
+      h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 860 }, [
+        h('div', { display: 'flex', fontSize: 22, fontWeight: 600, color: '#C6613F', letterSpacing: 1.5, textTransform: 'uppercase' }, category ? `Blog · ${category}` : 'Blog'),
+        h('div', { display: 'block', fontSize: size, lineHeight: 1.12, fontWeight: 700, color: C.ink, letterSpacing: -size * 0.023, marginTop: 22, lineClamp: 3 }, title),
+      ]),
+      h('div', { display: 'flex', marginLeft: 48, flexShrink: 0 }, [logo(120)]),
+    ]),
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+      h('div', { display: 'flex', alignItems: 'center' }, [
+        ...tiles.map((t, i) => blogTile(t, i === 0)),
+        ...(more > 0 ? [h('div', { display: 'flex', fontSize: 22, color: C.muted }, `+${more} more`)] : []),
+      ]),
+      h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 18, flexShrink: 0 }, 'aitmpl.com/blog'),
+    ]),
+    h('div', { display: 'flex', height: 16, width: WIDTH }, BAR_COLORS.map((color) =>
+      h('div', { display: 'flex', height: 16, width: WIDTH / BAR_COLORS.length, backgroundColor: color }))),
+  ]);
+}
+
+function blogEntries() {
+  const dir = join(ROOT, 'src', 'blog');
+  if (!existsSync(dir)) return [];
+  let category = {};
+  try {
+    const items = listItems(parseIndex(JSON.parse(readFileSync(join(ROOT, 'public', 'blog', 'blog-articles.json'), 'utf8'))));
+    category = Object.fromEntries(items.map((i) => [localSlug(i), i.category]).filter(([k]) => k));
+  } catch { /* index missing: cards without a category */ }
+  return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => {
+    const file = join(dir, d.name, 'index.html');
+    if (!existsSync(file)) return [];
+    const src = readFileSync(file, 'utf8');
+    const a = parseArticle(src, d.name);
+    const comps = a.components.length
+      ? a.components.map((c) => ({ type: c.type, name: c.path.split('/').pop() }))
+      : typesFromTags(a.tags.concat(a.articleTags), category[d.name] ?? '').map((t) => ({ type: t, name: '' }));
+    const cat = category[d.name] ?? a.section ?? '';
+    return [{ slug: d.name, category: cat, title: a.title.replace(/\s*[|·-]\s*(Claude Code Templates|aitmpl).*$/i, ''), tiles: comps.slice(0, 2), more: Math.max(0, comps.length - 2) }];
+  });
 }
 
 function siteEntry() {
@@ -392,6 +454,19 @@ if (!isMainThread) {
       manifest.trending = tHash;
       siteRendered++;
     }
+  }
+  // Blog cards: few, rendered on the main thread.
+  for (const b of blogEntries()) {
+    const key = `blog/${b.slug}`;
+    if (only.length && !only.includes(key) && !only.includes('blog')) continue;
+    const file = join(outDir, 'blog', `${b.slug}.png`);
+    const hash = createHash('sha1').update(BLOG_DESIGN_VERSION + JSON.stringify(b)).digest('hex');
+    if (manifest[key] === hash && existsSync(file)) { skipped++; continue; }
+    const svg = await satori(blogCard(b), { width: WIDTH, height: HEIGHT, fonts });
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng());
+    manifest[key] = hash;
+    siteRendered++;
   }
   for (const e of trendingEntries(trending)) {
     const key = `trending/${e.type}/${e.path}`;
