@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "socialfaktory": {
-      "description": "SocialFaktory's social media MCP server: write posts in a brand's voice, generate short video, and schedule or publish on TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Pinterest and Threads. Hosted MCP server with OAuth 2.1, 21 tools: reads spend nothing, a video is priced before it is made, and a post stays a draft until it is sent. Needs a SocialFaktory account; scheduling, publishing and generating need a paid plan. Docs: https://www.socialfaktory.com/docs/mcp",
+      "description": "SocialFaktory's social media MCP server: write posts in a brand's voice, generate short video, and schedule or publish on TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Pinterest and Threads. Hosted MCP server with OAuth 2.1, 21 tools: reading spends no credits, a video can be priced before it is made, and a post stays a draft until it is sent. Needs a SocialFaktory account; scheduling, publishing and generating need a paid plan. Docs: https://www.socialfaktory.com/docs/mcp",
       "type": "http",
       "url": "https://www.socialfaktory.com/mcp"
     }
