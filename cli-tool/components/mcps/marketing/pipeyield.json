@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "pipeyield": {
-      "description": "Pipeyield is an AI Google Ads analyst that works inside Claude. It reviews your Google Ads search terms and shows the spend on searches it suggests excluding. The hosted MCP server uses Streamable HTTP with OAuth sign-in. Connect Google Ads on Pipeyield's sign-in page. Nothing in your Google Ads account changes unless you switch on changes in Claude. Claude can add negatives from your weekly review only after you confirm the list. If you're eligible, your first connected review starts a free 14-day trial with no card required. Pipeyield checks eligibility per company and Google Ads account over 365 days. Claude Code plugin at https://github.com/Pipeyield/pipeyield-review and setup docs at https://pipeyield.com/claude",
+      "description": "Pipeyield is an AI Google Ads analyst that works inside Claude. It reviews your Google Ads search terms and shows the spend on searches it suggests excluding. The hosted MCP server uses Streamable HTTP with OAuth sign-in. Connect Google Ads on Pipeyield's sign-in page. Nothing in your Google Ads account changes unless you switch on changes in Claude. Claude can add negatives from your weekly review only after you confirm the list. If you're eligible, your first connected review starts a free 14-day trial with no card required. Pipeyield checks eligibility per company and Google Ads account over 365 days. Claude Code plugin at https://github.com/Pipeyield/pipeyield-review and setup docs at https://pipeyield.com/claude?utm_source=directory&utm_content=davila7",
       "type": "http",
       "url": "https://app.pipeyield.com/mcp"
     }
