@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "plataforma-contable": {
+      "description": "Plataforma Contable - Chilean accounting for accountants and their client portfolio. Query and work on each company's books: SII purchase and sales records, F29 monthly tax return, bank reconciliation, journal entries, financial statements and payroll. Requires a Plataforma Contable account (plataformacontable.cl). Uses OAuth 2.1 authentication.",
+      "type": "http",
+      "url": "https://app.plataformacontable.cl/api/mcp"
+    }
+  }
+}
