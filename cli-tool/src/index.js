@@ -2070,7 +2070,14 @@ async function installMultipleComponents(options, targetDir) {
     await resolveItems(items);
 
     if (!options.skipHeader) ui.header();
-    ui.plan(items);
+    ui.plan(items, { showWrites: Boolean(options.dryRun) });
+
+    // --dry-run: the plan is the preview. Download nothing, write nothing,
+    // and do not ask where settings should go.
+    if (options.dryRun) {
+      ui.note('Dry run: nothing was written. Run the same command without --dry-run to install.');
+      return;
+    }
 
     // Ask for installation locations once for configuration components.
     // Loops can pull in settings/hooks via their referenced components, so ask when loops are present too.
