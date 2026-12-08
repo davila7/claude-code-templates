@@ -1,11 +1,11 @@
 {
   "mcpServers": {
     "louis-studios": {
-      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 26 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account). Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 2 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
+      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 26 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
       "type": "http",
       "url": "https://louisstudios.dev/mcp",
       "headers": {
-        "Authorization": "Bearer <YOUR_LOUIS_STUDIOS_KEY>"
+        "Authorization": "Bearer ${LOUIS_STUDIOS_KEY}"
       }
     }
   },
