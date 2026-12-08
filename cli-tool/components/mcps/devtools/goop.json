@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "goop": {
+      "description": "Official Goop hosted MCP server (mcp.goop.so/mcp, streamable HTTP). Goop makes design systems for AI coding agents: complete React + Tailwind themes (tokens, components, page templates, light and dark) that your agent installs and builds with. Tools: goop_look (a theme's design rules and exact values), goop_themes, goop_part (a component's page and API), goop_install and goop_update (install commands), goop_plan_page and goop_plan_app (plan a screen or an app from the theme's parts). Requires a Goop account (free plan: Trail's free parts and the design skill; Goop Pro adds the rest) and uses OAuth with dynamic client registration: after installing, run /mcp in Claude Code to sign in; nothing to paste. Docs: https://goop.so",
+      "type": "http",
+      "url": "https://mcp.goop.so/mcp"
+    }
+  }
+}
