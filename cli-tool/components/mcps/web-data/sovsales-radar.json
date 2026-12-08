@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sovsales-radar": {
+      "description": "SovSales Radar MCP — read German public tenders and available evidence for your SovSales Radar profile (public notices from connected German procurement portals and EU TED). Read-only hosted Streamable HTTP server using OAuth 2.1 authentication (dynamic client registration + browser consent screen) — no local runtime or API key needed. Requires a SovSales Radar account (https://sovereignsalesswarm.de/). Setup guide: https://sovereignsalesswarm.de/connector-hilfe",
+      "type": "http",
+      "url": "https://api.sovereignsalesswarm.de/mcp"
+    }
+  }
+}
