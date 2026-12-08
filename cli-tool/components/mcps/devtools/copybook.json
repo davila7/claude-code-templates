@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "copybook": {
+      "description": "Official Copybook hosted MCP server (copybook.page, streamable HTTP). Copybook is a library of prompts, rules, skills and setups for coding agents such as Claude Code, Codex and Cursor, taken from the posts readers saved most on X. Five read-only tools: search_tips and list_facets browse the catalog, get_tip returns one tip with its exact text to copy, find_snippets returns just the sections to paste into AGENTS.md or CLAUDE.md, and check_installed reports which Copybook tips a repo already carries by their source-line IDs. Search and reads need no account; check_installed asks for a Copybook sign-in over OAuth (run /mcp in Claude Code when it asks). Nothing is written to your repo or machine. Docs: https://copybook.page/mcp",
+      "type": "http",
+      "url": "https://copybook.page/mcp/account"
+    }
+  }
+}
