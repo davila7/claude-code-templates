@@ -227,12 +227,17 @@ function fakeApi({ existingAgent = null } = {}) {
     if (req.method === 'GET' && url.pathname === '/v1/files') {
       return sendJson(res, 200, { data: [
         { id: 'file_1', filename: 'report.md', downloadable: true },
-        { id: 'file_2', filename: '../../escape.txt', downloadable: true }
+        { id: 'file_2', filename: '../../escape.txt', downloadable: true },
+        { id: 'file_3', filename: 'report.md', downloadable: true }
       ], next_page: null });
     }
     if (req.method === 'GET' && url.pathname === '/v1/files/file_1/content') {
       res.writeHead(200, { 'content-type': 'application/octet-stream' });
       return res.end('hi\n');
+    }
+    if (req.method === 'GET' && url.pathname === '/v1/files/file_3/content') {
+      res.writeHead(200, { 'content-type': 'application/octet-stream' });
+      return res.end('second\n');
     }
     if (req.method === 'POST' && url.pathname === `/v1/sessions/${sessionId}/archive`) return sendJson(res, 200, { id: sessionId, status: 'terminated' });
     sendJson(res, 404, { error: { message: `no route ${req.method} ${url.pathname}` } });
@@ -295,8 +300,13 @@ test('runTry end to end against a fake API: uploads, creates, streams, downloads
     });
 
     assert.equal(result.stopReason, 'end_turn');
-    assert.deepEqual(result.outputs, ['report.md']);
+    // two outputs named report.md: the second gets a suffix instead of overwriting the first
+    assert.deepEqual(result.outputs, ['report.md', 'report-2.md']);
     assert.equal(fs.readFileSync(path.join(result.outDir, 'report.md'), 'utf8'), 'hi\n');
+    assert.equal(fs.readFileSync(path.join(result.outDir, 'report-2.md'), 'utf8'), 'second\n');
+    assert.match(printed, /Loading components from the catalog/);
+    assert.match(printed, /slightly over/);
+    assert.ok(printed.includes(`2 files in ${result.outDir}/`), 'prints the absolute path outside the current folder');
     assert.ok(!fs.existsSync(path.join(out, '..', 'escape.txt')));
     assert.equal(path.dirname(result.outDir), out);
 
@@ -423,4 +433,43 @@ test('shortDescription keeps the first paragraph without <example> blocks', () =
   assert.equal(t.shortDescription('x'.repeat(600)).length, 500);
   assert.equal(t.shortDescription(undefined), '');
   assert.doesNotMatch(t.shortDescription('a <scr<script>ipt> b'), /[<>]/);
+});
+
+/** A fetch that never answers until its signal aborts (the timer stands in for the open socket). */
+function hanging(url, init) {
+  return new Promise((resolve, reject) => {
+    const socket = setTimeout(() => reject(new Error('the timeout never fired')), 5000);
+    init.signal.addEventListener('abort', () => { clearTimeout(socket); reject(init.signal.reason); });
+  });
+}
+
+test('uniqueOutputPath adds -2, -3… before the extension', () => {
+  const taken = new Set(['README.md', 'README-2.md', 'notes']);
+  assert.equal(t.uniqueOutputPath('README.md', taken), 'README-3.md');
+  assert.equal(t.uniqueOutputPath('notes', taken), 'notes-2');
+  assert.equal(t.uniqueOutputPath('docs/a.tar.gz', new Set(['docs/a.tar.gz'])), 'docs/a.tar-2.gz');
+  assert.equal(t.uniqueOutputPath('new.txt', taken), 'new.txt');
+});
+
+test('displayDir is relative inside the current folder and absolute outside it', () => {
+  const cwd = path.join(os.tmpdir(), 'work');
+  assert.equal(t.displayDir(path.join(cwd, 'cct-run-1'), cwd), 'cct-run-1');
+  assert.equal(t.displayDir(path.join(os.tmpdir(), 'elsewhere', 'cct-run-1'), cwd), path.join(os.tmpdir(), 'elsewhere', 'cct-run-1'));
+});
+
+test('a catalog download that never answers fails with a timeout, before any API call', async () => {
+  const started = Date.now();
+  await assert.rejects(
+    t.runTry({ items: [{ type: 'agent', name: 'business/report-writer' }], prompt: 'x', yes: true }, {
+      fetchImpl: hanging, env: { ANTHROPIC_API_KEY: 'k' }, baseUrl: 'http://127.0.0.1:9', write: () => {}, chalk: plainChalk,
+      handleSignals: false, catalogTimeoutMs: 50
+    }),
+    (error) => error instanceof t.TryError && /Timed out after 0 s downloading agent business\/report-writer from GitHub/.test(error.message)
+  );
+  assert.ok(Date.now() - started < 2000);
+});
+
+test('an API call that never answers fails with a readable timeout', async () => {
+  const client = t.createClient({ auth: { headers: { 'x-api-key': 'k' } }, fetchImpl: hanging, baseUrl: 'http://127.0.0.1:9', timeoutMs: 50 });
+  await assert.rejects(client.get('/v1/agents?limit=100'), /GET \/v1\/agents: no answer after 0 s/);
 });

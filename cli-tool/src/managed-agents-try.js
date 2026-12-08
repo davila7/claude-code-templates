@@ -79,8 +79,13 @@ const RUN_NOTE = [
   '',
   '',
   '# Where you are running',
-  `You are running in a temporary cloud sandbox started from aitmpl.com. Write every file the person should keep to ${OUTPUTS_DIR} (create it if needed): that folder is copied to their computer when you finish. Nothing else is.`
+  `You are running in a temporary cloud sandbox started from aitmpl.com. Write every file the person should keep to ${OUTPUTS_DIR} (create it if needed): that folder is copied to their computer when you finish. Nothing else is.`,
+  'Files come back by file name only, without their folders. Give each file a distinct name, and when the work is a folder tree (a project, a docs site), also save it as one .zip or .tar.gz archive in that folder.'
 ].join('\n');
+
+// GitHub downloads and API calls give up after this long (the event stream has no limit).
+const CATALOG_TIMEOUT_MS = 30000;
+const API_TIMEOUT_MS = 120000;
 
 class TryError extends Error {}
 
@@ -230,6 +235,19 @@ function skillUpload(id, files) {
   return { name, hash, files: paths.map(p => ({ path: `${name}/${p}`, content: files[p].content })) };
 }
 
+/** rel, or rel with -2, -3… before the extension when taken already holds it. */
+function uniqueOutputPath(rel, taken) {
+  if (!taken.has(rel)) return rel;
+  const dir = path.posix.dirname(rel);
+  const ext = path.posix.extname(rel);
+  const stem = path.posix.basename(rel, ext);
+  for (let i = 2; ; i++) {
+    const name = `${stem}-${i}${ext}`;
+    const candidate = dir === '.' ? name : `${dir}/${name}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+}
+
 /** A Files API filename -> a safe path relative to the run folder, or null. */
 function safeOutputPath(filename) {
   let rel = String(filename || '').replace(/\\/g, '/');
@@ -345,7 +363,7 @@ function apiBase(value) {
   return url.origin;
 }
 
-function createClient({ auth, fetchImpl = fetch, baseUrl = API_BASE }) {
+function createClient({ auth, fetchImpl = fetch, baseUrl = API_BASE, timeoutMs = API_TIMEOUT_MS }) {
   const base = String(baseUrl).replace(/\/+$/, '');
   const headers = (extra = {}) => ({
     'anthropic-version': API_VERSION,
@@ -356,17 +374,27 @@ function createClient({ auth, fetchImpl = fetch, baseUrl = API_BASE }) {
   });
 
   async function request(method, urlPath, { body, form, accept, signal } = {}) {
-    const init = { method, headers: headers(accept ? { accept } : {}), signal };
+    const init = { method, headers: headers(accept ? { accept } : {}) };
     if (form) init.body = form;
     else if (body !== undefined) {
       init.headers['content-type'] = 'application/json';
       init.body = JSON.stringify(body);
     }
-    let response = await fetchImpl(`${base}${urlPath}`, init);
-    // A token from `ant auth login` is short-lived: renew it once and retry.
-    if (response.status === 401 && auth.refresh && !form && auth.refresh()) {
-      init.headers = { ...init.headers, ...auth.headers };
-      response = await fetchImpl(`${base}${urlPath}`, init);
+    // The event stream passes its own signal; every other call gets a time limit.
+    const send = () => fetchImpl(`${base}${urlPath}`, { ...init, signal: signal || AbortSignal.timeout(timeoutMs) });
+    let response;
+    try {
+      response = await send();
+      // A token from `ant auth login` is short-lived: renew it once and retry.
+      if (response.status === 401 && auth.refresh && !form && auth.refresh()) {
+        init.headers = { ...init.headers, ...auth.headers };
+        response = await send();
+      }
+    } catch (error) {
+      if (error && error.name === 'TimeoutError') {
+        throw new TryError(`${method} ${urlPath.split('?')[0]}: no answer after ${Math.round(timeoutMs / 1000)} s`);
+      }
+      throw error;
     }
     if (!response.ok) {
       const text = await response.text().catch(() => '');
@@ -504,6 +532,23 @@ function isFinalEvent(event) {
 }
 
 // ---------------------------------------------------------------- component loading
+
+/** fetchImpl with a time limit on each request (headers and body). */
+function withTimeout(fetchImpl, ms) {
+  return (url, init = {}) => fetchImpl(url, { ...init, signal: init.signal || AbortSignal.timeout(ms) });
+}
+
+/** Run a catalog download step, turning a timeout into a readable TryError. */
+async function fromCatalog(what, ms, step) {
+  try {
+    return await step();
+  } catch (error) {
+    if (error && (error.name === 'TimeoutError' || (error.cause && error.cause.name === 'TimeoutError'))) {
+      throw new TryError(`Timed out after ${Math.round(ms / 1000)} s downloading ${what} from GitHub. Check your connection and try again.`);
+    }
+    throw error;
+  }
+}
 
 async function fetchText(url, fetchImpl) {
   const response = await fetchImpl(url, { headers: { 'User-Agent': 'claude-code-templates' } });
@@ -658,22 +703,32 @@ async function downloadOutputs(client, sessionId, outDir, { write, chalk, delays
     if (files.length > 0) break;
   }
   const written = [];
+  const taken = new Set();
   for (const file of files) {
     if (file.downloadable === false) continue;
-    const rel = safeOutputPath(file.filename);
-    if (!rel) {
+    const safe = safeOutputPath(file.filename);
+    if (!safe) {
       write(chalk.yellow(`  skipped a file with an unsafe name: ${oneLine(file.filename, 80)}\n`));
       continue;
     }
+    // Two outputs can share a name (folders are not kept): never overwrite one with another.
+    const rel = uniqueOutputPath(safe, taken);
+    taken.add(rel);
     const target = path.join(outDir, rel);
     if (!target.startsWith(outDir + path.sep)) continue;
     const response = await client.raw('GET', `/v1/files/${encodeURIComponent(file.id)}/content`);
     const content = Buffer.from(await response.arrayBuffer());
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, content);
+    fs.writeFileSync(target, content, { flag: 'wx' });
     written.push(rel);
   }
   return written;
+}
+
+/** outDir relative to the current folder when inside it, else absolute. */
+function displayDir(outDir, cwd = process.cwd()) {
+  const rel = path.relative(cwd, outDir);
+  return rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? rel : outDir;
 }
 
 /**
@@ -707,15 +762,23 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
   const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
-  const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE) });
+  const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   // Load everything from the catalog before spending anything.
+  write(chalk.gray('Loading components from the catalog…\n'));
+  const catalogMs = deps.catalogTimeoutMs || CATALOG_TIMEOUT_MS;
+  const catalogFetch = withTimeout(fetchImpl, catalogMs);
   const agentItem = agents[0];
-  const agentMarkdown = agentItem ? await loadMarkdownComponent('agent', agentItem.name, fetchImpl) : null;
-  const commandMarkdown = commands[0] ? await loadMarkdownComponent('command', commands[0].name, fetchImpl) : null;
+  const agentMarkdown = agentItem
+    ? await fromCatalog(`agent ${agentItem.name}`, catalogMs, () => loadMarkdownComponent('agent', agentItem.name, catalogFetch))
+    : null;
+  const commandMarkdown = commands[0]
+    ? await fromCatalog(`command ${commands[0].name}`, catalogMs, () => loadMarkdownComponent('command', commands[0].name, catalogFetch))
+    : null;
   const skillUploads = [];
   for (const skill of skills) {
-    skillUploads.push({ id: skill.name, upload: skillUpload(skill.name, await loadSkillFiles(skill.name, fetchImpl)) });
+    const files = await fromCatalog(`skill ${skill.name}`, catalogMs, () => loadSkillFiles(skill.name, catalogFetch));
+    skillUploads.push({ id: skill.name, upload: skillUpload(skill.name, files) });
   }
   const message = commandMarkdown ? commandPrompt(commandMarkdown, userPrompt) : userPrompt;
   const preview = agentDefinition({ id: agentItem ? agentItem.name : DEFAULT_AGENT_ID, markdown: agentMarkdown, skills: skillUploads.map(() => ({ skillId: 'pending' })) });
@@ -727,6 +790,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   if (commands[0]) write(`  command  ${commands[0].name}\n`);
   write(`  network  limited (package managers only)\n`);
   write(`  budget   ${formatUsd(budgetUsd)} of list cost, billed to your Console organization\n`);
+  write(chalk.gray('           checked after each model call, so the last call can take it slightly over\n'));
   if (preview.droppedTools.length > 0) {
     write(chalk.gray(`  not available in the cloud: ${preview.droppedTools.join(', ')}\n`));
   }
@@ -800,7 +864,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   write('\n');
   const reasonText = {
     end_turn: 'finished',
-    budget_reached: `stopped at the ${formatUsd(budgetUsd)} budget (raise it with --budget)`,
+    budget_reached: `stopped at the ${formatUsd(budgetUsd)} budget (the last model call can go slightly over; raise it with --budget)`,
     retries_exhausted: 'stopped after repeated errors',
     refusal: 'stopped: the model declined the task',
     requires_action: 'stopped: the agent asked for input this run cannot give',
@@ -811,7 +875,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   const cost = formatListCost(state.listCost);
   if (cost) write(chalk.gray(`  list cost ${cost}\n`));
   if (outputs.length > 0) {
-    write(`  ${outputs.length} file${outputs.length === 1 ? '' : 's'} in ${path.relative(process.cwd(), outDir) || outDir}/\n`);
+    write(`  ${outputs.length} file${outputs.length === 1 ? '' : 's'} in ${displayDir(outDir)}/\n`);
     for (const rel of outputs.slice(0, 20)) write(chalk.gray(`    ${rel}\n`));
     if (outputs.length > 20) write(chalk.gray(`    … and ${outputs.length - 20} more\n`));
   } else {
@@ -834,6 +898,9 @@ module.exports = {
   agentDefinition,
   skillUpload,
   safeOutputPath,
+  uniqueOutputPath,
+  displayDir,
+  withTimeout,
   parseBudget,
   formatListCost,
   resolveAuth,
