@@ -1,0 +1,15 @@
+{
+  "repo": "gmvdotdev/skills",
+  "path": "sales-profit-health-audit",
+  "commit": "c528526001b9717f63e28d373ab9bc348f4852e6",
+  "license": "MIT",
+  "author": "GMV",
+  "include": [
+    "SKILL.md",
+    "LICENSE",
+    "assets",
+    "references/csv-formats.md",
+    "references/sidekick-prompt.md",
+    "scripts"
+  ]
+}
