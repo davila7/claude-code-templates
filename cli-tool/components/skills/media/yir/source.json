@@ -1,0 +1,15 @@
+{
+  "repo": "yir-ai/skills",
+  "path": "skills/yir",
+  "commit": "6c7c1ea4828775bb0d14400c5a49fe20fd184e07",
+  "license": "MIT",
+  "author": "Yir",
+  "include": [
+    "SKILL.md",
+    "scripts/yir.mjs",
+    "scripts/account.mjs",
+    "scripts/from-fal.mjs",
+    "scripts/translate.mjs",
+    "scripts/fal-dialect.json"
+  ]
+}
