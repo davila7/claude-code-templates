@@ -1,15 +1,22 @@
 #!/usr/bin/env node
 // Yir Standard API command line for agents. Zero dependencies, Node.js >= 18.
-// Auth: YIR_API_KEY (required). Optional YIR_BASE_URL (default https://gateway.yir.ai).
+// Auth: YIR_API_KEY (required). Optional YIR_BASE_URL (default https://gateway.yir.ai; https only,
+// plain http only for localhost, 127.0.0.1 or [::1]).
 import { parseArgs } from "node:util";
 import { readFile, writeFile, mkdir, stat, rm, rename } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.0";
+const VERSION = "0.5.1";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
+// The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
+const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const REQUEST_TIMEOUT_MS = 30000;
+// Upper bound for --timeout (24 h): the wait loop needs a finite deadline.
+const MAX_TIMEOUT_SEC = 86400;
+// Positional arguments each command takes after its name; more is a usage error.
+const ARITY = { models: 0, model: 1, quote: 1, image: 0, video: 0, audio: 0, music: 0, "3d": 0, job: 1, cancel: 1, batch: 1 };
 const TERMINAL = new Set(["succeeded", "failed", "cancelled"]);
 const JOB_ID = /^[1-9][0-9]*$/;
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
@@ -112,10 +119,17 @@ Batch options:
   --retry-failed            Re-submit jobs that failed in an earlier run (default: keep the failure)
 
 Output: quote/image/video/audio/3d/job/cancel/batch print one JSON object on stdout; progress goes to stderr.
-Each saved result gets a <name>.json sidecar with model, prompt, parameters, channel, Job ID and charge
-(plus lyrics and measured duration for audio, face count for 3d).
-Exit codes: 0 ok, 1 API or job failure, 2 usage error, 3 wait timed out (job still running).
-Environment: YIR_API_KEY (create one in the Console at ${CONSOLE_URL}), YIR_BASE_URL (optional).
+Generation and batch commands write a <name>.json sidecar next to each saved result with model, prompt,
+parameters, references, channel, Job ID and charge (plus lyrics and measured duration for audio, face
+count for 3d). \`job <id> --download\` saves the result again, but its sidecar has only the Job's own
+fields: the original prompt, parameters and references are not recoverable from the Job ID.
+Errors: API failures print {"error": {...}, "hint": ...} on stdout and exit 1; local failures (upload,
+download, files) print "error: ..." on stderr and exit 1; usage and configuration errors exit 2.
+batch lists plan problems (including quote errors) on stderr with exit 2; per-job failures are in jobs[].error.
+Exit codes: 0 ok, 1 API or job failure (including a succeeded Job with no result file saved), 2 usage
+error, 3 wait timed out (job still running).
+Environment: YIR_API_KEY (create one in the Console at ${CONSOLE_URL}), YIR_BASE_URL (optional; must be
+https, plain http only for localhost, 127.0.0.1 or [::1]).
 `;
 
 class UsageError extends Error {}
@@ -146,8 +160,21 @@ function apiKey() {
   return key;
 }
 
+// Checked before the first request, so a misconfigured YIR_BASE_URL never receives the API Key.
+function gatewayBase() {
+  let url;
+  // The value is never echoed: it may carry credentials.
+  try { url = new URL(BASE_URL); } catch { throw new UsageError("YIR_BASE_URL is not a valid URL; expected e.g. https://gateway.yir.ai"); }
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && LOOPBACK.has(url.hostname))) {
+    throw new UsageError(`YIR_BASE_URL must use https:// (plain http:// is allowed only for localhost, 127.0.0.1 or [::1]); got ${url.protocol}//${url.host}. Unset it to use https://gateway.yir.ai`);
+  }
+  // Checked on the raw string: an empty trailing ? or # parses as no query, but would swallow the appended API path.
+  if (url.username || url.password || /[?#]/.test(BASE_URL)) throw new UsageError("YIR_BASE_URL must not contain credentials, a query or a fragment");
+  return BASE_URL;
+}
+
 async function api(method, path, { body, headers = {}, holdMs = 0 } = {}) {
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await fetch(`${gatewayBase()}${path}`, {
     method,
     headers: { Authorization: `Bearer ${apiKey()}`, "User-Agent": `yir-skill/${VERSION}`,
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...headers },
@@ -461,7 +488,7 @@ async function waitForJob(id, timeoutSec) {
     try {
       status = await api("GET", `/v1/jobs/${id}/status${wait > 0 ? `?wait=${wait}` : ""}`, { holdMs: wait * 1000 });
     } catch (e) {
-      if (e instanceof APIError && !e.retryable && e.status < 500) throw e;
+      if (e instanceof UsageError || (e instanceof APIError && !e.retryable && e.status < 500)) throw e;
       log(`status query failed (${e.code || e.message}); retrying`);
       await sleep(Math.min(e.retryAfterMs ?? 5000, Math.max(0, remaining)));
       continue;
@@ -523,8 +550,15 @@ async function save(job, outDir, stem, request) {
 
 async function finish(job, values, request) {
   const paths = await save(job, values.out || "yir-output", stemOf(values, job), request);
-  print(summarizeJob(job, paths));
-  return job.status === "succeeded" ? 0 : 1;
+  const summary = summarizeJob(job, paths);
+  if (job.status !== "succeeded") return print(summary), 1;
+  if (paths.length) return print(summary), 0;
+  // A succeeded Job whose result cannot be downloaded (expired, removed or empty) saved nothing: not a success.
+  summary.message = `Job succeeded but no result file was saved: result availability is ${job.result?.availability ?? "unknown"}`
+    + ` with ${job.result?.files?.length ?? 0} file(s). Resubmitting creates and bills a new Job; check \`node yir.mjs job ${job.id}\` first.`;
+  print(summary);
+  log(`error: ${summary.message}`);
+  return 1;
 }
 
 function stemOf(values, job) {
@@ -977,7 +1011,14 @@ async function main(argv) {
   if (values.version) return process.stdout.write(`${VERSION}\n`), 0;
   const [cmd, arg] = positionals;
   if (values.help || !cmd || cmd === "help") return process.stdout.write(HELP), 0;
-  if (values.timeout !== undefined && !(Number(values.timeout) > 0)) throw new UsageError("--timeout must be a positive number of seconds");
+  if (ARITY[cmd] !== undefined && positionals.length > ARITY[cmd] + 1) {
+    throw new UsageError(`unexpected argument "${positionals[ARITY[cmd] + 1]}" for ${cmd}; quote values that contain spaces (e.g. --prompt "a red fox"), run with --help`);
+  }
+  if (values.timeout !== undefined) {
+    const timeout = Number(values.timeout);
+    if (!Number.isFinite(timeout) || timeout <= 0 || timeout > MAX_TIMEOUT_SEC) throw new UsageError(`--timeout must be a positive number of seconds, at most ${MAX_TIMEOUT_SEC} (24 h)`);
+  }
+  if (ARITY[cmd] !== undefined) gatewayBase();
   switch (cmd) {
     case "models": return cmdModels(values);
     case "model": return cmdModel(arg, values);
