@@ -1,0 +1,7 @@
+{
+  "repo": "Clensh/variantgate-agent",
+  "path": "integrations/claude-code",
+  "commit": "7647435dba31b1b0f552ada22b5bf045325cba6b",
+  "license": "MIT",
+  "author": "VariantGate"
+}
