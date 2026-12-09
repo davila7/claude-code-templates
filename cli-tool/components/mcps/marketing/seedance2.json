@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "seedance2": {
+      "description": "Seedance 2 remote MCP server (Streamable HTTP, OAuth sign-in, no API key). Generate AI videos with ByteDance's Seedance 2.5, 2.5 Flash, 2.0, 2.0 Fast and 2 Mini (text to video, first/last frame image to video, reference to video with images, video and audio; clips up to 30 s, up to 1080p, optional generated sound), plus Veo 3.1, Kling, Wan and MiniMax video and Nano Banana / GPT Image / Seedream images, on one credit balance. Prices are listed by list_models before anything is spent; failed generations are refunded. Generation runs on seedance2.net; upload_media sends only files you choose. Paid credits (new accounts get free credits). Docs: https://www.seedance2.net/plugin | Plugin + skills: https://github.com/nereo-io/seedance2-plugin",
+      "type": "http",
+      "url": "https://www.seedance2.net/mcp"
+    }
+  },
+  "mcpTools": {
+    "seedance2": [
+      {
+        "name": "list_models",
+        "title": "List models",
+        "description": "Video and image models with their modes, durations, resolutions, aspect ratios, inputs and credit prices. Never spends credits.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_video",
+        "title": "Generate video",
+        "description": "Start a video from text, a first and optional last frame, or reference images, videos and audio. Spends credits; returns a taskId.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_image",
+        "title": "Generate image",
+        "description": "Start an image from text, or edit / combine images. Spends credits; returns a taskId.",
+        "readOnly": false
+      },
+      {
+        "name": "get_task",
+        "title": "Get task",
+        "description": "A generation's state and, when done, its output URLs; or the user's latest generations. Never spends credits.",
+        "readOnly": true
+      },
+      {
+        "name": "upload_media",
+        "title": "Upload media",
+        "description": "Upload URLs for the user's own image, video or audio files to use as frames or references. Never spends credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_account",
+        "title": "Get account",
+        "description": "The signed-in user's credit balance and plan. Never spends credits.",
+        "readOnly": true
+      }
+    ]
+  }
+}
