@@ -29,7 +29,7 @@
       {
         "name": "reverse-ip",
         "title": "Reverse IP Lookup",
-        "description": "Find other domains hosted on the same IP."
+        "description": "Resolve the PTR/reverse-DNS hostname for an IP address."
       },
       {
         "name": "ping",
