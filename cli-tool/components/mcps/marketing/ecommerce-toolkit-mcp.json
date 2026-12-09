@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "ecommerce-toolkit-mcp": {
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce tools locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): GS1 GTIN check-digit validation, Schema.org Product JSON-LD verification, Google/Meta shopping feed QA, Pareto ABC inventory & reorder planning, 2026-2027 retail calendar (.ics export), and TikTok/Reels/Shorts ad safe-zone checks. No API key required. Official MCP Registry: dev.gmv/ecommerce-toolkit-mcp@1.0.0. Source: https://github.com/gmvdotdev/ecommerce-toolkit-mcp.",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--network=none",
+        "ghcr.io/gmvdotdev/ecommerce-toolkit-mcp:1.0.0@sha256:25f62510a872a92ff4d205e2d6c3a5d49cd885646505bdf64ea9fb153aa77a1d"
+      ]
+    }
+  },
+  "mcpTools": {
+    "ecommerce-toolkit-mcp": [
+      {
+        "name": "validate_gtin",
+        "readOnly": true,
+        "description": "Validate or compute GS1 Mod-10 check digits for single or bulk GTIN-8, UPC-A (GTIN-12), EAN-13 (GTIN-13), and ITF-14 (GTIN-14) barcodes."
+      },
+      {
+        "name": "check_product_schema",
+        "readOnly": true,
+        "description": "Validate Schema.org Product, Offer, AggregateOffer, and ProductGroup JSON-LD snippets for Google Rich Results and Merchant Listings."
+      },
+      {
+        "name": "audit_shopping_feed",
+        "readOnly": true,
+        "description": "Parse CSV/TSV/semicolon product feeds and audit rows against Google Merchant Center and Meta Commerce requirements."
+      },
+      {
+        "name": "plan_inventory_abc",
+        "readOnly": true,
+        "description": "Run deterministic Pareto ABC inventory classification, safety stock, reorder points, stockout risk, and MOQ-aware purchase order quantities."
+      },
+      {
+        "name": "get_ecommerce_calendar",
+        "readOnly": true,
+        "description": "Return verified 2026-2027 e-commerce peak dates, creative kickoff deadlines, and optional RFC-5545 .ics calendar exports."
+      },
+      {
+        "name": "get_ad_safe_zones",
+        "readOnly": true,
+        "description": "Compute safe-zone bounds and CTA overlap checks for TikTok In-Feed Ads, TikTok Organic, Instagram Reels, and YouTube Shorts."
+      }
+    ]
+  }
+}
