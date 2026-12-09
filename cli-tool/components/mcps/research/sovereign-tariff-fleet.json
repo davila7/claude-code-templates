@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "sovereign-tariff-fleet": {
-      "description": "MIT-licensed remote MCP server (Streamable HTTP, no API key required) for live US trade, tariff, and procurement compliance powered by Z3 SMT optimization over live USITC 2026HTSRev24 Chapter 99 U.S. Notes, US Census International Trade bilateral flows, SEC EDGAR XBRL tariff-refund disclosures, SAM.gov/USASpending TAA RFI sourcing, CBP Weekly Customs Bulletin 19 U.S.C. 1625(c) revocations, US Court of International Trade 28 U.S.C. 1581(i) opinions, and the US FTZ Board grantee directory. Official MCP Registry: io.github.pjrpjr/sovereign-tariff-fleet | Source: https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "description": "Free hosted read-only MCP server (free tier with all 11 read-only tools, no API key or signup required; MIT-licensed self-hostable core; optional paid audit packs for commercial engagements) over Streamable HTTP for live US trade, tariff, and procurement compliance powered by Z3 SMT optimization over live USITC 2026HTSRev24 Chapter 99 U.S. Notes, US Census International Trade bilateral flows, SEC EDGAR XBRL tariff-refund disclosures, SAM.gov/USASpending TAA RFI sourcing, CBP Weekly Customs Bulletin 19 U.S.C. 1625(c) revocations, US Court of International Trade 28 U.S.C. 1581(i) opinions, and the US FTZ Board grantee directory. Official MCP Registry: io.github.pjrpjr/sovereign-tariff-fleet | Source: https://github.com/pjrpjr/sovereign-tariff-fleet",
       "type": "http",
       "url": "https://tariff.fastmesh.dev/mcp"
     }
