@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "louis-studios": {
-      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 26 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
+      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 28 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. It also shoots the app or site on iPhone and MacBook as studio-lit photos and videos, rendered on the user's own machine. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
       "type": "http",
       "url": "https://louisstudios.dev/mcp",
       "headers": {
@@ -166,6 +166,18 @@
         "title": "Check a component you reworked",
         "description": "Checks a component file after you changed its code.",
         "readOnly": true
+      },
+      {
+        "name": "showroom_options",
+        "title": "Showroom options",
+        "description": "Everything a Showroom shoot can use: iPhone 18 Pro Max, iPhone Duo and MacBook Pro with their finishes, shots, 30 camera moves, lights, kits, aspects and sizes, plus the prices and the account's coins.",
+        "readOnly": true
+      },
+      {
+        "name": "showroom_shoot",
+        "title": "Plan a Showroom shoot",
+        "description": "Plans brand photos and videos of the user's design, app or website on iPhone or MacBook and returns one command that renders them on the user's machine, in its own Chrome without a window.",
+        "readOnly": false
       }
     ]
   }
