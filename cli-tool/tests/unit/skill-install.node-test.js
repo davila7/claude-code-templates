@@ -99,7 +99,7 @@ test('--dry-run with a component installs nothing and downloads nothing', async 
   assert.ok(!fetched.includes(AGENT_URL), 'a dry run downloaded the agent');
   assert.match(output, /security\/demo-agent/);
   assert.match(output, /\.claude\/agents\//);
-  assert.match(output, /nothing was written/i);
+  assert.match(output, /no component was downloaded or installed/i);
 });
 
 test('the same install without --dry-run writes the agent', async (t) => {

@@ -2072,10 +2072,10 @@ async function installMultipleComponents(options, targetDir) {
     if (!options.skipHeader) ui.header();
     ui.plan(items, { showWrites: Boolean(options.dryRun) });
 
-    // --dry-run: the plan is the preview. Download nothing, write nothing,
+    // --dry-run: the plan is the preview. Download and install no component,
     // and do not ask where settings should go.
     if (options.dryRun) {
-      ui.note('Dry run: nothing was written. Run the same command without --dry-run to install.');
+      ui.note('Dry run: no component was downloaded or installed. Run the same command without --dry-run to install.');
       return;
     }
 
