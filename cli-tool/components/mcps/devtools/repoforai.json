@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "repoforai": {
+      "description": "RepoForAI remote MCP server (Streamable HTTP, no account or API key). Live open-source AI GitHub intelligence: 24h/7d star velocity from 6-hour snapshots, deterministic 0-100 Engineering Health Scores, SPDX commercial license checks (MIT/Apache-2.0 vs AGPL/copyleft), head-to-head repo comparisons, open-source alternatives to proprietary AI tools, and structured .md architecture briefings. Strictly read-only; nothing on your machine is read. Open-source MIT stdio bridge also available. Docs: https://repoforai.com/developers | Source: https://github.com/repoforai/repoforai-mcp",
+      "type": "http",
+      "url": "https://repoforai.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "repoforai": [
+      {
+        "name": "get_trending_ai_repos",
+        "title": "Get Trending Open-Source AI Repos",
+        "description": "Fetch top trending open-source AI repositories on GitHub tracked by RepoForAI with real 24h/7d star velocity and commercial license verdicts.",
+        "readOnly": true
+      },
+      {
+        "name": "search_ai_repos",
+        "title": "Search Open-Source AI Repos",
+        "description": "Search RepoForAI curated index of open-source AI tools, LLMs, agents, MCP servers, and RAG libraries.",
+        "readOnly": true
+      },
+      {
+        "name": "get_repo_briefing",
+        "title": "Get Repository Architecture Briefing",
+        "description": "Return the structured Markdown (.md) architecture briefing, license check, and quickstart commands for a GitHub AI repository.",
+        "readOnly": true
+      },
+      {
+        "name": "compare_ai_repos",
+        "title": "Compare Two Open-Source AI Repos",
+        "description": "Compare two open-source AI repositories side-by-side on stars, 7d velocity, language, commercial license, and positioning.",
+        "readOnly": true
+      },
+      {
+        "name": "get_open_source_alternatives",
+        "title": "Find Open-Source AI Alternatives",
+        "description": "Find top open-source AI alternatives to commercial tools (e.g. cursor, chatgpt, perplexity, notebooklm, elevenlabs, midjourney, devin, pinecone) or to another GitHub repo (owner/name).",
+        "readOnly": true
+      }
+    ]
+  }
+}
