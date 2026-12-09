@@ -1,0 +1,13 @@
+{
+  "repo": "Virlo-AI/openshortform",
+  "path": "skills/shortform-audit",
+  "commit": "75f7686ea43af5b6ca0b854f64a9eb18c4947176",
+  "license": "MIT",
+  "author": "Virlo",
+  "include": [
+    "SKILL.md",
+    "scripts",
+    "templates",
+    "samples"
+  ]
+}
