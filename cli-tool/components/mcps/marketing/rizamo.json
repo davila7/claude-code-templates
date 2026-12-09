@@ -1,0 +1,367 @@
+{
+  "mcpServers": {
+    "rizamo": {
+      "description": "Rizamo: social media publishing for AI agents. Publish and schedule posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube, Google Business Profile and Bluesky, see how they did (analytics and audience), and answer comments, messages and Google reviews. Hosted remote server (Streamable HTTP); sign in to Rizamo with OAuth, there is no API key to paste. Free for two social accounts, no card. Docs: https://docs.rizamo.com/connect-an-agent",
+      "type": "http",
+      "url": "https://mcp.rizamo.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "rizamo": [
+      {
+        "name": "list_profiles",
+        "title": "List profiles",
+        "description": "Lists the team's profiles: the brands or clients it posts for, each with its own accounts, posting queue and time zone.",
+        "readOnly": true
+      },
+      {
+        "name": "get_queue",
+        "title": "Get a profile's queue",
+        "description": "Shows a profile's weekly posting times, the next free ones and the posts already queued.",
+        "readOnly": true
+      },
+      {
+        "name": "set_queue",
+        "title": "Set a profile's queue",
+        "description": "Replaces a profile's weekly posting times, in the profile's own time zone. Posts already queued keep their times.",
+        "readOnly": false
+      },
+      {
+        "name": "list_accounts",
+        "title": "List accounts",
+        "description": "Lists the connected social accounts with their network, handle, profile, status and the formats each takes.",
+        "readOnly": true
+      },
+      {
+        "name": "get_account",
+        "title": "Get an account",
+        "description": "Shows one connected account: its network, handle, status, billing, capabilities and the formats it publishes.",
+        "readOnly": true
+      },
+      {
+        "name": "get_tiktok_creator_info",
+        "title": "Get a TikTok account's posting settings",
+        "description": "Reads a TikTok account's posting settings from TikTok, the options a TikTok post chooses from.",
+        "readOnly": true
+      },
+      {
+        "name": "search_music",
+        "title": "Search music for a post",
+        "description": "Finds music an account can put on a TikTok post or an Instagram reel.",
+        "readOnly": true
+      },
+      {
+        "name": "search_places",
+        "title": "Search places for a post",
+        "description": "Finds places by name to tag as the location of an Instagram or Facebook post.",
+        "readOnly": true
+      },
+      {
+        "name": "get_account_removal",
+        "title": "Preview removing an account",
+        "description": "Counts what removing an account would do to the posts that use it, without changing anything.",
+        "readOnly": true
+      },
+      {
+        "name": "remove_account",
+        "title": "Remove an account",
+        "description": "Removes an account from Rizamo: it stops publishing and billing, and nothing changes on the network.",
+        "readOnly": false
+      },
+      {
+        "name": "get_connect_link",
+        "title": "Get a link to connect an account",
+        "description": "Makes a link for whoever manages a social account to log in on the network and connect it, with no Rizamo account.",
+        "readOnly": false
+      },
+      {
+        "name": "list_fields",
+        "title": "List custom fields",
+        "description": "Lists the team's custom fields, such as a campaign, to set on posts and to filter posts and analytics by.",
+        "readOnly": true
+      },
+      {
+        "name": "list_posts",
+        "title": "List posts",
+        "description": "Lists the posts made in Rizamo (drafts, scheduled, published or failed), filtered by status, profile, account, time, text or custom fields.",
+        "readOnly": true
+      },
+      {
+        "name": "get_post",
+        "title": "Get a post",
+        "description": "Shows one post with each target's status, link and error.",
+        "readOnly": true
+      },
+      {
+        "name": "create_post",
+        "title": "Create a post",
+        "description": "Creates a post on one or more accounts as a draft, scheduled for a time, or queued for the profile's next free posting time.",
+        "readOnly": false
+      },
+      {
+        "name": "update_post",
+        "title": "Update a post",
+        "description": "Changes a post's text, media, time, targets or fields, schedules a draft, or moves it back to draft.",
+        "readOnly": false
+      },
+      {
+        "name": "validate_post",
+        "title": "Check a post",
+        "description": "Checks a post without creating it: every problem at once, and each network's media rules.",
+        "readOnly": true
+      },
+      {
+        "name": "publish_post",
+        "title": "Publish a post now",
+        "description": "Publishes a post now on every target that is not live yet, failed ones included.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_post",
+        "title": "Delete a post",
+        "description": "Deletes a post and removes it from its networks where they allow it. It can be restored for a limited time.",
+        "readOnly": false
+      },
+      {
+        "name": "restore_post",
+        "title": "Restore a deleted post",
+        "description": "Brings back a recently deleted post, scheduled again or as a draft.",
+        "readOnly": false
+      },
+      {
+        "name": "share_post",
+        "title": "Share a preview of a post",
+        "description": "Makes a link where anyone can see a post as it will look on each account, without signing in, for 30 days.",
+        "readOnly": false
+      },
+      {
+        "name": "unshare_post",
+        "title": "Stop sharing a post",
+        "description": "Stops every preview link of a post at once.",
+        "readOnly": false
+      },
+      {
+        "name": "list_network_posts",
+        "title": "List posts on the networks",
+        "description": "Lists everything published on the connected accounts, made in Rizamo or in the networks' own apps, with its latest numbers.",
+        "readOnly": true
+      },
+      {
+        "name": "get_network_post",
+        "title": "Get a post on a network",
+        "description": "Shows one published post with its latest numbers and, where its network gives them, details such as completion rate, traffic sources and viewers.",
+        "readOnly": true
+      },
+      {
+        "name": "get_network_post_timeline",
+        "title": "Get a post's numbers day by day",
+        "description": "Shows how one post's views and engagements grew, day by day.",
+        "readOnly": true
+      },
+      {
+        "name": "create_media",
+        "title": "Add an image or video",
+        "description": "Adds an image or video for a post, imported from a public URL or uploaded.",
+        "readOnly": false
+      },
+      {
+        "name": "get_media",
+        "title": "Get media",
+        "description": "Shows whether an image or video is ready, with its size, dimensions, length and a link to view it.",
+        "readOnly": true
+      },
+      {
+        "name": "create_upload",
+        "title": "Ask a person for files",
+        "description": "Makes a page where a person adds images or videos without an account, ready to use on a post.",
+        "readOnly": false
+      },
+      {
+        "name": "get_upload",
+        "title": "Get an upload request",
+        "description": "Shows whether the person sent their files, and the media ready for a post.",
+        "readOnly": true
+      },
+      {
+        "name": "create_link",
+        "title": "Create a short link",
+        "description": "Makes a short link that counts its clicks by day and country, keeping nothing about who clicks.",
+        "readOnly": false
+      },
+      {
+        "name": "list_links",
+        "title": "List short links",
+        "description": "Lists the team's short links, newest first, each with its clicks so far.",
+        "readOnly": true
+      },
+      {
+        "name": "get_link",
+        "title": "Get a short link",
+        "description": "Shows a short link's clicks in all, per day and per country.",
+        "readOnly": true
+      },
+      {
+        "name": "update_link",
+        "title": "Update a short link",
+        "description": "Changes where a short link sends people, or when it expires, for every click from then on.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_link",
+        "title": "Delete a short link",
+        "description": "Stops a short link everywhere it was shared and deletes its click counts.",
+        "readOnly": false
+      },
+      {
+        "name": "list_threads",
+        "title": "List inbox threads",
+        "description": "Lists comment, message and review threads, newest first, filtered by status, kind, post or teammate.",
+        "readOnly": true
+      },
+      {
+        "name": "list_commented_posts",
+        "title": "List commented posts",
+        "description": "Lists the posts people commented on, most recently commented first, with their open and unread threads counted.",
+        "readOnly": true
+      },
+      {
+        "name": "get_thread",
+        "title": "Get a thread",
+        "description": "Shows a thread's comments or messages, oldest first.",
+        "readOnly": true
+      },
+      {
+        "name": "reply_to_thread",
+        "title": "Reply in a thread",
+        "description": "Answers a comment publicly or a message privately as the account, or sets the business's reply to a Google review.",
+        "readOnly": false
+      },
+      {
+        "name": "update_thread",
+        "title": "Update a thread",
+        "description": "Marks a thread done or open, read or unread, or hands it to a teammate. Nothing is sent to the network.",
+        "readOnly": false
+      },
+      {
+        "name": "mark_post_comments_done",
+        "title": "Mark a post's comments done",
+        "description": "Closes the open comment threads on one post at once.",
+        "readOnly": false
+      },
+      {
+        "name": "hide_comment",
+        "title": "Hide a comment",
+        "description": "Hides a comment on its network, or shows it again.",
+        "readOnly": false
+      },
+      {
+        "name": "like_comment",
+        "title": "Like a comment",
+        "description": "Likes a comment as the Facebook or LinkedIn Page, or takes the like back.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_comment",
+        "title": "Delete a comment",
+        "description": "Deletes a comment from its network with the replies under it, or takes a Google review reply off. It cannot be undone.",
+        "readOnly": false
+      },
+      {
+        "name": "list_members",
+        "title": "List team members",
+        "description": "Lists the team members you can see, with their roles and profiles, to hand a thread to.",
+        "readOnly": true
+      },
+      {
+        "name": "list_comment_automations",
+        "title": "List comment automations",
+        "description": "Lists the comment automations, newest first, with their keywords, message, status and numbers.",
+        "readOnly": true
+      },
+      {
+        "name": "get_comment_automation",
+        "title": "Get a comment automation",
+        "description": "Shows one comment automation: its settings, whether it is armed or paused and why, and its numbers.",
+        "readOnly": true
+      },
+      {
+        "name": "create_comment_automation",
+        "title": "Create a comment automation",
+        "description": "Answers comments with a keyword by private message, such as \"comment GUIDE and get the link\", on an Instagram account or Facebook Page.",
+        "readOnly": false
+      },
+      {
+        "name": "update_comment_automation",
+        "title": "Update a comment automation",
+        "description": "Changes what a comment automation answers or says, or pauses and resumes it.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_comment_automation",
+        "title": "Delete a comment automation",
+        "description": "Deletes a comment automation for good, with its log of runs.",
+        "readOnly": false
+      },
+      {
+        "name": "list_comment_automation_runs",
+        "title": "List a comment automation's runs",
+        "description": "Lists every comment an automation matched, newest first, and what it sent.",
+        "readOnly": true
+      },
+      {
+        "name": "test_comment_automation",
+        "title": "Test a comment automation",
+        "description": "Shows whether a sample comment would trigger an automation and the messages it would send. Nothing is sent.",
+        "readOnly": true
+      },
+      {
+        "name": "get_analytics",
+        "title": "Get analytics",
+        "description": "Reports the accounts' views, reach, engagements, posts and followers for a period against the one before, by day and network, with the top posts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_post_performance",
+        "title": "List how each post did",
+        "description": "Ranks every post published in a period by its views, reach, engagements and engagement rate.",
+        "readOnly": true
+      },
+      {
+        "name": "get_audience",
+        "title": "Get the audience",
+        "description": "Shows who follows each account and who engaged this month, by age, gender, country and city where the network gives them, and when followers are active.",
+        "readOnly": true
+      },
+      {
+        "name": "list_search_keywords",
+        "title": "List search keywords",
+        "description": "Lists what people searched on Google to find each Google Business Profile location, by month.",
+        "readOnly": true
+      },
+      {
+        "name": "list_events",
+        "title": "List events",
+        "description": "Lists what happened to the team's posts, accounts, inbox and automations, newest first, and who did it.",
+        "readOnly": true
+      },
+      {
+        "name": "list_webhooks",
+        "title": "List webhook endpoints",
+        "description": "Lists the team's webhook endpoints with the events they take and whether their deliveries work.",
+        "readOnly": true
+      },
+      {
+        "name": "list_webhook_deliveries",
+        "title": "List webhook deliveries",
+        "description": "Lists the events sent to each webhook endpoint and how it answered, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_billing",
+        "title": "Get plan and usage",
+        "description": "Shows the plan, how many accounts the team pays for and what one more adds.",
+        "readOnly": true
+      }
+    ]
+  }
+}
