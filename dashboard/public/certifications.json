@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-09T03:11:45Z",
+  "lastUpdated": "2026-12-10T03:19:17Z",
   "sources": [
     "Anthropic Academy",
     "Anthropic Partner Academy",
@@ -715,7 +715,7 @@
       "role": "Developer",
       "platform": "Microsoft Learn",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "GitHub",
@@ -734,7 +734,7 @@
       "role": "Developer",
       "platform": "Microsoft Learn",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "GitHub",
@@ -753,7 +753,7 @@
       "role": "Business",
       "platform": "Microsoft Learn",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -762,8 +762,8 @@
       ],
       "eligibility": "public",
       "topics": [
-        "AI Foundations",
-        "Getting Started with AI"
+        "AI",
+        "Foundations"
       ],
       "source": "openai-academy",
       "price": null,
@@ -773,7 +773,7 @@
       "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
       "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -783,17 +783,17 @@
       "eligibility": "public",
       "topics": [
         "Applied AI",
-        "Workflows"
+        "Foundations"
       ],
       "source": "openai-academy",
       "price": null,
       "id": "openai-applied-ai-foundations-szsmv",
       "kind": "course",
       "title": "Applied AI Foundations",
-      "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps and identify where ChatGPT can help.",
+      "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
       "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -810,10 +810,10 @@
       "id": "openai-agents-and-workflows-y0qoc",
       "kind": "course",
       "title": "Agents and Workflows",
-      "description": "Practice directing agents through structured work, providing context, defining outputs, and improving workflows.",
+      "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
       "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -822,8 +822,70 @@
       ],
       "eligibility": "public",
       "topics": [
-        "AI Solutions",
-        "OpenAI API"
+        "AI",
+        "Leadership"
+      ],
+      "source": "openai-academy",
+      "price": null,
+      "id": "openai-ai-leadership-kaf7k",
+      "kind": "course",
+      "title": "AI Leadership",
+      "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption. You’ll strengthen your judgment around evidence, plan clear next actions, and build an AI Strategy Brief Pack.",
+      "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k",
+      "addedAt": "2026-11-06",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "provider": "OpenAI",
+      "categories": [
+        "AI & Agents"
+      ],
+      "eligibility": "public",
+      "topics": [
+        "AI",
+        "Education",
+        "Educators"
+      ],
+      "source": "openai-academy",
+      "price": null,
+      "id": "openai-ai-for-educators-lc8j1",
+      "kind": "course",
+      "title": "AI for Educators",
+      "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll use your own materials to plan lessons, create activities or assessments, and review responses.",
+      "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1",
+      "addedAt": "2026-11-06",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "provider": "OpenAI",
+      "categories": [
+        "AI & Agents"
+      ],
+      "eligibility": "public",
+      "topics": [
+        "AI",
+        "Education",
+        "College Students"
+      ],
+      "source": "openai-academy",
+      "price": null,
+      "id": "openai-ai-for-college-students-gxgmr",
+      "kind": "course",
+      "title": "AI for College Students",
+      "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews.",
+      "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr",
+      "addedAt": "2026-11-06",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "provider": "OpenAI",
+      "categories": [
+        "AI & Agents"
+      ],
+      "eligibility": "public",
+      "topics": [
+        "AI",
+        "Solutions"
       ],
       "source": "openai-academy",
       "price": null,
@@ -833,7 +895,7 @@
       "description": "Identify valuable AI opportunities and turn the strongest into a solution plan.",
       "url": "https://academy.openai.com/public/courses/scope-ai-solutions-kjplw",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -842,8 +904,8 @@
       ],
       "eligibility": "public",
       "topics": [
-        "AI Evaluation",
-        "OpenAI API"
+        "AI",
+        "Evaluation"
       ],
       "source": "openai-academy",
       "price": null,
@@ -853,7 +915,7 @@
       "description": "Build representative evaluations, diagnose failures, and prevent quality regressions.",
       "url": "https://academy.openai.com/public/courses/evaluate-ai-applications-pxds7",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -862,8 +924,9 @@
       ],
       "eligibility": "public",
       "topics": [
-        "Agentic Systems",
-        "OpenAI API"
+        "AI",
+        "Design",
+        "Systems"
       ],
       "source": "openai-academy",
       "price": null,
@@ -873,7 +936,7 @@
       "description": "Design reliable agents with clear roles, controlled tools, and safe handoffs.",
       "url": "https://academy.openai.com/public/courses/design-and-build-agentic-systems-k5uke",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -882,8 +945,8 @@
       ],
       "eligibility": "public",
       "topics": [
-        "Retrieval-Augmented Generation",
-        "OpenAI API"
+        "AI",
+        "Retrieval-Augmented Generation"
       ],
       "source": "openai-academy",
       "price": null,
@@ -893,7 +956,7 @@
       "description": "Build retrieval pipelines and improve answer quality through evaluation.",
       "url": "https://academy.openai.com/public/courses/build-with-retrieval-augmented-generation-2v6xg",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -902,8 +965,8 @@
       ],
       "eligibility": "public",
       "topics": [
-        "Performance Optimization",
-        "OpenAI API"
+        "AI",
+        "Optimization"
       ],
       "source": "openai-academy",
       "price": null,
@@ -913,7 +976,7 @@
       "description": "Balance quality, latency, reliability, throughput, and cost using production evidence.",
       "url": "https://academy.openai.com/public/courses/optimize-ai-application-performance-1k50h",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -923,7 +986,7 @@
       "eligibility": "public",
       "topics": [
         "Codex",
-        "Getting Started"
+        "Development"
       ],
       "source": "openai-academy",
       "price": null,
@@ -933,7 +996,7 @@
       "description": "Scope repository tasks, verify code changes, and provide clear review evidence.",
       "url": "https://academy.openai.com/public/courses/get-started-with-codex-jkhsq",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -953,7 +1016,7 @@
       "description": "Turn effective Codex habits into reusable, well-governed team workflows.",
       "url": "https://academy.openai.com/public/courses/extend-codex-workflows-4e61p",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "OpenAI",
@@ -963,7 +1026,7 @@
       "eligibility": "public",
       "topics": [
         "Codex",
-        "Team Coordination"
+        "Scaling"
       ],
       "source": "openai-academy",
       "price": null,
@@ -973,67 +1036,7 @@
       "description": "Coordinate parallel Codex workstreams and integrate their outputs safely.",
       "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
-    },
-    {
-      "provider": "OpenAI",
-      "categories": [
-        "AI & Agents"
-      ],
-      "eligibility": "public",
-      "topics": [
-        "AI Leadership",
-        "Strategy"
-      ],
-      "source": "openai-academy",
-      "price": null,
-      "id": "openai-ai-leadership-kaf7k",
-      "kind": "course",
-      "title": "AI Leadership",
-      "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
-      "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k",
-      "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
-    },
-    {
-      "provider": "OpenAI",
-      "categories": [
-        "AI & Agents"
-      ],
-      "eligibility": "public",
-      "topics": [
-        "Education",
-        "Teaching Materials"
-      ],
-      "source": "openai-academy",
-      "price": null,
-      "id": "openai-ai-for-educators-lc8j1",
-      "kind": "course",
-      "title": "AI for Educators",
-      "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
-      "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1",
-      "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
-    },
-    {
-      "provider": "OpenAI",
-      "categories": [
-        "AI & Agents"
-      ],
-      "eligibility": "public",
-      "topics": [
-        "Education",
-        "Study Skills"
-      ],
-      "source": "openai-academy",
-      "price": null,
-      "id": "openai-ai-for-college-students-gxgmr",
-      "kind": "course",
-      "title": "AI for College Students",
-      "description": "Learn how to use ChatGPT for practical study and career tasks.",
-      "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr",
-      "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1041,7 +1044,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "API Development",
+        "Claude Code"
+      ],
       "source": "vercel-academy",
       "id": "vercel-agent-friendly-apis",
       "kind": "course",
@@ -1049,7 +1055,7 @@
       "description": "Build a feedback API, then build a Claude Code skill that generates the documentation agents need to use it.",
       "url": "https://vercel.com/academy/agent-friendly-apis",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1057,7 +1063,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI",
+        "Web Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-build-and-launch-with-ai",
       "kind": "course",
@@ -1065,7 +1074,7 @@
       "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
       "url": "https://vercel.com/academy/build-and-launch-with-ai",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1073,7 +1082,9 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Workflow SDK"
+      ],
       "source": "vercel-academy",
       "id": "vercel-workflow-foundations",
       "kind": "course",
@@ -1081,7 +1092,7 @@
       "description": "Learn the foundations of the Workflow SDK by building a pizza order tracker. Durable, resumable code with two directives and no state machines.",
       "url": "https://vercel.com/academy/workflow-foundations",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1089,7 +1100,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Vercel Workflow",
+        "Plugin Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-visual-workflow-builder-on-vercel",
       "kind": "course",
@@ -1097,7 +1111,7 @@
       "description": "Deploy a visual workflow builder on Vercel and extend it with plugins for the APIs you actually use. Learn Vercel Workflow fundamentals along the way.",
       "url": "https://vercel.com/academy/visual-workflow-builder-on-vercel",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1105,7 +1119,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Next.js",
+        "Web Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-nextjs-foundations",
       "kind": "course",
@@ -1113,7 +1130,7 @@
       "description": "Learn Next.js by building real apps. Work through routing, data fetching, caching, forms, and error handling, then deploy everything to Vercel.",
       "url": "https://vercel.com/academy/nextjs-foundations",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1121,7 +1138,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "v0",
+        "Website Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-v0-foundations",
       "kind": "course",
@@ -1129,7 +1149,7 @@
       "description": "Build, customize, and ship a real website with v0. No code required.",
       "url": "https://vercel.com/academy/v0-foundations",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1137,7 +1157,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI",
+        "Agent Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-build-ai-agent-harness",
       "kind": "course",
@@ -1145,7 +1168,7 @@
       "description": "Build an AI coding agent harness from scratch using AI SDK, Vercel Sandbox, and just-bash. Covers the tool loop, tool design, system prompts, sandbox abstraction, context pruning, subagent delegation, lifecycle management, and extensibility.",
       "url": "https://vercel.com/academy/build-ai-agent-harness",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1153,7 +1176,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI SDK",
+        "Production Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-ai-sdk",
       "kind": "course",
@@ -1161,7 +1187,7 @@
       "description": "Build production-ready AI features with the AI SDK & Next.js. Learn LLMs, prompting, extraction, streaming, & more.",
       "url": "https://vercel.com/academy/ai-sdk",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1169,7 +1195,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Agent Development",
+        "Slack Integration"
+      ],
       "source": "vercel-academy",
       "id": "vercel-building-agents-with-eve",
       "kind": "course",
@@ -1177,7 +1206,7 @@
       "description": "Build a production bike shop dispatcher agent with eve, from its first typed tool to a deployed app behind Slack, a web dashboard, real auth, and human approval.",
       "url": "https://vercel.com/academy/building-agents-with-eve",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1185,7 +1214,11 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Filesystem Agents",
+        "Bash",
+        "Vercel Sandbox"
+      ],
       "source": "vercel-academy",
       "id": "vercel-filesystem-agents",
       "kind": "course",
@@ -1193,7 +1226,7 @@
       "description": "Build a filesystem agent that uses bash tools and Vercel Sandbox to explore call transcripts and answer questions.",
       "url": "https://vercel.com/academy/filesystem-agents",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1201,7 +1234,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Software Factory",
+        "Risk Management"
+      ],
       "source": "vercel-academy",
       "id": "vercel-creating-a-software-factory",
       "kind": "course",
@@ -1209,7 +1245,7 @@
       "description": "Build a risk-routed software factory that requires evidence before code changes and preserves human control over consequential decisions.",
       "url": "https://vercel.com/academy/creating-a-software-factory",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1217,7 +1253,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Summary",
+        "Next.js"
+      ],
       "source": "vercel-academy",
       "id": "vercel-ai-summary-app-with-nextjs",
       "kind": "course",
@@ -1225,7 +1264,7 @@
       "description": "Build an AI-powered summary application using Next.js App Router and the Vercel AI SDK. You'll implement text summarization, structured output, caching, and production-ready patterns.",
       "url": "https://vercel.com/academy/ai-summary-app-with-nextjs",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1233,7 +1272,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Deployment",
+        "Vercel"
+      ],
       "source": "vercel-academy",
       "id": "vercel-foundations",
       "kind": "course",
@@ -1241,7 +1283,7 @@
       "description": "A 1-hour video series covering the most important Vercel concepts. Nine short sessions to get you productive on the platform.",
       "url": "https://vercel.com/academy/vercel-foundations",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1249,7 +1291,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Enterprise Applications",
+        "AI"
+      ],
       "source": "vercel-academy",
       "id": "vercel-enterprise-apps-agents",
       "kind": "course",
@@ -1257,7 +1302,7 @@
       "description": "Take an internal AI prototype from demo to rollout: assign owners, restrict access, test model behavior, and add human approval.",
       "url": "https://vercel.com/academy/enterprise-apps-agents",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1265,7 +1310,10 @@
         "Backend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Subscription Store",
+        "Payment Integration"
+      ],
       "source": "vercel-academy",
       "id": "vercel-subscription-store",
       "kind": "course",
@@ -1273,7 +1321,7 @@
       "description": "Build a production-ready subscription storefront with Next.js 16, React 19, Supabase Auth, and Stripe. Learn authentication, payments, and access control.",
       "url": "https://vercel.com/academy/subscription-store",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1281,7 +1329,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Customer Communication",
+        "Jev"
+      ],
       "source": "vercel-academy",
       "id": "vercel-make-decisions-with-jev",
       "kind": "course",
@@ -1289,7 +1340,7 @@
       "description": "Use Jev to route customer messages to the right team. Start with a working contact form, teach it who handles cancellations, and test your rules with different requests.",
       "url": "https://vercel.com/academy/make-decisions-with-jev",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1297,7 +1348,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Microfrontends",
+        "Frontend Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-microfrontends-on-vercel",
       "kind": "course",
@@ -1305,7 +1359,7 @@
       "description": "Build scalable, independent frontend applications with Vercel's microfrontends platform.",
       "url": "https://vercel.com/academy/microfrontends-on-vercel",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1313,7 +1367,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Nuxt",
+        "Web Development"
+      ],
       "source": "vercel-academy",
       "id": "vercel-nuxt-on-vercel",
       "kind": "course",
@@ -1321,7 +1378,7 @@
       "description": "Translate your React and Next.js skills to Nuxt. Build a hot springs finder app using idiomatic Nuxt patterns, from reactivity to auth to deployment.",
       "url": "https://vercel.com/academy/nuxt-on-vercel",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1329,7 +1386,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Account Optimization",
+        "Vercel Security"
+      ],
       "source": "vercel-academy",
       "id": "vercel-optimize-your-vercel-account",
       "kind": "course",
@@ -1337,7 +1397,7 @@
       "description": "Audit and tune your Vercel account for security, cost, and operations.",
       "url": "https://vercel.com/academy/optimize-your-vercel-account",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1345,7 +1405,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Monorepos",
+        "Turborepo"
+      ],
       "source": "vercel-academy",
       "id": "vercel-production-monorepos",
       "kind": "course",
@@ -1353,7 +1416,7 @@
       "description": "Build a production monorepo from idea to enterprise scale with Turborepo and Next.js.",
       "url": "https://vercel.com/academy/production-monorepos",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1361,7 +1424,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "App Protection",
+        "Vercel Firewall"
+      ],
       "source": "vercel-academy",
       "id": "vercel-firewall",
       "kind": "course",
@@ -1369,7 +1435,7 @@
       "description": "Deploy a lobster roll truck's website, attack it with a bundled scalper script, and protect it with Vercel Firewall.",
       "url": "https://vercel.com/academy/vercel-firewall",
       "addedAt": "2026-11-20",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1377,7 +1443,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Python",
+        "FastAPI"
+      ],
       "source": "vercel-academy",
       "id": "vercel-python-on-vercel",
       "kind": "course",
@@ -1385,7 +1454,7 @@
       "description": "Keep your Python stack and ship it with your frontend. Build a FastAPI + Next.js furniture app deployed as one Vercel project.",
       "url": "https://vercel.com/academy/python-on-vercel",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1393,7 +1462,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "UI Development",
+        "React"
+      ],
       "source": "vercel-academy",
       "id": "vercel-shadcn-ui",
       "kind": "course",
@@ -1401,7 +1473,7 @@
       "description": "Learn the fundamentals of modern UI development with shadcn/ui. Master component libraries, Radix primitives, and build production-ready interfaces.",
       "url": "https://vercel.com/academy/shadcn-ui",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1409,7 +1481,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Slack Bots",
+        "AI SDK"
+      ],
       "source": "vercel-academy",
       "id": "vercel-slack-agents",
       "kind": "course",
@@ -1417,7 +1492,7 @@
       "description": "Step-by-step course to build, deploy, and run a real Slack bot on Vercel using the AI SDK, with logging, safeguards, and an ops runbook for your team’s workspace.",
       "url": "https://vercel.com/academy/slack-agents",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1425,7 +1500,10 @@
         "Frontend"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Svelte Kit",
+        "Production"
+      ],
       "source": "vercel-academy",
       "id": "vercel-svelte-on-vercel",
       "kind": "course",
@@ -1433,7 +1511,7 @@
       "description": "Build production-ready SvelteKit applications on Vercel. Learn deployment, AI integration, workflows, and performance optimization.",
       "url": "https://vercel.com/academy/svelte-on-vercel",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1441,7 +1519,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Gateway",
+        "Production"
+      ],
       "source": "vercel-academy",
       "id": "vercel-ai-gateway",
       "kind": "course",
@@ -1449,7 +1530,7 @@
       "description": "Learn how AI Gateway handles model access, routing, spend, privacy, developer tools, and production authentication.",
       "url": "https://vercel.com/academy/ai-gateway",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Vercel",
@@ -1457,7 +1538,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Vercel Sandbox",
+        "Code Review"
+      ],
       "source": "vercel-academy",
       "id": "vercel-sandbox",
       "kind": "course",
@@ -1465,7 +1549,7 @@
       "description": "Learn how to safely execute untrusted code using Vercel Sandbox. Build a CLI code review agent that clones repositories, runs tests, and uses AI to analyze code for security and quality issues, all in an isolated environment.",
       "url": "https://vercel.com/academy/vercel-sandbox",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1473,7 +1557,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Infrastructure",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-ai-infrastructure-professional",
@@ -1482,7 +1569,7 @@
       "description": "Verify the ability to deploy, configure, and validate advanced NVIDIA AI infrastructure.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1490,7 +1577,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Operations",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-ai-operations-professional",
@@ -1499,7 +1589,7 @@
       "description": "Demonstrate the skills needed to monitor, troubleshoot, and optimize NVIDIA AI infrastructure.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-operations-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1507,7 +1597,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Networking",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-ai-networking-professional",
@@ -1516,7 +1609,7 @@
       "description": "Showcase the ability to deploy and configure environments that leverage NVIDIA’s advanced networking technologies.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-networking-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1524,7 +1617,10 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Rack",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-ai-rack-and-interconnect-professional",
@@ -1533,7 +1629,7 @@
       "description": "Validate the skills to safely install, cable, and connect NVIDIA AI infrastructure.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-rack-and-interconnect-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1541,7 +1637,11 @@
         "Cloud & Infrastructure"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Infrastructure",
+        "AI Operations",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-ai-infrastructure-operations-associate",
@@ -1550,7 +1650,7 @@
       "description": "Validate a candidate’s knowledge of foundational concepts of AI computing related to infrastructure and operations.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1558,7 +1658,11 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Power",
+        "Cooling",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-ai-power-and-cooling-associate",
@@ -1567,7 +1671,7 @@
       "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate",
       "addedAt": "2026-11-20",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1575,7 +1679,10 @@
         "Data & Analytics"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Accelerated Data Science",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "role": "Data",
       "level": "Advanced",
@@ -1585,7 +1692,7 @@
       "description": "Demonstrate proficiency in leveraging GPU-accelerated tools and libraries for data science workflows.",
       "url": "https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1593,7 +1700,10 @@
         "Data & Analytics"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Accelerated Data Science",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "role": "Data",
       "level": "Entry",
@@ -1603,7 +1713,7 @@
       "description": "Verify a candidate’s understanding of GPU-accelerated data science concepts for preparing data, developing models, and managing end-to-end workflows.",
       "url": "https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-associate",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1611,7 +1721,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Generative AI LLMs",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-generative-ai-llm-professional",
@@ -1620,7 +1733,7 @@
       "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
       "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1628,7 +1741,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Agentic AI",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-agentic-ai-professional",
@@ -1637,7 +1753,7 @@
       "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction, scalability, and ethical safeguards.",
       "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1645,7 +1761,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Generative AI LLM",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-generative-ai-llm-associate",
@@ -1654,7 +1773,7 @@
       "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
       "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1662,7 +1781,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "Generative AI Multimodal",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-generative-ai-multimodal-associate",
@@ -1671,7 +1793,7 @@
       "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
       "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1679,7 +1801,11 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "AI Model",
+        "Application Development",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-ai-model-application-development-associate",
@@ -1688,7 +1814,7 @@
       "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
       "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1696,7 +1822,10 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "OpenUSD Development",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Advanced",
       "id": "nvidia-openusd-development-professional",
@@ -1705,7 +1834,7 @@
       "description": "Verify a candidate’s ability to build, maintain, and optimize 3D content creation pipelines using OpenUSD.",
       "url": "https://www.nvidia.com/en-us/learn/certification/openusd-development-professional",
       "addedAt": "2026-11-06",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "NVIDIA",
@@ -1713,7 +1842,11 @@
         "AI & Agents"
       ],
       "eligibility": "public",
-      "topics": [],
+      "topics": [
+        "OpenUSD Foundations",
+        "Workflow",
+        "Certification"
+      ],
       "source": "nvidia-certification",
       "level": "Entry",
       "id": "nvidia-openusd-foundations-workflows-associate",
@@ -1722,7 +1855,7 @@
       "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design and pipeline planning.",
       "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate",
       "addedAt": "2026-11-20",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Google Cloud",
@@ -1747,7 +1880,7 @@
         "currency": "USD"
       },
       "addedAt": "2026-11-11",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Google Cloud",
@@ -1772,7 +1905,7 @@
         "currency": "USD"
       },
       "addedAt": "2026-11-11",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     },
     {
       "provider": "Google Cloud",
@@ -1797,7 +1930,7 @@
         "currency": "USD"
       },
       "addedAt": "2026-11-11",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-10"
     }
   ]
 }
