@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "clearstream": {
-      "description": "Clearstream Real-Time Web Data MCP (20 pure-HTTP 256MB zero-login APIs on Apify: YouTube transcripts/chapters/RAG, LinkedIn jobs & company enrichment, Google Ads Transparency, Reddit, Shopify, SEC EDGAR, 6-in-1 ATS jobs, SEO/GEO audit & email verification). Works via remote OAuth Streamable HTTP with $5/mo free Apify credit.",
+      "description": "Clearstream Real-Time Web Data MCP (10 live pure-HTTP 256MB zero-login APIs on Apify: YouTube transcripts/chapters/RAG & channel search, LinkedIn jobs & company enrichment, Google Ads Transparency, Sitemap/llms.txt Markdown crawler, Shopify store/products intel, SEC EDGAR filings/XBRL/Form 4, 6-in-1 ATS tech jobs, and Technical SEO/GEO audit). Works via remote OAuth Streamable HTTP with $5/mo free Apify credit.",
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api"
+      "url": "https://mcp.apify.com/?tools=clearstream/youtube-transcript-chapters-mcp,clearstream/linkedin-jobs-realtime-api,clearstream/google-ads-transparency-api,clearstream/linkedin-company-scraper-api,clearstream/youtube-channel-search-api,clearstream/sitemap-llms-markdown-crawler-api,clearstream/shopify-store-products-intel-api,clearstream/sec-edgar-filings-rag-api,clearstream/ats-tech-jobs-boards-api,clearstream/seo-technical-audit-ai-api"
     }
   }
 }
