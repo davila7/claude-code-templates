@@ -8,6 +8,9 @@
         "-i",
         "--rm",
         "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
         "ghcr.io/gmvdotdev/storefront-cro-mcp:1.0.0@sha256:de01fd126fa6ea0c47cc0292b04803ad3b1b8827e5d9e7a3acd0bef36887aa86"
       ]
     }
