@@ -40,7 +40,9 @@ program
   .addOption(new Option('--function-hook <mod>', 'alias of --mod (kept for older docs)').hideHelp())
   .option('--search <words>', 'search the catalog by text: top 5 matches with their page and install command (installs nothing)')
   .option('--workflow <workflow>', 'install workflow from hash (#hash) OR workflow YAML (base64 encoded) when used with --agent/--command/--mcp')
-  .option('--prompt <prompt>', 'execute the provided prompt in Claude Code after installation');
+  .option('--prompt <prompt>', 'execute the provided prompt in Claude Code after installation (with --try: the task for the cloud agent)')
+  .option('--try', 'run the given --agent, --skill and/or --command in a Claude Managed Agents cloud session instead of installing them (needs `ant auth login` or ANTHROPIC_API_KEY; billed to your Claude Console organization)')
+  .option('--budget <usd>', 'with --try: stop the session at this list cost in US dollars (default 1)');
 
 // Flags removed in 1.31.0: hidden, and answered with what replaced them.
 registerRemovedOptions(program, Option);
@@ -51,7 +53,7 @@ program.action(async (options) => {
     // and a removed flag prints only its replacement.
     const isComponentInstall = Boolean(options.agent || options.command || options.mcp || options.setting ||
                                        options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin);
-    const isQuietCommand = isComponentInstall || options.search !== undefined || findRemovedCommands(options).length > 0;
+    const isQuietCommand = isComponentInstall || options.try || options.search !== undefined || findRemovedCommands(options).length > 0;
 
     // No arguments opens the catalog browser, which prints its own header
     // (or plain usage text when there is no terminal).
