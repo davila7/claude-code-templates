@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "amplevo": {
+      "description": "Amplevo remote Streamable HTTP MCP server for AI search visibility (GEO). Find the pages ChatGPT, Perplexity, Gemini and Claude cite for a buyer question, see which ones already mention your brand, book a brand mention on them within spending limits you set, and track how often each AI engine names or cites your brand week by week. Hosted at https://app.amplevo.com/api/mcp (nothing runs locally). Sign in with OAuth (run /mcp after adding) or send an API key as a bearer token. Free account; you pay only for placements you book, and a test-money mode lets you try bookings without spending. Official MCP Registry: com.amplevo/mcp. Docs: https://amplevo.com/developers/mcp",
+      "type": "http",
+      "url": "https://app.amplevo.com/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "amplevo": [
+      { "name": "list_workspaces", "readOnly": true, "description": "List the brands or clients this connection can use." },
+      { "name": "search_pages", "readOnly": true, "description": "Find pages AI engines cite, with bookable placements, price and turnaround. Filter by topic, engine, placement type, price, or pages that don't mention your brand yet." },
+      { "name": "get_listing", "readOnly": true, "description": "Get one bookable placement: type, publisher price, turnaround and publisher rules." },
+      { "name": "get_visibility", "readOnly": true, "description": "AI visibility report: how often each engine names or cites the brand, overall and per week." },
+      { "name": "list_questions", "readOnly": true, "description": "Tracked buyer questions with the latest answer per engine." },
+      { "name": "list_orders", "readOnly": true, "description": "Placement orders, newest first." },
+      { "name": "get_order", "readOnly": true, "description": "Status, live URL, checks and timeline of one order." },
+      { "name": "get_balance", "readOnly": true, "description": "Available and reserved funds and this connection's spending limits." },
+      { "name": "quote", "readOnly": false, "description": "Lock a price for a placement with a brief (spends nothing)." },
+      { "name": "book", "readOnly": false, "description": "Book a quote; money is held until the placement is verified live." },
+      { "name": "cancel_order", "readOnly": false, "description": "Cancel an order before the publisher accepts it; money goes back to the balance." },
+      { "name": "track_question", "readOnly": false, "description": "Track a buyer question weekly on ChatGPT, Perplexity, Gemini and Claude." },
+      { "name": "untrack_question", "readOnly": false, "description": "Stop tracking a question." }
+    ]
+  }
+}
