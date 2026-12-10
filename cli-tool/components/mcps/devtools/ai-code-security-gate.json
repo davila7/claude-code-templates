@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-code-security-gate": {
+      "description": "AI Code Security Gate remote MCP server (streamable HTTP). Pre-merge security scanner for AI-generated code: blocks leaked secrets, injections and unsafe patterns before merge, with PASS/WARN/FAIL verdicts; 41 tools and 5 pipelines. Auth: Gate API key in the X-API-Key header - 200 free scans per new key until 31 Dec 2026, then $0.05/scan (USDC on Base). Docs: https://ai-code-security-gate.onrender.com",
+      "type": "http",
+      "url": "https://ai-code-security-gate.onrender.com/mcp",
+      "headers": {
+        "X-API-Key": "<YOUR_GATE_API_KEY>"
+      }
+    }
+  }
+}
