@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,12 +28123,12 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "co.huggingface/mcp",
-        "version": "0.5.5",
+        "version": "0.5.7",
         "title": "Hugging Face",
         "websiteUrl": "https://huggingface.co/mcp",
         "repository": null,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "1.3.4",
+        "version": "1.3.5",
         "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,12 +30746,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "edf72ea",
+        "version": "8aa5d14",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31451,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31655,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32001,7 +32001,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32113,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32317,7 +32317,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32363,7 +32363,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-10T03:19:10Z",
+        "checkedAt": "2026-12-10T15:57:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -71969,6 +71969,107 @@
       }
     },
     {
+      "name": "ccc",
+      "path": "development/ccc",
+      "category": "development",
+      "type": "skill",
+      "description": "This skill should be used when code search is needed (whether explicitly requested or as part of completing a task), when indexing the codebase after changes, or when the user asks about ccc, cocoindex-code, or the codebase index. Trigger phrases include 'search the codebase', 'find code related to', 'update the index', 'ccc', 'cocoindex-code'.",
+      "author": "CocoIndex",
+      "repo": "https://github.com/cocoindex-io/cocoindex-code",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/management.md",
+        "references/settings.md"
+      ],
+      "source": {
+        "repo": "cocoindex-io/cocoindex-code",
+        "path": "skills/ccc",
+        "commit": "e1c6636a046cb7cd1ff697ea72eb336043a4a4a6",
+        "license": "Apache-2.0",
+        "url": "https://github.com/cocoindex-io/cocoindex-code/tree/e1c6636a046cb7cd1ff697ea72eb336043a4a4a6/skills/ccc",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "SKILL.md",
+            "line": 12,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1
+        },
+        "hash": "da67ebd20287aaf2",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-10T15:57:02Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-10T15:57:08Z",
+        "hash": "da67ebd20287aaf2"
+      }
+    },
+    {
       "name": "changelog-generator",
       "path": "development/changelog-generator",
       "category": "development",
@@ -102500,6 +102601,105 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "29c9d3c8de4566fd"
+      }
+    },
+    {
+      "name": "cocomem",
+      "path": "productivity/cocomem",
+      "category": "productivity",
+      "type": "skill",
+      "description": "Search and read the history of past coding-agent sessions (Claude Code, Codex, Gemini CLI, opencode, Cursor) on this machine with the `cocomem` CLI. Use it when earlier work may hold the answer: the user's earlier instructions and preferences, why a file was changed, how something was fixed before, what the user asked or decided earlier, which commands work in this project, what an earlier session did before context was compacted, or where unfinished work stopped.",
+      "author": "CocoIndex",
+      "repo": "https://github.com/cocoindex-io/cocomem",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "cocoindex-io/cocomem",
+        "path": "skills/cocomem",
+        "commit": "e54e0162c886a6059ac1f39d25e04828297c26c2",
+        "license": "Apache-2.0",
+        "url": "https://github.com/cocoindex-io/cocomem/tree/e54e0162c886a6059ac1f39d25e04828297c26c2/skills/cocomem",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "SKILL.md",
+            "line": 109,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1
+        },
+        "hash": "05b975b515b0b29e",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-10T15:57:02Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-10T15:57:08Z",
+        "hash": "05b975b515b0b29e"
       }
     },
     {
