@@ -1,9 +1,12 @@
 {
   "mcpServers": {
     "farsirouter": {
-      "description": "FarsiRouter remote MCP server (Streamable HTTP). FarsiRouter is an OpenAI- and Anthropic-compatible AI API platform for Persian-speaking users, paid in Toman. The server lets Claude look up model ids and live prices in USD and Toman, estimate what a workload costs, and search and read the FarsiRouter docs (in Persian). All 7 tools are read-only and nothing on your machine is read. Six tools need no account or key; get_balance needs a FarsiRouter API key in the Authorization header, which this config does not include. The MCP server is free; calling models through the FarsiRouter API uses prepaid credit. Docs: https://farsirouter.ir/docs/integrations/mcp | Repo: https://github.com/farsirouter-ai/farsirouter-mcp",
+      "description": "FarsiRouter remote MCP server (Streamable HTTP). FarsiRouter is an OpenAI- and Anthropic-compatible AI API platform for Persian-speaking users, paid in Toman. The server lets Claude look up model ids and live prices in USD and Toman, estimate what a workload costs, and search and read the FarsiRouter docs (in Persian). All 7 tools are read-only and none reads files on your machine. Six tools need no account or key. get_balance needs a FarsiRouter API key, read from the optional FARSIROUTER_API_KEY environment variable and sent only to farsirouter.ir; leave it unset to use the other six. The MCP server is free; calling models through the FarsiRouter API uses prepaid credit. Docs: https://farsirouter.ir/docs/integrations/mcp | Repo: https://github.com/farsirouter-ai/farsirouter-mcp",
       "type": "http",
-      "url": "https://farsirouter.ir/mcp"
+      "url": "https://farsirouter.ir/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FARSIROUTER_API_KEY:-}"
+      }
     }
   },
   "mcpTools": {
