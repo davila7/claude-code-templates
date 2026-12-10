@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "the-seo-agent": {
+      "description": "Official remote Streamable HTTP MCP server for The SEO Agent (https://www.theseoagent.ai/mcp) with OAuth 2.1 (PKCE S256, Dynamic Client Registration, CIMD) and 23 split read/write tools (0 delete tools) for technical SEO & AEO audits, Google Search Console CTR gaps and page-2 quick wins, real monthly keyword volume, brand-aligned article briefs, workspace drafts, and confirmed CMS publishing (WordPress, Webflow, Shopify, Ghost, Wix, webhook). Paid account required (starts at US$1 for 3-day trial, then US$99/mo). Official MCP Registry: io.github.jeremy665/theseoagent-mcp@1.2.0. Source: https://github.com/jeremy665/theseoagent-mcp.",
+      "type": "http",
+      "url": "https://www.theseoagent.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "the-seo-agent": [
+      {
+        "name": "list_projects",
+        "readOnly": true,
+        "description": "List sites and connected workspaces in the authenticated The SEO Agent organization."
+      },
+      {
+        "name": "get_gsc_quick_wins",
+        "readOnly": true,
+        "description": "Identify Google Search Console striking-distance page-2 queries, CTR gaps, and decaying pages."
+      },
+      {
+        "name": "run_site_audit",
+        "readOnly": true,
+        "description": "Run a technical SEO and AI Search (AEO) audit checking crawlability, schema, metadata, and citation readiness."
+      },
+      {
+        "name": "research_keywords",
+        "readOnly": true,
+        "description": "Look up real monthly search volume, keyword difficulty, and search intent from live SERP data."
+      },
+      {
+        "name": "generate_brief",
+        "readOnly": true,
+        "description": "Build a brand-aligned SEO article brief with target headings, entities, and verified internal links."
+      },
+      {
+        "name": "save_article_draft",
+        "readOnly": false,
+        "description": "Save a drafted SEO article to the project workspace without publishing live."
+      },
+      {
+        "name": "publish_article",
+        "readOnly": false,
+        "description": "Publish an approved draft to the connected CMS (WordPress, Webflow, Shopify, Ghost, Wix, or webhook) after explicit confirmation."
+      }
+    ]
+  }
+}
