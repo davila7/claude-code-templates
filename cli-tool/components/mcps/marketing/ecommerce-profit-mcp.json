@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "ecommerce-profit-mcp": {
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce profit & growth tools in exact BigInt integer cents locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): 5-platform unit economics P&L (Shopify, Amazon, TikTok Shop, WooCommerce, Etsy), 2026 US Amazon FBA fees, break-even ROAS/CPA/MER & LTV:CAC payback, Meta/Google/TikTok ad campaign CSV audit, bundle & volume discount margin simulation, and Hazen quintile cohort RFM analysis. No API key required. Official MCP Registry: dev.gmv/ecommerce-profit-mcp@1.0.0. Source: https://github.com/gmvdotdev/ecommerce-profit-mcp.",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--network=none",
+        "ghcr.io/gmvdotdev/ecommerce-profit-mcp:1.0.0@sha256:5edb88d3742a0f98a441a5203249d134da33eca783036adad7956feaae993aac"
+      ]
+    }
+  },
+  "mcpTools": {
+    "ecommerce-profit-mcp": [
+      {
+        "name": "calculate_unit_economics",
+        "readOnly": true,
+        "description": "Compute exact BigInt integer-cent per-unit and per-order P&L across Shopify, Amazon, TikTok Shop, WooCommerce, and Etsy with 2026 fee presets, returns allowance, CM2/CM3 margins, and break-even units."
+      },
+      {
+        "name": "estimate_amazon_fba_fees",
+        "readOnly": true,
+        "description": "Classify 2026 US Amazon FBA size tier, dimensional weight, billable shipping weight, FBA fulfillment fee (including Low-Price FBA <$10), category referral fee, peak/off-peak storage, and net seller payout."
+      },
+      {
+        "name": "compute_breakeven_roas_cpa",
+        "readOnly": true,
+        "description": "Compute exact integer-cent break-even ROAS (net and gross AOV), target-profit ROAS, max allowable CPA, contribution-margin-adjusted MER (aMER), and LTV:CAC payback orders, days, and months."
+      },
+      {
+        "name": "audit_ad_campaign_csv",
+        "readOnly": true,
+        "description": "Audit Meta, Google, and TikTok Ads CSV/TSV exports offline for exact blended ROAS/CPA/CTR/CPC/CPM, wasted spend, creative fatigue, and prioritized kill/fix/scale budget actions."
+      },
+      {
+        "name": "simulate_bundle_discount_margin",
+        "readOnly": true,
+        "description": "Compare a baseline single-unit order against tiered volume discounts, bundles, BOGO offers, and free-shipping thresholds to compute incremental profit, margin delta, and required CVR lift."
+      },
+      {
+        "name": "analyze_cohort_rfm_csv",
+        "readOnly": true,
+        "description": "Analyze RFC-4180 order-log CSV exports in exact integer cents using Hazen quintile scoring (1-5) into 11 canonical DTC segments and a ranked win-back customer queue."
+      }
+    ]
+  }
+}
