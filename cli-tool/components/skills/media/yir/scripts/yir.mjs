@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, stat, rm, rename } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.1";
+const VERSION = "0.5.2";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
 // The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
@@ -661,8 +661,16 @@ async function cmdGenerate(kind, values) {
   if (values["max-cost"] && !/^\d+(\.\d+)?$/.test(values["max-cost"])) throw new UsageError("--max-cost must be a decimal USD amount, e.g. 0.20");
   const path = pendingPath(kind, values);
   let pending;
-  try { pending = JSON.parse(await readFile(path, "utf8")); } catch { pending = undefined; }
-  const persistPending = () => mkdir(dirname(path), { recursive: true }).then(() => writeFile(path, `${JSON.stringify(pending, null, 2)}\n`));
+  try { pending = JSON.parse(await readFile(path, "utf8")); } catch (e) {
+    // A record that exists but cannot be read may hold a submitted Job's key: never replace it with a new paid submit.
+    if (e.code !== "ENOENT") throw new UsageError(`cannot read pending record ${path}: ${e.message}; it may belong to a submitted Job, so check \`node yir.mjs job <id>\` before deleting it and retrying`);
+  }
+  // Write a temporary file and rename it, so an interrupted write never leaves a damaged record.
+  const persistPending = async () => {
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(`${path}.tmp`, `${JSON.stringify(pending, null, 2)}\n`);
+    await rename(`${path}.tmp`, path);
+  };
   let jobId = pending?.job_id;
   if (jobId) {
     log(`resuming job ${jobId} from an earlier run of this command`);
