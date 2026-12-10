@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mostra": {
+      "description": "Mostra gives Claude Code a frontend. The agent writes an ordinary React page (a few questions, a choice between options, a plan to approve, a dashboard with buttons that do real things), checks it headlessly, and shares a link that people open in any browser with no account. Their answers come back to the agent as typed data, and it can wait until everyone has answered. This local server (stdio) builds, verifies and serves pages on your machine; sharing a link beyond it uses Mostra Cloud's hosted links (free plan) or your own server. Open source, Apache-2.0. Docs: https://docs.mostradev.com",
+      "command": "npx",
+      "args": ["-y", "@mostra/cli@0.24.1", "mcp"]
+    }
+  }
+}
