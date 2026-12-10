@@ -5,6 +5,104 @@
       "type": "http",
       "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/"
     }
+  },
+  "mcpTools": {
+    "improvado": [
+      {
+        "name": "discoveryListConnectorsTool",
+        "description": "List connectors for a selected data source.",
+        "readOnly": true
+      },
+      {
+        "name": "discoveryListAccountsTool",
+        "description": "List connection accounts with filters for connection, active status and search terms.",
+        "readOnly": true
+      },
+      {
+        "name": "getConnectionsTool",
+        "description": "View your data source connections.",
+        "readOnly": true
+      },
+      {
+        "name": "switchWorkspaceTool",
+        "description": "Change the active workspace to one in your agency. The choice applies across your MCP clients.",
+        "readOnly": false
+      },
+      {
+        "name": "getCurrentWorkspaceTool",
+        "description": "Get the active workspace and the workspaces you can switch to.",
+        "readOnly": true
+      },
+      {
+        "name": "getWorkspacesTool",
+        "description": "List the workspaces available to your account.",
+        "readOnly": true
+      },
+      {
+        "name": "connectDataSourceTool",
+        "description": "Get a secure setup link to connect a data source in the active workspace.",
+        "readOnly": false
+      },
+      {
+        "name": "google_ads_search",
+        "description": "Query a connected Google Ads account for campaigns, ad groups, ads, keywords, budgets and performance metrics.",
+        "readOnly": true
+      },
+      {
+        "name": "google_ads_set_campaign_status",
+        "description": "Pause or enable one campaign in a connected Google Ads account.",
+        "readOnly": false
+      },
+      {
+        "name": "google_ads_update_campaign_budget",
+        "description": "Update a Google Ads campaign budget. A shared budget affects every campaign that uses it.",
+        "readOnly": false
+      },
+      {
+        "name": "ga4_run_report",
+        "description": "Run a GA4 report for a connected property with selected metrics and dimensions.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_insights",
+        "description": "Read ad performance across Meta accounts, campaigns, ad sets or ads.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_list_campaigns",
+        "description": "List campaigns and their status, settings and budgets in a connected Meta ad account.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_list_ad_sets",
+        "description": "List ad sets and their status, campaign, bidding settings and budgets in a connected Meta ad account.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_list_ads",
+        "description": "List ads and their status, related ad sets, campaigns and creatives in a connected Meta ad account.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_set_status",
+        "description": "Pause or activate one campaign, ad set or ad in a connected Meta ad account.",
+        "readOnly": false
+      },
+      {
+        "name": "meta_ads_update_budget",
+        "description": "Update the daily or lifetime budget of one campaign or ad set in a connected Meta ad account.",
+        "readOnly": false
+      },
+      {
+        "name": "microsoft_ads_list_campaigns",
+        "description": "List Microsoft Advertising campaigns and their status, budgets and bidding settings.",
+        "readOnly": true
+      },
+      {
+        "name": "getImprovadoOverviewTool",
+        "description": "Explain what Improvado MCP does and how to get an account.",
+        "readOnly": true
+      }
+    ]
   }
 }
-
