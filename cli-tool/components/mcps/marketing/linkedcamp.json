@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "linkedcamp": {
+      "description": "Official remote MCP server for LinkedCamp, a LinkedIn and email outreach platform. Build campaigns, triage replies in the unified inbox, manage leads and pull reports with 133 tools. Sign in via OAuth 2.1, or use an API key. Source: https://github.com/LinkedCamp/linkedcamp-mcp",
+      "type": "http",
+      "url": "https://mcp.linkedcamp.com/mcp"
+    }
+  }
+}
