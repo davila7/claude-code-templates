@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, stat, rm, rename } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.2";
+const VERSION = "0.5.3";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
 // The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
@@ -666,10 +666,23 @@ async function cmdGenerate(kind, values) {
     if (e.code !== "ENOENT") throw new UsageError(`cannot read pending record ${path}: ${e.message}; it may belong to a submitted Job, so check \`node yir.mjs job <id>\` before deleting it and retrying`);
   }
   // Write a temporary file and rename it, so an interrupted write never leaves a damaged record.
+  // Each write uses its own temporary name, so concurrent runs never rename each other's file.
   const persistPending = async () => {
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(`${path}.tmp`, `${JSON.stringify(pending, null, 2)}\n`);
-    await rename(`${path}.tmp`, path);
+    const tmp = `${path}.${process.pid}-${randomUUID()}.tmp`;
+    try {
+      await writeFile(tmp, `${JSON.stringify(pending, null, 2)}\n`);
+      // Windows refuses a rename while another process is replacing or reading the same record; retry briefly.
+      for (let attempt = 1; ; attempt++) {
+        try { await rename(tmp, path); break; } catch (e) {
+          if (attempt >= 10 || !["EPERM", "EACCES", "EBUSY"].includes(e.code)) throw e;
+          await new Promise(r => setTimeout(r, 20 * attempt));
+        }
+      }
+    } catch (e) {
+      await rm(tmp, { force: true }).catch(() => {});
+      throw e;
+    }
   };
   let jobId = pending?.job_id;
   if (jobId) {
@@ -986,7 +999,7 @@ function hint(e) {
   if (e.code === "YIR_UNAUTHORIZED") return `Check YIR_API_KEY; create or copy an API Key in the Yir Console: ${CONSOLE_URL}`;
   if (e.code === "YIR_INSUFFICIENT_BALANCE" || e.action === "add_funds") return `Top up the wallet in the Yir Console: ${CONSOLE_URL}`;
   if (e.code === "YIR_SPEND_LIMIT_EXCEEDED") return `This API Key reached its monthly limit; raise it in the Yir Console: ${CONSOLE_URL}`;
-  if (e.code === "YIR_ACCOUNT_RESTRICTED") return "New jobs are paused for this account (for example after repeated content safety rejections). Do not retry; tell the user when it resumes (see the message) and to change the rejected prompts or references.";
+  if (e.code === "YIR_ACCOUNT_RESTRICTED") return "Reserved and not currently returned; content safety rejections fail only that Job. Do not retry; show the user the message.";
   if (e.code === "YIR_BUDGET_EXCEEDED") return "The current price exceeds --max-cost (prices can change). Re-quote, show the user the new price, and raise --max-cost only if they accept it; otherwise choose a cheaper model/spec.";
   if (e.code === "YIR_MODEL_NOT_FOUND") return "Run `models` to list valid model IDs.";
   if (e.code === "YIR_INVALID_REQUEST") return "Run `model <id>` to check parameter names, values and reference roles.";
