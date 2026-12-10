@@ -3,11 +3,11 @@
 // Auth: YIR_API_KEY (required). Optional YIR_BASE_URL (default https://gateway.yir.ai; https only,
 // plain http only for localhost, 127.0.0.1 or [::1]).
 import { parseArgs } from "node:util";
-import { readFile, writeFile, mkdir, stat, rm, rename } from "node:fs/promises";
+import { readFile, writeFile, mkdir, stat, rm, rename, link } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.3";
+const VERSION = "0.5.4";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
 // The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
@@ -656,32 +656,45 @@ function pendingPath(kind, values) {
   return resolve(join(values.out || "yir-output", PENDING_DIR, `${createHash("sha256").update(id).digest("hex").slice(0, 32)}.json`));
 }
 
+// Windows refuses a rename or read while another process is replacing the same file; retry briefly.
+async function whileBusy(fn) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await fn(); } catch (e) {
+      if (attempt >= 10 || !["EPERM", "EACCES", "EBUSY"].includes(e.code)) throw e;
+      await new Promise(r => setTimeout(r, 20 * attempt));
+    }
+  }
+}
+
 async function cmdGenerate(kind, values) {
   if (values.name !== undefined) stemOf(values, {});
   if (values["max-cost"] && !/^\d+(\.\d+)?$/.test(values["max-cost"])) throw new UsageError("--max-cost must be a decimal USD amount, e.g. 0.20");
   const path = pendingPath(kind, values);
-  let pending;
-  try { pending = JSON.parse(await readFile(path, "utf8")); } catch (e) {
-    // A record that exists but cannot be read may hold a submitted Job's key: never replace it with a new paid submit.
-    if (e.code !== "ENOENT") throw new UsageError(`cannot read pending record ${path}: ${e.message}; it may belong to a submitted Job, so check \`node yir.mjs job <id>\` before deleting it and retrying`);
-  }
-  // Write a temporary file and rename it, so an interrupted write never leaves a damaged record.
-  // Each write uses its own temporary name, so concurrent runs never rename each other's file.
-  const persistPending = async () => {
+  const readPending = async () => {
+    try { return JSON.parse(await whileBusy(() => readFile(path, "utf8"))); } catch (e) {
+      if (e.code === "ENOENT") return undefined;
+      // A record that exists but cannot be read may hold a submitted Job's key: never replace it with a new paid submit.
+      throw new UsageError(`cannot read pending record ${path}: ${e.message}; it may belong to a submitted Job, so check \`node yir.mjs job <id>\` before deleting it and retrying`);
+    }
+  };
+  let pending = await readPending();
+  // Every write goes to its own temporary file first, so an interrupted write never leaves a damaged record
+  // and concurrent runs never touch each other's file. exclusive: keep a record another run already saved.
+  const persistPending = async ({ exclusive = false } = {}) => {
     await mkdir(dirname(path), { recursive: true });
     const tmp = `${path}.${process.pid}-${randomUUID()}.tmp`;
+    const text = `${JSON.stringify(pending, null, 2)}\n`;
     try {
-      await writeFile(tmp, `${JSON.stringify(pending, null, 2)}\n`);
-      // Windows refuses a rename while another process is replacing or reading the same record; retry briefly.
-      for (let attempt = 1; ; attempt++) {
-        try { await rename(tmp, path); break; } catch (e) {
-          if (attempt >= 10 || !["EPERM", "EACCES", "EBUSY"].includes(e.code)) throw e;
-          await new Promise(r => setTimeout(r, 20 * attempt));
-        }
+      await writeFile(tmp, text);
+      if (!exclusive) return await whileBusy(() => rename(tmp, path)), true;
+      try { await link(tmp, path); } catch (e) {
+        if (e.code === "EEXIST") return false;
+        // No hard links on this file system: an exclusive create is still atomic against other runs.
+        try { await writeFile(path, text, { flag: "wx" }); } catch (e2) { if (e2.code === "EEXIST") return false; throw e2; }
       }
-    } catch (e) {
+      return true;
+    } finally {
       await rm(tmp, { force: true }).catch(() => {});
-      throw e;
     }
   };
   let jobId = pending?.job_id;
@@ -694,7 +707,11 @@ async function cmdGenerate(kind, values) {
       const body = await buildRequest(`generate_${kind}`, values);
       if (values["max-cost"]) body.max_cost = values["max-cost"];
       pending = { idempotency_key: randomUUID(), body, request: requestRecord(body, parseRefs(`generate_${kind}`, values)) };
-      await persistPending();
+      if (!(await persistPending({ exclusive: true }))) {
+        // Another run of this command saved its submit first: send the same Idempotency-Key so both get one Job.
+        pending = (await readPending()) ?? pending;
+        log("another run of this command saved its submit first; using its Idempotency-Key");
+      }
     }
     let job;
     try {
