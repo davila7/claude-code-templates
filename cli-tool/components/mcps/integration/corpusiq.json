@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "corpusiq": {
+      "description": "One read-only MCP endpoint for 40+ business systems (Stripe, QuickBooks, Google Analytics, Google Ads, HubSpot, Shopify and more). Ask one question across billing, web analytics and the CRM, and every figure comes back with the system it was read from. Remote endpoint, OAuth sign-in, no local install. 30-day trial, no credit card. Docs: https://www.corpusiq.io/mcp",
+      "type": "http",
+      "url": "https://mcp2.corpusiq.io/mcp"
+    }
+  }
+}
