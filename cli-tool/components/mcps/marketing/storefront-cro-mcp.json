@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "storefront-cro-mcp": {
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce storefront CRO, technical SEO, GMC policy, email deliverability, and UTM/PII audit tools locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): Shopify Liquid performance/security static audit, Product Detail Page (PDP) CRO & Schema.org HTML audit, Klaviyo/Shopify email HTML & Gmail 102 KB clipping check, robots.txt & sitemap.xml technical SEO + AI crawler audit, Google Merchant Center store policy readiness, and campaign UTM taxonomy & PII leak scanner. No API key required. Official MCP Registry: dev.gmv/storefront-cro-mcp@1.0.0. Source: https://github.com/gmvdotdev/storefront-cro-mcp.",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--network=none",
+        "ghcr.io/gmvdotdev/storefront-cro-mcp:1.0.0@sha256:de01fd126fa6ea0c47cc0292b04803ad3b1b8827e5d9e7a3acd0bef36887aa86"
+      ]
+    }
+  },
+  "mcpTools": {
+    "storefront-cro-mcp": [
+      {
+        "name": "audit_shopify_liquid",
+        "readOnly": true,
+        "description": "Static performance, CLS/LCP, security, and syntax auditor for Shopify Liquid templates, sections, and snippets (render-blocking scripts, deprecated img_url, nested loops, unclosed tags)."
+      },
+      {
+        "name": "audit_pdp_cro_html",
+        "readOnly": true,
+        "description": "Static CRO, buyer-trust, accessibility, and Schema.org Product/Offer/AggregateRating JSON-LD auditor for e-commerce Product Detail Page HTML."
+      },
+      {
+        "name": "audit_klaviyo_email_html",
+        "readOnly": true,
+        "description": "Static deliverability and rendering auditor for Klaviyo and Shopify marketing emails, checking exact UTF-8 byte size vs Gmail's 102 KB clipping limit, dark mode, merge tags, and unsubscribe tokens."
+      },
+      {
+        "name": "audit_robots_sitemap_seo",
+        "readOnly": true,
+        "description": "Static technical SEO and AI-crawler (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended) auditor for e-commerce robots.txt and sitemap.xml."
+      },
+      {
+        "name": "audit_store_policies_trust",
+        "readOnly": true,
+        "description": "Static Google Merchant Center (GMC) and buyer-trust policy completeness auditor for shipping, return, privacy, and contact policies with copy-ready recommended clauses."
+      },
+      {
+        "name": "audit_utm_pii_links",
+        "readOnly": true,
+        "description": "Deterministic campaign URL/UTM taxonomy and PII leak scanner (emails, phones, SSNs, tokens) that predicts GA4 default channel groupings and outputs sanitized URLs."
+      }
+    ]
+  }
+}
