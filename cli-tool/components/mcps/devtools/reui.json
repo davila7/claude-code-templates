@@ -1,0 +1,9 @@
+{
+    "mcpServers": {
+        "ReUI": {
+            "description": "The ReUI MCP server puts the live ReUI registry inside your coding agent - scored search, real component APIs, and exact install commands over one endpoint. It is free with a ReUI account: the first connection opens a \"Sign in with ReUI\" approval in your browser, and a free account is created in that flow if you do not have one.",
+            "type": "http",
+            "url": "https://mcp.reui.io"
+        }
+    }
+}
