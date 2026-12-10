@@ -1,7 +1,7 @@
 {
   "repo": "DigitalTactics/greenai-claude-plugin",
-  "path": "",
-  "commit": "e16d9b42b62101cc6d80a59767c7bce11380b68f",
+  "path": "plugins/greenai-guide",
+  "commit": "d0b7a0b9ab1a6981a05db9135675d0d5c90c7d2e",
   "license": "MIT",
   "author": "Digital Tactics Ltd"
 }
