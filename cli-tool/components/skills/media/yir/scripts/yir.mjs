@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, stat, rm, rename, link } from "node:fs/prom
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.4";
+const VERSION = "0.5.5";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
 // The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
@@ -689,8 +689,9 @@ async function cmdGenerate(kind, values) {
       if (!exclusive) return await whileBusy(() => rename(tmp, path)), true;
       try { await link(tmp, path); } catch (e) {
         if (e.code === "EEXIST") return false;
-        // No hard links on this file system: an exclusive create is still atomic against other runs.
-        try { await writeFile(path, text, { flag: "wx" }); } catch (e2) { if (e2.code === "EEXIST") return false; throw e2; }
+        // No hard links on this file system: publish atomically without the exclusive check,
+        // so a record is never seen half-written (overlapping first runs may then submit twice).
+        await whileBusy(() => rename(tmp, path));
       }
       return true;
     } finally {
