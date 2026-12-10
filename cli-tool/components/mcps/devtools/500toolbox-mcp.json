@@ -1,0 +1,166 @@
+{
+  "mcpServers": {
+    "500toolbox": {
+      "description": "Official 500Toolbox MCP server: 30 tools for PDF, image, network, SEO and developer tasks. The API key is free to create, with a free tier of 100 credits per month plus a 200-credit signup bonus, then pay per successful call with no subscription. Documentation: https://www.500toolbox.com/api/mcp. Repository: https://github.com/roxprojects043-crypto/500toolbox",
+      "command": "npx",
+      "args": ["-y", "@500toolbox/mcp@1.2.0"],
+      "env": {
+        "TOOLBOX_API_KEY": "${TOOLBOX_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "500toolbox": [
+      {
+        "name": "dns-lookup",
+        "title": "DNS Lookup",
+        "description": "Resolve A, AAAA, MX, TXT, NS, CNAME or SOA records for a hostname."
+      },
+      {
+        "name": "ssl-check",
+        "title": "SSL Certificate Check",
+        "description": "Check a domain's SSL certificate: issuer, expiry and chain."
+      },
+      {
+        "name": "ip-lookup",
+        "title": "IP Lookup",
+        "description": "Geolocation, ASN and ISP for an IP address."
+      },
+      {
+        "name": "reverse-ip",
+        "title": "Reverse IP Lookup",
+        "description": "Resolve the PTR/reverse-DNS hostname for an IP address."
+      },
+      {
+        "name": "ping",
+        "title": "Ping / Reachability",
+        "description": "Check whether a host is reachable and how fast it responds."
+      },
+      {
+        "name": "smtp-test",
+        "title": "SMTP Server Test",
+        "description": "Test an SMTP server's banner, TLS and auth methods."
+      },
+      {
+        "name": "http-request",
+        "title": "HTTP Request",
+        "description": "Send an HTTP request and inspect status, headers and body."
+      },
+      {
+        "name": "redirect-chain",
+        "title": "Redirect Chain",
+        "description": "Trace a URL through its redirects to the final destination."
+      },
+      {
+        "name": "broken-links",
+        "title": "Broken Link Checker",
+        "description": "Scan a page for links that return errors."
+      },
+      {
+        "name": "web-scrape",
+        "title": "Web Scrape",
+        "description": "Fetch a page and extract clean text or HTML."
+      },
+      {
+        "name": "seo-meta",
+        "title": "SEO Meta Check",
+        "description": "Audit title, description, Open Graph and headings of a URL."
+      },
+      {
+        "name": "hash-text",
+        "title": "Hash Text",
+        "description": "Compute MD5, SHA-1, SHA-256 and more for any text."
+      },
+      {
+        "name": "bcrypt-hash",
+        "title": "bcrypt Hash",
+        "description": "Hash a password with bcrypt."
+      },
+      {
+        "name": "bcrypt-verify",
+        "title": "bcrypt Verify",
+        "description": "Verify a password against a bcrypt hash."
+      },
+      {
+        "name": "argon2-hash",
+        "title": "Argon2 Hash",
+        "description": "Hash a password with Argon2id."
+      },
+      {
+        "name": "argon2-verify",
+        "title": "Argon2 Verify",
+        "description": "Verify a password against an Argon2 hash."
+      },
+      {
+        "name": "qr-generate",
+        "title": "QR Code Generator",
+        "description": "Generate a QR code as a PNG for any text or URL."
+      },
+      {
+        "name": "currency-rates",
+        "title": "Currency Rates",
+        "description": "Latest exchange rates for 160+ currencies."
+      },
+      {
+        "name": "gold-price",
+        "title": "Gold Price",
+        "description": "Current gold price per gram, ounce and more."
+      },
+      {
+        "name": "pdf-metadata",
+        "title": "PDF Metadata",
+        "description": "Extract metadata, page count and text from a PDF."
+      },
+      {
+        "name": "word-to-pdf",
+        "title": "Word to PDF",
+        "description": "Convert a .docx file to PDF."
+      },
+      {
+        "name": "ppt-to-pdf",
+        "title": "PowerPoint to PDF",
+        "description": "Convert a .pptx file to PDF."
+      },
+      {
+        "name": "pdf-to-word",
+        "title": "PDF to Word",
+        "description": "Convert a PDF to an editable .docx."
+      },
+      {
+        "name": "pdf-to-excel",
+        "title": "PDF to Excel",
+        "description": "Convert PDF tables to .xlsx."
+      },
+      {
+        "name": "pdf-to-ppt",
+        "title": "PDF to PowerPoint",
+        "description": "Convert a PDF to .pptx slides."
+      },
+      {
+        "name": "remove-background",
+        "title": "Background Removal",
+        "description": "Remove an image background and return a transparent PNG."
+      },
+      {
+        "name": "image-upscale",
+        "title": "Image Upscale",
+        "description": "Upscale an image up to 4x with AI."
+      },
+      {
+        "name": "website-screenshot",
+        "title": "Website Screenshot",
+        "description": "Capture a full-page screenshot of any URL."
+      },
+      {
+        "name": "html-to-image",
+        "title": "HTML to Image",
+        "description": "Render HTML and CSS to a PNG image."
+      },
+      {
+        "name": "watermark-image",
+        "title": "Image Watermark",
+        "description": "Add a text watermark to an image."
+      }
+    ]
+  }
+}
