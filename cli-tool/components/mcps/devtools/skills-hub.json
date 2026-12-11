@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "skills-hub": {
+      "description": "Search and install skills from skills-hub.ai, an open, free registry of 16,000+ AI coding skills (SKILL.md files) for Claude Code, Cursor and Codex CLI.",
+      "command": "npx",
+      "args": ["-y", "@skills-hub-ai/mcp@0.6.0"]
+    }
+  }
+}
