@@ -11,6 +11,7 @@ Default output: report.md next to the findings file.
 """
 import argparse
 import json
+import re
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -36,8 +37,11 @@ UNUSED_TITLES = [
 def cell(value) -> str:
     if value is None or value == "":
         return "—"
-    text = str(value).replace("|", "\\|").replace("\n", " ").replace("`", "'")
-    return text if len(text) <= 70 else text[:67] + "…"
+    # names and titles come from the API: keep them from being read as Markdown or HTML
+    text = " ".join(str(value).split())
+    text = text if len(text) <= 70 else text[:67] + "…"
+    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("`", "'")
+    return re.sub(r"([\\|*_\[\]~])", r"\\\1", text)
 
 
 def day(value) -> str:
@@ -191,7 +195,7 @@ def render(findings, max_rows=50) -> str:
     def files_body():
         lines = [f"{c3['resources']} files in {c3['count']} group(s); {size(c3['redundant_bytes'])} is redundant copies.", ""]
         lines += table(
-            ["Filename × copies", "Type", "Size each", "Total", "Referenced by a session", "Why"],
+            ["Filename × copies", "Type", "Size each", "Total", "Still referenced", "Why"],
             [
                 [f"{cell(g['name'])} × {g['count']}", cell(g["mime_type"]), size(g["size_bytes"]), size(g["total_bytes"]), f"{len(g['referenced_ids'])} of {g['count']}", g["why"]]
                 for g in c3["groups"][:max_rows]
@@ -264,7 +268,7 @@ def render(findings, max_rows=50) -> str:
     out += [
         "Not proposed automatically: unused vaults (they hold credentials), unused custom skills, duplicate "
         "resources that still have sessions, environments whose sessions are all closed, and orphaned sessions "
-        "that are still running. Review them by hand. "
+        "that are still running or rescheduling. Review them by hand. "
         "Archiving sessions changes what the other checks see, so run the audit again after any cleanup.",
         "",
     ]
@@ -281,6 +285,8 @@ def main() -> int:
     parser.add_argument("--out", help="report file (default: report.md next to the findings; '-' for stdout)")
     parser.add_argument("--max-rows", type=int, default=50, help="rows shown per table (default 50)")
     args = parser.parse_args()
+    if args.max_rows < 1:
+        parser.error("--max-rows must be at least 1")
 
     findings_path = Path(args.findings).expanduser()
     with open(findings_path, encoding="utf-8") as fh:

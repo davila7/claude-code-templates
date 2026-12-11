@@ -18,16 +18,16 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-# (inventory key, attribute on client.beta, keyword arguments for list())
+# (inventory key, the one read-only list call made for it on client.beta)
 RESOURCES = [
-    ("agents", "agents", {"include_archived": True, "limit": 100}),
-    ("environments", "environments", {"include_archived": True, "limit": 100}),
-    ("sessions", "sessions", {"include_archived": True, "limit": 100}),
-    ("vaults", "vaults", {"include_archived": True, "limit": 100}),
-    ("files", "files", {"limit": 100}),
-    ("skills", "skills", {"limit": 100}),
-    ("memory_stores", "memory_stores", {"include_archived": True, "limit": 100}),
-    ("deployments", "deployments", {"include_archived": True, "limit": 100}),
+    ("agents", lambda b: b.agents.list(include_archived=True, limit=100)),
+    ("environments", lambda b: b.environments.list(include_archived=True, limit=100)),
+    ("sessions", lambda b: b.sessions.list(include_archived=True, limit=100)),
+    ("vaults", lambda b: b.vaults.list(include_archived=True, limit=100)),
+    ("files", lambda b: b.files.list(limit=100)),
+    ("skills", lambda b: b.skills.list(limit=100)),
+    ("memory_stores", lambda b: b.memory_stores.list(include_archived=True, limit=100)),
+    ("deployments", lambda b: b.deployments.list(include_archived=True, limit=100)),
 ]
 
 SKIPPED = {"webhooks": "client.beta.webhooks has no list method in the SDK"}
@@ -72,6 +72,9 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 2
+        if out_dir.exists() and not out_dir.is_dir():
+            print(f"--out-dir is not a directory: {out_dir}", file=sys.stderr)
+            return 2
         if not out_dir.exists():  # tighten only a directory this script creates
             out_dir.mkdir(parents=True, mode=0o700)
     else:
@@ -81,6 +84,10 @@ def main() -> int:
             return 2
 
     out_path = out_dir / "inventory.json"
+    if out_path.is_symlink():
+        # a link could send the system prompts into a repository or another user's file
+        print(f"Refusing to write through a symbolic link: {out_path}", file=sys.stderr)
+        return 2
     inventory = {
         "collected_at": datetime.now(timezone.utc).isoformat(),
         "sdk_version": getattr(anthropic, "__version__", "unknown"),
@@ -91,11 +98,11 @@ def main() -> int:
 
     try:
         beta = anthropic.Anthropic().beta
-        for key, attr, kwargs in RESOURCES:
+        for key, list_all in RESOURCES:
             items = []
             try:
                 # Iterating a list result auto-paginates.
-                for item in getattr(beta, attr).list(**kwargs):
+                for item in list_all(beta):
                     items.append(item.model_dump(mode="json"))
                 inventory["resources"][key] = items
                 print(f"{key}: {len(items)}")
@@ -106,7 +113,8 @@ def main() -> int:
                     inventory["errors"][key] += f"; partial list of {len(items)} kept"
                 print(f"{key}: FAILED ({inventory['errors'][key]})")
     finally:
-        fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(out_path, flags, 0o600)
         os.fchmod(fd, 0o600)  # also when the file already existed with wider permissions
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(inventory, fh, indent=1)

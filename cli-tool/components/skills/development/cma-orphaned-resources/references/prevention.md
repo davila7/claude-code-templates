@@ -74,15 +74,28 @@ and reference `agent.id` and `agent.version` when you start a session.
 What a run creates only for itself, it removes before it ends:
 
 ```python
+def cleanup(*steps):
+    """Run every step even if one fails, so a refused call does not leave the rest behind."""
+    for step in steps:
+        try:
+            step()
+        except Exception as exc:
+            print(f"cleanup step failed: {type(exc).__name__}")
+
 try:
-    ...  # run the session
+    ...  # run the session, and wait until it is idle or terminated
 finally:
-    client.beta.sessions.archive(session.id)
-    client.beta.files.delete(uploaded.id)
-    # only for resources this run created and nothing else uses:
-    client.beta.agents.archive(agent.id)
-    client.beta.environments.delete(environment.id)
+    cleanup(
+        lambda: client.beta.sessions.archive(session.id),
+        lambda: client.beta.files.delete(uploaded.id),
+        # only for resources this run created and nothing else uses:
+        lambda: client.beta.agents.archive(agent.id),
+        lambda: client.beta.environments.delete(environment.id),
+    )
 ```
+
+Archive a session once its turn is over: whether the API accepts archiving a
+session that is still running was not verified.
 
 Agents can be archived but not deleted. Deleting an environment or a file is
 irreversible.

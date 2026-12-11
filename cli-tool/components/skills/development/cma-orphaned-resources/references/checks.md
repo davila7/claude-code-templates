@@ -58,8 +58,12 @@ Built once before the checks:
 - sessions by `agent.id`, and sessions by `environment_id` (archived sessions included)
 - the set of `file_id` values in any session's `resources`
 - how many sessions list each vault in `vault_ids`
-- how many non-archived agents list each `skill_id`
-- for each agent, the non-archived agents that name it as a subagent. An
+- how many non-archived agents, and agent snapshots of non-archived sessions,
+  list each `skill_id`
+- for each agent, the non-archived agents that name it as a subagent, plus the
+  agent snapshots of non-archived sessions: a session keeps running the agent
+  as it was when the session started, so a subagent or skill the agent has
+  since dropped is still in use there. An
   agent's `multiagent` value has two shapes: `subagents.predefined_agents[]`,
   and the coordinator's `agents[]`, whose items are agent references
   (`type: "agent"`) or advisors (`type: "advisor"`, a model, which is skipped)
@@ -126,9 +130,10 @@ finding is about clutter and lost track, not about a known charge.
 ## 6. Archived agents
 
 Every archived agent is listed. Those that still have non-archived sessions are
-flagged: the sessions are the finding (they also appear in check 4), not the
-agent. Agents cannot be deleted, so an archived agent with no live sessions
-needs no action.
+flagged and count as findings in the summary; their sessions also appear in
+check 4, and archiving those sessions is what clears the finding. Agents cannot
+be deleted, so an archived agent with no live sessions needs no action and is
+not a finding. The check is skipped if sessions could not be listed.
 
 ## 7. Unused resources
 
@@ -171,7 +176,8 @@ For non-archived agents, environments, sessions, vaults and memory stores:
 - **Unlabelled**: `metadata` is empty.
 - **Expired**: `metadata.expires` is an ISO date earlier than today. This key
   is a convention from [prevention.md](prevention.md), not an API feature:
-  nothing expires by itself. A value that is not an ISO date is ignored.
+  nothing expires by itself. The whole value must be an ISO date
+  (`2027-01-31`) or an ISO timestamp; anything else is ignored.
 
 Files have no `metadata` and are not part of this check.
 

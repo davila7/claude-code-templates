@@ -56,6 +56,16 @@ def parse_ts(value):
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
+def parse_date(value):
+    """A whole ISO date or ISO timestamp, or None. A value that only starts like a date is rejected."""
+    text = str(value).strip()
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        parsed = parse_ts(text) if "T" in text else None
+        return parsed.date() if parsed else None
+
+
 def archived(res) -> bool:
     return bool(res.get("archived_at")) or res.get("state") == "archived"
 
@@ -194,6 +204,18 @@ def analyze(inventory, stale_days=30, prefixes=(), propose_all=False, now=None, 
         for sub in find_subagents(a.get("multiagent")):
             if sub.get("id") and sub["id"] != a.get("id"):
                 parents_of[sub["id"]].append({"id": a.get("id"), "name": label(a)})
+    # A session runs the agent as it was when the session started. That snapshot can still
+    # name a subagent or a skill that the agent's current definition has dropped.
+    for s in sessions:
+        if archived(s):
+            continue
+        snap = s.get("agent") or {}
+        for sk in snap.get("skills") or []:
+            if isinstance(sk, dict) and sk.get("skill_id"):
+                skill_refs[sk["skill_id"]] += 1
+        for sub in find_subagents(snap.get("multiagent")):
+            if sub["id"] != snap.get("id") and not any(p["id"] == snap.get("id") for p in parents_of[sub["id"]]):
+                parents_of[sub["id"]].append({"id": snap.get("id"), "name": snap.get("name") or ""})
 
     def last_session_activity(sess_list):
         return latest(s.get("updated_at") for s in sess_list)
@@ -355,8 +377,8 @@ def analyze(inventory, stale_days=30, prefixes=(), propose_all=False, now=None, 
         checks["stale_sessions"] = {"status": "ok", "count": len(rows), "rows": rows}
 
     # 6: archived agents
-    if "agents" in failed:
-        checks["archived_agents"] = skipped({"agents"})
+    if failed & {"agents", "sessions"}:
+        checks["archived_agents"] = skipped(failed & {"agents", "sessions"})
     else:
         rows = []
         with_live = 0
@@ -501,8 +523,8 @@ def analyze(inventory, stale_days=30, prefixes=(), propose_all=False, now=None, 
             continue
         rows = []
         for it in items:
-            if archived(it) or "metadata" not in it:
-                continue
+            if archived(it) or (kind == "memory_stores" and "metadata" not in it):
+                continue  # memory store fields were not verified; a missing key is not "empty"
             meta = it.get("metadata") or {}
             if not meta:
                 flag(kind, it.get("id"))
@@ -510,9 +532,8 @@ def analyze(inventory, stale_days=30, prefixes=(), propose_all=False, now=None, 
                 continue
             expires = meta.get("expires")
             if expires:
-                try:
-                    when = date.fromisoformat(str(expires)[:10])
-                except ValueError:
+                when = parse_date(expires)
+                if when is None:
                     continue
                 if when < today:
                     flag(kind, it.get("id"))
@@ -522,6 +543,9 @@ def analyze(inventory, stale_days=30, prefixes=(), propose_all=False, now=None, 
         unlabelled[kind] = {"status": "ok", "count": len(rows), "rows": rows}
     checks["unlabelled"] = unlabelled
     checks["expired"] = {"status": "ok", "count": len(expired_rows), "rows": expired_rows}
+    missing = sorted(kind for kind, _ in labelled_types if kind in failed)
+    if missing:
+        checks["expired"]["note"] = "partial: could not list " + ", ".join(missing)
 
     # spend
     spend = defaultdict(Decimal)
@@ -612,6 +636,8 @@ def main() -> int:
     parser.add_argument("--now", help=argparse.SUPPRESS)  # ISO timestamp, for reproducible tests
     args = parser.parse_args()
 
+    if args.stale_days < 0:
+        parser.error("--stale-days must not be negative")
     if any(not p.strip() for p in args.prefix):
         parser.error("--prefix must not be empty: an empty prefix would match every resource")
 

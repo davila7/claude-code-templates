@@ -89,7 +89,7 @@ python3 scripts/analyze.py /path/to/inventory.json --prefix cookbook- --prefix d
 |--------|---------|
 | `--stale-days N` | Idle sessions untouched for more than N days are stale. Default 30 |
 | `--prefix NAME` | Propose cleanup only for resources whose name starts with NAME. Repeatable. Sessions match on their title or on their agent's name |
-| `--propose-all` | Propose cleanup for every flagged resource. Only when the user says the whole account is theirs to clean |
+| `--propose-all` | Propose every eligible action (sessions, unused agents, environments and files) without a name filter. Duplicates, vaults, skills and metadata findings still need a manual review. Only when the user says the whole account is theirs to clean |
 | `--out FILE` | Where to write the findings. Default: `findings.json` next to the inventory |
 
 Without `--prefix` or `--propose-all`, the findings are complete and the
@@ -118,10 +118,11 @@ python3 scripts/report.py /path/to/findings.json
 It writes `report.md` next to the findings (`--out FILE` to choose, `--out -`
 for stdout, `--max-rows N` for longer tables). The report has a header, a
 summary table per resource type, one section per check, the total list-price
-spend across sessions, the proposed actions, and the limits. It contains ids,
-names and dates only: no system prompts, no key, no organization id, so the
-user may keep it. Its header names the inventory's local path; remove that line
-before sharing the report. The inventory stays where it is.
+spend across sessions, the proposed actions, and the limits. It leaves out the
+system prompts, the API key and the organization id, so the user may keep it.
+It does hold resource ids, names, dates, sizes and spend, and its header names
+the inventory's local path: remove that line before sharing the report. The
+inventory stays where it is.
 
 Give the user the summary table, the three or four largest findings, the path
 to the report, and the path to the inventory with the reminder to delete it.
@@ -132,7 +133,9 @@ Do not paste the whole report unless they ask.
 The scripts do not do this. If the user wants to act on the proposals:
 
 1. Show the "Proposed actions" section: every id, its name and the action.
-   Do not summarize it as a count.
+   Do not summarize it as a count. The report cuts each table at 50 rows: when
+   it says "…and N more", render it again with a larger `--max-rows`, or read
+   the full list from `proposals` in `findings.json`, before you ask.
 2. Ask for confirmation of that exact list. A yes to "clean up the account" is
    not a yes to a list they have not seen. If they change the list, show the
    new one and ask again.
@@ -160,9 +163,11 @@ only for files, which have no archive. An orphaned session that is still
 when the user asks for it by name. Never propose vaults (they hold credentials)
 or custom skills on your own: the report lists them for the user to decide.
 
-## What a real run looks like
+## What a real account looked like
 
-A cookbook account after a few months of tutorial notebooks: 134 agents (109
+These numbers come from the audit this skill was written from, run by hand
+against the live API on 2026-12-11, before these scripts existed. A cookbook
+account after a few months of tutorial notebooks: 134 agents (109
 active), 96 environments (93 active), 141 sessions (130 not archived, all
 idle), 30 files, 1 vault, 5 skills. The audit found one agent name repeated 28
 times, each copy with its own environment; the same 6 files uploaded 5 times;
