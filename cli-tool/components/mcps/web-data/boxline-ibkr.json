@@ -1,9 +1,43 @@
 {
   "mcpServers": {
     "boxline-ibkr": {
-      "description": "Boxline IBKR Box Spread & Live SOFR/ESTR Liquidity Engine (https://useboxline.com/api/mcp). Provides 6 read-only tools for live NY Fed SOFR, ECB ESTR, US Treasury 3M-5Y curve, 4-leg SPX/ESTX50 short box-spread pricing, Portfolio Margin vs Reg-T crash buffer, IRS Form 6781 60/40 tax math, and RIA desk break-even analysis. No authentication or brokerage credentials required.",
+      "description": "Boxline IBKR Box Spread & Live SOFR/ESTR Liquidity Engine (https://useboxline.com/api/mcp). Provides 6 read-only tools for live NY Fed SOFR, ECB ESTR, US Treasury 3M-5Y curve, 4-leg SPX/ESTX50 short box-spread pricing, Portfolio Margin vs Reg-T crash buffer, IRS Form 6781 60/40 tax math, and RIA desk break-even analysis. Official MCP Registry: com.useboxline/boxline@1.3.0. No authentication or brokerage credentials required.",
       "type": "http",
       "url": "https://useboxline.com/api/mcp"
     }
+  },
+  "mcpTools": {
+    "boxline-ibkr": [
+      {
+        "name": "get_live_sofr_and_estr_rates",
+        "readOnly": true,
+        "description": "Fetch live NY Fed SOFR, ECB ESTR, US Treasury par yield curve (3M to 5Y), CBOE SPX spot, and Eurex ESTX50 spot used to price IBKR box spreads."
+      },
+      {
+        "name": "price_ibkr_short_box_spread",
+        "readOnly": true,
+        "description": "Price a 4-leg European cash-settled short box spread on IBKR (USD SPX on CBOE with Section 1256 60/40 tax treatment, or EUR ESTX50 on Eurex for IBIE EU accounts). Returns implied APR, after-tax APR, savings vs IBKR Pro margin, SyntheticFi 0.50% RIA fee break-even, exact 4-leg strikes, and untransmitted TWS Basket CSV."
+      },
+      {
+        "name": "get_box_spread_term_curve",
+        "readOnly": true,
+        "description": "Compare 3M, 6M, 9M, 1Y, 2Y, 3Y, and 5Y IBKR box spread financing rates side-by-side against tiered IBKR Pro margin and 0.50% RIA box-spread fees."
+      },
+      {
+        "name": "compare_syntheticfi_karta_break_even",
+        "readOnly": true,
+        "description": "Calculate exact annual dollar savings of flat non-custodial Boxline software ($1,990/yr Founder Annual or $199/mo) vs SyntheticFi/Haven 0.50% AUM/loan RIA fees, Karta $300/yr US-only IBKR margin card, and 1% AUM private bank Lombard credit."
+      },
+      {
+        "name": "calculate_form_6781_tax_shield",
+        "readOnly": true,
+        "description": "Compute IRS Form 6781 (Section 1256 60% long-term / 40% short-term) capital loss tax shield and effective after-tax APR for an IBKR SPX short box spread."
+      },
+      {
+        "name": "compare_ria_desk_vs_syntheticfi",
+        "readOnly": true,
+        "description": "Compare Boxline flat $1,500/mo ($18,000/yr) RIA & Family Office Desk against 0.50%/yr box-spread advisory wrappers across multiple IBKR Advisor client accounts."
+      }
+    ]
   }
 }
