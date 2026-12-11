@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "suprsonic": {
+      "description": "Suprsonic MCP Server - Web search as structured data (Google results with People also ask, related searches and sitelinks, plus Maps, News, Shopping and Scholar), page scraping to Markdown, company enrichment from a domain, work email finding and verification, phone validation, website tech stack and WHOIS, screenshots, transcription, text to speech and image generation: 26 tools behind one account. Remote server hosted by suprsonic.ai (Streamable HTTP). Paid per call in credits: a new account gets 25 free credits once its email is confirmed, then credit packs from $9. Uses OAuth sign-in, so no key goes in the file; an API key as a Bearer token also works.",
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp"
+    }
+  }
+}
