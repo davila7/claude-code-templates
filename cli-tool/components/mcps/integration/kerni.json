@@ -56,17 +56,17 @@
       {
         "name": "send_text_message",
         "readOnly": false,
-        "description": "Send a WhatsApp text message to a customer. Simulated with a sandbox key; reaches a real person with a live key. Requires an API key with MCP write access."
+        "description": "Send a WhatsApp text message to a customer. Simulated with a sandbox key; reaches a real person with a live key. Requires an idempotency_key (a retry with the same key never sends twice) and a recipient the business already knows. Requires an API key with MCP write access."
       },
       {
         "name": "send_template_message",
         "readOnly": false,
-        "description": "Send an approved WhatsApp template to a customer, inside or outside the 24-hour window. Simulated with a sandbox key; reaches a real person and may be charged by Meta with a live key. Requires an API key with MCP write access."
+        "description": "Send an approved WhatsApp template to a customer, inside or outside the 24-hour window. Simulated with a sandbox key; reaches a real person and may be charged by Meta with a live key. Requires an idempotency_key (a retry with the same key never sends twice) and a recipient the business already knows. Requires an API key with MCP write access."
       },
       {
         "name": "trigger_workflow",
         "readOnly": false,
-        "description": "Start an active Kerni workflow for one customer. Simulated with a sandbox key; its first step reaches a real person with a live key. Requires an API key with MCP write access."
+        "description": "Start an active Kerni workflow for one customer. Simulated with a sandbox key; its first step reaches a real person with a live key. Requires an idempotency_key (a retry with the same key never sends twice) and a recipient the business already knows. Requires an API key with MCP write access."
       }
     ]
   }
