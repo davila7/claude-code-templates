@@ -15,13 +15,13 @@
         "name": "scan_code",
         "title": "Scan Code",
         "description": "Scan one code file before writing, committing, or merging it.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "prompt_gate",
         "title": "Prompt Security & PII Gate",
         "description": "Redact PII/secrets from a prompt and block prompt-injection phrases. Costs 1¢ per check. Returns sanitized_text, blocked, matched_phrase.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "memory_store",
@@ -33,7 +33,7 @@
         "name": "memory_retrieve",
         "title": "Retrieve Agent Memory",
         "description": "Retrieve a project's memories for this key (newest first, max 20; optional keyword filter). Costs 2¢.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "escrow_create",
@@ -51,7 +51,7 @@
         "name": "media_check",
         "title": "Check Media Provenance",
         "description": "Check an image URL for a C2PA/JUMBF signature. Costs 5¢ on a successful fetch. Only C2PA counts as authentic — EXIF alone never does.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "acquire_lock",
@@ -81,7 +81,7 @@
         "name": "spend_check",
         "title": "Check Agent Spending",
         "description": "Authorize-only spend check against the agent's budget (no recording). Costs 1¢ per attempt.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "spend_record",
@@ -92,8 +92,8 @@
       {
         "name": "shadow_scan",
         "title": "Scan for Shadow Agents",
-        "description": "Scan logs for unregistered API keys, LLM endpoint calls and unknown external hosts. Costs 10¢. Give log_text or file_url (exactly one). Secret evidence is masked in the findings.",
-        "readOnly": false
+        "description": "Scan logs for unregistered API keys, LLM endpoint calls and unknown external hosts. Costs 10¢. Secret evidence is masked in the findings.",
+        "readOnly": true
       },
       {
         "name": "set_brand_palette",
@@ -105,25 +105,25 @@
         "name": "brand_check",
         "title": "Check Brand Colors",
         "description": "Score extracted colors against your registered palette (RGB distance <= 30 counts as a match). Costs 2¢. Register a palette first with set_brand_palette.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "delegation_chain",
         "title": "Delegation Chain",
         "description": "Validates a chain of delegated agents for an action; fails on cycles, duplicates or chains over 10 hops. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "identity_source",
         "title": "Identity Source",
         "description": "Builds a composite identity hash from an agent id and its claims. Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "dynamic_permissions",
         "title": "Dynamic Permissions",
         "description": "Checks an agent action against an allow/deny policy for a resource. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "ephemeral_credentials",
@@ -147,43 +147,43 @@
         "name": "supply_chain_verify",
         "title": "Supply Chain Verifier",
         "description": "Checks dependencies against known vulnerabilities and flags floating versions. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "version_pinner",
         "title": "Version Pinner",
         "description": "Pins floating dependency specs to exact versions. Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "poisoned_tool_detect",
         "title": "Poisoned Tool Detector",
         "description": "Scans a tool name, description and code for malicious or injection patterns. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "floating_deps_verify",
         "title": "Floating Dependencies Verifier",
         "description": "Verifies a lockfile has no floating or unpinned dependencies. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "sbom_pinner",
         "title": "SBOM Pinner",
         "description": "Builds a pinned software bill of materials in CycloneDX or SPDX format. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "ghost_agent_detect",
         "title": "Ghost Agent Detector",
         "description": "Finds unregistered agent identifiers in logs. Costs 10¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "semantic_gateway",
         "title": "Semantic Gateway",
         "description": "Blocks text containing forbidden topics, matched case-insensitively. Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "taint_tracker",
@@ -195,7 +195,7 @@
         "name": "context_guard",
         "title": "Context Guard",
         "description": "Checks session taint and sanitizes content, blocking prompt injection and redacting secrets. Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "actions_guard",
@@ -207,19 +207,19 @@
         "name": "drift_detector",
         "title": "Drift Detector",
         "description": "Measures Jaccard similarity between a baseline and current text to detect drift. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "tools_orchestrator",
         "title": "Tools Orchestrator",
         "description": "Builds an ordered execution plan and total price for a list of tools without executing them. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "bottleneck_analyzer",
         "title": "Bottleneck Analyzer",
         "description": "Finds the slowest step in a list of timings and its share of total time. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "eu_ai_act_log",
@@ -231,73 +231,73 @@
         "name": "acp_compliance",
         "title": "ACP Compliance Checker",
         "description": "Validates an Agent Communication Protocol manifest against its required fields. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "commerce_compliance",
         "title": "Commerce Compliance Checker",
         "description": "Checks a transaction amount, currency and region against sanctions and review thresholds. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "secrets_redaction",
         "title": "Secrets Redaction",
         "description": "Redacts secrets and PII from text and blocks prompt-injection phrases before storage. Costs 1¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "tools_recommender",
         "title": "Tools Recommender",
         "description": "Recommends the best tools for a task from keyword matches across all 41 tools. Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "root_cause_analyze",
         "title": "Root Cause Analyzer",
         "description": "Extracts error signatures from incident text and logs and ranks the likely causes. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "attack_simulator",
         "title": "Attack Simulator",
         "description": "Generates a SIMULATED attack scenario in text only — no request is sent and the target is never touched. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "red_team_coordinate",
         "title": "Red Team Coordinator",
         "description": "Produces a SIMULATED red-team coordination plan — a plan only, no attack is executed. Costs 5¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "log_redactor",
         "title": "Log Redactor",
         "description": "Redacts secrets and PII from a log; blocks logs that contain a prompt-injection phrase. Costs 1¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "intent_evaluator",
         "title": "Intent Evaluator",
         "description": "Compares an agent action against its declared intent by token overlap and flags dangerous verbs. Costs 3¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "payment_simulator",
         "title": "Payment Simulator",
         "description": "Simulates a payment outcome (SIMULATED — no real funds move and no on-chain transaction is made). Costs 2¢ per call.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "pipeline_zero_trust",
         "title": "Zero-Trust Pipeline",
         "description": "Validates the delegation chain, establishes the agent identity and checks the action against the resource policy, in that order. Price 8 cents (delegation-chain 3 + identity-source 2 + dynamic-permissions 3). Costs 8¢ per run.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "pipeline_supply_chain",
         "title": "Supply Chain Pipeline",
         "description": "Verifies dependencies against known vulnerabilities, pins their versions and scans the tool definition for poisoning, in that order. Price 12 cents (supply-chain 5 + version-pinner 2 + poisoned-tool 5). Costs 12¢ per run.",
-        "readOnly": false
+        "readOnly": true
       },
       {
         "name": "pipeline_contextual_firewall",
@@ -315,7 +315,7 @@
         "name": "pipeline_red_team",
         "title": "Red Team Pipeline",
         "description": "SIMULATED: generates an attack scenario for the target, builds a red-team coordination plan for the objective and evaluates the action against its declared intent, in that order. Price 13 cents (attack-simulator 5 + red-team 5 + intent-evaluator 3). Costs 13¢ per run.",
-        "readOnly": false
+        "readOnly": true
       }
     ]
   }
