@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "hermes-evidence-review": {
-      "description": "Read-only HTTPS checklist for assessing whether an AI agent failure has enough evidence for review, with a public synthetic support-agent release exercise. The service takes only flags and categories and requires no sign-in.",
+      "description": "Read-only HTTPS checklist for assessing whether an AI agent failure has enough evidence for review, with a public synthetic support-agent release exercise. The checklist tools are free to use without signing in and take only flags and categories.",
       "type": "http",
       "url": "https://hermes-labs.ai/api/mcp"
     }
