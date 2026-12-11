@@ -8,7 +8,7 @@
         "-i",
         "--rm",
         "--mount",
-        "type=bind,src=${PWD},dst=/workspace,readonly",
+        "type=bind,src=${CLAUDE_PROJECT_DIR:-.},dst=/workspace,readonly",
         "--workdir",
         "/workspace",
         "mustachecase/zanadir:0.34.0@sha256:d76e250df8d3d67a3cc513688bf8d8e3a784d46f4e1c4c8eb63f12acb551fd34",
