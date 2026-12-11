@@ -4,6 +4,7 @@ const path = require('path');
 const express = require('express');
 const open = require('open');
 const os = require('os');
+const { randomBytes } = require('crypto');
 const packageJson = require('../package.json');
 const StateCalculator = require('./analytics/core/StateCalculator');
 const ProcessDetector = require('./analytics/core/ProcessDetector');
@@ -27,6 +28,8 @@ class ClaudeAnalytics {
     this.processDetector = new ProcessDetector();
     this.fileWatcher = new FileWatcher();
     this.sessionAnalyzer = new SessionAnalyzer();
+    this.subscriptionPlan = 'unknown';
+    this.subscriptionPlanPath = path.join(os.homedir(), '.claude-code-templates', 'analytics-plan.json');
     this.agentAnalyzer = new AgentAnalyzer();
     this.dataCache = new DataCache();
     this.performanceMonitor = new PerformanceMonitor({
@@ -87,9 +90,52 @@ class ClaudeAnalytics {
     // Initialize conversation analyzer with Claude directory and cache
     this.conversationAnalyzer = new ConversationAnalyzer(this.claudeDir, this.dataCache);
 
+    await this.loadSubscriptionPlan();
     await this.loadInitialData();
     this.setupFileWatchers();
     this.setupWebServer();
+  }
+
+  async loadSubscriptionPlan() {
+    try {
+      const settings = await fs.readJson(this.subscriptionPlanPath);
+      this.subscriptionPlan = this.sessionAnalyzer.getPlanLimits(settings?.planType)
+        ? settings.planType
+        : 'unknown';
+    } catch (error) {
+      if (error.code !== 'ENOENT') this.log('warn', 'Could not read the analytics subscription plan:', error.message);
+      this.subscriptionPlan = 'unknown';
+    }
+  }
+
+  getSubscriptionPlan() {
+    return {
+      planType: this.subscriptionPlan,
+      description: this.sessionAnalyzer.getPlanLimits(this.subscriptionPlan)?.description ?? null,
+      plans: [
+        { id: 'unknown', name: 'Unknown' },
+        ...Object.entries(this.sessionAnalyzer.PLAN_LIMITS).map(([id, plan]) => ({ id, name: plan.name }))
+      ]
+    };
+  }
+
+  saveSubscriptionPlan(planType) {
+    const sessionData = this.sessionAnalyzer.analyzeSessionData(
+      this.data.conversations, this.data.sessionData?.claudeSessionInfo, planType
+    );
+
+    // Commit the preference atomically before changing in-memory state.
+    const temporaryPath = this.subscriptionPlanPath + '.' + randomBytes(8).toString('hex') + '.tmp';
+    fs.outputJsonSync(temporaryPath, { planType }, { flag: 'wx' });
+    try {
+      fs.renameSync(temporaryPath, this.subscriptionPlanPath);
+    } catch (error) {
+      fs.removeSync(temporaryPath);
+      throw error;
+    }
+
+    this.subscriptionPlan = planType;
+    this.data.sessionData = sessionData;
   }
 
   async loadInitialData() {
@@ -103,14 +149,13 @@ class ClaudeAnalytics {
         this.processDetector
       );
       
-      // Update our data structure with analyzed data
-      this.data = analyzedData;
-      
       // Get Claude session information
       const claudeSessionInfo = await this.getClaudeSessionInfo();
-      
-      // Analyze session data for Max plan usage tracking with real Claude session info
-      this.data.sessionData = this.sessionAnalyzer.analyzeSessionData(this.data.conversations, claudeSessionInfo);
+
+      analyzedData.sessionData = this.sessionAnalyzer.analyzeSessionData(
+        analyzedData.conversations, claudeSessionInfo, this.subscriptionPlan
+      );
+      this.data = analyzedData;
       
       // Send real-time notifications if WebSocket is available
       if (this.notificationManager) {
@@ -833,7 +878,26 @@ class ClaudeAnalytics {
       }
     });
 
-    // Session data endpoint for Max plan usage tracking
+    this.app.get('/api/session/plan', (_req, res) => {
+      res.set('Cache-Control', 'no-store').json(this.getSubscriptionPlan());
+    });
+
+    this.app.put('/api/session/plan', express.json({ limit: '1kb' }), (req, res) => {
+      const planType = req.body?.planType;
+      if (planType !== 'unknown' && !this.sessionAnalyzer.getPlanLimits(planType)) {
+        return res.status(400).json({ error: 'Select a supported subscription plan or Unknown.' });
+      }
+
+      try {
+        this.saveSubscriptionPlan(planType);
+        res.json(this.getSubscriptionPlan());
+      } catch (error) {
+        this.log('error', 'Could not save the analytics subscription plan:', error.message);
+        res.status(500).json({ error: 'Could not save the subscription plan.' });
+      }
+    });
+
+    // Session usage and timer data
     this.app.get('/api/session/data', async (req, res) => {
       try {
         // Get real-time Claude session information
@@ -841,7 +905,9 @@ class ClaudeAnalytics {
         
         if (!this.data.sessionData) {
           // Generate session data if not available
-          this.data.sessionData = this.sessionAnalyzer.analyzeSessionData(this.data.conversations, claudeSessionInfo);
+          this.data.sessionData = this.sessionAnalyzer.analyzeSessionData(
+            this.data.conversations, claudeSessionInfo, this.subscriptionPlan
+          );
         }
 
         const timerData = this.sessionAnalyzer.getSessionTimerData(this.data.sessionData);
@@ -2017,5 +2083,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  runAnalytics
+  runAnalytics,
+  ClaudeAnalytics
 };

@@ -1,15 +1,12 @@
 /**
  * SessionAnalyzer - Extracts session timing, token usage, and plan information
- * Tracks Claude Max plan session limits and usage patterns
  */
-const chalk = require('chalk');
 
 class SessionAnalyzer {
   constructor() {
     // CORRECTED: Sessions don't have fixed duration - they reset at scheduled times
     // Reset hours: 1am, 7am, 1pm, 7pm local time
     this.RESET_HOURS = [1, 7, 13, 19];
-    this.MONTHLY_SESSION_LIMIT = 50;
     
     // Plan-specific usage information (Claude uses complexity-based limits, not fixed message counts)
     this.PLAN_LIMITS = {
@@ -22,35 +19,42 @@ class SessionAnalyzer {
       },
       'standard': {
         name: 'Pro Plan',
-        estimatedMessagesPerSession: 45, // Rough estimate for ~200 sentence messages
+        estimatedMessagesPerSession: null,
         monthlyPrice: 20,
         hasSessionLimits: true,
-        description: 'Usage based on message complexity, conversation length, and current capacity. Limits reset every 5 hours.'
+        description: 'Usage varies by conversation and model. Five-hour session and weekly limits apply.'
       },
       'max': {
         name: 'Max Plan (5x)',
-        estimatedMessagesPerSession: null, // 5x more than Pro, but still complexity-based
+        estimatedMessagesPerSession: null,
         monthlyPrice: 100,
         hasSessionLimits: true,
-        description: '5x the usage of Pro plan. Complexity-based limits.'
+        description: '5x Pro’s per-session allowance. Five-hour session and weekly limits apply.'
       },
       'premium': {
         name: 'Max Plan (20x)',
-        estimatedMessagesPerSession: null, // 20x more than Pro
+        estimatedMessagesPerSession: null,
         monthlyPrice: 200,
         hasSessionLimits: true,
-        description: '20x the usage of Pro plan. Complexity-based limits.'
+        description: '20x Pro’s per-session allowance. Five-hour session and weekly limits apply.'
       }
     };
+  }
+
+  getPlanLimits(planType) {
+    return typeof planType === 'string' && Object.prototype.hasOwnProperty.call(this.PLAN_LIMITS, planType)
+      ? this.PLAN_LIMITS[planType]
+      : null;
   }
 
   /**
    * Analyze all conversations to extract session information
    * @param {Array} conversations - Array of conversation objects with parsed messages
    * @param {Object} claudeSessionInfo - Real Claude session information from statsig files
+   * @param {string} selectedPlan - Subscription plan selected in analytics settings
    * @returns {Object} Session analysis data
    */
-  analyzeSessionData(conversations, claudeSessionInfo = null) {
+  analyzeSessionData(conversations, claudeSessionInfo = null, selectedPlan = 'unknown') {
     let sessions, currentSession;
     
     if (claudeSessionInfo && claudeSessionInfo.hasSession) {
@@ -64,9 +68,8 @@ class SessionAnalyzer {
     }
     
     const monthlyUsage = this.calculateMonthlyUsage(sessions);
-    const userPlan = this.detectUserPlan(conversations);
-    
-    const limits = this.PLAN_LIMITS[userPlan.planType] || this.PLAN_LIMITS['standard'];
+    const limits = this.getPlanLimits(selectedPlan);
+    const userPlan = this.getUserPlan(conversations, limits ? selectedPlan : 'unknown');
     
     return {
       sessions,
@@ -74,7 +77,7 @@ class SessionAnalyzer {
       monthlyUsage,
       userPlan,
       limits: limits,
-      warnings: this.generateWarnings(currentSession, monthlyUsage, userPlan),
+      warnings: this.generateWarnings(currentSession, limits),
       claudeSessionInfo
     };
   }
@@ -506,7 +509,7 @@ class SessionAnalyzer {
       sessionCount: monthlySessions.length,
       totalTokens,
       totalMessages,
-      remainingSessions: Math.max(0, this.MONTHLY_SESSION_LIMIT - monthlySessions.length),
+      remainingSessions: null,
       averageTokensPerSession: monthlySessions.length > 0 ? 
         Math.round(totalTokens / monthlySessions.length) : 0,
       averageMessagesPerSession: monthlySessions.length > 0 ? 
@@ -515,11 +518,12 @@ class SessionAnalyzer {
   }
 
   /**
-   * Detect user plan based on service tier information
+   * Keep service tiers as transcript metadata. They do not identify a subscription.
    * @param {Array} conversations - Array of conversation objects
+   * @param {string} planType - Manually selected plan or unknown
    * @returns {Object} User plan information
    */
-  detectUserPlan(conversations) {
+  getUserPlan(conversations, planType) {
     const serviceTiers = new Set();
     let latestTier = null;
     let latestTimestamp = null;
@@ -532,30 +536,18 @@ class SessionAnalyzer {
           serviceTiers.add(message.usage.service_tier);
           
           if (!latestTimestamp || message.timestamp > latestTimestamp) {
-            latestTimestamp = message.timestamp;
+            latestTimestamp = message.timestamp || null;
             latestTier = message.usage.service_tier;
           }
         }
       });
     });
 
-    // Map service tier to plan type - Pro plan users typically have 'standard' service tier
-    // Default to Pro plan since most users have Pro plan
-    const planMapping = {
-      'free': 'free',           // Free Plan - daily limits
-      'standard': 'standard',   // Pro Plan - 45 messages per 5-hour session
-      'premium': 'premium',     // Max Plan 20x - 900 messages per 5-hour session
-      'max': 'max'             // Max Plan 5x - 225 messages per 5-hour session
-    };
-
-    const detectedTier = latestTier || 'standard';
-    const planType = planMapping[detectedTier] || 'standard';
-
     return {
-      tier: detectedTier,
-      planType: planType,
+      tier: latestTier,
+      planType,
       allTiers: Array.from(serviceTiers),
-      confidence: latestTier ? 'high' : 'low',
+      confidence: planType === 'unknown' ? 'low' : 'high',
       lastDetected: latestTimestamp
     };
   }
@@ -563,18 +555,16 @@ class SessionAnalyzer {
   /**
    * Generate warnings based on current usage
    * @param {Object|null} currentSession - Current active session
-   * @param {Object} monthlyUsage - Monthly usage data
-   * @param {Object} userPlan - User plan information
+   * @param {Object|null} limits - Configured plan's usage information
    * @returns {Array} Array of warning objects
    */
-  generateWarnings(currentSession, monthlyUsage, userPlan) {
+  generateWarnings(currentSession, limits) {
     const warnings = [];
-    const planLimits = this.PLAN_LIMITS[userPlan.planType] || this.PLAN_LIMITS['standard'];
 
     // Session-level warnings - only for time remaining and token usage
     if (currentSession) {
       // Time remaining warning (30 minutes before reset)
-      if (currentSession.timeRemaining < 30 * 60 * 1000) { // 30 minutes
+      if (limits?.hasSessionLimits && currentSession.timeRemaining < 30 * 60 * 1000) {
         warnings.push({
           type: 'session_time_warning',
           level: 'info',
@@ -595,25 +585,6 @@ class SessionAnalyzer {
 
       // Note: We don't warn about message counts since Claude uses complexity-based limits
       // that can't be accurately predicted from simple message counts
-    }
-
-    // Monthly warnings (these limits are more predictable)
-    const monthlyProgress = monthlyUsage.sessionCount / this.MONTHLY_SESSION_LIMIT;
-    
-    if (monthlyProgress >= 0.9) {
-      warnings.push({
-        type: 'monthly_limit_critical',
-        level: 'error',
-        message: `You're near your monthly session limit (${monthlyUsage.sessionCount}/${this.MONTHLY_SESSION_LIMIT})`,
-        remainingSessions: monthlyUsage.remainingSessions
-      });
-    } else if (monthlyProgress >= 0.75) {
-      warnings.push({
-        type: 'monthly_limit_warning',
-        level: 'warning',
-        message: `75% of monthly sessions used (${monthlyUsage.sessionCount}/${this.MONTHLY_SESSION_LIMIT})`,
-        remainingSessions: monthlyUsage.remainingSessions
-      });
     }
 
     return warnings;
@@ -643,18 +614,19 @@ class SessionAnalyzer {
    */
   getSessionTimerData(sessionData) {
     const { currentSession, monthlyUsage, limits, warnings } = sessionData;
+    const planName = limits?.name ?? 'Unknown';
+    const planDescription = limits?.description ?? null;
     
     if (!currentSession) {
       return {
         hasActiveSession: false,
         message: 'No active session',
-        nextSessionAvailable: true
+        nextSessionAvailable: true,
+        planName,
+        planDescription
       };
     }
 
-    // Ensure limits exist, fallback to standard plan
-    const planLimits = limits || this.PLAN_LIMITS['standard'];
-    
     // Calculate only user messages (Claude only counts prompts toward limits)
     const userMessages = currentSession.messages ? currentSession.messages.filter(msg => msg.role === 'user') : [];
     const userMessageCount = userMessages.length;
@@ -664,12 +636,12 @@ class SessionAnalyzer {
       timeRemaining: currentSession.timeRemaining,
       timeRemainingFormatted: this.formatTimeRemaining(currentSession.timeRemaining),
       messagesUsed: userMessageCount,
-      messagesEstimate: planLimits.estimatedMessagesPerSession, // Show as estimate, not limit
+      messagesEstimate: limits?.estimatedMessagesPerSession ?? null,
       tokensUsed: currentSession.tokenUsage.total,
-      planName: planLimits.name,
-      planDescription: planLimits.description,
+      planName,
+      planDescription,
       monthlySessionsUsed: monthlyUsage.sessionCount,
-      monthlySessionsLimit: this.MONTHLY_SESSION_LIMIT,
+      monthlySessionsLimit: null,
       warnings: warnings.filter(w => w.type.includes('session')),
       willResetAt: currentSession.endTime,
       // Usage insights
