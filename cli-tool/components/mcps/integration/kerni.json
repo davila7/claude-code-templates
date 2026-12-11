@@ -1,0 +1,73 @@
+{
+  "mcpServers": {
+    "kerni": {
+      "description": "Kerni remote Streamable HTTP MCP server for the Kerni WhatsApp Business API platform, hosted at https://kerni.app/mcp (nothing runs locally). Works in three modes chosen by the Authorization header: (1) Docs, no key: search_docs over the REST API reference, the error code reference and the guides; free, no sign-in. (2) Sandbox, a test key (Authorization: Bearer api_test_...): data and write tools act on your Kerni sandbox, where every send is simulated and reaches no one, so an agent can build and test an integration safely. (3) Production, a live key (Authorization: Bearer api_...): the same tools act on your real business; send_text_message, send_template_message and trigger_workflow reach real customers on WhatsApp, cannot be undone and may be charged by Meta, so confirm each send with a person. A read key adds the list tools; a key with MCP write access adds the write tools. To use a key, add it as a header, e.g. claude mcp add --transport http kerni https://kerni.app/mcp --header \"Authorization: Bearer api_test_YOUR_KEY\". Keys are created in the Kerni dashboard (Developers > API Keys), where the Test mode card also creates the sandbox; each key's MCP access (read only, or read and write) is chosen when it is created. Docs: https://kerni.app/docs/guides/mcp",
+      "type": "http",
+      "url": "https://kerni.app/mcp"
+    }
+  },
+  "mcpTools": {
+    "kerni": [
+      {
+        "name": "search_docs",
+        "readOnly": true,
+        "description": "Search Kerni's documentation: the REST API reference, webhook payloads, the error code reference and the step-by-step guides. No key required."
+      },
+      {
+        "name": "list_contacts",
+        "readOnly": true,
+        "description": "List the business's contacts, newest first, searching by phone number, name or username. Requires an API key."
+      },
+      {
+        "name": "list_conversations",
+        "readOnly": true,
+        "description": "List the business's WhatsApp conversations, most recently active first, with last message, tags and assignee. Requires an API key."
+      },
+      {
+        "name": "list_templates",
+        "readOnly": true,
+        "description": "List the business's WhatsApp message templates with the status Meta gave each. Requires an API key."
+      },
+      {
+        "name": "create_contact",
+        "readOnly": false,
+        "description": "Create a contact in the business. Requires an API key with MCP write access."
+      },
+      {
+        "name": "update_contact",
+        "readOnly": false,
+        "description": "Update a contact of the business; only the fields sent change. Requires an API key with MCP write access."
+      },
+      {
+        "name": "add_conversation_tag",
+        "readOnly": false,
+        "description": "Tag a conversation by name, creating the tag if the business has none with that name. Requires an API key with MCP write access."
+      },
+      {
+        "name": "remove_conversation_tag",
+        "readOnly": false,
+        "description": "Remove a tag from a conversation. Requires an API key with MCP write access."
+      },
+      {
+        "name": "assign_conversation",
+        "readOnly": false,
+        "description": "Assign a conversation to a teammate (switching it to human mode) or release it. Requires an API key with MCP write access."
+      },
+      {
+        "name": "send_text_message",
+        "readOnly": false,
+        "description": "Send a WhatsApp text message to a customer. Simulated with a sandbox key; reaches a real person with a live key. Requires an API key with MCP write access."
+      },
+      {
+        "name": "send_template_message",
+        "readOnly": false,
+        "description": "Send an approved WhatsApp template to a customer, inside or outside the 24-hour window. Simulated with a sandbox key; reaches a real person and may be charged by Meta with a live key. Requires an API key with MCP write access."
+      },
+      {
+        "name": "trigger_workflow",
+        "readOnly": false,
+        "description": "Start an active Kerni workflow for one customer. Simulated with a sandbox key; its first step reaches a real person with a live key. Requires an API key with MCP write access."
+      }
+    ]
+  }
+}
