@@ -58,7 +58,7 @@ user has seen the exact ids and said yes.**
 ### 1. Ask for the scope
 
 Before running anything, ask the user which name prefixes identify the
-resources that are theirs to clean up (for example `cookbook-`, `demo-`). If
+resources that are theirs to clean up (for example `tutorial-`, `demo-`). If
 they do not know yet, run the audit without a prefix: the report still lists
 every finding, and they can pick prefixes after reading it.
 
@@ -82,7 +82,7 @@ skipped and the report says so. Webhooks are not collected: the SDK has no
 ### 3. Run the checks
 
 ```bash
-python3 scripts/analyze.py /path/to/inventory.json --prefix cookbook- --prefix demo-
+python3 scripts/analyze.py /path/to/inventory.json --prefix tutorial- --prefix demo-
 ```
 
 | Option | Meaning |
@@ -162,19 +162,6 @@ only for files, which have no archive. An orphaned session that is still
 `running` or `rescheduling` is reported but never proposed. Use a delete on another resource only
 when the user asks for it by name. Never propose vaults (they hold credentials)
 or custom skills on your own: the report lists them for the user to decide.
-
-## What a real account looked like
-
-These numbers come from the audit this skill was written from, run by hand
-against the live API on 2026-12-11, before these scripts existed. A cookbook
-account after a few months of tutorial notebooks: 134 agents (109
-active), 96 environments (93 active), 141 sessions (130 not archived, all
-idle), 30 files, 1 vault, 5 skills. The audit found one agent name repeated 28
-times, each copy with its own environment; the same 6 files uploaded 5 times;
-25 live sessions pointing at a deleted environment and 16 at an archived agent;
-23 active agents and 27 environments with no session; 74 idle sessions
-untouched for more than 30 days. Twelve agents had no session and were
-legitimately in use as subagents, which is why check 7 excludes them.
 
 ## After the audit
 
