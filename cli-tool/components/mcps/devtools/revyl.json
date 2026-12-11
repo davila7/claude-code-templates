@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "revyl": {
-      "description": "Revyl remote MCP server (Streamable HTTP). Cloud iOS and Android devices, cloud browsers and cloud Macs for coding agents: start a device session, install a build, tap, type and swipe, take screenshots, read device logs and network requests, run AI end-to-end tests and search Atlas maps of an app's screens and flows. Sign in with OAuth: after installing, run /mcp in Claude Code (or send a Revyl API key as Authorization: Bearer). Docs: https://docs.revyl.com/agents/mcp",
+      "description": "Revyl remote MCP server (Streamable HTTP). Cloud iOS and Android devices, cloud browsers and cloud Macs for coding agents: start a device session, install a build, tap, type and swipe, take screenshots, read device logs and network requests, run AI end-to-end tests and search Atlas maps of an app's screens and flows. Sign in with OAuth: after installing, run /mcp in Claude Code (or send a Revyl API key as Authorization: Bearer). Free tier up to 1,200 device minutes a month, paid pay-as-you-go plans above that. Docs: https://docs.revyl.com/agents/mcp",
       "type": "http",
       "url": "https://backend.revyl.ai/api/v1/mcp"
     }
