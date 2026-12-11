@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lead-scorer": {
+      "description": "Connect to your Lead Scorer workspace with OAuth to organize CRM lists, score prospects using product criteria, and prepare outreach drafts for review. The free CRM and optional paid plans are described at https://lead-scorer.com/#pricing. Setup: https://lead-scorer.com/mcp-server",
+      "type": "http",
+      "url": "https://mcp.lead-scorer.com/mcp"
+    }
+  }
+}
