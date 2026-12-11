@@ -172,7 +172,7 @@
       },
       {
         "name": "update_lead_linkedin",
-        "description": "Fixs a lead's LinkedIn link."
+        "description": "Fixes a lead's LinkedIn link."
       },
       {
         "name": "update_company_linkedin",
@@ -201,11 +201,11 @@
       },
       {
         "name": "pause_audience_source",
-        "description": "Pauses audience source."
+        "description": "Pauses an audience source."
       },
       {
         "name": "resume_audience_source",
-        "description": "Resumes audience source."
+        "description": "Resumes an audience source."
       },
       {
         "name": "delete_audience_source",
@@ -450,7 +450,7 @@
       },
       {
         "name": "update_campaign_senders",
-        "description": "Attachs campaign sender accounts."
+        "description": "Attaches campaign sender accounts."
       },
       {
         "name": "update_campaign_sending",
@@ -570,7 +570,7 @@
       },
       {
         "name": "upload_campaign_action_attachment",
-        "description": "Attachs a file to one campaign draft."
+        "description": "Attaches a file to one campaign draft."
       },
       {
         "name": "delete_campaign_action_attachment",
