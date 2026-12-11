@@ -168,6 +168,81 @@ class WriteTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out, 'catalog.json')))
 
 
+class ChangesTest(unittest.TestCase):
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = os.path.join(self.tmp.name, 'v1')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def changes(self):
+        with open(os.path.join(self.out, 'changes.json'), 'r', encoding='utf-8') as f:
+            return json.load(f)
+
+    def run_at(self, data, day):
+        return v1.write_catalog_api_v1(data, out_dir=self.out, now=datetime(2026, 11, day, tzinfo=timezone.utc))
+
+    def test_first_run_writes_an_empty_feed(self):
+        self.run_at(index(), 1)
+        feed = self.changes()
+        self.assertEqual((feed['latestSeq'], feed['oldestSeq'], feed['changes']), (0, None, []))
+
+    def test_content_hash_change_is_updated_and_missing_id_is_removed(self):
+        self.run_at(index(), 1)
+        data = index()
+        data['agents'][0]['skillspector']['hash'] = 'def'
+        data['mcps'] = []
+        data['loops'] = [entry('loop', 'engineering/new-loop.md')]
+        self.run_at(data, 2)
+        feed = self.changes()
+        self.assertEqual([(c['seq'], c['kind'], c['id'], c['contentHash']) for c in feed['changes']], [
+            (1, 'updated', 'agents/development-team/frontend-developer', 'def'),
+            (2, 'removed', 'mcps/devtools/stripe', None),
+        ])
+        self.assertEqual((feed['latestSeq'], feed['oldestSeq'], feed['generatedAt']), (2, 1, '2026-11-02T00:00:00Z'))
+
+    def test_downloads_or_scan_changes_are_not_updates(self):
+        self.run_at(index(), 1)
+        first = self.changes()
+        data = index()
+        data['agents'][0]['downloads'] = 99
+        data['agents'][0]['skillspector']['score'] = 40
+        self.run_at(data, 2)
+        self.assertEqual(self.changes(), first)
+
+    def test_seq_keeps_growing_and_old_entries_are_dropped(self):
+        self.run_at(index(), 1)
+        limit = v1.CHANGES_LIMIT
+        try:
+            v1.CHANGES_LIMIT = 2
+            for day, h in ((2, 'h2'), (3, 'h3'), (4, 'h4')):
+                data = index()
+                data['agents'][0]['skillspector']['hash'] = h
+                self.run_at(data, day)
+        finally:
+            v1.CHANGES_LIMIT = limit
+        feed = self.changes()
+        self.assertEqual([c['seq'] for c in feed['changes']], [2, 3])
+        self.assertEqual((feed['latestSeq'], feed['oldestSeq']), (3, 2))
+
+    def test_missing_hash_is_not_a_change(self):
+        self.run_at(index(), 1)
+        data = index()
+        data['agents'][0]['skillspector'].pop('hash')
+        self.run_at(data, 2)
+        self.assertEqual(self.changes()['changes'], [])
+
+    def test_mass_removal_is_not_recorded(self):
+        data = index()
+        data['agents'] = [entry('agent', f'team/a{i}.md') for i in range(v1.MAX_REMOVALS_PER_RUN + 1)]
+        self.run_at(data, 1)
+        data['agents'] = []
+        self.run_at(data, 2)
+        self.assertEqual(self.changes()['changes'], [])
+
+
 class SchemaTest(unittest.TestCase):
 
     def test_every_published_field_is_declared(self):
@@ -188,6 +263,13 @@ class SchemaTest(unittest.TestCase):
             self.skipTest('no generated catalog in this checkout')
         with open(path, 'r', encoding='utf-8') as f:
             v1.validate({'catalog.json': ('catalog', json.load(f))})
+
+    def test_committed_changes_feed_matches_the_schema(self):
+        path = Path(__file__).resolve().parent.parent / 'dashboard/public/api/v1/changes.json'
+        if not path.is_file():
+            self.skipTest('no generated changes feed in this checkout')
+        with open(path, 'r', encoding='utf-8') as f:
+            v1.validate({'changes.json': ('changes', json.load(f))})
 
 
 if __name__ == '__main__':

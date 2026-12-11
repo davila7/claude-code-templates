@@ -6,8 +6,9 @@ import {
   type Catalog, type Component, type ComponentType,
 } from './catalog';
 import { narrowSearch, type NarrowContext } from './narrow';
+import { attachEvents } from './events';
 
-export const SERVER_VERSION = '1.1.0';
+export const SERVER_VERSION = '1.2.0';
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const MAX_CONTENT_CHARS = 12_000;
@@ -89,16 +90,19 @@ function resultText(results: ReturnType<typeof summary>[], total: number, query:
   return `${total} component(s) match "${query}", best text match first:\n\n${lines.join('\n\n')}`;
 }
 
+/** serverInfo (server/discover, initialize) and the source of the Server Card's identity fields (server-card.ts). */
+export const SERVER_INFO = {
+  name: 'aitmpl',
+  title: 'aitmpl.com (Claude Code Templates)',
+  version: SERVER_VERSION,
+  websiteUrl: 'https://docs.aitmpl.com/developers/mcp-server',
+  icons: [{ src: `${SITE}/icon-192.png`, mimeType: 'image/png', sizes: ['192x192'] }],
+};
+
 /** Builds a fresh server per request (createMcpHandler is stateless). `skills` adds the Skills over MCP extension. */
 export function createServer(fetcher: Fetcher, skills?: SkillsExtension) {
   const server = new McpServer(
-    {
-      name: 'aitmpl',
-      title: 'aitmpl.com (Claude Code Templates)',
-      version: SERVER_VERSION,
-      websiteUrl: 'https://docs.aitmpl.com/developers/mcp-server',
-      icons: [{ src: `${SITE}/icon-192.png`, mimeType: 'image/png', sizes: ['192x192'] }],
-    },
+    SERVER_INFO,
     {
       instructions:
         'Read-only access to the aitmpl.com catalog of Claude Code components (agents, commands, skills, hooks, MCP servers, settings, loops, mods and plugins). '
@@ -106,7 +110,8 @@ export function createServer(fetcher: Fetcher, skills?: SkillsExtension) {
         + 'get_install_command returns the claude-code-templates CLI command that installs one or more components. '
         + 'This server installs nothing itself: the command runs in a terminal on the machine where the components should go. '
         + 'Results are ordered by text match only; downloads and sponsorship never change the order. '
-        + 'Clients that support Skills over MCP also get two skills: component-review and skill-over-mcp.',
+        + 'Clients that support Skills over MCP also get two skills: component-review and skill-over-mcp. '
+        + 'Clients that support MCP Events can poll component.updated and component.removed for the catalog ids they have installed.',
     },
   );
 
@@ -318,5 +323,6 @@ export function createServer(fetcher: Fetcher, skills?: SkillsExtension) {
   );
 
   skills?.attach(server);
+  attachEvents(server, fetcher);
   return server;
 }

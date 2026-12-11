@@ -1,0 +1,260 @@
+{
+ "slug": "openai",
+ "name": "OpenAI",
+ "description": "Skills published by OpenAI, covering design, security, media and development work.",
+ "website": "https://openai.com",
+ "github": "openai",
+ "accent": "#ededed",
+ "logo": "/companies/logos/openai.svg",
+ "relationship": null,
+ "components": 24,
+ "official": 21,
+ "installs": 6488,
+ "counts": {
+  "skills": 23,
+  "agents": 1
+ },
+ "lastAdded": "2026-02-07",
+ "members": [
+  {
+   "type": "skills",
+   "path": "creative-design/figma",
+   "name": "figma",
+   "description": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when a task involves Figma URLs, node IDs, design-to-code implementation, or Figma MCP setup and troubleshooting.",
+   "installs": 938,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "security/security-best-practices",
+   "name": "security-best-practices",
+   "description": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/report, or secure-by-default coding help. Trigger only for supported languages (python, javascript/typescript, go). Do not trigger for general code review, debugging, or non-security tasks.",
+   "installs": 933,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "creative-design/figma-implement-design",
+   "name": "figma-implement-design",
+   "description": "Translate Figma nodes into production-ready code with 1:1 visual fidelity using the Figma MCP workflow (design context, screenshots, assets, and project-convention translation). Trigger when the user provides Figma URLs or node IDs, or asks to implement designs or components that must match Figma specs. Requires a working Figma MCP server connection.",
+   "installs": 745,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/playwright",
+   "name": "playwright",
+   "description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script.",
+   "installs": 512,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "creative-design/develop-web-game",
+   "name": "develop-web-game",
+   "description": "Use when Codex is building or iterating on a web game (HTML/JS) and needs a reliable development + testing loop: implement small changes, run a Playwright-based test script with short input bursts and intentional pauses, inspect screenshots/text, and review console errors with render_game_to_text.",
+   "installs": 404,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "creative-design/imagegen",
+   "name": "imagegen",
+   "description": "Use when the user asks to generate or edit images via the OpenAI Image API (for example: generate image, edit/inpaint/mask, background removal or replacement, transparent background, product shots, concept art, covers, or batch variants); run the bundled CLI (`scripts/image_gen.py`) and require `OPENAI_API_KEY` for live calls.",
+   "installs": 391,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "media/transcribe",
+   "name": "transcribe",
+   "description": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings.",
+   "installs": 323,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "video/sora",
+   "name": "sora",
+   "description": "Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI’s video API using the bundled CLI (`scripts/sora.py`), including requests like “generate AI video,” “Sora,” “video remix,” “download video/thumbnail/spritesheet,” and batch video generation; requires `OPENAI_API_KEY` and Sora API access.",
+   "installs": 254,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "document-processing/spreadsheet",
+   "name": "spreadsheet",
+   "description": "Use when tasks involve creating, editing, analyzing, or formatting spreadsheets (`.xlsx`, `.csv`, `.tsv`) using Python (`openpyxl`, `pandas`), especially when formulas, references, and formatting need to be preserved and verified.",
+   "installs": 223,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "security/security-threat-model",
+   "name": "security-threat-model",
+   "description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.",
+   "installs": 222,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/vercel-deploy",
+   "name": "vercel-deploy",
+   "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+   "installs": 221,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "media/speech",
+   "name": "speech",
+   "description": "Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation. OpenAI remains the default; Atlas Cloud is an explicit optional backend for asynchronous multilingual speech. Custom voice creation is out of scope.",
+   "installs": 198,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "media/screenshot",
+   "name": "screenshot",
+   "description": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-level capture is needed.",
+   "installs": 140,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/cloudflare-deploy",
+   "name": "cloudflare-deploy",
+   "description": "Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, host, publish, or set up a project on Cloudflare.",
+   "installs": 139,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "document-processing/doc",
+   "name": "doc",
+   "description": "Use when the task involves reading, creating, or editing `.docx` documents, especially when formatting or layout fidelity matters; prefer `python-docx` plus the bundled `scripts/render_docx.py` for visual checks.",
+   "installs": 106,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "security/security-ownership-map",
+   "name": "security-ownership-map",
+   "description": "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-oriented ownership or bus-factor analysis grounded in git history (for example: orphaned sensitive code, security maintainers, CODEOWNERS reality checks for risk, sensitive hotspots, or ownership clusters). Do not trigger for general maintainer lists or non-security ownership questions.",
+   "installs": 80,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/netlify-deploy",
+   "name": "netlify-deploy",
+   "description": "Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on Netlify, including preview and production deploys.",
+   "installs": 64,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/jupyter-notebook",
+   "name": "jupyter-notebook",
+   "description": "Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook.",
+   "installs": 51,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "ai-research/openai-docs",
+   "name": "openai-docs",
+   "description": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations (for example: Codex, Responses API, Chat Completions, Apps SDK, Agents SDK, Realtime, model capabilities or limits); prioritize OpenAI docs MCP tools and restrict any fallback browsing to official OpenAI domains.",
+   "installs": 46,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "workflow-automation/yeet",
+   "name": "yeet",
+   "description": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`).",
+   "installs": 43,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "skills",
+   "path": "development/render-deploy",
+   "name": "render-deploy",
+   "description": "Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform.",
+   "installs": 35,
+   "official": true,
+   "signal": "author openai",
+   "addedAt": "2026-02-07"
+  },
+  {
+   "type": "agents",
+   "path": "data-ai/blueprint-mode-codex",
+   "name": "blueprint-mode-codex",
+   "description": "Executes structured workflows with strict correctness and maintainability. Enforces a minimal tool usage policy, never assumes facts, prioritizes reproducible solutions, self-correction, and edge-case handling.",
+   "installs": 231,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "skills",
+   "path": "development/codex-review",
+   "name": "codex-review",
+   "description": "Professional code review with auto CHANGELOG generation, integrated with Codex AI",
+   "installs": 100,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "skills",
+   "path": "development/codex",
+   "name": "codex",
+   "description": "Use when the user asks to run Codex CLI (codex exec, codex resume) or references OpenAI Codex for code analysis, refactoring, or automated editing. Uses GPT-5.2 by default for state-of-the-art software engineering.",
+   "installs": 89,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-24"
+  }
+ ]
+}

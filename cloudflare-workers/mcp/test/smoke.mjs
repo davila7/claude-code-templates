@@ -3,6 +3,7 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { GetSkillResultSchema, ListSkillsResultSchema } from '@modelcontextprotocol/core/ext/skills';
 import { createHash } from 'node:crypto';
+import { z } from 'zod';
 
 const url = new URL(process.argv[2] || 'http://localhost:8787/mcp');
 const client = new Client({ name: 'aitmpl-smoke', version: '1.0.0' });
@@ -98,6 +99,23 @@ try { await modern.readResource({ uri: 'skill://nope/SKILL.md' }); } catch { unk
 check(unknownSkill, 'unknown skill URI is an error');
 check(!(await modern.callTool({ name: 'search_components', arguments: { query: 'code review', limit: 3 } })).isError,
   'no elicitation capability: search answers directly on 2026-07-28');
+
+// MCP Events (io.modelcontextprotocol/events): poll only, fed by www.aitmpl.com/api/v1/changes.json.
+check(caps?.extensions?.['io.modelcontextprotocol/events'] !== undefined, 'declares the events extension');
+const anyResult = z.object({}).passthrough();
+const evList = await modern.request({ method: 'events/list', params: {} }, anyResult);
+check(evList.events?.map((e) => e.name).join(',') === 'component.updated,component.removed'
+  && evList.events.every((e) => e.delivery.join() === 'poll'), 'events/list: two poll-only event types',
+  evList.events?.map((e) => e.name).join(', '));
+const watchIds = [hookId].filter(Boolean);
+const first = await modern.request({ method: 'events/poll', params: { name: 'component.updated', arguments: { ids: watchIds }, cursor: null } }, anyResult);
+check(Array.isArray(first.events) && first.events.length === 0 && /^seq:\d+$/.test(first.cursor) && first.nextPollMs > 0,
+  'events/poll with a null cursor starts from now', JSON.stringify(first).slice(0, 160));
+const next = await modern.request({ method: 'events/poll', params: { name: 'component.removed', arguments: { ids: watchIds }, cursor: first.cursor } }, anyResult);
+check(next.cursor === first.cursor && next.truncated === false, 'events/poll with its own cursor', JSON.stringify(next).slice(0, 160));
+let unknownEvent = null;
+try { await modern.request({ method: 'events/poll', params: { name: 'component.published', arguments: { ids: watchIds } } }, anyResult); } catch (e) { unknownEvent = e; }
+check(unknownEvent?.code === -32023, 'unknown event -> NotFound (-32023)', String(unknownEvent?.code));
 await modern.close();
 
 // Form elicitation (2026-07-28 multi-round-trip): a broad search with no type asks the user to narrow it.
@@ -152,6 +170,25 @@ const elicitClient = async (caps, answer) => {
   const r = await c.callTool({ name: 'search_components', arguments: { query: 'review', limit: 5 } });
   check(asked.length === 0 && !r.isError, 'URL-only elicitation capability: no form, search answers');
   await c.close();
+}
+
+// MCP Server Card (SEP-2127): served next to the endpoint and consistent with what a live connection reports.
+{
+  const cardUrl = new URL(`${url.pathname.replace(/\/$/, '')}/server-card`, url);
+  const res = await fetch(cardUrl, { headers: { accept: 'application/mcp-server-card+json' } });
+  check(res.ok && /^application\/mcp-server-card\+json/.test(res.headers.get('content-type') || ''), 'server card media type', `${res.status} ${res.headers.get('content-type')}`);
+  check(res.headers.get('access-control-allow-origin') === '*' && Boolean(res.headers.get('etag')), 'server card CORS + ETag');
+  const card = await res.json();
+  const again = await fetch(cardUrl, { headers: { 'if-none-match': res.headers.get('etag') || '' } });
+  check(again.status === 304, 'server card If-None-Match -> 304', String(again.status));
+  check(card.remotes?.[0]?.url === url.href, 'server card remote url is this endpoint', card.remotes?.[0]?.url);
+  check(card.name?.split('/')[1] === info.name && card.version === info.version && card.title === info.title,
+    'server card identity matches serverInfo', `${card.name} ${card.version}`);
+  const versions = card.remotes?.[0]?.supportedProtocolVersions || [];
+  check(versions.includes('2026-07-28') && versions.includes('2025-11-25'),
+    'server card lists the negotiated revisions', versions.join(', '));
+  const cat = await (await fetch(new URL('/.well-known/ai-catalog.json', url))).json();
+  check(cat.entries?.some((e) => e.type === 'application/mcp-server-card+json' && e.url === cardUrl.href), 'AI Catalog lists the card');
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');

@@ -55,6 +55,60 @@
       "category": "documentation"
     },
     {
+      "name": "household-quality-advisor",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zhujb60-eng/household-quality-advisor.git",
+        "sha": "8790669d3026ed950f1562741977fc14d89f20eb"
+      },
+      "description": "先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.",
+      "author": {
+        "name": "zhujb60-eng",
+        "url": "https://github.com/zhujb60-eng"
+      },
+      "homepage": "https://github.com/zhujb60-eng/household-quality-advisor#readme",
+      "repository": "https://github.com/zhujb60-eng/household-quality-advisor",
+      "keywords": [
+        "agent-skill",
+        "claude-code",
+        "shopping",
+        "household",
+        "daily-essentials",
+        "llm-prompts",
+        "chinese"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "o-plus-plus",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Syntropi-ai/o-plus-plus-mcp.git",
+        "path": "claude",
+        "sha": "4b8305b02f4e51f4d22c1decb0c18a267786b77d"
+      },
+      "displayName": "O++",
+      "description": "Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.",
+      "author": {
+        "name": "Syntropi",
+        "url": "https://agent.syntropi.ai/"
+      },
+      "homepage": "https://agent.syntropi.ai/",
+      "repository": "https://github.com/Syntropi-ai/o-plus-plus-mcp",
+      "keywords": [
+        "knowledge",
+        "community",
+        "spaces",
+        "skills",
+        "agent",
+        "tasks",
+        "automation"
+      ],
+      "license": "Apache-2.0",
+      "category": "productivity"
+    },
+    {
       "name": "pdftomarkdown",
       "source": {
         "source": "url",

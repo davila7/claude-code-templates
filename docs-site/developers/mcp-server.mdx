@@ -57,11 +57,26 @@ Ids have the form `{type}/{category}/{name}`, for example `agents/development-te
 
 The server also serves two skills through Skills over MCP (Claude Code 2.1.331 or later, public beta). They appear in `/skills` as `aitmpl:component-review`, which reviews a Claude Code component before you share it, and `aitmpl:skill-over-mcp`, which shows how to build an MCP server that serves skills. Run one by asking Claude or by typing `/aitmpl:component-review`. Clients without Skills over MCP see only the tools. MCP skills do not load in `claude -p`, the Agent SDK or cloud sessions.
 
+## Events
+
+Clients that implement [MCP Events](https://github.com/modelcontextprotocol/ext-events) (extension `io.modelcontextprotocol/events`, protocol revision 2026-07-28) can watch components they have installed:
+
+| Event | Fires when | Payload |
+| --- | --- | --- |
+| `component.updated` | A watched component's files changed in the catalog | `id`, `type`, `name`, new `contentHash`, `page`, `installCommand` (run it again to get the new version) |
+| `component.removed` | A watched component left the catalog (deleted or renamed) | `id`, `type` |
+
+Both take one argument, `ids`: 1 to 200 catalog ids such as `hooks/git/prevent-force-push`. Delivery is poll only (`events/poll`): the server has no sign-in, so it cannot offer webhooks, and the catalog changes a few times a day, so the server suggests polling every 15 minutes. A first poll with `cursor: null` starts from now; keep the returned cursor for the next one. The events come from the catalog's [changes feed](/developers/catalog-api), which keeps the last 2,000 changes; a cursor older than that comes back with `truncated: true`. Neither Claude Code nor claude.ai consumes MCP Events yet; clients built on the TypeScript SDK's events branch can.
+
 ## Narrowing a search
 
 When a search matches more components than it returns and they span several types or categories, and you left `type` or `category` out, the server can ask you to narrow it. Claude Code shows a form with the types and the categories that hold matches, each with its count; pick one, both or neither. Your choice only filters the results; their order stays the text match described below. Declining, or submitting the form empty, returns the search as Claude asked for it. The server asks at most once per search.
 
 This uses MCP elicitation in form mode on protocol revision 2026-07-28, which Claude Code uses for servers added with `claude mcp add`. Clients on older revisions, and clients that do not declare form elicitation, never see the form and get the results directly.
+
+## Server Card
+
+The server publishes an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) at `https://mcp.aitmpl.com/mcp/server-card`: a public JSON document a client can read before it connects, with the server's name, version, website, icons, source repository, endpoint and the protocol revisions it supports. The AI Catalog at `https://www.aitmpl.com/.well-known/ai-catalog.json` (and `https://mcp.aitmpl.com/.well-known/ai-catalog.json`) points to it. Following the spec, the card does not list tools, skills or events; a connected client gets those from the server.
 
 ## How installing works
 

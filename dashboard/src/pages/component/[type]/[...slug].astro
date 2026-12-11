@@ -12,10 +12,13 @@ import SkillSpectorReport from '../../../components/SkillSpectorReport.tsx';
 import HarnessReport from '../../../components/HarnessReport.tsx';
 import McpSkillsFlow from '../../../components/McpSkillsFlow.astro';
 import { parseMcpSkills } from '../../../lib/mcp-skills';
+import McpCapabilitiesCard from '../../../components/McpCapabilities.astro';
+import { parseMcpCapabilities } from '../../../lib/mcp-capabilities';
 import { TYPE_CONFIG, ICONS } from '../../../lib/icons';
 import { fetchComponents, fetchComponentContentData, getInstallCommand } from '../../../lib/data';
 import type { ComponentPageMeta } from '../../../lib/data';
 import type { HarnessResult, ScanSnippet } from '../../../lib/types';
+import { SERVER_CARD_SPEC_URL, isServerCardResult, serverCardSeal, type ServerCardResult } from '../../../lib/server-card';
 import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
 import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
@@ -36,6 +39,7 @@ let pageMeta: ComponentPageMeta | null = null;
 // Skills: agent compatibility (NVIDIA SkillEvaluator Harness Check), from the content file.
 let harness: HarnessResult | null = null;
 let scanSnippets: (ScanSnippet | null)[] = [];
+let serverCard: ServerCardResult | null = null;
 // Every component of the same type, for the "Next step" block.
 let siblings: Component[] = [];
 // Loops that install this component (content file `usedByLoops`), also for "Next step".
@@ -77,6 +81,7 @@ try {
     pageMeta = contentData.meta ?? null;
     harness = contentData.harness?.agents?.length ? contentData.harness : null;
     scanSnippets = contentData.scanSnippets ?? [];
+    serverCard = isServerCardResult(contentData.serverCard) ? contentData.serverCard : null;
     const loopPaths = new Set(contentData.usedByLoops ?? []);
     usedByLoops = loopPaths.size
       ? (data.loops ?? []).filter((l) => loopPaths.has(l.path.replace(/\.md$/, '')))
@@ -182,6 +187,8 @@ const ogImage = component && config
 const frontmatter = component ? parseFrontmatter(component.content, typePlural ?? '') : {};
 // Skills over MCP: the skills an MCP component declares its server serves (first server only).
 const mcpSkills = component && typePlural === 'mcps' ? parseMcpSkills(component.content)[0] ?? null : null;
+// Tools, skills and events the component declares its server provides (first server that declares any).
+const mcpCapabilities = component && typePlural === 'mcps' ? parseMcpCapabilities(component.content)[0] ?? null : null;
 // Agent Skills keep author/version/tags/license under `metadata:`, which the
 // line parser above does not read; fall back to what the catalog generator parsed.
 if (component) {
@@ -582,6 +589,32 @@ const componentSchema = component
               </section>
             )}
 
+            {serverCard && (() => {
+              const seal = serverCardSeal(serverCard);
+              return (
+                <section aria-label="MCP Server Card" class="rounded-lg border border-[var(--color-border)] px-3.5 py-3 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-0 lg:pt-5 lg:pb-0 flex items-start gap-2.5 text-[13px] text-[var(--color-text-secondary)]">
+                  {seal.verified ? (
+                    <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M12 2.5l2.4 1.8 3 .1.9 2.8 2.3 1.9-1 2.9 1 2.9-2.3 1.9-.9 2.8-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.8-2.3-1.9 1-2.9-1-2.9 2.3-1.9.9-2.8 3-.1z" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2l2.3 2.3 4.7-4.8" /></svg>
+                  ) : (
+                    <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path stroke-linecap="round" d="M7 10h6M7 14h10" /></svg>
+                  )}
+                  <div class="min-w-0">
+                    <p class="flex items-center gap-1.5 font-medium text-[var(--color-text-primary)]">
+                      {seal.label}
+                      <a href={SERVER_CARD_SPEC_URL} target="_blank" rel="noopener" title="What is an MCP Server Card? (SEP-2127)" aria-label="What is an MCP Server Card? Read SEP-2127" class="inline-flex text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M12 11v5" /><circle cx="12" cy="7.8" r="0.6" fill="currentColor" /></svg>
+                      </a>
+                    </p>
+                    <p>
+                      {seal.facts.map((f) => <span>{f} · </span>)}
+                      <span class="hidden lg:inline">{formatDate(serverCard.checkedAt)} · </span>
+                      <a href={serverCard.url} target="_blank" rel="noopener nofollow" class="text-[var(--color-accent)] hover:underline underline-offset-4">View JSON</a>
+                    </p>
+                  </div>
+                </section>
+              );
+            })()}
+
             {harness && (
               <section class="rounded-lg border border-[var(--color-border)] px-3.5 py-3 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-0 lg:pt-5 lg:pb-0 flex items-start gap-2.5 text-[13px] text-[var(--color-text-secondary)]">
                 <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M7 9l3 3-3 3M13 15h4" /></svg>
@@ -746,7 +779,8 @@ const componentSchema = component
                 </div>
               )}
 
-              {mcpSkills && <McpSkillsFlow data={mcpSkills} />}
+              {mcpCapabilities && <McpCapabilitiesCard data={mcpCapabilities} />}
+              {mcpSkills && <McpSkillsFlow data={mcpSkills} showList={mcpCapabilities?.server !== mcpSkills.server} />}
 
               {referencedComponents.length > 0 && (
                 <div class="rounded-lg border border-[var(--color-border)] overflow-hidden">

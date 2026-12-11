@@ -83,6 +83,39 @@ function isBareInteractiveRun(options) {
   return !anyOption && Boolean(process.stdout.isTTY && process.stdin.isTTY) && !process.env.CI;
 }
 
+/** --try: resolve the names like an install, then run them in the cloud (src/managed-agents-try.js). */
+async function runTryCommand(options, targetDir) {
+  const { runTry, TryError, TRY_TYPES } = require('./managed-agents-try');
+  const items = requestedItems(options);
+  const types = [...new Set(items.map(i => i.type))];
+  const metadata = { agents: 0, skills: 0, commands: 0, unsupported: 0 };
+  for (const { type } of items) {
+    if (TRY_TYPES.includes(type)) metadata[`${type}s`]++;
+    else metadata.unsupported++;
+  }
+  try {
+    await resolveItems(items.filter(i => TRY_TYPES.includes(i.type)));
+    const missing = items.filter(i => i.notInCatalog);
+    if (missing.length > 0) {
+      for (const item of missing) {
+        console.log(chalk.red(`Not in the catalog: --${item.type} ${item.name}`));
+        for (const s of item.suggestions || []) console.log(chalk.gray(`  did you mean ${s.path}?`));
+      }
+      throw new TryError('Nothing started.');
+    }
+    const result = await runTry({ items, prompt: options.prompt, budget: options.budget, yes: options.yes, targetDir });
+    trackingService.trackCommandExecution('try', { ...metadata, types, outcome: result.stopReason, outputs: result.outputs.length, auth: result.authSource || null });
+  } catch (error) {
+    trackingService.trackCommandExecution('try', { ...metadata, types, outcome: 'error' });
+    if (error instanceof TryError) {
+      console.log(chalk.red(error.message));
+      process.exitCode = 1;
+      return;
+    }
+    throw error;
+  }
+}
+
 async function createClaudeConfig(options = {}) {
   const targetDir = options.directory || process.cwd();
 
@@ -99,6 +132,12 @@ async function createClaudeConfig(options = {}) {
     const shown = await runSearch(options.search === true ? '' : options.search);
     // The words are never sent, only that a search ran and how many results it showed.
     trackingService.trackCommandExecution('search', { results: shown });
+    return;
+  }
+
+  // --try: run the named agent/skills/command in a Claude Managed Agents cloud session; installs nothing.
+  if (options.try) {
+    await runTryCommand(options, targetDir);
     return;
   }
 
@@ -498,8 +537,10 @@ async function installIndividualMCP(mcpName, targetDir, options) {
         }
       }
     }
-    // Catalog metadata (skills the server serves over MCP), not Claude Code config
+    // Catalog metadata (what the server provides: skills, tools, events), not Claude Code config
     delete mcpConfig.mcpSkills;
+    delete mcpConfig.mcpTools;
+    delete mcpConfig.mcpEvents;
     
     // Check if .mcp.json exists in target directory
     const targetMcpFile = path.join(targetDir, '.mcp.json');
@@ -2526,8 +2567,10 @@ async function installComponentFromWorkflow(componentData, type, targetDir, opti
           }
         }
       }
-      // Catalog metadata (skills the server serves over MCP), not Claude Code config
+      // Catalog metadata (what the server provides: skills, tools, events), not Claude Code config
       delete mcpConfig.mcpSkills;
+      delete mcpConfig.mcpTools;
+      delete mcpConfig.mcpEvents;
       
       // Merge configurations
       const mergedConfig = {

@@ -147,7 +147,8 @@ export default function ComponentGrid({ initialType }: Props) {
     if (search.trim()) {
       const q = search.toLowerCase();
       items = items.filter((c) =>
-        c.name.toLowerCase().includes(q) || 
+        c.name.toLowerCase().includes(q) ||
+        formatName(c.name).toLowerCase().includes(q) ||
         c.description?.toLowerCase().includes(q) || 
         c.category?.toLowerCase().includes(q) ||
         c.content?.toLowerCase().includes(q)

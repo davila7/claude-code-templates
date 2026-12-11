@@ -1,0 +1,227 @@
+{
+ "companies": [
+  {
+   "slug": "vercel",
+   "name": "Vercel",
+   "description": "Claude Code components for Vercel and Next.js: deployment, App Router, React performance.",
+   "website": "https://vercel.com",
+   "github": "vercel",
+   "accent": "#ededed",
+   "logo": "/companies/logos/vercel.svg",
+   "relationship": "oss-program",
+   "listedBy": null,
+   "components": 29,
+   "official": 1,
+   "installs": 35560,
+   "counts": {
+    "commands": 11,
+    "skills": 6,
+    "agents": 4,
+    "hooks": 3,
+    "settings": 3,
+    "mods": 2
+   },
+   "lastAdded": "2026-10-01"
+  },
+  {
+   "slug": "supabase",
+   "name": "Supabase",
+   "description": "Claude Code components for Supabase: Postgres, Auth, Realtime and migrations.",
+   "website": "https://supabase.com",
+   "github": "supabase",
+   "accent": "#3ecf8e",
+   "logo": "/companies/logos/supabase.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 15,
+   "official": 3,
+   "installs": 22204,
+   "counts": {
+    "commands": 8,
+    "skills": 3,
+    "agents": 2,
+    "hooks": 1,
+    "mcps": 1
+   },
+   "lastAdded": "2026-11-18"
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "description": "Claude Code components for Microsoft: Azure, Playwright, Clarity, Dev Box and the Agent Framework.",
+   "website": "https://www.microsoft.com",
+   "github": "microsoft",
+   "accent": "#7fba00",
+   "logo": "/companies/logos/microsoft.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 28,
+   "official": 3,
+   "installs": 16182,
+   "counts": {
+    "agents": 15,
+    "mcps": 6,
+    "skills": 5,
+    "commands": 2
+   },
+   "lastAdded": "2026-04-04"
+  },
+  {
+   "slug": "google",
+   "name": "Google",
+   "description": "Claude Code components for Google products: Workspace, Firebase, Gemini, Stitch and more.",
+   "website": "https://about.google",
+   "github": "google",
+   "accent": "#8ab4f8",
+   "logo": "/companies/logos/google.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 71,
+   "official": 64,
+   "installs": 8225,
+   "counts": {
+    "commands": 48,
+    "skills": 16,
+    "plugins": 4,
+    "mcps": 3
+   },
+   "lastAdded": "2026-11-15"
+  },
+  {
+   "slug": "openai",
+   "name": "OpenAI",
+   "description": "Skills published by OpenAI, covering design, security, media and development work.",
+   "website": "https://openai.com",
+   "github": "openai",
+   "accent": "#ededed",
+   "logo": "/companies/logos/openai.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 24,
+   "official": 21,
+   "installs": 6495,
+   "counts": {
+    "skills": 23,
+    "agents": 1
+   },
+   "lastAdded": "2026-02-07"
+  },
+  {
+   "slug": "bright-data",
+   "name": "Bright Data",
+   "description": "Claude Code components for Bright Data: web search, scraping and data feeds through its MCP server.",
+   "website": "https://brightdata.com",
+   "github": "brightdata",
+   "accent": "#7aa2ff",
+   "logo": "/companies/logos/bright-data.svg",
+   "relationship": "sponsor",
+   "listedBy": null,
+   "components": 7,
+   "official": 4,
+   "installs": 5711,
+   "counts": {
+    "skills": 6,
+    "mcps": 1
+   },
+   "lastAdded": "2026-03-17"
+  },
+  {
+   "slug": "neon",
+   "name": "Neon",
+   "description": "Claude Code components for Neon serverless Postgres: schema work, Auth, branching and migrations.",
+   "website": "https://neon.com",
+   "github": "neondatabase",
+   "accent": "#00e599",
+   "logo": "/companies/logos/neon.svg",
+   "relationship": "oss-program",
+   "listedBy": null,
+   "components": 14,
+   "official": 2,
+   "installs": 3280,
+   "counts": {
+    "agents": 5,
+    "skills": 4,
+    "settings": 3,
+    "mcps": 1,
+    "mods": 1
+   },
+   "lastAdded": "2026-11-15"
+  },
+  {
+   "slug": "sentry",
+   "name": "Sentry",
+   "description": "Claude Code components for Sentry: error monitoring through its MCP server, plus code review skills.",
+   "website": "https://sentry.io",
+   "github": "getsentry",
+   "accent": "#b59cff",
+   "logo": "/companies/logos/sentry.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 8,
+   "official": 6,
+   "installs": 2702,
+   "counts": {
+    "skills": 6,
+    "mcps": 2
+   },
+   "lastAdded": "2026-04-05"
+  },
+  {
+   "slug": "railway",
+   "name": "Railway",
+   "description": "Railway skills and MCP server: deploy services, databases and environments from Claude Code.",
+   "website": "https://railway.com",
+   "github": "railwayapp",
+   "accent": "#c9a0ff",
+   "logo": "/companies/logos/railway.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 13,
+   "official": 13,
+   "installs": 1833,
+   "counts": {
+    "skills": 12,
+    "mcps": 1
+   },
+   "lastAdded": "2026-01-10"
+  },
+  {
+   "slug": "notion",
+   "name": "Notion",
+   "description": "Claude Code components for Notion: the official MCP server and skills for docs, specs and meetings.",
+   "website": "https://www.notion.com",
+   "github": "makenotion",
+   "accent": "#ededed",
+   "logo": "/companies/logos/notion.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 6,
+   "official": 1,
+   "installs": 1394,
+   "counts": {
+    "skills": 5,
+    "mcps": 1
+   },
+   "lastAdded": "2026-01-25"
+  },
+  {
+   "slug": "firecrawl",
+   "name": "Firecrawl",
+   "description": "Claude Code components for Firecrawl: web scraping, crawling and search through its MCP server and API.",
+   "website": "https://www.firecrawl.dev",
+   "github": "firecrawl",
+   "accent": "#fa5d19",
+   "logo": "/companies/logos/firecrawl.svg",
+   "relationship": null,
+   "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
+   "components": 3,
+   "official": 2,
+   "installs": 1097,
+   "counts": {
+    "skills": 2,
+    "mcps": 1
+   },
+   "lastAdded": "2026-11-30"
+  }
+ ]
+}

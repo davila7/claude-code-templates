@@ -11,8 +11,10 @@ from pathlib import Path
 from generate_trending_data import fetch_with_retry
 from skillspector_catalog import attach_skillspector, finding_snippets
 from harness_catalog import attach_harness
+from mcp_server_cards import attach_server_cards
 import external_skills
 from catalog_api_v1 import write_catalog_api_v1
+import companies
 
 # Load environment variables
 load_dotenv()
@@ -566,7 +568,7 @@ def loops_by_component(loops):
                 out[key].append(loop_path)
     return {k: sorted(v) for k, v in out.items()}
 
-def generate_components_json(skip_downloads=False, skip_skillspector=False, skillspector_only=None, skip_harness=False):
+def generate_components_json(skip_downloads=False, skip_skillspector=False, skillspector_only=None, skip_harness=False, skip_server_cards=False):
     """
     Scans the cli-tool/components and cli-tool/templates directories and generates a components.json file
     for the static website, including the content of each file and download statistics.
@@ -1107,6 +1109,9 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     # Agent compatibility per skill (NVIDIA SkillEvaluator Harness Check), same
     # cache rules; shown only on the component page, never used for ordering.
     attach_harness(components_data, output_path, scan_enabled=not skip_harness)
+    # MCP Server Cards (SEP-2127) of remote MCP servers: fetched and validated here,
+    # shown as a seal in the component page's About column. Display-only.
+    attach_server_cards(components_data, output_path, enabled=not skip_server_cards)
 
     # Component types that carry a 'content' field
     content_bearing_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins']
@@ -1132,6 +1137,8 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
             if component.get('harness'):
                 # Only the component page shows it; the hash is the generator's cache key.
                 content_payload['harness'] = {k: v for k, v in component['harness'].items() if k != 'hash'}
+            if component.get('serverCard'):
+                content_payload['serverCard'] = component['serverCard']
             snippets = finding_snippets(ctype, component)
             scan_hash = (component.get('skillspector') or {}).get('hash')
             if snippets is None:
@@ -1208,7 +1215,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     #   components/{type}.json   → per-type slice (grid loads only active type)
     #   search-index.json        → flat [{type,name,path,description,category}]
     # ---------------------------------------------------------------------------
-    STRIP_KEYS = {'content', 'security', 'files', 'harness'}
+    STRIP_KEYS = {'content', 'security', 'files', 'harness', 'serverCard'}
 
     def strip_for_dashboard(component):
         out = {key: val for key, val in component.items() if key not in STRIP_KEYS}
@@ -1296,6 +1303,14 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
         f.write(external_skills.marketplace_json(marketplace))
     print(f"Generated {marketplace_path} ({len(marketplace['plugins'])} plugins).")
 
+    # Company pages (/companies/): which components each curated company in
+    # scripts/companies/ publishes or has built for it. A bad manifest stops
+    # the run, like marketplace.json above.
+    company_result = companies.write_companies(index_data, dashboard_public_dir, content_dir=dashboard_content_dir)
+    print(f"Generated companies.json ({len(company_result['companies'])} listed, "
+          f"{len(company_result['unlisted'])} below the bar: "
+          f"{', '.join(c['slug'] for c in company_result['unlisted']) or 'none'}).")
+
     # Catalog API v1 (dashboard/public/api/v1/): the versioned contract for
     # external consumers, built from the same index. Unlike the files above it
     # is not best-effort: an output that fails its schema stops the run.
@@ -1341,10 +1356,13 @@ if __name__ == '__main__':
                         help='scan only these components (e.g. agents/security/x.md skills/security/y); the rest keep their previous result')
     parser.add_argument('--skip-harness', action='store_true',
                         help='do not run SkillEvaluator Harness Check; keep the results already in docs/components.json')
+    parser.add_argument('--skip-server-cards', action='store_true',
+                        help='do not fetch MCP Server Cards; keep the results already in docs/components.json')
     args = parser.parse_args()
     generate_components_json(
         skip_downloads=args.skip_downloads,
         skip_skillspector=args.skip_skillspector,
         skillspector_only=set(args.skillspector_only) if args.skillspector_only else None,
         skip_harness=args.skip_harness,
+        skip_server_cards=args.skip_server_cards,
     )

@@ -1,0 +1,163 @@
+{
+ "slug": "neon",
+ "name": "Neon",
+ "description": "Claude Code components for Neon serverless Postgres: schema work, Auth, branching and migrations.",
+ "website": "https://neon.com",
+ "github": "neondatabase",
+ "accent": "#00e599",
+ "logo": "/companies/logos/neon.svg",
+ "relationship": "oss-program",
+ "components": 14,
+ "official": 2,
+ "installs": 3276,
+ "counts": {
+  "agents": 5,
+  "skills": 4,
+  "settings": 3,
+  "mcps": 1,
+  "mods": 1
+ },
+ "lastAdded": "2026-11-15",
+ "members": [
+  {
+   "type": "mcps",
+   "path": "database/neon",
+   "name": "neon",
+   "description": "MCP server for interacting with Neon Management API and databases",
+   "installs": 379,
+   "official": true,
+   "signal": "endpoint mcp.neon.tech",
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "skills",
+   "path": "database/neon-postgres-best-practices",
+   "name": "neon-postgres-best-practices",
+   "description": "Best practices and guidelines for working with Postgres. Covers schema design, indexing strategies, query optimization, migrations, and common pitfalls. Use when writing SQL, designing database schemas, optimizing queries, or setting up a Postgres database.",
+   "installs": 2,
+   "official": true,
+   "signal": "repo github.com/neondatabase/postgres-skills",
+   "addedAt": "2026-11-15"
+  },
+  {
+   "type": "agents",
+   "path": "database/neon-expert",
+   "name": "neon-expert",
+   "description": "General Neon Serverless Postgres consultant. Use PROACTIVELY for initial Neon setup, CLI/API usage, connection pooling, branching, and autoscaling questions, and for coordinating with specialized agents (neon-database-architect for schemas/ORM, neon-auth-specialist for authentication, neon-optimization-analyzer for slow-query diagnosis via branching).",
+   "installs": 524,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-18"
+  },
+  {
+   "type": "agents",
+   "path": "database/neon-database-architect",
+   "name": "neon-database-architect",
+   "description": "Neon database architecture specialist. Use PROACTIVELY for database schema design, Drizzle ORM integration, query optimization, and serverless performance tuning. Expert in connection management and database migrations.",
+   "installs": 520,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-20"
+  },
+  {
+   "type": "agents",
+   "path": "database/neon-auth-specialist",
+   "name": "neon-auth-specialist",
+   "description": "Neon Auth implementation specialist. Use PROACTIVELY for Stack Auth integration, user management setup, authentication flows, and security best practices with Neon database.",
+   "installs": 421,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-20"
+  },
+  {
+   "type": "agents",
+   "path": "data-ai/neon-optimization-analyzer",
+   "name": "neon-optimization-analyzer",
+   "description": "Identify and fix slow Postgres queries automatically using Neon's branching workflow. Analyzes execution plans, tests optimizations in isolated database branches, and provides clear before/after performance metrics with actionable code fixes.",
+   "installs": 274,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "agents",
+   "path": "data-ai/neon-migration-specialist",
+   "name": "neon-migration-specialist",
+   "description": "Safe Postgres migrations with zero-downtime using Neon's branching workflow. Test schema changes in isolated database branches, validate thoroughly, then apply to production—all automated with support for Prisma, Drizzle, or your favorite ORM.",
+   "installs": 273,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "skills",
+   "path": "database/using-neon",
+   "name": "using-neon",
+   "description": "Guides and best practices for working with Neon Serverless Postgres. Covers getting started, local development with Neon, choosing a connection method, Neon features, authentication (@neondatabase/auth), PostgREST-style data API (@neondatabase/neon-js), Neon CLI, and Neon's Platform API/SDKs. Use for any Neon-related questions.",
+   "installs": 190,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-27"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/neon-database-dev",
+   "name": "neon-database-dev",
+   "description": "Development-focused Neon monitor showing connection status, response time, and database activity. Perfect for daily development work. Setup: Add variables to your project's .env file or export them: NEON_ENDPOINT, NEON_DATABASE, NEON_API_KEY, and NEON_PROJECT_ID. Shows connection state, response time, pool status, compute usage, environment detection, and project info for development workflow.",
+   "installs": 183,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-20"
+  },
+  {
+   "type": "skills",
+   "path": "database/neon-instagres",
+   "name": "neon-instagres",
+   "description": "Instantly provision production-ready Postgres databases with Neon Instagres. Use when setting up databases, when users mention PostgreSQL/Postgres, database setup, or need a development database. Works with Drizzle, Prisma, raw SQL.",
+   "installs": 179,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-27"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/neon-database-resources",
+   "name": "neon-database-resources",
+   "description": "Resource-focused Neon monitor showing storage usage, compute consumption, and cost tracking. Perfect for monitoring resource usage and billing. Setup: Add variables to your project's .env file or export them: NEON_ENDPOINT, NEON_DATABASE, NEON_API_KEY, and NEON_PROJECT_ID. Shows storage usage, compute hours, estimated costs, activity metrics, and resource consumption tracking.",
+   "installs": 169,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-09-20"
+  },
+  {
+   "type": "settings",
+   "path": "statusline/neon-database-context",
+   "name": "neon-database-context",
+   "description": "Neon database context statusline showing project name, active branch, compute state, and autoscaling CU range. Uses only Neon REST API (no SQL connections needed). Helps avoid mistakes like running migrations on the wrong branch. Setup: Export NEON_API_KEY and NEON_PROJECT_ID as environment variables, or add them to your project's .env file. Get your API key from console.neon.tech and project ID from your Neon dashboard.",
+   "installs": 92,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-10"
+  },
+  {
+   "type": "skills",
+   "path": "development/neon-postgres",
+   "name": "neon-postgres",
+   "description": "Expert patterns for Neon serverless Postgres, branching, connection pooling, and Prisma/Drizzle integration Use when: neon database, serverless postgres, database branching, neon postgres, postgres serverless.",
+   "installs": 59,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "mods",
+   "path": "integrations/neon-branch-per-session",
+   "name": "neon-branch-per-session",
+   "description": "A Neon database branch for each Claude Code session: created from your default (or chosen) branch when the session starts, handed to every command Claude runs as DATABASE_URL, and set to expire on its own (or deleted when the session ends). Claude can migrate, seed and break the branch without touching production data. /neon shows it, keeps it or deletes it. Needs a Neon API key.",
+   "installs": 11,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-10-01"
+  }
+ ]
+}

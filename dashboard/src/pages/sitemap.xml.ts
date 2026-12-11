@@ -46,27 +46,21 @@ function lastCommitDate(type: string, slug: string): string | undefined {
   return date ? date.slice(0, 10) : undefined;
 }
 
-// Blog articles are static files under public/blog/: one directory with an
-// index.html per article (served at /blog/{slug}/), or a {slug}.html file
-// (served at /blog/{slug}). Listed from disk, so an article missing from
+// Blog articles are src/blog/{slug}/index.html, rendered at /blog/{slug}/ by
+// src/pages/blog/[slug].astro. Listed from disk, so an article missing from
 // blog-articles.json is still in the sitemap.
 function blogPaths(): string[] {
-  const dir = path.join(process.cwd(), 'public', 'blog');
+  const dir = path.join(process.cwd(), 'src', 'blog');
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
   } catch {
     return [];
   }
-  const paths: string[] = [];
-  for (const e of entries) {
-    if (e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.html'))) {
-      paths.push(`/blog/${e.name}/`);
-    } else if (e.isFile() && e.name.endsWith('.html') && e.name !== 'index.html') {
-      paths.push(`/blog/${e.name.slice(0, -'.html'.length)}`);
-    }
-  }
-  return paths.sort();
+  return entries
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.html')))
+    .map((e) => `/blog/${e.name}/`)
+    .sort();
 }
 
 function safeReadJson<T>(relPath: string, fallback: T): T {
@@ -110,6 +104,12 @@ export const GET: APIRoute = () => {
 
   for (const item of FEATURED_ITEMS) {
     urls.push(buildUrl(item.url, { priority: '0.7', changefreq: 'monthly' }));
+  }
+
+  const companies = safeReadJson<{ companies?: Array<{ slug: string; lastAdded?: string | null }> }>('companies.json', {}).companies ?? [];
+  if (companies.length > 0) urls.push(buildUrl('/companies/', { priority: '0.7', changefreq: 'weekly' }));
+  for (const c of companies) {
+    if (c.slug) urls.push(buildUrl(`/companies/${c.slug}/`, { priority: '0.7', changefreq: 'weekly', lastmod: c.lastAdded ?? undefined }));
   }
 
   for (const plugin of plugins) {
