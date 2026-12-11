@@ -69,14 +69,15 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations"
+          "Foundations",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-foundations-dnq5w",
         "kind": "course",
         "title": "AI Foundations",
-        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
+        "description": "Learn the basics of AI, large language models, and ChatGPT.",
         "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
       },
       {
@@ -87,14 +88,15 @@
         "eligibility": "public",
         "topics": [
           "Applied AI",
-          "Foundations"
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-applied-ai-foundations-szsmv",
         "kind": "course",
         "title": "Applied AI Foundations",
-        "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
+        "description": "Turn a recurring task into a repeatable workflow using AI.",
         "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv"
       },
       {
@@ -105,14 +107,15 @@
         "eligibility": "public",
         "topics": [
           "Agents",
-          "Workflows"
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-agents-and-workflows-y0qoc",
         "kind": "course",
         "title": "Agents and Workflows",
-        "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
+        "description": "Practice directing agents through structured work.",
         "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc"
       },
       {
@@ -122,64 +125,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Leadership"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-leadership-kaf7k",
-        "kind": "course",
-        "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption. You’ll strengthen your judgment around evidence, plan clear next actions, and build an AI Strategy Brief Pack.",
-        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "Educators"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-educators-lc8j1",
-        "kind": "course",
-        "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll use your own materials to plan lessons, create activities or assessments, and review responses.",
-        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "College Students"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-college-students-gxgmr",
-        "kind": "course",
-        "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews.",
-        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Solutions"
+          "OpenAI",
+          "API",
+          "AI Solutions"
         ],
         "source": "openai-academy",
         "price": null,
@@ -196,8 +144,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Evaluation"
+          "OpenAI",
+          "API",
+          "AI Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -214,9 +163,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Design",
-          "Systems"
+          "OpenAI",
+          "API",
+          "Agentic Systems"
         ],
         "source": "openai-academy",
         "price": null,
@@ -233,7 +182,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
+          "OpenAI",
+          "API",
           "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
@@ -251,8 +201,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Optimization"
+          "OpenAI",
+          "API",
+          "Application Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -270,7 +221,8 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Development"
+          "Getting Started",
+          "Code"
         ],
         "source": "openai-academy",
         "price": null,
@@ -288,7 +240,8 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Workflows"
+          "Workflows",
+          "Team"
         ],
         "source": "openai-academy",
         "price": null,
@@ -306,7 +259,8 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Scaling"
+          "Teamwork",
+          "Integration"
         ],
         "source": "openai-academy",
         "price": null,
@@ -315,6 +269,63 @@
         "title": "Scale Codex Across Governed Teams and Systems",
         "description": "Coordinate parallel Codex workstreams and integrate their outputs safely.",
         "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "Leadership",
+          "AI",
+          "Strategy"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-leadership-kaf7k",
+        "kind": "course",
+        "title": "AI Leadership",
+        "description": "Guide AI initiatives from business priority to responsible adoption.",
+        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "Education",
+          "AI",
+          "Teaching"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-educators-lc8j1",
+        "kind": "course",
+        "title": "AI for Educators",
+        "description": "Develop teaching materials that align with learning objectives and student needs using ChatGPT.",
+        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "Education",
+          "AI",
+          "College Students"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-college-students-gxgmr",
+        "kind": "course",
+        "title": "AI for College Students",
+        "description": "Use ChatGPT for practical study and career tasks.",
+        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
     "vercel-academy": [
@@ -324,10 +335,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "API Development",
-          "Claude Code"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-agent-friendly-apis",
         "kind": "course",
@@ -341,10 +349,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Web Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
@@ -358,9 +363,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Workflow SDK"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-workflow-foundations",
         "kind": "course",
@@ -374,10 +377,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Vercel Workflow",
-          "Plugin Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-visual-workflow-builder-on-vercel",
         "kind": "course",
@@ -391,10 +391,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "Next.js",
-          "Web Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-nextjs-foundations",
         "kind": "course",
@@ -408,10 +405,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "v0",
-          "Website Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-v0-foundations",
         "kind": "course",
@@ -425,10 +419,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Agent Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-build-ai-agent-harness",
         "kind": "course",
@@ -442,10 +433,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI SDK",
-          "Production Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-ai-sdk",
         "kind": "course",
@@ -459,10 +447,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Agent Development",
-          "Slack Integration"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-building-agents-with-eve",
         "kind": "course",
@@ -476,11 +461,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Filesystem Agents",
-          "Bash",
-          "Vercel Sandbox"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-filesystem-agents",
         "kind": "course",
@@ -494,10 +475,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Software Factory",
-          "Risk Management"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-creating-a-software-factory",
         "kind": "course",
@@ -511,10 +489,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Summary",
-          "Next.js"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-ai-summary-app-with-nextjs",
         "kind": "course",
@@ -528,10 +503,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "Deployment",
-          "Vercel"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-foundations",
         "kind": "course",
@@ -545,10 +517,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Enterprise Applications",
-          "AI"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-enterprise-apps-agents",
         "kind": "course",
@@ -562,10 +531,7 @@
           "Backend"
         ],
         "eligibility": "public",
-        "topics": [
-          "Subscription Store",
-          "Payment Integration"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-subscription-store",
         "kind": "course",
@@ -579,10 +545,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Customer Communication",
-          "Jev"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-make-decisions-with-jev",
         "kind": "course",
@@ -596,10 +559,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "Microfrontends",
-          "Frontend Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-microfrontends-on-vercel",
         "kind": "course",
@@ -613,10 +573,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "Nuxt",
-          "Web Development"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-nuxt-on-vercel",
         "kind": "course",
@@ -630,10 +587,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "Account Optimization",
-          "Vercel Security"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-optimize-your-vercel-account",
         "kind": "course",
@@ -647,10 +601,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "Monorepos",
-          "Turborepo"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-production-monorepos",
         "kind": "course",
@@ -664,10 +615,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "App Protection",
-          "Vercel Firewall"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-firewall",
         "kind": "course",
@@ -681,10 +629,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "Python",
-          "FastAPI"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-python-on-vercel",
         "kind": "course",
@@ -698,10 +643,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "UI Development",
-          "React"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-shadcn-ui",
         "kind": "course",
@@ -715,10 +657,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Slack Bots",
-          "AI SDK"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-slack-agents",
         "kind": "course",
@@ -732,10 +671,7 @@
           "Frontend"
         ],
         "eligibility": "public",
-        "topics": [
-          "Svelte Kit",
-          "Production"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-svelte-on-vercel",
         "kind": "course",
@@ -749,10 +685,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Gateway",
-          "Production"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-ai-gateway",
         "kind": "course",
@@ -766,10 +699,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Vercel Sandbox",
-          "Code Review"
-        ],
+        "topics": [],
         "source": "vercel-academy",
         "id": "vercel-sandbox",
         "kind": "course",
@@ -786,8 +716,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Infrastructure",
-          "Certification"
+          "AI Infrastructure"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -804,8 +733,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Operations",
-          "Certification"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -822,8 +750,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Networking",
-          "Certification"
+          "AI Networking"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -840,8 +767,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Rack",
-          "Certification"
+          "AI Rack and Interconnect"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -859,8 +785,7 @@
         "eligibility": "public",
         "topics": [
           "AI Infrastructure",
-          "AI Operations",
-          "Certification"
+          "Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -878,8 +803,7 @@
         "eligibility": "public",
         "topics": [
           "AI Power",
-          "Cooling",
-          "Certification"
+          "Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -896,8 +820,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science",
-          "Certification"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -915,8 +838,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science",
-          "Certification"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -934,8 +856,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI LLMs",
-          "Certification"
+          "Generative AI",
+          "LLMs"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -952,8 +874,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic AI",
-          "Certification"
+          "Agentic AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -970,8 +891,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI LLM",
-          "Certification"
+          "Generative AI",
+          "LLMs"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -988,8 +909,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI Multimodal",
-          "Certification"
+          "Generative AI",
+          "Multimodal"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1006,9 +927,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model",
-          "Application Development",
-          "Certification"
+          "AI Model Development",
+          "Applications"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -1025,8 +945,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD Development",
-          "Certification"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -1043,9 +962,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD Foundations",
-          "Workflow",
-          "Certification"
+          "OpenUSD",
+          "Workflow"
         ],
         "source": "nvidia-certification",
         "level": "Entry",

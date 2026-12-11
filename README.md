@@ -72,6 +72,19 @@
   <a href="https://proxy-seller.com/?partner=DKN86HR5VI69P"><img src="https://img.shields.io/badge/Get%2015%25%20off-code%20CCT15-22c55e?style=for-the-badge" alt="Get 15% off with code CCT15" /></a>
 </p>
 
+<p align="center">
+  <a href="https://www.rapidproxy.io/?ref=claude">
+    <img src="docs/sponsors/rapidproxy.png" alt="RapidProxy" width="280" />
+  </a>
+</p>
+
+<p align="center">
+  <b>Sponsored by RapidProxy.</b><br />
+  RapidProxy provides 90M+ residential IPs across 195+ countries, with sticky and rotating sessions, HTTP(S)/SOCKS5 support, and high concurrency.<br />
+  Assign a separate session per account for cleaner IP isolation. Traffic never expires, with flexible geo-targeting and 99.99% uptime.<br /><br />
+  <a href="https://www.rapidproxy.io/?ref=claude"><img src="https://img.shields.io/badge/Get%2010%25%20off-code%20RAPID10-22c55e?style=for-the-badge" alt="Get 10% off with code RAPID10" /></a>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/aitmpl-catalog-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/aitmpl-catalog-light.png" />
