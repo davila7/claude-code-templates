@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "boxline-ibkr": {
+      "description": "Boxline IBKR Box Spread & Live SOFR/ESTR Liquidity Engine (https://useboxline.com/api/mcp). Provides 6 read-only tools for live NY Fed SOFR, ECB ESTR, US Treasury 3M-5Y curve, 4-leg SPX/ESTX50 short box-spread pricing, Portfolio Margin vs Reg-T crash buffer, IRS Form 6781 60/40 tax math, and RIA desk break-even analysis. No authentication or brokerage credentials required.",
+      "type": "http",
+      "url": "https://useboxline.com/api/mcp"
+    }
+  }
+}
