@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "manina": {
+      "description": "Let Claude see and use a real iPhone or Android phone from this computer, no extra hardware: the iPhone mirrors its screen over AirPlay and takes taps over Bluetooth, Android connects over adb. Look at the screen, tap, type, swipe, go back or home, or hand a whole goal to Manina's own phone model (needs a Manina account). Source: https://github.com/Manina-AI/manina",
+      "command": "npx",
+      "args": ["-y", "manina@0.2.11", "mcp"]
+    }
+  }
+}
