@@ -39,7 +39,7 @@ Claude Code reads custom themes only from `~/.claude/themes/`, so a setting that
 npx claude-code-templates@latest --agent security/security-auditor --dry-run
 ```
 
-`--dry-run` lists every file the install would write and changes nothing.
+`--dry-run` shows each component and where it would be written, then stops before any component is downloaded or written. It still reads the component catalog to resolve names.
 
 ## Updating a component
 
