@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "estadoclaro": {
+      "description": "EstadoClaro read-only remote MCP server (Streamable HTTP + OAuth 2.1 with Dynamic Client Registration) for Chilean civic transparency data: Ley 20.880 asset and interest declarations (InfoProbidad, 18,900+ declarants), Mercado Público (ChileCompra) procurement cross-references, Servel campaign filings, 345 municipal reports (Informes Comunales), and weekly transparency updates. Sign in with a free EstadoClaro account via OAuth 2.1 (no API key). Docs: https://github.com/rodrigooig/estadoclaro-mcp",
+      "type": "http",
+      "url": "https://mcp.estadoclaro.cl/mcp"
+    }
+  },
+  "mcpTools": {
+    "estadoclaro": [
+      {
+        "name": "buscar_autoridades",
+        "title": "Buscar autoridades y declarantes de Chile (Ley 20.880)",
+        "description": "Busca autoridades vigentes, exautoridades y otros declarantes de patrimonio e intereses en Chile por nombre, apellido, cargo, institución o comuna. Devuelve slugs canónicos para consultar su expediente completo con `ficha_autoridad`.",
+        "readOnly": true
+      },
+      {
+        "name": "ficha_autoridad",
+        "title": "Expediente cívico completo de una autoridad",
+        "description": "Obtiene el expediente estructurado de una persona declarante en EstadoClaro por su `slug` (obtenido con `buscar_autoridades` o `listar_autoridades`): patrimonio neto en pesos y UF, evolución histórica, bienes declarados, sociedades, órdenes de compra en Mercado Público (ChileCompra), campañas electorales (Servel) y enlaces a las declaraciones originales en InfoProbidad.",
+        "readOnly": true
+      },
+      {
+        "name": "listar_autoridades",
+        "title": "Listar directorio curado de autoridades de Chile",
+        "description": "Lista autoridades chilenas en los 8 cargos curados (alcaldes, concejales, diputados, senadores, gobernadores regionales, consejeros regionales, ministros y subsecretarios), con filtro opcional por cargo, inclusión de exautoridades y orden por patrimonio, nombre o fecha.",
+        "readOnly": true
+      },
+      {
+        "name": "informe_comunal",
+        "title": "Informe Comunal de patrimonio e intereses (345 comunas de Chile)",
+        "description": "Devuelve el Informe Comunal determinista de una comuna de Chile: patrimonio declarado de alcalde, concejales y parlamentarios del distrito/región, sociedades declaradas con ventas en Mercado Público (ChileCompra), campañas municipales (Servel) y alcance metodológico.",
+        "readOnly": true
+      },
+      {
+        "name": "novedades_semanales",
+        "title": "Novedades semanales en declaraciones y compras públicas",
+        "description": "Consulta los cambios patrimoniales relevantes, nuevas declaraciones Ley 20.880 (asunciones, ceses, actualizaciones) y órdenes de compra en Mercado Público a sociedades declaradas por autoridades chilenas en la última semana publicada (o una semana específica).",
+        "readOnly": true
+      },
+      {
+        "name": "metodologia_y_fuentes",
+        "title": "Metodología, glosario versionado y fuentes oficiales de EstadoClaro",
+        "description": "Devuelve la fecha de corte del artefacto vigente, versión del glosario, definiciones exactas de patrimonio neto, UF, variación patrimonial y límites legales/metodológicos de EstadoClaro.",
+        "readOnly": true
+      }
+    ]
+  }
+}
