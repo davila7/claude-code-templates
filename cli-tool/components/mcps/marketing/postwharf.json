@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "postwharf": {
-      "description": "PostWharf - hosted MCP server for social media publishing. Publish one post to Instagram, TikTok, X, LinkedIn, YouTube, Facebook, Threads, Pinterest, Bluesky and Telegram, and get a delivery receipt for each network: published, retrying or failed, with the reason. 24 tools. Streamable HTTP; sign in with OAuth, or send a workspace API key as an Authorization: Bearer header. Free plan: 20 posts a month, no card. Docs: https://postwharf.com/mcp",
+      "description": "PostWharf - hosted MCP server for social media publishing. Publish one post to Instagram, TikTok, X, LinkedIn, YouTube, Facebook, Threads, Pinterest, Bluesky and Telegram, and get a delivery receipt for each network: published, retrying or failed, with the reason. 24 tools. Sign in with your PostWharf account through the MCP client's OAuth flow; there is no key to paste. Free plan: 20 posts a month, no card. Docs: https://postwharf.com/mcp",
       "type": "http",
       "url": "https://mcp.postwharf.com/mcp"
     }
