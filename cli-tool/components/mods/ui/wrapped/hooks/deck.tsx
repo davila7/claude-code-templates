@@ -556,7 +556,8 @@ export default function Deck(props: DeckProps, surface: ClientSurface<State>) {
     surface.setState({ index: 0, t: 0 })
     const go = (delta: number) => {
       const st = surface.state
-      if (!st) return
+      // while the year is still being read there is one slide: next must not close the pane
+      if (!st || currentProps.status === 'loading') return
       const n = slides(currentProps.insights, currentProps).length
       if (delta > 0 && st.index >= n - 1) return surface.post({ close: true })
       const index = Math.max(0, Math.min(n - 1, st.index + delta))

@@ -43,7 +43,7 @@ In the side pane, click the slides to give them the keyboard.
 Everything is read on your machine and nothing is sent anywhere.
 
 - `~/.claude/stats-cache.json` (or `$CLAUDE_CONFIG_DIR`): what `/stats` computes and keeps. It holds every day up to the last time `/stats` ran, even after old transcripts are cleaned up (`cleanupPeriodDays`, 30 days by default), so it is the record of most of the year. Run `/stats` once before `/wrapped` if you never have.
-- `~/.claude/projects/*/*.jsonl` changed this year: the days since `/stats` last ran, plus tools by name and projects. Tools and projects therefore cover only the transcripts still on the machine.
+- `~/.claude/projects/*/*.jsonl` changed this year: the days since `/stats` last ran, plus tools by name and projects. Tools and projects therefore cover only the transcripts still on the machine. A git worktree counts as its repository (read from its `.git` file, or from paths such as `<repo>/.claude/worktrees/<name>` once the worktree is gone).
 
 Days are counted the way `/stats` counts them. The first run reads every transcript of the year in 4 MiB ranges; the result is kept in the plugin's data folder by file size and modification time, so later runs read only the sessions that changed.
 

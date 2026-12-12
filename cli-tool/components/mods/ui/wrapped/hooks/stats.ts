@@ -23,6 +23,7 @@ export type FileAgg = {
   /** tokens per day per model, for the days the cache does not cover */
   dayModels: Record<string, Record<string, number>>
   tools: Record<string, number>
+  /** the session's working directory (full path); grouped into repos by `repoName` */
   project?: string
   /** first and last timestamp in the year (ms), and the line count, for the longest session */
   start?: number
@@ -134,6 +135,28 @@ export const newFileAgg = (): FileAgg => ({ days: {}, models: {}, dayModels: {},
 
 const basename = (p: string) => p.replace(/[\\/]+$/, '').split(/[\\/]/).pop() ?? p
 
+const WORKTREE_DIR = /^\.?(?:[\w.]+-)?(?:worktrees|workspaces)$/i
+
+/**
+ * The repository a working directory belongs to, so the worktrees of one repo count as that repo.
+ * `gitFile` is the text of `<cwd>/.git` when it is a file: a linked worktree points at
+ * `<repo>/.git/worktrees/<name>`. Without it (the worktree is gone) the path decides:
+ * `<repo>/.claude/worktrees/<name>`, `<repo>/.worktrees/<name>`, `<root>/<x>-worktrees/<repo>/<name>`.
+ */
+export function repoName(cwd: string, gitFile?: string): string {
+  const m = gitFile?.match(/^gitdir:\s*(.+?)[\\/]\.git[\\/]worktrees[\\/][^\\/\r\n]+[\\/]?\s*$/m)
+  if (m) return basename(m[1]!)
+  const seg = cwd.replace(/[\\/]+$/, '').split(/[\\/]/)
+  const claude = seg.lastIndexOf('worktrees')
+  if (claude >= 2 && seg[claude - 1] === '.claude') return seg[claude - 2]!
+  for (let i = seg.length - 2; i >= 1; i--) {
+    if (!WORKTREE_DIR.test(seg[i]!)) continue
+    // `<root>/<x>-worktrees/<repo>/<name>`, or `<repo>/.worktrees/<name>`
+    return i + 2 < seg.length ? seg[i + 1]! : seg[i - 1]!
+  }
+  return basename(cwd)
+}
+
 /**
  * Folds transcript lines into `agg`. A line that is not JSON, not a user or assistant message,
  * or outside the year is skipped. `text` may end mid-line: the unfinished tail is returned for
@@ -169,7 +192,7 @@ export function addLine(agg: FileAgg, line: string, year: number): void {
   agg.end = ms
   agg.lines += 1
   day.messages += 1
-  if (!agg.project && typeof o.cwd === 'string' && o.cwd) agg.project = basename(o.cwd)
+  if (!agg.project && typeof o.cwd === 'string' && o.cwd) agg.project = o.cwd
   const msg = o.message as Record<string, unknown> | undefined
   if (o.type !== 'assistant' || !msg || typeof msg !== 'object') return
   if (Array.isArray(msg.content))
@@ -192,7 +215,7 @@ export function addLine(agg: FileAgg, line: string, year: number): void {
  * The year from both sources: the cache for every day up to `lastComputedDate`, the transcripts
  * for the days after it; tools and projects from the transcripts alone.
  */
-export function mergeYear(year: number, cache: StatsCache | undefined, files: FileAgg[]): YearStats {
+export function mergeYear(year: number, cache: StatsCache | undefined, files: FileAgg[], gitFiles: Record<string, string> = {}): YearStats {
   const prefix = `${year}-`
   const cut = cache?.lastComputedDate ?? ''
   const fromCache = (date: string) => !!cache && date <= cut
@@ -226,7 +249,7 @@ export function mergeYear(year: number, cache: StatsCache | undefined, files: Fi
       if (date.startsWith(prefix) && !fromCache(date)) for (const [m, t] of Object.entries(by)) models[m] = (models[m] ?? 0) + t
     for (const [t, n] of Object.entries(f.tools)) tools[t] = (tools[t] ?? 0) + n
     if (f.project && f.lines > 0) {
-      const p = (projects[f.project] ??= { sessions: 0, messages: 0 })
+      const p = (projects[repoName(f.project, gitFiles[f.project])] ??= { sessions: 0, messages: 0 })
       p.sessions += 1
       p.messages += f.lines
     }
