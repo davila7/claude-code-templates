@@ -1,6 +1,6 @@
 ---
 name: mcp-ledger-blitz
-description: "Audit multi-client MCP and Agent Skill auto-discovery manifests (server.json, .claude-plugin, .codex-plugin, .cursor-plugin, glama.json, SKILL.md) and plan non-duplicate submissions across GitHub registries and free open-web directories with zero CAPTCHA bypasses and zero spend."
+description: "Audit multi-client MCP and Agent Skill auto-discovery manifests (server.json, .claude-plugin, .codex-plugin, .cursor-plugin, glama.json, skill frontmatter) and plan non-duplicate submissions across GitHub registries and free open-web directories with zero CAPTCHA bypasses and zero spend."
 license: MIT
 metadata:
   author: FlicLabs
@@ -29,7 +29,7 @@ Verify repository discovery manifests before opening external PRs so automated i
 
 | Manifest | Consumer | Key Checks |
 | --- | --- | --- |
-| `SKILL.md` | Agent Skills standard & skills.sh | Valid YAML frontmatter (`name` in lowercase kebab-case matching folder name, concise `description`, `license`), zero broken relative file paths |
+| Skill manifest (frontmatter) | Agent Skills standard & skills.sh | Valid YAML frontmatter (`name` in lowercase kebab-case matching folder name, concise `description`, `license`), zero broken relative file paths |
 | `server.json` | Official MCP Registry | `title` <= 100 chars, `description` <= 100 chars, valid `icons`, `remotes[].type: "streamable-http"` for hosted MCPs |
 | `.claude-plugin/plugin.json` & `.claude-plugin/marketplace.json` | Claude Code Plugin Directory | Passes `claude plugin validate --strict --profile directory`; matching `name`, `version`, and HTTPS `privacyPolicyUrl` |
 | `plugin.json` & `mcp.json` | Open Agent Plugins 1.0.0 & Copilot | Valid `$schema`, `streamable-http` remote type, pinned commit SHA when referenced |
