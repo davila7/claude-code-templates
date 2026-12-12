@@ -26,31 +26,49 @@
  *   language: string  "en" (default) or "es"
  *   seat:     string  "full" (default) for the whole window, "side" for the side pane
  */
-import type { EngineInterface, Register } from 'claude-code'
+import type { Register } from 'claude-code'
 import type { DeckProps } from './deck.tsx'
 import type { Lang } from './i18n.ts'
-import { addLines, insights, localDate, mergeYear, newFileAgg, parseStatsCache, type FileAgg, type Insights } from './stats.ts'
+import { addLines, insights, localDate, mergeYear, newFileAgg, parseStatsCache, type FileAgg, type Insights, type StatsCache } from './stats.ts'
 
 const PANE = 'wrapped'
 const CHUNK = 4 * 1024 * 1024
 const CACHE_VERSION = 2
 const DARK = '#141413'
+// how long one render may spend reading before it draws and asks for the next frame
+const SLICE_MS = 150
 
-type Dollar = EngineInterface
 type ScanCache = { version: number; year: number; files: Record<string, { size: number; mtimeMs: number; agg: FileAgg }> }
+type FileRef = { path: string; size: number; mtimeMs: number }
+/** The read in progress: `start` finds the files, `scan` folds them a range at a time, then `done`. */
+type Job = {
+  phase: 'start' | 'scan'
+  year: number
+  statsCache?: StatsCache
+  scanPath?: string
+  scan: ScanCache
+  files: FileRef[]
+  index: number
+  offset: number
+  carry: Uint8Array
+  agg: FileAgg
+  aggs: FileAgg[]
+  kept: ScanCache['files']
+}
 
-let isOpen = false
 let status: DeckProps['status'] = 'loading'
 let progress = { done: 0, total: 0 }
 let result: Insights | undefined
 let error: string | undefined
 let year = new Date().getFullYear()
 let loadedAt = 0
-let loading = false
+let job: Job | undefined
+let stepping = false
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err))
 const dirname = (p: string) => p.replace(/[\\/]+$/, '').replace(/[\\/][^\\/]*$/, '')
 const join = (a: string, b: string) => `${a.replace(/[\\/]+$/, '')}/${b}`
+const decoder = new TextDecoder()
 
 function bytesFrom(base64: string): Uint8Array {
   const bin = atob(base64)
@@ -59,102 +77,30 @@ function bytesFrom(base64: string): Uint8Array {
   return out
 }
 
-/** The Claude Code configuration folder: from this session's transcript path, else the environment. */
-async function configDir($: Dollar): Promise<string | undefined> {
-  const info = await $.session.info().catch(() => undefined)
-  if (info?.transcriptPath) return dirname(dirname(dirname(info.transcriptPath)))
-  const custom = await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)
-  if (custom) return custom
-  const home = (await $.env.get('HOME').catch(() => undefined)) || (await $.env.get('USERPROFILE').catch(() => undefined))
-  return home ? join(home, '.claude') : undefined
+function newJob(y: number): Job {
+  return { phase: 'start', year: y, scan: { version: CACHE_VERSION, year: y, files: {} }, files: [], index: 0, offset: 0, carry: new Uint8Array(0), agg: newFileAgg(), aggs: [], kept: {} }
 }
 
-async function scanFile($: Dollar, path: string, size: number, y: number): Promise<FileAgg> {
-  const agg = newFileAgg()
-  const decoder = new TextDecoder()
-  // bytes after the last newline wait for the next range, so no character is cut in two
-  let carry = new Uint8Array(0)
-  for (let offset = 0; offset < size; offset += CHUNK) {
-    const { base64 } = await $.fs.read(path, { as: 'bytes', offset, length: Math.min(CHUNK, size - offset) })
-    const got = bytesFrom(base64)
-    const buf = new Uint8Array(carry.length + got.length)
-    buf.set(carry)
-    buf.set(got, carry.length)
-    const cut = buf.lastIndexOf(10) + 1
-    if (cut > 0) addLines(agg, decoder.decode(buf.subarray(0, cut)), y)
-    carry = buf.slice(cut)
-  }
-  if (carry.length) addLines(agg, `${decoder.decode(carry)}\n`, y)
-  return agg
+/** Folds one range of bytes into the file's aggregate; bytes after the last newline wait for the next range. */
+function foldRange(j: Job, got: Uint8Array) {
+  const buf = new Uint8Array(j.carry.length + got.length)
+  buf.set(j.carry)
+  buf.set(got, j.carry.length)
+  const cut = buf.lastIndexOf(10) + 1
+  if (cut > 0) addLines(j.agg, decoder.decode(buf.subarray(0, cut)), j.year)
+  j.carry = buf.slice(cut)
 }
 
-async function load($: Dollar, y: number, repaint: () => void): Promise<void> {
-  loading = true
-  status = 'loading'
-  progress = { done: 0, total: 0 }
-  error = undefined
-  try {
-    const dir = await configDir($)
-    if (!dir) throw new Error('no Claude Code configuration folder found')
-    const cacheText = await $.fs.read(join(dir, 'stats-cache.json')).catch(() => undefined)
-    const statsCache = typeof cacheText === 'string' ? parseStatsCache(cacheText) : undefined
-
-    const env = await $.process.hookEnv().catch(() => undefined)
-    const dataDir = env?.CLAUDE_PLUGIN_DATA
-    const scanPath = dataDir ? join(dataDir, `scan-${y}.json`) : undefined
-    let scan: ScanCache = { version: CACHE_VERSION, year: y, files: {} }
-    if (scanPath) {
-      const text = await $.fs.read(scanPath).catch(() => undefined)
-      try {
-        const parsed = typeof text === 'string' ? (JSON.parse(text) as ScanCache) : undefined
-        if (parsed?.version === CACHE_VERSION && parsed.year === y && parsed.files) scan = parsed
-      } catch {
-        // a broken cache is rebuilt
-      }
-    }
-
-    const projectsDir = join(dir, 'projects')
-    const yearStart = new Date(y, 0, 1).getTime()
-    const files: { path: string; size: number; mtimeMs: number }[] = []
-    const projects = await $.fs.list(projectsDir).catch(() => [])
-    for (const p of projects) {
-      if (p.kind !== 'dir') continue
-      const entries = await $.fs.list(join(projectsDir, p.name)).catch(() => [])
-      for (const f of entries)
-        if (f.kind === 'file' && f.name.endsWith('.jsonl') && f.mtimeMs >= yearStart)
-          files.push({ path: join(join(projectsDir, p.name), f.name), size: f.size, mtimeMs: f.mtimeMs })
-    }
-    progress = { done: 0, total: files.length }
-    repaint()
-
-    const aggs: FileAgg[] = []
-    const kept: ScanCache['files'] = {}
-    let lastPaint = Date.now()
-    for (const f of files) {
-      const hit = scan.files[f.path]
-      let agg: FileAgg
-      if (hit && hit.size === f.size && hit.mtimeMs === f.mtimeMs) agg = hit.agg
-      else agg = await scanFile($, f.path, f.size, y).catch(() => newFileAgg())
-      kept[f.path] = { size: f.size, mtimeMs: f.mtimeMs, agg }
-      if (agg.lines > 0) aggs.push(agg)
-      progress = { done: progress.done + 1, total: files.length }
-      if (Date.now() - lastPaint > 250) {
-        lastPaint = Date.now()
-        repaint()
-      }
-    }
-    if (scanPath) await $.fs.write(scanPath, JSON.stringify({ version: CACHE_VERSION, year: y, files: kept })).catch(() => undefined)
-
-    result = insights(mergeYear(y, statsCache, aggs), localDate(Date.now()))
-    status = 'ready'
-    loadedAt = Date.now()
-  } catch (err) {
-    error = message(err)
-    status = 'error'
-  } finally {
-    loading = false
-    repaint()
-  }
+/** Closes the current file: its aggregate is kept for the cache and counted when it has lines. */
+function finishFile(j: Job, f: FileRef) {
+  if (j.carry.length) addLines(j.agg, `${decoder.decode(j.carry)}\n`, j.year)
+  j.kept[f.path] = { size: f.size, mtimeMs: f.mtimeMs, agg: j.agg }
+  if (j.agg.lines > 0) j.aggs.push(j.agg)
+  j.index += 1
+  j.offset = 0
+  j.carry = new Uint8Array(0)
+  j.agg = newFileAgg()
+  progress = { done: j.index, total: j.files.length }
 }
 
 export const register: Register = (on, options) => {
@@ -178,20 +124,20 @@ export const register: Register = (on, options) => {
     const args = e.args.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (args.some(a => /^(stop|close|quit)$/.test(a))) {
       await $.ui.close({ id: PANE }).catch(() => undefined)
-      isOpen = false
       return { text: 'wrapped closed' }
     }
     const asked = args.find(a => /^20\d\d$/.test(a))
     const wantYear = asked ? Number(asked) : new Date().getFullYear()
     const seat = args.includes('side') ? 'side' : args.includes('full') ? 'full' : defaultSeat
-    const repaint = () => $.ui.invalidate('ui.render')
-    // a fresh read when the year changes or the last one is ten minutes old
-    if (!loading && (wantYear !== year || status !== 'ready' || Date.now() - loadedAt > 600_000)) {
+    // a fresh read when the year changes or the last one is ten minutes old; the pane's render does it
+    if (!job && (wantYear !== year || status !== 'ready' || Date.now() - loadedAt > 600_000)) {
       year = wantYear
       result = undefined
-      void load($, year, repaint)
+      error = undefined
+      status = 'loading'
+      progress = { done: 0, total: 0 }
+      job = newJob(year)
     }
-    isOpen = true
     await $.ui.open({
       id: PANE,
       title: `Wrapped ${year}`,
@@ -200,15 +146,8 @@ export const register: Register = (on, options) => {
       backgroundColor: DARK,
       ...(seat === 'full' ? { placement: 'full' as const, holdToasts: true as const } : { columns: 64 }),
     })
-    repaint()
+    $.ui.invalidate('ui.render')
     return { text: `Wrapped ${year} · click or → for the next slide · Esc closes` }
-  })
-
-  on('ui.close', async ($, e, next) => {
-    if (e.id !== PANE) return next(e)
-    const r = await next(e)
-    isOpen = false
-    return r
   })
 
   on('ui.message', async ($, e, next) => {
@@ -216,7 +155,6 @@ export const register: Register = (on, options) => {
     const data = e.data as { close?: unknown } | null
     if (data?.close === true) {
       await $.ui.close({ id: PANE }).catch(() => undefined)
-      isOpen = false
       return {}
     }
     return next(e)
@@ -224,6 +162,94 @@ export const register: Register = (on, options) => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e, next) => {
     if (e.surface !== 'terminal' && e.surface !== 'desktop') return next(e)
+
+    // --- one slice of the read, by this hook's own $
+    const j = job
+    if (j && !stepping) {
+      stepping = true
+      try {
+        if (j.phase === 'start') {
+          const info = await $.session.info().catch(() => undefined)
+          let dir = info?.transcriptPath ? dirname(dirname(dirname(info.transcriptPath))) : undefined
+          if (!dir) dir = await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)
+          if (!dir) {
+            const home = (await $.env.get('HOME').catch(() => undefined)) || (await $.env.get('USERPROFILE').catch(() => undefined))
+            if (home) dir = join(home, '.claude')
+          }
+          if (!dir) throw new Error('no Claude Code configuration folder found')
+          const cacheText = await $.fs.read(join(dir, 'stats-cache.json')).catch(err => {
+            $.ui.log(`wrapped: no stats-cache.json (${message(err)}); only this year's transcripts count`, { to: 'debug' })
+            return undefined
+          })
+          j.statsCache = typeof cacheText === 'string' ? parseStatsCache(cacheText) : undefined
+          const env = await $.process.hookEnv().catch(() => undefined)
+          if (env?.CLAUDE_PLUGIN_DATA) {
+            j.scanPath = join(env.CLAUDE_PLUGIN_DATA, `scan-${j.year}.json`)
+            const text = await $.fs.read(j.scanPath).catch(() => undefined)
+            try {
+              const parsed = typeof text === 'string' ? (JSON.parse(text) as ScanCache) : undefined
+              if (parsed?.version === CACHE_VERSION && parsed.year === j.year && parsed.files) j.scan = parsed
+            } catch {
+              $.ui.log('wrapped: scan cache unreadable, rebuilding it', { to: 'debug' })
+            }
+          }
+          const projectsDir = join(dir, 'projects')
+          const yearStart = new Date(j.year, 0, 1).getTime()
+          const projects = await $.fs.list(projectsDir).catch(() => [])
+          for (const p of projects) {
+            if (p.kind !== 'dir') continue
+            const entries = await $.fs.list(join(projectsDir, p.name)).catch(() => [])
+            for (const f of entries)
+              if (f.kind === 'file' && f.name.endsWith('.jsonl') && f.mtimeMs >= yearStart)
+                j.files.push({ path: join(join(projectsDir, p.name), f.name), size: f.size, mtimeMs: f.mtimeMs })
+          }
+          progress = { done: 0, total: j.files.length }
+          j.phase = 'scan'
+        } else {
+          const until = Date.now() + SLICE_MS
+          while (j.index < j.files.length && Date.now() < until) {
+            const f = j.files[j.index]!
+            const hit = j.scan.files[f.path]
+            if (j.offset === 0 && hit && hit.size === f.size && hit.mtimeMs === f.mtimeMs) {
+              j.agg = hit.agg
+              finishFile(j, f)
+              continue
+            }
+            if (j.offset < f.size) {
+              const range = await $.fs.read(f.path, { as: 'bytes', offset: j.offset, length: Math.min(CHUNK, f.size - j.offset) }).catch(err => {
+                $.ui.log(`wrapped: skipped ${f.path}: ${message(err)}`, { to: 'debug' })
+                return undefined
+              })
+              if (!range) j.offset = f.size
+              else {
+                foldRange(j, bytesFrom(range.base64))
+                j.offset += CHUNK
+              }
+            }
+            if (j.offset >= f.size) finishFile(j, f)
+          }
+          if (j.index >= j.files.length) {
+            if (j.scanPath)
+              await $.fs
+                .write(j.scanPath, JSON.stringify({ version: CACHE_VERSION, year: j.year, files: j.kept }))
+                .catch(err => $.ui.log(`wrapped: scan cache not saved: ${message(err)}`, { to: 'debug' }))
+            result = insights(mergeYear(j.year, j.statsCache, j.aggs), localDate(Date.now()))
+            status = 'ready'
+            loadedAt = Date.now()
+            job = undefined
+          }
+        }
+      } catch (err) {
+        error = message(err)
+        status = 'error'
+        job = undefined
+      } finally {
+        stepping = false
+      }
+      // the next slice, or the slides once the read is done
+      $.ui.invalidate('ui.render')
+    }
+
     const { Client } = $.ui.resolve(e)
     // plain JSON: a Client's props may hold no undefined
     const props = JSON.parse(JSON.stringify({ status, progress, insights: result, year, lang, error } satisfies DeckProps)) as DeckProps
