@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.0.0",
+        "version": "2.1.1",
         "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,12 +30746,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "4b7ba8f",
+        "version": "428ed4b",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31640,7 +31640,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31986,7 +31986,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32098,7 +32098,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32266,19 +32266,6 @@
         "hash": "1265b939a809748b",
         "version": "2.12.0",
         "scannedAt": "2026-12-01T15:11:27Z"
-      },
-      "serverCard": {
-        "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
-        "valid": true,
-        "errors": [],
-        "endpointMatches": true,
-        "name": "app.worldmonitor/mcp",
-        "version": "1.62.0",
-        "title": "WorldMonitor",
-        "websiteUrl": null,
-        "repository": null,
-        "protocolVersions": []
       }
     },
     {
@@ -32315,7 +32302,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32361,7 +32348,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-12T16:15:32Z",
+        "checkedAt": "2026-12-12T20:29:19Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -149470,7 +149457,7 @@
       "description": "/wrapped shows your year with Claude Code as a carousel of animated slides, like a story: a welcome, the year in numbers, a calendar that fills week by week, month by month, your busiest day, your hour, your favorite model, tokens, top tools, top projects, your records and your Claude Code personality, ending with a thank-you from Claude Code and aitmpl.com. Built from your own stats-cache.json and this year's transcripts; nothing leaves the machine. Full window by default, or the side pane with /wrapped side. Needs Claude Code 2.1.337 or later.",
       "author": "claude-code-templates",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "keywords": [
         "mod",
@@ -149531,7 +149518,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "README.md",
-            "line": 52,
+            "line": 54,
             "count": 1
           },
           {
@@ -149540,7 +149527,7 @@
             "severity": "MEDIUM",
             "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
             "file": "README.md",
-            "line": 62,
+            "line": 64,
             "count": 1
           }
         ],
@@ -149548,9 +149535,9 @@
           "Agent Snooping": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "dc2bfba400e1b372",
+        "hash": "01270c04f5d95fe6",
         "version": "2.12.0",
-        "scannedAt": "2026-12-12T16:15:22Z"
+        "scannedAt": "2026-12-12T20:29:05Z"
       }
     }
   ],
