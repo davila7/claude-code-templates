@@ -2,6 +2,7 @@ const fs = require('fs-extra');
 const path = require('path');
 const chalk = require('chalk');
 const inquirer = require('inquirer');
+const { isDeepStrictEqual } = require('util');
 const { getHooksForLanguage, filterHooksBySelection, getMCPsForLanguage, filterMCPsBySelection } = require('./hook-scanner');
 
 // GitHub configuration for downloading templates
@@ -215,11 +216,18 @@ async function mergeSettingsFileFromContent(settingsContent, destPath, templateC
   const mergedSettings = {
     ...existingSettings,
     ...newSettings,
-    hooks: {
-      ...existingSettings.hooks,
-      ...newSettings.hooks
-    }
+    hooks: { ...existingSettings.hooks }
   };
+
+  for (const [event, hookGroups] of Object.entries(newSettings.hooks || {})) {
+    const mergedGroups = [...(mergedSettings.hooks[event] || [])];
+    for (const group of hookGroups) {
+      if (!mergedGroups.some(existingGroup => isDeepStrictEqual(existingGroup, group))) {
+        mergedGroups.push(group);
+      }
+    }
+    mergedSettings.hooks[event] = mergedGroups;
+  }
   
   const destDir = path.dirname(destPath);
   await fs.ensureDir(destDir);
@@ -749,6 +757,7 @@ async function checkWritePermissions(targetDir) {
 
 module.exports = {
   copyTemplateFiles,
+  mergeSettingsFileFromContent,
   ensureDirectoryExists,
   checkWritePermissions,
   processSettingsFile,
