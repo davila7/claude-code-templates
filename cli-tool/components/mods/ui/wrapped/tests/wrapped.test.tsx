@@ -1,7 +1,7 @@
 // Run with: claude plugin test ui/wrapped
 import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { addLines, compact, duration, insights, localDate, mergeYear, modelName, newFileAgg, parseStatsCache } from '../hooks/stats.ts'
+import { addLines, compact, duration, insights, localDate, mergeYear, modelName, newFileAgg, parseStatsCache, repoName } from '../hooks/stats.ts'
 import { bigText, bigWidth } from '../hooks/font.ts'
 
 const Y = 2026
@@ -51,7 +51,7 @@ describe('stats', () => {
     const day = agg.days['2026-12-11']!
     expect(day).toEqual({ messages: 3, sessions: 1, tools: 2, tokens: 4330 })
     expect(agg.tools).toEqual({ Bash: 1, Read: 1 })
-    expect(agg.project).toBe('alpha')
+    expect(agg.project).toBe('/work/alpha')
     expect(agg.startHour).toBe(9)
   })
 
@@ -93,6 +93,27 @@ describe('stats', () => {
     expect(ins.calendar.levels.length).toBe(365)
     expect(ins.calendar.levels[283]).toBe(4)
     expect(ins.archetype).toBe('conversationalist')
+  })
+
+  test('worktrees count as their repo', () => {
+    // a live worktree: its .git file names the repo
+    expect(repoName('/Users/me/conductor/x/character-select-3d-load-cd2af3', 'gitdir: /Users/me/code/chaos-monkey/.git/worktrees/character-select-3d-load-cd2af3\n')).toBe('chaos-monkey')
+    expect(repoName('C:\\w\\fix-a1b2c3', 'gitdir: C:/code/claude-code-templates/.git/worktrees/fix-a1b2c3')).toBe('claude-code-templates')
+    // gone: the path decides
+    expect(repoName('/Users/me/code/claude-code-templates/.claude/worktrees/levantar-server-994706')).toBe('claude-code-templates')
+    expect(repoName('/Users/me/code/app/.worktrees/feat')).toBe('app')
+    expect(repoName('/Users/me/.claude-worktrees/chaos-monkey/forest-sequoia-scenario-6be5d7')).toBe('chaos-monkey')
+    expect(repoName('/Users/me/conductor/workspaces/chaos-monkey/lima')).toBe('chaos-monkey')
+    expect(repoName('/Users/me/code/claude-code-templates/')).toBe('claude-code-templates')
+    // a submodule's .git file is not a worktree
+    expect(repoName('/r/app/vendor/lib', 'gitdir: ../../.git/modules/lib')).toBe('lib')
+
+    const a = newFileAgg()
+    addLines(a, `${user(ts('2026-12-10', 10), '/c/claude-code-templates/.claude/worktrees/one')}\n`, Y)
+    const b = newFileAgg()
+    addLines(b, `${user(ts('2026-12-10', 11), '/w/two-abc123')}\n${user(ts('2026-12-10', 11, 1), '/w/two-abc123')}\n`, Y)
+    const year = mergeYear(Y, undefined, [a, b], { '/w/two-abc123': 'gitdir: /c/claude-code-templates/.git/worktrees/two-abc123' })
+    expect(year.projects).toEqual({ 'claude-code-templates': { sessions: 2, messages: 3 } })
   })
 
   test('nothing to read is an empty year, never a throw', () => {

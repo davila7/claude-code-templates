@@ -33,7 +33,7 @@ import { addLines, insights, localDate, mergeYear, newFileAgg, parseStatsCache, 
 
 const PANE = 'wrapped'
 const CHUNK = 4 * 1024 * 1024
-const CACHE_VERSION = 2
+const CACHE_VERSION = 3
 const DARK = '#141413'
 // how long one render may spend reading before it draws and asks for the next frame
 const SLICE_MS = 150
@@ -233,7 +233,14 @@ export const register: Register = (on, options) => {
               await $.fs
                 .write(j.scanPath, JSON.stringify({ version: CACHE_VERSION, year: j.year, files: j.kept }))
                 .catch(err => $.ui.log(`wrapped: scan cache not saved: ${message(err)}`, { to: 'debug' }))
-            result = insights(mergeYear(j.year, j.statsCache, j.aggs), localDate(Date.now()))
+            // a linked worktree's `.git` is a file naming its repo: read it once per directory
+            const gitFiles: Record<string, string> = {}
+            for (const cwd of new Set(j.aggs.map(a => a.project).filter((p): p is string => !!p)))
+              await $.fs
+                .read(join(cwd, '.git'))
+                .then(text => (gitFiles[cwd] = text))
+                .catch(() => undefined)
+            result = insights(mergeYear(j.year, j.statsCache, j.aggs, gitFiles), localDate(Date.now()))
             status = 'ready'
             loadedAt = Date.now()
             job = undefined
