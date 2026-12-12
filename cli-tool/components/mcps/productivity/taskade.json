@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "taskade": {
-      "description": "Official Taskade MCP server: read and edit projects and tasks, run and manage AI agents, create and run automations, build an app with Taskade EVE, and find and copy App Kits. The hosted server uses Streamable HTTP with OAuth sign-in, and it needs a paid Taskade plan to reach a workspace. Source: https://github.com/taskade/mcp",
+      "description": "Official Taskade MCP server: read and edit projects and tasks, run and manage AI agents, create and run automations, build an app with Taskade EVE, and find and copy App Kits. The hosted server uses Streamable HTTP with OAuth sign-in. It works on every Taskade plan, Free included. Source: https://github.com/taskade/mcp",
       "type": "http",
       "url": "https://www.taskade.com/mcp"
     }
