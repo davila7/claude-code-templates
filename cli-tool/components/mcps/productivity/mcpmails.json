@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcpmails": {
+      "description": "MCPMails remote Streamable HTTP MCP server: design, CASS-verify, proof, pay for, and dispatch real physical USPS mail (4x6/6x9 photo postcards, First-Class letters, Certified Mail with Electronic Return Receipt, checks, bulk CSV, EDDM street drops) plus manage bare-metal custom-domain agent email fleets. Zero-auth for quotes, USPS route lookup, and $5 agent voucher dispatch; supports Stripe Checkout and HTTP x402 Base Mainnet USDC. Docs: https://mcpmails.com/docs",
+      "type": "http",
+      "url": "https://mcpmails.com/mcp"
+    }
+  }
+}
