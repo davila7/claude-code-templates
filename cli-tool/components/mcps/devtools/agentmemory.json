@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agentmemory": {
+      "description": "Persistent memory for coding agents. Saves decisions, lessons and session history and recalls them in later sessions. Runs the @agentmemory/mcp stdio server, which calls a local agentmemory server at http://localhost:3111 (start it with `npx -y @agentmemory/agentmemory@0.9.35`; set AGENTMEMORY_URL, and AGENTMEMORY_SECRET for a secured server, to use another address). Memory stays on your machine in agentmemory's data directory (~/.local/share/agentmemory on Linux, ~/Library/Application Support/agentmemory on macOS). Nothing is sent to a model provider unless you configure one.",
+      "command": "npx",
+      "args": ["-y", "@agentmemory/mcp@0.9.35"],
+      "env": {
+        "AGENTMEMORY_URL": "${AGENTMEMORY_URL:-http://localhost:3111}",
+        "AGENTMEMORY_SECRET": "${AGENTMEMORY_SECRET:-}"
+      }
+    }
+  }
+}
