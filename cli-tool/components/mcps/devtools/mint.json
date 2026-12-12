@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mint": {
+      "description": "Official Mint MCP server: generate and revise static 3D models from text prompts or reference images, then download them as GLB. The hosted server uses Streamable HTTP; tool discovery is public, account operations need Mint OAuth sign-in, and generation uses Mint Credits. Setup: https://mcp.mint.gg/ Tools: https://mcp.mint.gg/docs",
+      "type": "http",
+      "url": "https://mcp.mint.gg/mcp"
+    }
+  }
+}
