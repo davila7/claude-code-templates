@@ -32,12 +32,33 @@ npx claude-code-templates@latest --try --command documentation/create-architectu
 
 1. The CLI prints what will run (agent, model, skills, network, budget) and asks before starting. Without a terminal, pass `--yes`.
 2. **Agent.** The agent's Markdown body becomes the system prompt; `model:` and `tools:` from its frontmatter are mapped to Managed Agents (`sonnet` is `claude-sonnet-5-5`; Read, Write, Edit, Bash, Glob, Grep, WebFetch and WebSearch are available). Tools that have no cloud counterpart, such as Task, are listed and left out. Without `--agent`, a plain default agent runs.
-3. **Skills.** Each skill folder is uploaded to your organization's [Skills](https://platform.claude.com/docs/en/build-with-claude/skills-guide) and attached to the agent.
+3. **Skills.** Each skill folder is uploaded to your organization's [Skills](https://platform.claude.com/docs/en/build-with-claude/skills-guide) and attached to the agent. The catalog's copies of Anthropic's document skills (`document-processing/xlsx`, `docx`, `pptx`, `pdf` and their `-official` variants) are not uploaded: the session uses the pre-built ones every organization already has.
 4. **Reuse.** Agents and skills are tagged with a hash of their content, so running the same components again reuses them and uploads nothing. A changed component creates a new one.
 5. **Session.** The session runs in a cloud environment named `aitmpl-try-limited-v1` with limited networking: package registries (npm, PyPI…) are reachable, other hosts are not. It stops when the agent finishes or when its list cost reaches the budget. The budget is checked after each model call, so the call that crosses it can take the total slightly over (USD 0.55 on a USD 0.50 budget in our tests).
 6. **Output.** The agent's messages and tool calls stream to your terminal. Files it writes to `/mnt/session/outputs/` are downloaded to `./cct-run-<id>/` (or under `--directory`). They come back by file name, without their folders: two files with the same name are kept as `README.md` and `README-2.md`, and the agent is asked to also save a folder tree as one `.zip` or `.tar.gz`. The session is then archived; its history stays in the Console.
 
-Press Ctrl+C once to stop the agent (the outputs are still downloaded), twice to quit.
+Press Ctrl+C once to stop the agent (the outputs are still downloaded), twice to quit. Each session is titled `aitmpl try: <components>` and the CLI prints its page in your Console.
+
+## Watch it in your browser
+
+```bash
+npx claude-code-templates@latest --try --web --skill document-processing/xlsx,operations/weekly-ops-report
+```
+
+`--web` opens a page on `127.0.0.1` instead of running in the terminal. You write the task there, set the budget for each run, and follow the session live: the agent's messages, each tool call with its input, output and duration, and the list cost against the budget. A Stop button interrupts the agent. When it finishes, the output files are listed with a preview (text and images) and a download link, and you can run again with another task.
+
+The page only talks to the CLI that opened it. The CLI keeps your credentials and calls Managed Agents; the page has none. Its link carries a random token, and requests without it, or addressed to another host name, are refused. Press Ctrl+C in the terminal to close it.
+
+[aitmpl.com/try](https://www.aitmpl.com/try) builds this command for you: search skills, add them, copy the command.
+
+## Take it to your Console
+
+```bash
+npx claude-code-templates@latest --try --export ./aitmpl-agent --skill document-processing/xlsx,operations/weekly-ops-report
+cd aitmpl-agent && ant apply .
+```
+
+`--export [dir]` runs nothing and spends nothing. It writes the agent the same `--try` would build, as files for [`ant apply`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart): `agents/<name>.md` (the frontmatter is the agent definition, the body its system prompt) and each uploaded skill under `skills/`. Pre-built skills stay references. `ant apply .` then creates the agent and skills in your Console, where you can edit, run and schedule it. The folder must be new or empty; the default is `./aitmpl-agent`. A `--command` is not part of the agent file: send its text as the first message of a session.
 
 ## Flags
 
@@ -47,6 +68,8 @@ Press Ctrl+C once to stop the agent (the outputs are still downloaded), twice to
 | `--prompt "<task>"` | | The task. Required unless a `--command` is given; with a command it fills `$ARGUMENTS`. |
 | `--budget <usd>` | `1` | Stop the session at this list cost, in US dollars (0.10 to 100). The last model call can go slightly over. |
 | `--yes` | | Start without asking. Required without a terminal. |
+| `--web` | | Open a local page to write the task, run it and watch the session. `--prompt` and `--yes` are not used. |
+| `--export [dir]` | `./aitmpl-agent` | Write the agent and its skills as files for `ant apply` instead of running it. |
 | `--directory <dir>` | current folder | Where `cct-run-<id>/` is created. |
 
 ## Limits
@@ -56,4 +79,4 @@ Press Ctrl+C once to stop the agent (the outputs are still downloaded), twice to
 - Components are downloaded from GitHub with a 30-second limit per request; a slow or blocked connection stops the run before anything is created or billed.
 - Managed Agents is in beta. What `--try` reports as list cost is the session's own estimate; your Console's usage page has the billed amount.
 
-What is counted: that a `--try` ran, how many agents, skills and commands it had, how it stopped and how many files came back. Never the prompt, the output or your credentials. Opt out with `CCT_NO_TRACKING=true`.
+What is counted: that a `--try` ran (and whether it was `--web` or `--export`), how many agents, skills and commands it had, how it stopped and how many files came back. Never the prompt, the output or your credentials. Opt out with `CCT_NO_TRACKING=true`.

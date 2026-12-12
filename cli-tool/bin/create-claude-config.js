@@ -42,7 +42,9 @@ program
   .option('--workflow <workflow>', 'install workflow from hash (#hash) OR workflow YAML (base64 encoded) when used with --agent/--command/--mcp')
   .option('--prompt <prompt>', 'execute the provided prompt in Claude Code after installation (with --try: the task for the cloud agent)')
   .option('--try', 'run the given --agent, --skill and/or --command in a Claude Managed Agents cloud session instead of installing them (needs `ant auth login` or ANTHROPIC_API_KEY; billed to your Claude Console organization)')
-  .option('--budget <usd>', 'with --try: stop the session at this list cost in US dollars (default 1)');
+  .option('--budget <usd>', 'with --try: stop the session at this list cost in US dollars (default 1)')
+  .option('--web', 'with --try: open a page on this computer to write the task, run the session and watch it live')
+  .option('--export [dir]', 'with --try: write the agent and its skills as files for `ant apply` (Claude Console) instead of running it (default ./aitmpl-agent)');
 
 // Flags removed in 1.31.0: hidden, and answered with what replaced them.
 registerRemovedOptions(program, Option);

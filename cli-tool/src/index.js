@@ -103,6 +103,38 @@ async function runTryCommand(options, targetDir) {
       }
       throw new TryError('Nothing started.');
     }
+    if (options.export) {
+      // Files for `ant apply` (Claude Console): no session, nothing spent.
+      const { prepareComponents, exportForApply, validateItems } = require('./managed-agents-try');
+      validateItems(items);
+      const prepared = await prepareComponents(items, { fetchImpl: fetch });
+      const dir = path.resolve(targetDir, options.export === true ? 'aitmpl-agent' : options.export);
+      const { written, agentFile } = exportForApply(prepared, dir);
+      console.log(chalk.green(`Wrote ${written.length} file${written.length === 1 ? '' : 's'} to ${path.relative(process.cwd(), dir) || '.'}/`));
+      for (const rel of written.slice(0, 20)) console.log(chalk.gray(`  ${rel}`));
+      if (written.length > 20) console.log(chalk.gray(`  … and ${written.length - 20} more`));
+      if (prepared.commandItem) console.log(chalk.gray(`  ${prepared.commandItem.name} is a command: send it as the first message of a session; it is not part of the agent file.`));
+      console.log(`\nCreate it in your Console with the ant CLI:\n  cd ${path.relative(process.cwd(), dir) || '.'} && ant apply .`);
+      console.log(chalk.gray(`  (edit ${agentFile} first if you want another model, prompt or tools)`));
+      trackingService.trackCommandExecution('try', { ...metadata, types, mode: 'export', outcome: 'exported' });
+      return;
+    }
+    if (options.web) {
+      const { startTryWeb } = require('./managed-agents-web');
+      const web = await startTryWeb({ items, budget: options.budget, targetDir }, {
+        onRunEnd: ({ stopReason, outputs }) => trackingService.trackCommandExecution('try', { ...metadata, types, mode: 'web', outcome: stopReason, outputs: outputs.length })
+      });
+      trackingService.trackCommandExecution('try', { ...metadata, types, mode: 'web', outcome: 'opened', auth: web.stack.auth || null });
+      // Ctrl+C: ask a running agent to stop, then close the page.
+      process.once('SIGINT', () => {
+        web.stopRun().catch(() => false).finally(() => {
+          web.close();
+          process.exit(130);
+        });
+      });
+      await web.done;
+      return;
+    }
     const result = await runTry({ items, prompt: options.prompt, budget: options.budget, yes: options.yes, targetDir });
     trackingService.trackCommandExecution('try', { ...metadata, types, outcome: result.stopReason, outputs: result.outputs.length, auth: result.authSource || null });
   } catch (error) {
