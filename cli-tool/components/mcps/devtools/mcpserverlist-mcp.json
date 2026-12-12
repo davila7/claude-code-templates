@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcpserverlist-mcp": {
+      "description": "Check if your MCP server is ready for MCP directories, then get it submitted and keep every listing up to date. Source: https://github.com/sudomichael/mcpserverlist-mcp",
+      "type": "http",
+      "url": "https://mcpserverlist.io/mcp"
+    }
+  }
+}
