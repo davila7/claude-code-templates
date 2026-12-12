@@ -32,6 +32,10 @@ const CACHE = JSON.stringify({
   hourCounts: { '22': 5, '23': 3, '10': 1 },
   longestSession: { sessionId: 'x', duration: 5_400_000, messageCount: 120, timestamp: '2026-10-11T22:00:00Z' },
   totalSessions: 8,
+  modelUsage: {
+    'claude-opus-5-5': { inputTokens: 0, outputTokens: 2, cacheReadInputTokens: 98, cacheCreationInputTokens: 0 },
+    'claude-sonnet-5-5': { inputTokens: 40, outputTokens: 10, cacheReadInputTokens: 50, cacheCreationInputTokens: 0 },
+  },
 })
 
 describe('stats', () => {
@@ -92,7 +96,13 @@ describe('stats', () => {
     expect(ins.tools[0]).toEqual({ name: 'Bash', count: 2 })
     expect(ins.calendar.levels.length).toBe(365)
     expect(ins.calendar.levels[283]).toBe(4)
-    expect(ins.archetype).toBe('conversationalist')
+    // tool calls against the transcripts' own messages (3 calls in 4 lines), not the whole year's
+    expect(ins.archetype).toBe('operator')
+    // novels count only what Claude wrote: year tokens per model times its output share (haiku: the average)
+    expect(Math.round(year.written)).toBe(Math.round(2_900_000 * 0.02 + 100_000 * 0.1 + 4330 * 0.06))
+    expect(ins.novels).toBe(1)
+    // March 5 to October 10 is empty between two active days: shown as lost data
+    expect(ins.gap).toEqual({ from: '2026-03-05', to: '2026-10-10', days: 220 })
   })
 
   test('worktrees count as their repo', () => {

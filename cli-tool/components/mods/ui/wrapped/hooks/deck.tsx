@@ -288,6 +288,7 @@ function calendar(c: Ctx) {
       </Box>
       {gapRow(c, 2)}
       {ins.streak > 1 ? Line(c, s.calendarSub(ins.streak), 1500, c.slide.accent, true) : null}
+      {ins.gap ? Line(c, s.gap(ins.gap.from, ins.gap.to), 1700, c.slide.dim) : null}
     </Box>
   )
 }

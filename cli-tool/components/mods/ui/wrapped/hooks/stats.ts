@@ -39,6 +39,8 @@ export type StatsCache = {
   dailyModelTokens: { date: string; tokensByModel: Record<string, number> }[]
   hourCounts: Record<string, number>
   longestSession?: { duration: number; messageCount: number; timestamp: string }
+  /** per model, the share of its tokens Claude wrote (output), from the all-time `modelUsage` */
+  outputShare?: Record<string, number>
 }
 
 export type YearStats = {
@@ -49,10 +51,24 @@ export type YearStats = {
   projects: Record<string, { sessions: number; messages: number }>
   hours: number[]
   longest?: { ms: number; messages: number; date: string }
+  /** tokens Claude wrote this year, estimated: each model's year tokens times its output share */
+  written: number
+  /** messages in the transcripts alone, to compare with their tool calls */
+  transcriptMessages: number
   sources: { cache: boolean; transcripts: number }
 }
 
+/** Claude Code deletes transcripts after 30 days by default: an empty stretch this long between active days is likely data `/stats` never saved */
+const MIN_GAP = 30
+
+function prevDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number]
+  return localDate(new Date(y, m - 1, d - 1).getTime())
+}
+
 export type Insights = {
+  /** the longest empty stretch (>= 30 days) between two active days */
+  gap?: { from: string; to: string; days: number }
   year: number
   sessions: number
   messages: number
@@ -122,7 +138,17 @@ export function parseStatsCache(text: string): StatsCache | undefined {
     ls && typeof ls === 'object' && typeof ls.timestamp === 'string' && num(ls.duration)
       ? { duration: num(ls.duration), messageCount: num(ls.messageCount), timestamp: ls.timestamp }
       : undefined
+  // cache reads are most of the tokens and are the same context read again: only output is "written"
+  let outputShare: Record<string, number> | undefined
+  if (o.modelUsage && typeof o.modelUsage === 'object')
+    for (const [m, u] of Object.entries(o.modelUsage as Record<string, unknown>)) {
+      if (!u || typeof u !== 'object') continue
+      const r = u as Record<string, unknown>
+      const total = num(r.inputTokens) + num(r.outputTokens) + num(r.cacheReadInputTokens) + num(r.cacheCreationInputTokens)
+      if (total > 0) (outputShare ??= {})[m] = num(r.outputTokens) / total
+    }
   return {
+    outputShare,
     lastComputedDate: isDate(o.lastComputedDate) ? o.lastComputedDate : undefined,
     dailyActivity,
     dailyModelTokens,
@@ -268,7 +294,11 @@ export function mergeYear(year: number, cache: StatsCache | undefined, files: Fi
   if (cache) for (const [h, n] of Object.entries(cache.hourCounts)) if (Number(h) < 24) cacheHours[Number(h)] += n
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
   const hours = sum(cacheHours) >= sum(startHours) ? cacheHours : startHours
-  return { year, days, models, tools, projects, hours, longest, sources: { cache: !!cache, transcripts: files.length } }
+  const shares = Object.values(cache?.outputShare ?? {})
+  const avgShare = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0
+  const written = Object.entries(models).reduce((n, [m, t]) => n + t * (cache?.outputShare?.[m] ?? avgShare), 0)
+  const transcriptMessages = files.reduce((n, f) => n + f.lines, 0)
+  return { year, days, models, tools, projects, hours, longest, written, transcriptMessages, sources: { cache: !!cache, transcripts: files.length } }
 }
 
 const MONTH_DAYS = (year: number) => [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -309,6 +339,11 @@ export function insights(s: YearStats, today: string): Insights {
   let busiestDay: Insights['busiestDay']
   let streak = 0
   let run = 0
+  // the longest run of empty days between two active ones: past 30 days it is usually lost data
+  let gap: Insights['gap']
+  let lastActive: string | undefined
+  let emptyFrom: string | undefined
+  let emptyDays = 0
   for (let m = 0, i = 0; m < 12; m++)
     for (let d = 1; d <= mdays[m]!; d++, i++) {
       const date = `${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
@@ -323,11 +358,21 @@ export function insights(s: YearStats, today: string): Insights {
         months[m] += day.messages
       }
       if (n > 0) {
+        if (lastActive && emptyFrom && emptyDays >= MIN_GAP && (!gap || emptyDays > gap.days)) gap = { from: emptyFrom, to: prevDate(date), days: emptyDays }
+        lastActive = date
+        emptyFrom = undefined
+        emptyDays = 0
         activeDays += 1
         run += 1
         streak = Math.max(streak, run)
         if (!busiestDay || n > busiestDay.messages) busiestDay = { date, messages: n, sessions: day?.sessions ?? 0 }
-      } else if (date <= today) run = 0
+      } else if (date <= today) {
+        run = 0
+        if (lastActive) {
+          emptyFrom ??= date
+          emptyDays += 1
+        }
+      }
     }
   // calendar levels 0-4 by quartiles of the active days, as GitHub's graph does
   const active = counts.filter(n => n > 0).sort((a, b) => a - b)
@@ -382,9 +427,10 @@ export function insights(s: YearStats, today: string): Insights {
   const toolSum = Object.values(s.tools).reduce((a, b) => a + b, 0)
   const top = groups.reduce((a, b) => (b[1] > a[1] ? b : a))
   // few tool calls for the messages sent: mostly talking it through
-  const archetype = toolSum === 0 || toolSum < messages * 0.05 || top[1] === 0 ? 'conversationalist' : top[0]
-  // a novel is about 90,000 words, some 120,000 tokens
-  const novels = Math.round(tokens / 120_000)
+  // both sides from the transcripts: the year's messages would dwarf a month of tool calls
+  const archetype = toolSum === 0 || toolSum < s.transcriptMessages * 0.05 || top[1] === 0 ? 'conversationalist' : top[0]
+  // a novel is about 90,000 words, some 120,000 tokens, counting only what Claude wrote
+  const novels = Math.round(s.written / 120_000)
   return {
     year,
     sessions,
@@ -406,6 +452,7 @@ export function insights(s: YearStats, today: string): Insights {
     longest: s.longest,
     archetype,
     novels,
+    gap,
   }
 }
 
