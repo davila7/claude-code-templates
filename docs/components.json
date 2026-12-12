@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "1.5.2",
+        "version": "2.0.0",
         "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30428,7 +30428,7 @@
         "version": "0.1.0",
         "title": "OpenAny",
         "websiteUrl": "https://openany.si",
-        "repository": "https://github.com/openanysi/openany-mcp",
+        "repository": "https://github.com/siopenany/openany-mcp",
         "protocolVersions": [
           "2026-07-28",
           "2025-11-25",
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,12 +30746,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "82787f5",
+        "version": "4b7ba8f",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31640,7 +31640,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31986,7 +31986,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32098,7 +32098,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32266,6 +32266,19 @@
         "hash": "1265b939a809748b",
         "version": "2.12.0",
         "scannedAt": "2026-12-01T15:11:27Z"
+      },
+      "serverCard": {
+        "url": "https://worldmonitor.app/mcp/server-card",
+        "checkedAt": "2026-12-12T16:15:32Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "app.worldmonitor/mcp",
+        "version": "1.62.0",
+        "title": "WorldMonitor",
+        "websiteUrl": null,
+        "repository": null,
+        "protocolVersions": []
       }
     },
     {
@@ -32302,7 +32315,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32348,7 +32361,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-12T03:11:29Z",
+        "checkedAt": "2026-12-12T16:15:32Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -149447,6 +149460,97 @@
         "hash": "28a8d2cf26dc1c8c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "wrapped",
+      "path": "ui/wrapped",
+      "category": "ui",
+      "type": "mod",
+      "description": "/wrapped shows your year with Claude Code as a carousel of animated slides, like a story: a welcome, the year in numbers, a calendar that fills week by week, month by month, your busiest day, your hour, your favorite model, tokens, top tools, top projects, your records and your Claude Code personality, ending with a thank-you from Claude Code and aitmpl.com. Built from your own stats-cache.json and this year's transcripts; nothing leaves the machine. Full window by default, or the side pane with /wrapped side. Needs Claude Code 2.1.337 or later.",
+      "author": "claude-code-templates",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "mod",
+        "function-hooks",
+        "ui",
+        "wrapped",
+        "year-in-review",
+        "stats",
+        "carousel",
+        "animation"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "modules": [
+        "register.tsx"
+      ],
+      "userConfig": {
+        "language": {
+          "type": "string",
+          "title": "Language",
+          "description": "Language of the slides: en or es",
+          "default": "en"
+        },
+        "seat": {
+          "type": "string",
+          "title": "Seat",
+          "description": "full opens the slides over the whole window, side in the side pane",
+          "default": "full"
+        }
+      },
+      "references": [
+        ".claude-plugin/plugin.json",
+        "hooks/deck.tsx",
+        "hooks/font.ts",
+        "hooks/hooks.json",
+        "hooks/i18n.ts",
+        "hooks/register.tsx",
+        "hooks/stats.ts",
+        "tests/wrapped.test.tsx"
+      ],
+      "skillspector": {
+        "score": 29,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "README.md",
+            "line": 52,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 62,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 1,
+          "MCP Rug Pull": 1
+        },
+        "hash": "dc2bfba400e1b372",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-12T16:15:22Z"
       }
     }
   ],
