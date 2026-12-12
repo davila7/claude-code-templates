@@ -70,14 +70,15 @@
         "topics": [
           "AI",
           "Foundations",
-          "ChatGPT"
+          "ChatGPT",
+          "Basics"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-foundations-dnq5w",
         "kind": "course",
         "title": "AI Foundations",
-        "description": "Learn the basics of AI, large language models, and ChatGPT.",
+        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
         "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
       },
       {
@@ -87,7 +88,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Applied AI",
+          "AI",
+          "Applied",
           "Workflows",
           "ChatGPT"
         ],
@@ -96,7 +98,7 @@
         "id": "openai-applied-ai-foundations-szsmv",
         "kind": "course",
         "title": "Applied AI Foundations",
-        "description": "Turn a recurring task into a repeatable workflow using AI.",
+        "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
         "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv"
       },
       {
@@ -106,16 +108,17 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Agents",
           "Workflows",
-          "ChatGPT"
+          "Management"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-agents-and-workflows-y0qoc",
         "kind": "course",
         "title": "Agents and Workflows",
-        "description": "Practice directing agents through structured work.",
+        "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
         "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc"
       },
       {
@@ -125,9 +128,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI",
-          "API",
-          "AI Solutions"
+          "AI",
+          "Solutions",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -144,9 +147,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI",
-          "API",
-          "AI Applications"
+          "AI",
+          "Evaluations",
+          "Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -163,8 +166,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI",
-          "API",
+          "AI",
+          "Design",
           "Agentic Systems"
         ],
         "source": "openai-academy",
@@ -182,8 +185,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI",
-          "API",
+          "AI",
           "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
@@ -201,8 +203,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenAI",
-          "API",
+          "AI",
+          "Optimization",
           "Application Performance"
         ],
         "source": "openai-academy",
@@ -220,9 +222,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Getting Started",
-          "Code"
+          "Development"
         ],
         "source": "openai-academy",
         "price": null,
@@ -239,9 +241,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Workflows",
-          "Team"
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -258,9 +260,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Teamwork",
-          "Integration"
+          "Team Coordination"
         ],
         "source": "openai-academy",
         "price": null,
@@ -277,8 +279,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Leadership",
           "AI",
+          "Leadership",
           "Strategy"
         ],
         "source": "openai-academy",
@@ -286,7 +288,7 @@
         "id": "openai-ai-leadership-kaf7k",
         "kind": "course",
         "title": "AI Leadership",
-        "description": "Guide AI initiatives from business priority to responsible adoption.",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
         "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
       },
       {
@@ -296,8 +298,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Education",
           "AI",
+          "Education",
           "Teaching"
         ],
         "source": "openai-academy",
@@ -305,7 +307,7 @@
         "id": "openai-ai-for-educators-lc8j1",
         "kind": "course",
         "title": "AI for Educators",
-        "description": "Develop teaching materials that align with learning objectives and student needs using ChatGPT.",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
         "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
       },
       {
@@ -315,16 +317,16 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Education",
           "AI",
-          "College Students"
+          "College",
+          "Career"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-college-students-gxgmr",
         "kind": "course",
         "title": "AI for College Students",
-        "description": "Use ChatGPT for practical study and career tasks.",
+        "description": "Learn how to use ChatGPT for practical study and career tasks.",
         "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
@@ -785,7 +787,7 @@
         "eligibility": "public",
         "topics": [
           "AI Infrastructure",
-          "Operations"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -802,8 +804,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power",
-          "Cooling"
+          "AI Power and Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -820,7 +821,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -838,7 +839,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Accelerated Data Science"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -856,8 +857,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -874,7 +874,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic AI"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -891,8 +891,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -909,8 +908,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Multimodal"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -927,8 +925,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model Development",
-          "Applications"
+          "AI Model Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -962,8 +959,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "Workflow"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
