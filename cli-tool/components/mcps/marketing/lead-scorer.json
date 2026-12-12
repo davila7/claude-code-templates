@@ -1,0 +1,890 @@
+{
+  "mcpServers": {
+    "lead-scorer": {
+      "description": "Connect to your Lead Scorer workspace with OAuth to organize CRM lists, score prospects using product criteria, and prepare outreach drafts for review. The free CRM and optional paid plans are described at https://lead-scorer.com/#pricing. Setup: https://lead-scorer.com/mcp-server",
+      "type": "http",
+      "url": "https://mcp.lead-scorer.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "lead-scorer": [
+      {
+        "name": "get_onboarding_status",
+        "description": "Returns the connected workspace’s onboarding progress and available channels.",
+        "readOnly": true
+      },
+      {
+        "name": "list_billing_invoices",
+        "description": "Lists billing invoices.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_subscription_cancellation",
+        "description": "Previews subscription cancellation.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_subscription",
+        "description": "Turns off subscription renewal at the end of the current period after confirmation."
+      },
+      {
+        "name": "get_lead_lists",
+        "description": "Gets Lead Scorer lead lists.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_lists",
+        "description": "Gets Lead Scorer company lists.",
+        "readOnly": true
+      },
+      {
+        "name": "search_companies",
+        "description": "Searches my Lead Scorer companies.",
+        "readOnly": true
+      },
+      {
+        "name": "get_leads_from_list",
+        "description": "Returns leads from a selected CRM list.",
+        "readOnly": true
+      },
+      {
+        "name": "get_lead_posts",
+        "description": "Gets lead LinkedIn posts.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_info",
+        "description": "Gets company info.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_signals",
+        "description": "Reads a company's hiring and buying signals.",
+        "readOnly": true
+      },
+      {
+        "name": "search_hiring_companies",
+        "description": "Searches companies by saved hiring needs.",
+        "readOnly": true
+      },
+      {
+        "name": "list_hiring_taxonomy",
+        "description": "Lists global roles, skills and seniorities.",
+        "readOnly": true
+      },
+      {
+        "name": "search_freelancers",
+        "description": "Searches saved freelance profiles.",
+        "readOnly": true
+      },
+      {
+        "name": "get_freelance_profile",
+        "description": "Reads one saved freelance profile.",
+        "readOnly": true
+      },
+      {
+        "name": "get_lead",
+        "description": "Gets a lead.",
+        "readOnly": true
+      },
+      {
+        "name": "list_products",
+        "description": "Lists products.",
+        "readOnly": true
+      },
+      {
+        "name": "list_tags",
+        "description": "Lists lead tags.",
+        "readOnly": true
+      },
+      {
+        "name": "get_companies_from_list",
+        "description": "Gets companies from a company list.",
+        "readOnly": true
+      },
+      {
+        "name": "create_company",
+        "description": "Creates a new company."
+      },
+      {
+        "name": "create_product",
+        "description": "Creates a product."
+      },
+      {
+        "name": "update_product",
+        "description": "Updates a product."
+      },
+      {
+        "name": "delete_product",
+        "description": "Deletes a product."
+      },
+      {
+        "name": "create_lead",
+        "description": "Creates a new lead."
+      },
+      {
+        "name": "update_lead",
+        "description": "Updates a lead."
+      },
+      {
+        "name": "set_lead_primary_company",
+        "description": "Associates a lead with a company from their career."
+      },
+      {
+        "name": "upsert_company_hiring_signal",
+        "description": "Saves a verified company recruitment signal."
+      },
+      {
+        "name": "ensure_hiring_term",
+        "description": "Finds an existing hiring term or registers a new one."
+      },
+      {
+        "name": "upsert_freelance_profile",
+        "description": "Saves a verified freelance profile."
+      },
+      {
+        "name": "remove_lead_access",
+        "description": "Removes a lead from your CRM."
+      },
+      {
+        "name": "create_list",
+        "description": "Creates a list."
+      },
+      {
+        "name": "add_leads_to_list",
+        "description": "Adds leads to a list."
+      },
+      {
+        "name": "add_companies_to_list",
+        "description": "Adds companies to a company list."
+      },
+      {
+        "name": "add_tags_to_lead",
+        "description": "Tags a lead."
+      },
+      {
+        "name": "add_lead_email",
+        "description": "Adds a lead email."
+      },
+      {
+        "name": "add_lead_phone",
+        "description": "Adds a lead phone."
+      },
+      {
+        "name": "update_lead_linkedin",
+        "description": "Fixes a lead's LinkedIn link."
+      },
+      {
+        "name": "update_company_linkedin",
+        "description": "Adds or corrects a company’s LinkedIn page."
+      },
+      {
+        "name": "list_audience_sources",
+        "description": "Lists audience sources.",
+        "readOnly": true
+      },
+      {
+        "name": "create_audience_source",
+        "description": "Captures a LinkedIn audience into a list."
+      },
+      {
+        "name": "update_audience_source",
+        "description": "Updates audience capture settings."
+      },
+      {
+        "name": "sync_audience_source",
+        "description": "Re-syncs an audience source."
+      },
+      {
+        "name": "create_competitor_campaign",
+        "description": "Creates a draft campaign from a competitor audience."
+      },
+      {
+        "name": "pause_audience_source",
+        "description": "Pauses an audience source."
+      },
+      {
+        "name": "resume_audience_source",
+        "description": "Resumes an audience source."
+      },
+      {
+        "name": "delete_audience_source",
+        "description": "Deletes audience source."
+      },
+      {
+        "name": "reorder_audience_sources",
+        "description": "Reorders pending audience captures."
+      },
+      {
+        "name": "estimate_audience",
+        "description": "Estimates a LinkedIn audience."
+      },
+      {
+        "name": "fetch_profile_posts",
+        "description": "Fetches a profile's recent LinkedIn posts (live)."
+      },
+      {
+        "name": "list_inbound_signals",
+        "description": "Lists who viewed or followed the user's LinkedIn profile.",
+        "readOnly": true
+      },
+      {
+        "name": "review_inbound_signals",
+        "description": "Records whether to keep, follow or dismiss an inbound LinkedIn signal."
+      },
+      {
+        "name": "enrich_leads",
+        "description": "Enriches leads (profile + eligible company)."
+      },
+      {
+        "name": "get_lead_enrichment_run",
+        "description": "Gets lead enrichment run.",
+        "readOnly": true
+      },
+      {
+        "name": "list_lead_enrichment_runs",
+        "description": "Lists lead enrichment runs.",
+        "readOnly": true
+      },
+      {
+        "name": "enrich_company",
+        "description": "Enriches a company (LinkedIn)."
+      },
+      {
+        "name": "find_lead_contact_info",
+        "description": "Finds email addresses or phone numbers for selected leads."
+      },
+      {
+        "name": "verify_lead_emails",
+        "description": "Verifies existing lead emails."
+      },
+      {
+        "name": "get_contact_enrichment_run",
+        "description": "Gets contact enrichment run.",
+        "readOnly": true
+      },
+      {
+        "name": "list_contact_enrichment_runs",
+        "description": "Lists contact enrichment runs.",
+        "readOnly": true
+      },
+      {
+        "name": "get_leads_pending_ai_enrichment",
+        "description": "Gets leads needing AI enrichment.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_lead_ai_enrichment",
+        "description": "Submits lead AI summary + insights."
+      },
+      {
+        "name": "get_companies_pending_classification",
+        "description": "Gets companies needing AI classification.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_company_classification",
+        "description": "Submits company AI classification."
+      },
+      {
+        "name": "get_companies_pending_research",
+        "description": "Gets companies needing website and ICP research.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_company_research",
+        "description": "Submits company website and product analysis."
+      },
+      {
+        "name": "get_leads_pending_scoring",
+        "description": "Gets leads needing scoring.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_lead_score",
+        "description": "Saves a product-specific fit score and supporting evidence for a CRM lead."
+      },
+      {
+        "name": "create_scoring_config",
+        "description": "Creates a scoring config (ICP)."
+      },
+      {
+        "name": "get_my_memory",
+        "description": "Reads my private Lead Scorer memory.",
+        "readOnly": true
+      },
+      {
+        "name": "get_my_workspace_context",
+        "description": "Reads what Lead Scorer knows about me.",
+        "readOnly": true
+      },
+      {
+        "name": "update_my_memory",
+        "description": "Updates my private Lead Scorer memory."
+      },
+      {
+        "name": "list_relationship_memories",
+        "description": "Lists relationship memories.",
+        "readOnly": true
+      },
+      {
+        "name": "get_relationship_memory",
+        "description": "Reads one private relationship memory.",
+        "readOnly": true
+      },
+      {
+        "name": "list_memory_revisions",
+        "description": "Lists immutable memory revisions.",
+        "readOnly": true
+      },
+      {
+        "name": "update_relationship_memory",
+        "description": "Updates one private relationship memory."
+      },
+      {
+        "name": "remember_relationship_fact",
+        "description": "Remembers one selected relationship fact."
+      },
+      {
+        "name": "archive_relationship_memory",
+        "description": "Archives one relationship memory."
+      },
+      {
+        "name": "list_company_memories",
+        "description": "Lists company memories.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_memory",
+        "description": "Reads one private company memory.",
+        "readOnly": true
+      },
+      {
+        "name": "update_company_memory",
+        "description": "Updates one private company memory."
+      },
+      {
+        "name": "remember_company_fact",
+        "description": "Remembers one selected company fact."
+      },
+      {
+        "name": "archive_company_memory",
+        "description": "Archives one company memory."
+      },
+      {
+        "name": "list_memory_sources",
+        "description": "Lists private memory sources.",
+        "readOnly": true
+      },
+      {
+        "name": "get_memory_source",
+        "description": "Reads one private memory source.",
+        "readOnly": true
+      },
+      {
+        "name": "archive_memory_source",
+        "description": "Archives one private memory source."
+      },
+      {
+        "name": "list_pending_memory_sources",
+        "description": "Lists memory sources waiting for your analysis.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_memory_facts",
+        "description": "Saves the facts you extracted from a memory source."
+      },
+      {
+        "name": "compile_context_pack",
+        "description": "Compiles an ephemeral Lead Scorer Context Pack.",
+        "readOnly": true
+      },
+      {
+        "name": "list_memory_proposals",
+        "description": "Lists pending memory proposals.",
+        "readOnly": true
+      },
+      {
+        "name": "review_memory_proposal",
+        "description": "Records an acceptance or rejection for a proposed memory."
+      },
+      {
+        "name": "review_memory_proposals",
+        "description": "Records review decisions for a batch of proposed memories."
+      },
+      {
+        "name": "list_sender_accounts",
+        "description": "Lists connected sender accounts.",
+        "readOnly": true
+      },
+      {
+        "name": "update_sender_account",
+        "description": "Updates sender account identity."
+      },
+      {
+        "name": "list_campaigns",
+        "description": "Lists my campaigns.",
+        "readOnly": true
+      },
+      {
+        "name": "create_campaign",
+        "description": "Creates a draft multichannel campaign."
+      },
+      {
+        "name": "create_event_invite_campaign",
+        "description": "Creates a daily LinkedIn event invitation campaign."
+      },
+      {
+        "name": "list_event_reminder_campaigns",
+        "description": "Lists event reminder campaigns.",
+        "readOnly": true
+      },
+      {
+        "name": "get_event_reminder_campaign",
+        "description": "Inspects an event reminder campaign.",
+        "readOnly": true
+      },
+      {
+        "name": "create_event_reminder_campaign",
+        "description": "Creates a Lumail event reminder draft."
+      },
+      {
+        "name": "update_campaign_senders",
+        "description": "Attaches campaign sender accounts."
+      },
+      {
+        "name": "update_campaign_sending",
+        "description": "Edits a campaign's sending schedule and budgets."
+      },
+      {
+        "name": "resolve_unknown_send_outcome",
+        "description": "Records a verified provider outcome."
+      },
+      {
+        "name": "add_leads_to_campaign",
+        "description": "Adds leads to a campaign."
+      },
+      {
+        "name": "list_campaign_leads",
+        "description": "Lists enrolled campaign leads.",
+        "readOnly": true
+      },
+      {
+        "name": "remove_lead_from_campaign",
+        "description": "Removes a lead from a campaign."
+      },
+      {
+        "name": "get_campaign",
+        "description": "Gets campaign details.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_campaign_drafts",
+        "description": "Generates the campaign's reviewable drafts."
+      },
+      {
+        "name": "get_campaign_authoring_context",
+        "description": "Gets full per-lead context to author the campaign.",
+        "readOnly": true
+      },
+      {
+        "name": "write_campaign_drafts",
+        "description": "Saves supplied outreach drafts for review in the selected campaign."
+      },
+      {
+        "name": "list_campaign_actions",
+        "description": "Lists a campaign’s scheduled actions and outreach drafts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_inbox_conversations",
+        "description": "Finds LinkedIn or email conversations.",
+        "readOnly": true
+      },
+      {
+        "name": "get_inbox_conversation",
+        "description": "Reads a conversation.",
+        "readOnly": true
+      },
+      {
+        "name": "get_inbox_conversation_context",
+        "description": "Reads conversation contact context.",
+        "readOnly": true
+      },
+      {
+        "name": "link_inbox_conversation_lead",
+        "description": "Links a conversation to a lead."
+      },
+      {
+        "name": "reply_inbox_conversation",
+        "description": "Replies in a conversation."
+      },
+      {
+        "name": "list_inbox_replies",
+        "description": "Lists inbox replies and sequence pauses.",
+        "readOnly": true
+      },
+      {
+        "name": "qualify_inbox_reply",
+        "description": "Qualifies an inbox reply."
+      },
+      {
+        "name": "resume_inbox_sequence",
+        "description": "Resumes a sequence after a reply."
+      },
+      {
+        "name": "list_opportunities",
+        "description": "Lists sales opportunities to follow up."
+      },
+      {
+        "name": "plan_opportunity_action",
+        "description": "Plans the next action on an opportunity."
+      },
+      {
+        "name": "complete_opportunity_action",
+        "description": "Marks an opportunity action as done."
+      },
+      {
+        "name": "close_opportunity",
+        "description": "Closes an opportunity as won or lost."
+      },
+      {
+        "name": "dismiss_opportunity",
+        "description": "Removes an opportunity from the follow-up."
+      },
+      {
+        "name": "reopen_opportunity",
+        "description": "Reopens a closed or removed opportunity."
+      },
+      {
+        "name": "set_opportunity_value",
+        "description": "Sets the value of an opportunity."
+      },
+      {
+        "name": "set_opportunity_stage",
+        "description": "Moves an opportunity to another stage."
+      },
+      {
+        "name": "update_campaign_action_draft",
+        "description": "Rewrites a parked draft."
+      },
+      {
+        "name": "upload_campaign_action_attachment",
+        "description": "Attaches a file to one campaign draft."
+      },
+      {
+        "name": "delete_campaign_action_attachment",
+        "description": "Removes a file from one campaign draft."
+      },
+      {
+        "name": "invite_list_to_linkedin_event",
+        "description": "Invites a list to a LinkedIn event."
+      },
+      {
+        "name": "add_campaign_step",
+        "description": "Appends a campaign sequence step."
+      },
+      {
+        "name": "update_campaign_step",
+        "description": "Edits a sequence step's cadence."
+      },
+      {
+        "name": "preview_campaign_step_deletion",
+        "description": "Previews removal of a campaign step.",
+        "readOnly": true
+      },
+      {
+        "name": "delete_campaign_step",
+        "description": "Removes a campaign step and cancels its pending actions."
+      },
+      {
+        "name": "cancel_campaign_action",
+        "description": "Cancels one waiting campaign message."
+      },
+      {
+        "name": "reopen_campaign",
+        "description": "Reopens a completed campaign."
+      },
+      {
+        "name": "update_campaign_mode",
+        "description": "Makes a campaign permanent or one-shot."
+      },
+      {
+        "name": "preview_campaign_close",
+        "description": "Previews closing a campaign.",
+        "readOnly": true
+      },
+      {
+        "name": "close_campaign",
+        "description": "Closes a live or paused campaign."
+      },
+      {
+        "name": "preview_campaign_deletion",
+        "description": "Previews deleting a campaign that never sent.",
+        "readOnly": true
+      },
+      {
+        "name": "delete_campaign",
+        "description": "Deletes a campaign that never sent."
+      },
+      {
+        "name": "preview_campaign_draft_review",
+        "description": "Previews a review of pending drafts.",
+        "readOnly": true
+      },
+      {
+        "name": "review_campaign_drafts",
+        "description": "Records approval or rejection decisions for pending outreach drafts."
+      },
+      {
+        "name": "preview_campaign_go_live",
+        "description": "Previews putting a campaign live.",
+        "readOnly": true
+      },
+      {
+        "name": "activate_campaign",
+        "description": "Activates a campaign after its launch preview and the user’s approval."
+      },
+      {
+        "name": "pause_campaign",
+        "description": "Pauses a live campaign."
+      },
+      {
+        "name": "get_agenda",
+        "description": "Gets the agenda with prospects."
+      },
+      {
+        "name": "get_lead_followup",
+        "description": "Gets a prospect's follow-up status.",
+        "readOnly": true
+      },
+      {
+        "name": "start_opportunity",
+        "description": "Follows a prospect as an opportunity."
+      },
+      {
+        "name": "list_interactions",
+        "description": "Lists logged calls, meetings and transcripts.",
+        "readOnly": true
+      },
+      {
+        "name": "log_interaction",
+        "description": "Logs a call, meeting or exchange with a prospect."
+      },
+      {
+        "name": "add_transcript",
+        "description": "Saves a call or meeting transcript with the supplied analysis."
+      },
+      {
+        "name": "get_transcript",
+        "description": "Returns an interaction and its transcript.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_transcript_insights",
+        "description": "Saves your analysis of a transcript."
+      },
+      {
+        "name": "list_tasks",
+        "description": "Lists follow-up tasks.",
+        "readOnly": true
+      },
+      {
+        "name": "create_task",
+        "description": "Creates a follow-up task."
+      },
+      {
+        "name": "update_task",
+        "description": "Updates a follow-up task or records its acceptance, completion or dismissal."
+      },
+      {
+        "name": "list_calendar_events",
+        "description": "Lists calendar meetings.",
+        "readOnly": true
+      },
+      {
+        "name": "find_free_slots",
+        "description": "Finds free slots in the calendar.",
+        "readOnly": true
+      },
+      {
+        "name": "link_calendar_event",
+        "description": "Links a meeting to a prospect."
+      },
+      {
+        "name": "create_lead_from_calendar_attendee",
+        "description": "Makes a meeting attendee a prospect."
+      },
+      {
+        "name": "create_calendar_event",
+        "description": "Books a meeting in the user's calendar."
+      },
+      {
+        "name": "update_calendar_event",
+        "description": "Reschedules or edits a meeting on the connected calendar."
+      },
+      {
+        "name": "cancel_calendar_event",
+        "description": "Cancels a meeting in the user's calendar."
+      },
+      {
+        "name": "upsert_content_item",
+        "description": "Saves a watch item (dedup)."
+      },
+      {
+        "name": "list_content_items",
+        "description": "Lists or searches the items captured by a content watch.",
+        "readOnly": true
+      },
+      {
+        "name": "get_content_item",
+        "description": "Gets one watch item.",
+        "readOnly": true
+      },
+      {
+        "name": "update_content_item",
+        "description": "Updates a watch item."
+      },
+      {
+        "name": "list_content_shows",
+        "description": "Lists podcast shows.",
+        "readOnly": true
+      },
+      {
+        "name": "create_content_post",
+        "description": "Adds a post to the backlog."
+      },
+      {
+        "name": "list_content_posts",
+        "description": "Lists backlog posts.",
+        "readOnly": true
+      },
+      {
+        "name": "update_content_post",
+        "description": "Edits a backlog post."
+      },
+      {
+        "name": "schedule_content_post",
+        "description": "Schedules a post."
+      },
+      {
+        "name": "mark_content_post_published",
+        "description": "Marks a post published."
+      },
+      {
+        "name": "get_content_calendar",
+        "description": "Gets the editorial calendar.",
+        "readOnly": true
+      },
+      {
+        "name": "archive_content_post",
+        "description": "Archives a backlog post."
+      },
+      {
+        "name": "upload_content_media",
+        "description": "Uploads an image or PDF."
+      },
+      {
+        "name": "create_content_project",
+        "description": "Starts a content piece (Content › Create)."
+      },
+      {
+        "name": "list_content_projects",
+        "description": "Lists content pieces in progress.",
+        "readOnly": true
+      },
+      {
+        "name": "get_content_project",
+        "description": "Reads a content piece and its next action.",
+        "readOnly": true
+      },
+      {
+        "name": "update_content_project",
+        "description": "Edits a content piece."
+      },
+      {
+        "name": "submit_content_passages",
+        "description": "Adds researched passages to a content piece."
+      },
+      {
+        "name": "submit_content_angles",
+        "description": "Proposes 3 angles for a content piece."
+      },
+      {
+        "name": "submit_content_plan",
+        "description": "Proposes the outline of a content piece."
+      },
+      {
+        "name": "list_engagement_watches",
+        "description": "Lists engagement watches (LinkedIn, X and Reddit).",
+        "readOnly": true
+      },
+      {
+        "name": "upsert_engagement_watch",
+        "description": "Creates an engagement watch or updates an existing one."
+      },
+      {
+        "name": "search_linkedin_posts",
+        "description": "Searches social posts for an engagement watch on LinkedIn, X or Reddit."
+      },
+      {
+        "name": "add_linkedin_post",
+        "description": "Adds a post (LinkedIn, X or Reddit) to an engagement watch."
+      },
+      {
+        "name": "list_pending_engagement_posts",
+        "description": "Reads posts awaiting the user’s review (LinkedIn, X and Reddit)."
+      },
+      {
+        "name": "list_ready_engagement_cards",
+        "description": "Lists engagement cards ready for review and comment.",
+        "readOnly": true
+      },
+      {
+        "name": "get_engagement_card",
+        "description": "Reads one engagement card (LinkedIn, X or Reddit).",
+        "readOnly": true
+      },
+      {
+        "name": "follow_engagement_author",
+        "description": "Follows a card's author in its engagement watch (LinkedIn or X)."
+      },
+      {
+        "name": "follow_engagement_subreddit",
+        "description": "Follows a subreddit in a Reddit engagement watch."
+      },
+      {
+        "name": "get_engagement_post_comments",
+        "description": "Returns comments and replies for a post on LinkedIn, X or Reddit."
+      },
+      {
+        "name": "submit_engagement_reviews",
+        "description": "Records a review and proposed comment angles for engagement items."
+      },
+      {
+        "name": "save_engagement_invite_note",
+        "description": "Drafts the connection note for a suggested LinkedIn invitation."
+      },
+      {
+        "name": "get_engagement_results",
+        "description": "Reads engagement results (LinkedIn, X and Reddit).",
+        "readOnly": true
+      },
+      {
+        "name": "list_workflows",
+        "description": "Lists runnable Lead Scorer workflows.",
+        "readOnly": true
+      },
+      {
+        "name": "get_workflow_run",
+        "description": "Gets a Lead Scorer workflow run.",
+        "readOnly": true
+      },
+      {
+        "name": "list_workflow_runs",
+        "description": "Lists Lead Scorer workflow runs.",
+        "readOnly": true
+      }
+    ]
+  }
+}
