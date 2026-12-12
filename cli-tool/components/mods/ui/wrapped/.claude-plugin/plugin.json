@@ -1,0 +1,26 @@
+{
+  "name": "wrapped",
+  "version": "0.1.0",
+  "description": "/wrapped shows your year with Claude Code as a carousel of animated slides, like a story: a welcome, the year in numbers, a calendar that fills week by week, month by month, your busiest day, your hour, your favorite model, tokens, top tools, top projects, your records and your Claude Code personality, ending with a thank-you from Claude Code and aitmpl.com. Built from your own stats-cache.json and this year's transcripts; nothing leaves the machine. Full window by default, or the side pane with /wrapped side. Needs Claude Code 2.1.337 or later.",
+  "author": {
+    "name": "claude-code-templates",
+    "url": "https://www.aitmpl.com"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": ["mod", "function-hooks", "ui", "wrapped", "year-in-review", "stats", "carousel", "animation"],
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the slides: en or es",
+      "default": "en"
+    },
+    "seat": {
+      "type": "string",
+      "title": "Seat",
+      "description": "full opens the slides over the whole window, side in the side pane",
+      "default": "full"
+    }
+  }
+}
