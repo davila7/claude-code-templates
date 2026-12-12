@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "property-how-much": {
+      "description": "Property How Much remote MCP server (Streamable HTTP): sale prices of Singapore private condos and executive condos, from URA's caveat records. Five read-only tools: search, get, compare, analyze and history (history needs Premium). A free account gets 12 lookups; Lite and Premium have no limit. Hosted (nothing runs locally) with OAuth 2.1 sign-in; no key in the file. Docs: https://www.propertyhowmuch.sg/mcp",
+      "type": "http",
+      "url": "https://mcp.propertyhowmuch.sg/mcp"
+    }
+  }
+}
