@@ -1,0 +1,169 @@
+{
+  "mcpServers": {
+    "suprsonic": {
+      "description": "Suprsonic MCP Server - Web search as structured data (Google results with People also ask, related searches and sitelinks, plus Maps, News, Shopping and Scholar), page scraping to Markdown, company enrichment from a domain, work email finding and verification, phone validation, website tech stack and WHOIS, screenshots, transcription, text to speech and image generation: 26 tools behind one account. Remote server hosted by suprsonic.ai (Streamable HTTP). Paid per call in credits: a new account gets 25 free credits once its email is confirmed, then credit packs from $9. Uses OAuth sign-in, so no key goes in the file; an API key as a Bearer token also works.",
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp"
+    }
+  },
+  "mcpTools": {
+    "suprsonic": [
+      {
+        "name": "search",
+        "title": "Web Search",
+        "description": "Search the web with SERP, AI synthesis, or both.",
+        "readOnly": true
+      },
+      {
+        "name": "scrape",
+        "title": "Scrape",
+        "description": "Extract content from any URL as Markdown or HTML.",
+        "readOnly": true
+      },
+      {
+        "name": "profiles",
+        "title": "Profile Finder",
+        "description": "Find and enrich professional profiles.",
+        "readOnly": true
+      },
+      {
+        "name": "emails",
+        "title": "Email Finder",
+        "description": "Find professional email addresses.",
+        "readOnly": true
+      },
+      {
+        "name": "phones",
+        "title": "Phone Finder",
+        "description": "Find a person's direct phone numbers.",
+        "readOnly": true
+      },
+      {
+        "name": "images",
+        "title": "Image Generation",
+        "description": "Generate images from text prompts.",
+        "readOnly": true
+      },
+      {
+        "name": "tts",
+        "title": "Text-to-Speech",
+        "description": "Convert text to speech audio.",
+        "readOnly": true
+      },
+      {
+        "name": "stt",
+        "title": "Speech-to-Text",
+        "description": "Transcribe audio to text with timestamps.",
+        "readOnly": true
+      },
+      {
+        "name": "sound-generate",
+        "title": "Sound Generation",
+        "description": "Generate sound effects and short music tracks from text prompts (NOT speech: use tts for spoken voice).",
+        "readOnly": true
+      },
+      {
+        "name": "sms",
+        "title": "SMS",
+        "description": "Send SMS or WhatsApp messages.",
+        "readOnly": false
+      },
+      {
+        "name": "documents",
+        "title": "Document Extraction",
+        "description": "Extract structured data from URLs or content.",
+        "readOnly": true
+      },
+      {
+        "name": "companies",
+        "title": "Company Enrichment",
+        "description": "Enrich company data by domain.",
+        "readOnly": true
+      },
+      {
+        "name": "email-verify",
+        "title": "Email Verification",
+        "description": "Check whether an email address takes mail, or is disposable.",
+        "readOnly": true
+      },
+      {
+        "name": "phone-verify",
+        "title": "Phone Validation",
+        "description": "Check whether a phone number is valid and in service, its line type and carrier.",
+        "readOnly": true
+      },
+      {
+        "name": "transcribe",
+        "title": "Transcription",
+        "description": "Transcribe audio, video or a YouTube video with speaker diarization and timestamps.",
+        "readOnly": true
+      },
+      {
+        "name": "invoice-parse",
+        "title": "Invoice Parsing",
+        "description": "Extract structured data from invoices and receipts.",
+        "readOnly": true
+      },
+      {
+        "name": "subtitle",
+        "title": "Subtitles",
+        "description": "Generate SRT/VTT subtitles from audio or video.",
+        "readOnly": true
+      },
+      {
+        "name": "file-convert",
+        "title": "File Conversion",
+        "description": "Convert documents, web pages, spreadsheets and images between formats.",
+        "readOnly": true
+      },
+      {
+        "name": "bg-remove",
+        "title": "Background Removal",
+        "description": "Remove the background from any image, at the image's own size or a smaller one you choose.",
+        "readOnly": true
+      },
+      {
+        "name": "screenshot",
+        "title": "Screenshot",
+        "description": "Capture a rendered screenshot of any webpage.",
+        "readOnly": true
+      },
+      {
+        "name": "code-execute",
+        "title": "Code Execution",
+        "description": "Execute code in a secure sandbox with pre-configured environments.",
+        "readOnly": false
+      },
+      {
+        "name": "site-intel",
+        "title": "Site Intelligence",
+        "description": "Get comprehensive domain intelligence: WHOIS, DNS, SSL, tech stack, email security, hosting.",
+        "readOnly": true
+      },
+      {
+        "name": "research",
+        "title": "Deep Research",
+        "description": "Multi-step deep research: search, scrape, enrich entities, and synthesize into a cited report.",
+        "readOnly": true
+      },
+      {
+        "name": "video-info",
+        "title": "Video Info",
+        "description": "Extract video metadata, available formats, and thumbnail from any URL.",
+        "readOnly": true
+      },
+      {
+        "name": "video-download",
+        "title": "Video Download",
+        "description": "Download video from any URL and return a temporary download link.",
+        "readOnly": true
+      },
+      {
+        "name": "domains",
+        "title": "Domains",
+        "description": "Find domain names and the extensions that fit a business.",
+        "readOnly": true
+      }
+    ]
+  }
+}
