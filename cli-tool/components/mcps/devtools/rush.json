@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rush": {
+      "description": "Official MCP server of Rush (getrush.ai): hand a task to an agent that works in its own cloud sandbox and get back a pull request with checks, a report, files or an answer, with the record of what it did. Start, wait on, message, read and cancel runs, several in parallel. Remote Streamable HTTP with OAuth 2.1 sign-in, no API key in the configuration; a Rush account is required.",
+      "type": "http",
+      "url": "https://api.phoenix.so/mcp"
+    }
+  }
+}
