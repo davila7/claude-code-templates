@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bundle": {
+      "description": "Bundle official remote MCP server (Streamable HTTP, OAuth sign-in with your Bundle account, no API key). Search and read your team workspace's channels, DMs, threads, pages, databases, calendar and mail; with the permissions you grant, post messages, edit pages and database rows, create events and write or send mail. Reading is on by default; every write permission is off until you turn it on when connecting. Requires a Bundle account (14-day trial). Docs: https://bundle.direct/docs/mcp",
+      "type": "http",
+      "url": "https://app.bundle.direct/mcp"
+    }
+  }
+}
