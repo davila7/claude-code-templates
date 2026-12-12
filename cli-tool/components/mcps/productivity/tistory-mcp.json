@@ -4,7 +4,7 @@
       "description": "Unofficial MCP server for Tistory, a Korean blog platform (not affiliated with Kakao or Tistory): publishes posts (private by default), updates, deletes and lists them, lists categories, uploads images and saves drafts, converting Markdown to Tistory editor HTML. Runs locally over stdio from the PyPI package tistory-mcp via uvx. The login tool opens a local browser window for a Kakao login and stores the session cookies on this machine (a 0600 file or the OS keyring); the server sends them only to Tistory. No API key.",
       "command": "uvx",
       "args": [
-        "tistory-mcp@0.2.0"
+        "tistory-mcp@0.2.1"
       ]
     }
   },
