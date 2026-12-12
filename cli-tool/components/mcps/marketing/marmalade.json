@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "marmalade": {
+      "description": "Local MCP server for Marmalade, an AI visibility tracker (open source, MIT license). The server runs locally over stdio and reads the project's local SQLite file: which brands ChatGPT, Gemini, Perplexity, Copilot and Google's AI answers name and link to for your buyers' questions, a ranked list of pages to write or fix, page briefs, and a check of whether AI crawlers can read your site. No tool can start a paid scan. Set up a project first (pipx install marmalade-ai, then marmalade start yoursite.com) and open Claude Code in that folder.",
+      "command": "uvx",
+      "args": ["marmalade-ai", "mcp"]
+    }
+  }
+}
