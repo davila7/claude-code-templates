@@ -473,3 +473,154 @@ test('an API call that never answers fails with a readable timeout', async () =>
   const client = t.createClient({ auth: { headers: { 'x-api-key': 'k' } }, fetchImpl: hanging, baseUrl: 'http://127.0.0.1:9', timeoutMs: 50 });
   await assert.rejects(client.get('/v1/agents?limit=100'), /GET \/v1\/agents: no answer after 0 s/);
 });
+
+// ------------------------------------------------------------- phase 2: pre-built skills, export, web
+
+test('a catalog copy of an Anthropic document skill attaches the pre-built one, and the session gets a title', async () => {
+  const api = await fakeApi();
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-try-'));
+  let printed = '';
+  try {
+    await t.runTry({
+      items: [{ type: 'skill', name: 'document-processing/xlsx' }, { type: 'skill', name: 'document-processing/xlsx-official' }],
+      prompt: 'make a sheet',
+      yes: true,
+      targetDir: out
+    }, {
+      fetchImpl: catalogFetch(), env: { ANTHROPIC_API_KEY: 'test-key' }, baseUrl: api.base,
+      write: (s) => { printed += s; }, chalk: plainChalk, delays: [0], handleSignals: false
+    });
+    // nothing downloaded or uploaded for it, and one reference for both catalog names
+    assert.ok(!api.requests.some(r => r.method === 'POST' && r.path === '/v1/skills'));
+    assert.deepEqual(api.state.agents[0].skills, [{ type: 'anthropic', skill_id: 'xlsx' }]);
+    assert.match(printed, /Anthropic's pre-built xlsx/);
+    const body = JSON.parse(api.requests.find(r => r.method === 'POST' && r.path === '/v1/sessions').body.toString());
+    assert.equal(body.title, 'aitmpl try: document-processing/xlsx');
+    assert.deepEqual(body.metadata, { source: 'aitmpl-try' });
+    assert.ok(printed.includes(t.consoleSessionUrl(api.sessionId)));
+  } finally {
+    api.server.closeAllConnections();
+    api.server.close();
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('exportForApply writes an ant apply agent file and its skills, and never overwrites', async () => {
+  const yaml = require('js-yaml');
+  const prepared = await t.prepareComponents([
+    { type: 'agent', name: 'business/report-writer' },
+    { type: 'skill', name: 'writing/report-style' },
+    { type: 'skill', name: 'document-processing/pdf' }
+  ], { fetchImpl: catalogFetch() });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-export-'));
+  try {
+    const { written, agentFile } = t.exportForApply(prepared, path.join(dir, 'agent'));
+    assert.equal(agentFile, 'agents/report-writer.md');
+    assert.deepEqual(written.sort(), ['agents/report-writer.md', 'skills/report-style/SKILL.md']);
+    const text = fs.readFileSync(path.join(dir, 'agent', agentFile), 'utf8');
+    const [, front, body] = text.match(/^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/);
+    const data = yaml.load(front);
+    assert.equal(data.name, 'report-writer');
+    assert.equal(data.model, 'claude-sonnet-5-5');
+    assert.deepEqual(data.skills, ['../skills/report-style', { type: 'anthropic', skill_id: 'pdf' }]);
+    assert.deepEqual(data.metadata, { aitmpl_id: 'business/report-writer' });
+    assert.match(body, /You write reports\./);
+    assert.throws(() => t.exportForApply(prepared, path.join(dir, 'agent')), /not empty/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function rawGet(port, pathname, host) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port, path: pathname, headers: { host } }, (res) => {
+      res.resume();
+      res.on('end', () => resolve(res.statusCode));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('--try --web: token and host checks, a run streamed over SSE, files served from the run folder', async () => {
+  const { startTryWeb } = require('../../src/managed-agents-web');
+  const api = await fakeApi();
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-web-'));
+  let web;
+  try {
+    web = await startTryWeb({
+      items: [{ type: 'agent', name: 'business/report-writer' }, { type: 'skill', name: 'writing/report-style' }],
+      budget: '2',
+      targetDir: out
+    }, {
+      fetchImpl: catalogFetch(), env: { ANTHROPIC_API_KEY: 'test-key' }, baseUrl: api.base,
+      write: () => {}, chalk: plainChalk, delays: [0], openBrowser: false
+    });
+    const base = `http://127.0.0.1:${web.port}`;
+    const h = { 'x-aitmpl-token': web.token };
+
+    // no token, wrong token, wrong Host (DNS rebinding)
+    assert.equal((await fetch(`${base}/`)).status, 403);
+    assert.equal((await fetch(`${base}/?t=nope`)).status, 403);
+    assert.equal(await rawGet(web.port, `/?t=${web.token}`, `evil.example:${web.port}`), 421);
+    assert.equal(await rawGet(web.port, `/?t=${web.token}`, `127.0.0.1:${web.port}`), 200);
+
+    const page = await fetch(web.url);
+    assert.match(page.headers.get('content-security-policy'), /default-src 'none'/);
+    assert.match(await page.text(), /Try in the cloud/);
+
+    const stack = await (await fetch(`${base}/api/stack`, { headers: h })).json();
+    assert.equal(stack.agent, 'business/report-writer');
+    assert.deepEqual(stack.skills, [{ id: 'writing/report-style', prebuilt: null }]);
+    assert.equal(stack.needsPrompt, true);
+    assert.equal(stack.defaultBudget, 2);
+
+    const post = (body, type = 'application/json') => fetch(`${base}/api/run`, { method: 'POST', headers: { ...h, 'content-type': type }, body });
+    assert.equal((await post('{"prompt":"x"}', 'text/plain')).status, 415);
+    const noTask = await post('{}');
+    assert.equal(noTask.status, 400);
+    assert.match((await noTask.json()).error, /Write a task/);
+
+    // follow the events, then start the run
+    const controller = new AbortController();
+    const events = [];
+    const stream = await fetch(`${base}/api/events?t=${web.token}`, { signal: controller.signal });
+    const collected = (async () => {
+      try {
+        for await (const entry of t.parseSse(stream.body)) {
+          events.push(entry);
+          if (entry.event.type === 'local.done' || entry.event.type === 'local.error') break;
+        }
+      } finally {
+        controller.abort();
+      }
+    })();
+    const started = await post(JSON.stringify({ prompt: 'write the report', budget: '0.5' }));
+    assert.equal(started.status, 200);
+    await collected;
+
+    const types = events.map(e => e.event.type);
+    for (const type of ['local.started', 'local.skill', 'local.session', 'agent.tool_use', 'agent.message', 'session.usage', 'local.done']) {
+      assert.ok(types.includes(type), `missing ${type} in ${types.join(', ')}`);
+    }
+    assert.deepEqual(events.map(e => e.seq), events.map((_, i) => i));
+    const done = events.at(-1).event;
+    assert.equal(done.stopReason, 'end_turn');
+    assert.equal(done.listCost, 'USD 0.07');
+    assert.deepEqual(done.files, [{ index: 0, path: 'report.md' }, { index: 1, path: 'report-2.md' }]);
+    assert.equal(done.consoleUrl, t.consoleSessionUrl(api.sessionId));
+    const session = JSON.parse(api.requests.find(r => r.method === 'POST' && r.path === '/v1/sessions').body.toString());
+    assert.equal(session.budget.max_list_cost.amount, '50');
+
+    const file = await fetch(`${base}/api/files/0`, { headers: h });
+    assert.equal(await file.text(), 'hi\n');
+    assert.match(file.headers.get('content-security-policy'), /sandbox/);
+    assert.equal((await fetch(`${base}/api/files/0`)).status, 403);
+    assert.equal((await fetch(`${base}/api/files/7`, { headers: h })).status, 404);
+  } finally {
+    if (web) web.close();
+    api.server.closeAllConnections();
+    api.server.close();
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});

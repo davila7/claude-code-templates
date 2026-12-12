@@ -28,4 +28,6 @@
 | `--prompt <prompt>` | execute the provided prompt in Claude Code after installation (with `--try`: the task for the cloud agent) |
 | `--try` | run the given `--agent`, `--skill` and/or `--command` in a Claude Managed Agents cloud session instead of installing them (needs `ant auth login` or ANTHROPIC_API_KEY; billed to your Claude Console organization) |
 | `--budget <usd>` | with `--try`: stop the session at this list cost in US dollars (default 1) |
+| `--web` | with `--try`: open a page on this computer to write the task, run the session and watch it live |
+| `--export [dir]` | with `--try`: write the agent and its skills as files for `ant apply` (Claude Console) instead of running it (default ./aitmpl-agent) |
 | `-h`, `--help` | display help for command |
