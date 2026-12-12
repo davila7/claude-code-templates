@@ -830,13 +830,44 @@ async function createTrySession(client, prepared, attached, budgetUsd) {
   return { sessionId: session.id, agentId, environmentId };
 }
 
+/** A YAML scalar: plain when unambiguous, else a JSON string (valid YAML double-quoted). */
+function yamlScalar(value) {
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (value === null || value === undefined) return 'null';
+  const s = String(value);
+  const plain = /^[A-Za-z_./][A-Za-z0-9 _./-]*$/.test(s) && !/ $/.test(s)
+    && !/^(true|false|yes|no|on|off|null|~)$/i.test(s);
+  return plain ? s : JSON.stringify(s);
+}
+
+/**
+ * Block-style YAML for plain data (objects, arrays, strings, numbers, booleans).
+ * Enough for an agent file; keeps the CLI's runtime free of a YAML dependency here.
+ */
+function toYaml(value, indent = 0) {
+  const pad = ' '.repeat(indent);
+  const isObj = v => v && typeof v === 'object';
+  if (Array.isArray(value)) {
+    return value.map((item) => {
+      if (!isObj(item)) return `${pad}- ${yamlScalar(item)}`;
+      if (Array.isArray(item) || Object.keys(item).length === 0) return `${pad}- ${JSON.stringify(item)}`;
+      const inner = toYaml(item, indent + 2);
+      return `${pad}- ${inner.slice(indent + 2)}`;
+    }).join('\n');
+  }
+  return Object.entries(value).map(([key, v]) => {
+    if (!isObj(v)) return `${pad}${key}: ${yamlScalar(v)}`;
+    if ((Array.isArray(v) && v.length === 0) || (!Array.isArray(v) && Object.keys(v).length === 0)) return `${pad}${key}: ${Array.isArray(v) ? '[]' : '{}'}`;
+    return `${pad}${key}:\n${toYaml(v, indent + 2)}`;
+  }).join('\n');
+}
+
 /**
  * Write the prepared agent and its custom skills as files for `ant apply`:
  * agents/<slug>.md (frontmatter = agents.create body, prose = system prompt)
  * and skills/<name>/. Pre-built skills stay references. Returns the files written.
  */
 function exportForApply(prepared, dir) {
-  const yaml = require('js-yaml');
   const root = path.resolve(dir);
   if (fs.existsSync(root) && fs.readdirSync(root).length > 0) {
     throw new TryError(`${dir} is not empty: pick a new folder for the exported agent.`);
@@ -861,7 +892,7 @@ function exportForApply(prepared, dir) {
     fs.writeFileSync(target, content, { flag: 'wx' });
     written.push(rel);
   };
-  put(`agents/${slug}.md`, `---\n${yaml.dump(front, { lineWidth: -1 })}---\n\n${definition.system.trim()}\n`);
+  put(`agents/${slug}.md`, `---\n${toYaml(front)}\n---\n\n${definition.system.trim()}\n`);
   for (const s of prepared.skillPlan) {
     if (s.prebuilt) continue;
     for (const file of s.upload.files) put(`skills/${file.path}`, file.content);
@@ -1025,6 +1056,7 @@ module.exports = {
   attachSkills,
   createTrySession,
   exportForApply,
+  toYaml,
   consoleSessionUrl,
   formatUsd,
   runTry

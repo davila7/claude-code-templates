@@ -505,8 +505,28 @@ test('a catalog copy of an Anthropic document skill attaches the pre-built one, 
   }
 });
 
+test('toYaml writes block YAML that quotes anything ambiguous', () => {
+  const text = t.toYaml({ name: 'report-writer', description: 'Writes: reports', n: 2, on: true, empty: [], tools: [{ type: 'x', configs: [{ name: 'bash', enabled: true }] }], skills: ['../skills/a', { type: 'anthropic', skill_id: 'pdf' }], word: 'yes' });
+  assert.equal(text, [
+    'name: report-writer',
+    'description: "Writes: reports"',
+    'n: 2',
+    'on: true',
+    'empty: []',
+    'tools:',
+    '  - type: x',
+    '    configs:',
+    '      - name: bash',
+    '        enabled: true',
+    'skills:',
+    '  - ../skills/a',
+    '  - type: anthropic',
+    '    skill_id: pdf',
+    'word: "yes"'
+  ].join('\n'));
+});
+
 test('exportForApply writes an ant apply agent file and its skills, and never overwrites', async () => {
-  const yaml = require('js-yaml');
   const prepared = await t.prepareComponents([
     { type: 'agent', name: 'business/report-writer' },
     { type: 'skill', name: 'writing/report-style' },
@@ -519,11 +539,10 @@ test('exportForApply writes an ant apply agent file and its skills, and never ov
     assert.deepEqual(written.sort(), ['agents/report-writer.md', 'skills/report-style/SKILL.md']);
     const text = fs.readFileSync(path.join(dir, 'agent', agentFile), 'utf8');
     const [, front, body] = text.match(/^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/);
-    const data = yaml.load(front);
-    assert.equal(data.name, 'report-writer');
-    assert.equal(data.model, 'claude-sonnet-5-5');
-    assert.deepEqual(data.skills, ['../skills/report-style', { type: 'anthropic', skill_id: 'pdf' }]);
-    assert.deepEqual(data.metadata, { aitmpl_id: 'business/report-writer' });
+    assert.match(front, /^name: report-writer$/m);
+    assert.match(front, /^model: claude-sonnet-5-5$/m);
+    assert.match(front, /^skills:\n  - \.\.\/skills\/report-style\n  - type: anthropic\n    skill_id: pdf$/m);
+    assert.match(front, /^metadata:\n  aitmpl_id: business\/report-writer$/m);
     assert.match(body, /You write reports\./);
     assert.throws(() => t.exportForApply(prepared, path.join(dir, 'agent')), /not empty/);
   } finally {
