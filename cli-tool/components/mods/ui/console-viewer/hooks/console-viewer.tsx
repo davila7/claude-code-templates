@@ -45,6 +45,8 @@ let isOpen = false
 let results: Partial<Record<SectionId, Result>> = {}
 let header = { ant: '', profile: '', readAt: 0 }
 let notFound = ''
+/** Each read gets a number; a slower, older read never overwrites a newer one. */
+let readSeq = 0
 /** Rows opened to show their details, by `section:id`. */
 const openRows = new Set<string>()
 
@@ -66,7 +68,7 @@ export const register: Register = (on, options) => {
 
   on('command.run', { command: COMMAND }, async ($, e) => {
     const arg = e.args.trim().toLowerCase()
-    if (arg === 'close' || arg === 'stop') {
+    if (arg === 'close') {
       await $.ui.close({ id: PANE }).catch(() => undefined)
       isOpen = false
       return { text: 'console-viewer closed' }
@@ -81,6 +83,7 @@ export const register: Register = (on, options) => {
       }
       isOpen = true
     }
+    const seq = ++readSeq
     state = 'loading'
     $.ui.invalidate('ui.render')
 
@@ -91,6 +94,7 @@ export const register: Register = (on, options) => {
         err => ({ ok: false, out: `${err}`, stdout: '', missing: true }),
       )
     const version = await run(['ant', '--version'], 10000)
+    if (seq !== readSeq) return {}
     if (!version.ok || !isAnthropicAnt(version.out)) {
       state = 'no-ant'
       notFound = version.ok ? 'the `ant` on PATH is Apache Ant' : '`ant` is not on PATH'
@@ -98,9 +102,11 @@ export const register: Register = (on, options) => {
       return { text: `console-viewer: ${notFound}. Install it with: ${INSTALL}` }
     }
     const status = await run(['ant', 'auth', 'status'], 10000)
+    if (seq !== readSeq) return {}
     header = { ant: antVersion(version.out), profile: profileName(status.out), readAt: Date.now() }
 
     const lists = await Promise.all(SECTIONS.map(s => run(listArgv(s))))
+    if (seq !== readSeq) return {}
     const now = Date.now()
     const next: typeof results = {}
     SECTIONS.forEach((s, i) => {
@@ -264,15 +270,15 @@ export const register: Register = (on, options) => {
         </Box>
       )
     }
-    const groupRows = (group: string, first: boolean) => [
-      <Text key={`g${group}`} color={DIM}>{sp(cell(`${first ? '' : ''} ${group.toUpperCase()}`, navW))}</Text>,
+    const groupRows = (group: string) => [
+      <Text key={`g${group}`} color={DIM}>{sp(cell(` ${group.toUpperCase()}`, navW))}</Text>,
       ...SECTIONS.map((s, i) => (s.group === group ? navRow(i) : null)).filter(Boolean),
     ]
     const nav = isWide ? (
       <Box key="nav" flexDirection="column" width={navW} flexShrink={0}>
-        {groupRows('Agents', true)}
+        {groupRows('Agents')}
         <Box key="gap" height={1} />
-        {groupRows('Resources', false)}
+        {groupRows('Resources')}
       </Box>
     ) : (
       <Box key="nav" flexDirection="row" flexWrap="wrap" columnGap={2} marginBottom={1}>

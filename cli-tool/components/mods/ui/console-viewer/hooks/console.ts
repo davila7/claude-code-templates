@@ -221,6 +221,23 @@ export const SECTIONS: Section[] = [
   },
 ]
 
+// every string a row carries passes through `str()`, whichever field it came from
+for (const s of SECTIONS) {
+  const toRow = s.toRow
+  s.toRow = (o, now) => {
+    const r = toRow(o, now)
+    return {
+      ...r,
+      id: str(r.id),
+      name: str(r.name),
+      status: r.status === undefined ? undefined : str(r.status),
+      detail: str(r.detail),
+      when: str(r.when),
+      leaves: r.leaves.map(l => ({ label: str(l.label), value: str(l.value) })),
+    }
+  }
+}
+
 /** The full argument vector for a section: newest first is the API's order. */
 export function listArgv(s: Section): string[] {
   return ['ant', ...s.argv, '--max-items', MAX_ITEMS, '--format', 'jsonl']
@@ -252,9 +269,9 @@ export function classify(text: string): Failure {
 /** The one-line reason an `ant` error gives, for the pane. */
 export function reason(text: string): string {
   const m = text.match(/"message":\s*"([^"]+)"/)
-  if (m) return m[1]!
+  if (m) return str(m[1]!)
   const first = text.split('\n').map(l => l.trim()).find(Boolean)
-  return first ?? 'no output'
+  return first ? str(first) : 'no output'
 }
 
 /** `ant --version` from Anthropic, not Apache Ant (also called `ant`). */
@@ -325,8 +342,13 @@ function day(iso: unknown): string {
   return typeof iso === 'string' && iso.length >= 10 ? iso.slice(0, 16).replace('T', ' ') : '—'
 }
 
-function str(v: unknown): string {
-  return typeof v === 'string' ? v : typeof v === 'number' ? `${v}` : ''
+/** A value from the API as one line of plain text: control characters (ANSI escapes, newlines) become spaces. */
+export function str(v: unknown): string {
+  const t = typeof v === 'string' ? v : typeof v === 'number' ? `${v}` : ''
+  return t
+    .replace(/\u001b\[[0-9;?]*[ -\/]*[@-~]/g, '')
+    .replace(/\u001b\][^\u0007\u001b]*(\u0007|\u001b\\)?/g, '')
+    .replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
 }
 
 function num(v: unknown): number {
