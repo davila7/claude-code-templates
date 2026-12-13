@@ -9,7 +9,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 // The skill registry (cma-skills.json) goes to a scratch folder, never the real ~/.cache.
-process.env.XDG_CACHE_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-cma-cache-'));
+const scratchCache = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-cma-cache-'));
+process.env.XDG_CACHE_HOME = scratchCache;
+test.after(() => fs.rmSync(scratchCache, { recursive: true, force: true }));
 const t = require('../../src/managed-agents-try');
 
 const plainChalk = new Proxy({}, { get: () => Object.assign((s) => s, { bold: (s) => s }) });
@@ -699,7 +701,7 @@ test('skills: reused by content, a new version when it changes, a new skill when
   const api = await fakeApi();
   try {
     const client = t.createClient({ auth: { headers: { 'x-api-key': 'test-key' } }, fetchImpl: fetch, baseUrl: api.base });
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+    const file = path.join(fs.mkdtempSync(path.join(scratchCache, 'reg-')), 'cma-skills.json');
     const registry = t.loadSkillRegistry(file);
     const plan = (text) => [{ id: 'writing/report-style', upload: t.skillUpload('writing/report-style', { 'SKILL.md': { content: Buffer.from(`---\nname: report-style\ndescription: d\n---\n${text}`) } }) }];
     const states = [];
@@ -750,7 +752,7 @@ test('skills: reused by content, a new version when it changes, a new skill when
 });
 
 test('two CLI runs writing the registry at once keep each other\'s entries', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+  const file = path.join(fs.mkdtempSync(path.join(scratchCache, 'reg-')), 'cma-skills.json');
   const runA = t.loadSkillRegistry(file);
   const runB = t.loadSkillRegistry(file);
   runA.put('a/one', { skillId: 'skill_a', versionId: 'v', hash: 'h' });
@@ -765,7 +767,7 @@ test('two CLI runs writing the registry at once keep each other\'s entries', () 
 test('the skill registry lives in the CLI cache folder and survives a broken file', () => {
   assert.equal(t.skillRegistryPath({ XDG_CACHE_HOME: '/tmp/x' }), path.join('/tmp/x', 'claude-code-templates', 'cma-skills.json'));
   assert.equal(t.skillRegistryPath({}), path.join(os.homedir(), '.cache', 'claude-code-templates', 'cma-skills.json'));
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+  const file = path.join(fs.mkdtempSync(path.join(scratchCache, 'reg-')), 'cma-skills.json');
   fs.writeFileSync(file, '{not json');
   assert.deepEqual(t.loadSkillRegistry(file).list('a/b'), []);
 });
