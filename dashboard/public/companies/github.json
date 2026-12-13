@@ -1,0 +1,123 @@
+{
+ "slug": "github",
+ "name": "GitHub",
+ "description": "Claude Code components for GitHub: the official GitHub MCP server, Actions, pull requests and issue workflows.",
+ "website": "https://github.com",
+ "github": "github",
+ "accent": "#8b949e",
+ "logo": "/companies/logos/github.svg",
+ "relationship": null,
+ "listedBy": null,
+ "components": 10,
+ "official": 1,
+ "installs": 7018,
+ "counts": {
+  "skills": 5,
+  "commands": 2,
+  "mcps": 2,
+  "agents": 1
+ },
+ "lastAdded": "2026-04-05",
+ "members": [
+  {
+   "type": "mcps",
+   "path": "devtools/github-official",
+   "name": "github-official",
+   "description": "GitHub's official MCP Server. Interact with GitHub repositories, issues, pull requests, and more directly from Claude.",
+   "installs": 286,
+   "official": true,
+   "signal": "upstream https://github.com/github/github-mcp-server",
+   "addedAt": "2026-04-05"
+  },
+  {
+   "type": "mcps",
+   "path": "integration/github-integration",
+   "name": "github-integration",
+   "description": "Direct GitHub API integration for repository management, issue tracking, pull requests, and collaborative development workflows.",
+   "installs": 4642,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-03"
+  },
+  {
+   "type": "agents",
+   "path": "security/github-actions-expert",
+   "name": "github-actions-expert",
+   "description": "GitHub Actions specialist focused on secure CI/CD workflows, action pinning, OIDC authentication, permissions least privilege, and supply-chain security",
+   "installs": 580,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "commands",
+   "path": "git-workflow/fix-github-issue",
+   "name": "fix-github-issue",
+   "description": "Analyze and fix a GitHub issue by number, with tests and a commit",
+   "installs": 446,
+   "official": false,
+   "signal": null,
+   "addedAt": "2025-08-03"
+  },
+  {
+   "type": "skills",
+   "path": "development/github-actions-creator",
+   "name": "github-actions-creator",
+   "description": "Use when the user wants to create, generate, or set up a GitHub Actions workflow. Handles CI/CD pipelines, testing, deployment, linting, security scanning, release automation, Docker builds, scheduled tasks, and any custom workflow for any language or framework.",
+   "installs": 376,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-02-09"
+  },
+  {
+   "type": "skills",
+   "path": "workflow-automation/github-workflow-automation",
+   "name": "github-workflow-automation",
+   "description": "Automate GitHub workflows with AI assistance. Includes PR reviews, issue triage, CI/CD integration, and Git operations. Use when automating GitHub workflows, setting up PR review automation, creating GitHub Actions, or triaging issues.",
+   "installs": 206,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "commands",
+   "path": "project-management/github-issues",
+   "name": "github-issues",
+   "description": "Create, update, and manage GitHub issues using MCP tools. Use this skill when users want to create bug reports, feature requests, or task issues, update existing issues, add labels/assignees/milestones, or manage issue workflows. Triggers on requests like \"create an issue\", \"file a bug\", \"request a feature\", \"update issue X\", or any GitHub issue management task.",
+   "installs": 190,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-17"
+  },
+  {
+   "type": "skills",
+   "path": "development/github-workflow-automation",
+   "name": "github-workflow-automation",
+   "description": "Automate GitHub workflows with AI assistance. Includes PR reviews, issue triage, CI/CD integration, and Git operations. Use when automating GitHub workflows, setting up PR review automation, creating GitHub Actions, or triaging issues.",
+   "installs": 131,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-01-25"
+  },
+  {
+   "type": "skills",
+   "path": "workflow-automation/github-actions-templates",
+   "name": "github-actions-templates",
+   "description": "Production-ready GitHub Actions workflow patterns for testing, building, and deploying applications.",
+   "installs": 88,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-04-04"
+  },
+  {
+   "type": "skills",
+   "path": "workflow-automation/github-automation",
+   "name": "github-automation",
+   "description": "Automate GitHub repositories, issues, pull requests, branches, CI/CD, and permissions via Rube MCP (Composio). Manage code workflows, review PRs, search code, and handle deployments programmatically.",
+   "installs": 73,
+   "official": false,
+   "signal": null,
+   "addedAt": "2026-04-04"
+  }
+ ]
+}

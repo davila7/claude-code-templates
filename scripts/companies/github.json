@@ -1,0 +1,38 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "description": "Claude Code components for GitHub: the official GitHub MCP server, Actions, pull requests and issue workflows.",
+  "website": "https://github.com",
+  "github": [
+    "github"
+  ],
+  "authors": [
+    "GitHub"
+  ],
+  "npmScopes": [],
+  "mcpHosts": [
+    "api.githubcopilot.com"
+  ],
+  "upstream": [
+    {
+      "path": "mcps/devtools/github-official",
+      "evidence": "https://github.com/github/github-mcp-server"
+    }
+  ],
+  "include": [
+    "mcps/integration/github-integration",
+    "agents/*/github-*",
+    "commands/*/*github*",
+    "skills/*/github-*",
+    "settings/*/github-*",
+    "hooks/*/github-*"
+  ],
+  "exclude": [],
+  "accent": "#8b949e",
+  "logo": "github.svg",
+  "relationship": null,
+  "aliases": [
+    "gh",
+    "github actions"
+  ]
+}
