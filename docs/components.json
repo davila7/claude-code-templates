@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.1.4",
+        "version": "2.1.6",
         "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,12 +30746,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "de9a6a5",
+        "version": "e213be8",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31451,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31655,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32001,7 +32001,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32113,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32284,7 +32284,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32330,7 +32330,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32376,7 +32376,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-13T05:32:23Z",
+        "checkedAt": "2026-12-13T17:13:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -148920,6 +148920,64 @@
         "hash": "a07c5091063440ee",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "console-viewer",
+      "path": "ui/console-viewer",
+      "category": "ui",
+      "type": "mod",
+      "description": "A side pane with what your Claude Console holds, read through Anthropic's CLI (ant): agents, sessions, deployments, environments, memory stores and credential vaults, plus files and skills. The sidebar follows the Console's sections; each item opens to its details. Says how to install ant when it is missing and how to sign in when it is signed out. Read-only.",
+      "author": "claude-code-templates",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "mod",
+        "function-hooks",
+        "ui",
+        "claude-console",
+        "managed-agents",
+        "ant",
+        "sidebar"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "modules": [
+        "console-viewer.tsx"
+      ],
+      "userConfig": {
+        "columns": {
+          "type": "number",
+          "title": "Pane width",
+          "description": "Columns asked for the docked pane in the fullscreen layout (40-140); a width you drag it to wins",
+          "default": 110
+        }
+      },
+      "references": [
+        ".claude-plugin/plugin.json",
+        "hooks/console-viewer.tsx",
+        "hooks/console.ts",
+        "hooks/hooks.json"
+      ],
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "ea060a7294f8b3fd",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-13T17:13:08Z"
       }
     },
     {
