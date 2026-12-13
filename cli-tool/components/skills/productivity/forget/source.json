@@ -1,7 +1,7 @@
 {
   "repo": "rohitg00/agentmemory",
   "path": "plugin/skills/forget",
-  "commit": "a466ad84def4b8831fdfed9c3f69ffd2fd6f8459",
+  "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
   "license": "Apache-2.0",
   "author": "Rohit Ghumare",
   "include": [
