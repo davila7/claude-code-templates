@@ -338,7 +338,7 @@ test('runTry end to end against a fake API: uploads, creates, streams, downloads
     const agent = api.state.agents[0];
     assert.equal(agent.model, 'claude-sonnet-5-5');
     assert.deepEqual(agent.tools[0].configs.map(c => c.name), ['bash', 'read', 'write']);
-    assert.deepEqual(agent.skills, [{ type: 'custom', skill_id: 'skill_1', version: 'latest' }]);
+    assert.deepEqual(agent.skills, [{ type: 'custom', skill_id: 'skill_1', version: 'skver_1_1' }]);
     assert.match(printed, /not available in the cloud: Task/);
     // environment: limited networking
     assert.deepEqual(api.state.envs[0].config.networking, { type: 'limited', allow_package_managers: true, allowed_hosts: [] });
@@ -708,7 +708,7 @@ test('skills: reused by content, a new version when it changes, a new skill when
     const first = await run('v1');
     assert.deepEqual(first, [{ type: 'custom', skillId: 'skill_1', versionId: 'skver_1_1' }]);
     assert.equal(api.state.skills[0].display_name, 'report-style');
-    assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).skills['writing/report-style'].skillId, 'skill_1');
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).skills['writing/report-style'][0].skillId, 'skill_1');
 
     assert.deepEqual(await run('v1'), first, 'same content: same skill and version');
     const second = await run('v2');
@@ -724,15 +724,42 @@ test('skills: reused by content, a new version when it changes, a new skill when
     assert.equal(api.state.skills.length, 1);
     assert.deepEqual(states, ['uploaded', 'reused', 'updated', 'uploaded']);
 
-    // An agent with a new skill version is a new agent ('latest' resolves at creation).
+    // The agent pins the recorded version, so a new version is a new agent with that content.
     const a = t.agentDefinition({ id: 'x/y', skills: first });
     const b = t.agentDefinition({ id: 'x/y', skills: second });
+    assert.deepEqual(b.definition.skills, [{ type: 'custom', skill_id: 'skill_1', version: 'skver_1_2' }]);
     assert.notEqual(a.hash, b.hash);
-    assert.deepEqual(a.definition.skills, b.definition.skills);
+
+    // Another organization (its skill IDs are 404 here) keeps its own entry next to this one.
+    const orgB = await fakeApi();
+    try {
+      const clientB = t.createClient({ auth: { headers: { 'x-api-key': 'test-key' } }, fetchImpl: fetch, baseUrl: orgB.base });
+      orgB.state.skills.push({ id: 'skill_other', display_name: 'x', latest_version_id: 'skver_x', versions: 1 });
+      const inB = await t.attachSkills(clientB, plan('v2'), () => {}, registry);
+      assert.equal(inB[0].skillId, 'skill_2');
+      assert.deepEqual(registry.list('writing/report-style').map(e => e.skillId), ['skill_2', 'skill_1']);
+      assert.deepEqual(await run('v2'), third, 'back in the first organization: its skill is reused, not duplicated');
+    } finally {
+      orgB.server.closeAllConnections();
+      orgB.server.close();
+    }
   } finally {
     api.server.closeAllConnections();
     api.server.close();
   }
+});
+
+test('two CLI runs writing the registry at once keep each other\'s entries', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+  const runA = t.loadSkillRegistry(file);
+  const runB = t.loadSkillRegistry(file);
+  runA.put('a/one', { skillId: 'skill_a', versionId: 'v', hash: 'h' });
+  runB.put('b/two', { skillId: 'skill_b', versionId: 'v', hash: 'h' });
+  const fresh = t.loadSkillRegistry(file);
+  assert.equal(fresh.list('a/one')[0].skillId, 'skill_a');
+  assert.equal(fresh.list('b/two')[0].skillId, 'skill_b');
+  fresh.drop('a/one', 'skill_a');
+  assert.deepEqual(fresh.list('a/one'), []);
 });
 
 test('the skill registry lives in the CLI cache folder and survives a broken file', () => {
@@ -740,7 +767,7 @@ test('the skill registry lives in the CLI cache folder and survives a broken fil
   assert.equal(t.skillRegistryPath({}), path.join(os.homedir(), '.cache', 'claude-code-templates', 'cma-skills.json'));
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
   fs.writeFileSync(file, '{not json');
-  assert.equal(t.loadSkillRegistry(file).get('a/b'), null);
+  assert.deepEqual(t.loadSkillRegistry(file).list('a/b'), []);
 });
 
 test('ant auth login is offered only with both TTYs and no CI', () => {
@@ -796,7 +823,7 @@ test('--to-cma uploads skills and creates the agent without a session, then reus
     assert.deepEqual(result.skills.map(s => [s.id, s.state]), [['writing/report-style', 'uploaded'], ['document-processing/docx', 'prebuilt']]);
     assert.equal(result.agentId, 'agent_1');
     assert.deepEqual(api.state.agents[0].skills, [
-      { type: 'custom', skill_id: 'skill_1', version: 'latest' },
+      { type: 'custom', skill_id: 'skill_1', version: 'skver_1_1' },
       { type: 'anthropic', skill_id: 'docx' }
     ]);
     assert.ok(!api.requests.some(r => r.path === '/v1/sessions' || r.path === '/v1/environments'), 'no session, no environment');
