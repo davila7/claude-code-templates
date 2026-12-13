@@ -39,9 +39,9 @@ Run `/console` to open it, `/console refresh` (or `/console` again) to read the 
 | Memory | `beta:memory-stores list` | name, description | id, description, created |
 | Credential vaults | `beta:vaults list` | name | id, created |
 | Files | `beta:files list` | filename, size, type | id, type, scope, downloadable, created |
-| Skills | `beta:skills list` | name, source, latest version | id, source, latest version, created |
+| Skills | `beta:skills list` | name, latest version, source when it is not `custom` | id, source, latest version, created |
 
-Each section lists up to 50 items, so a section with more shows `50+`. A section the credential cannot read (403) shows why in place of its list, and the other sections still load.
+Each section reads at most 50 items. When it gets 50, its count shows `50+`, because there may be more. A section the credential cannot read (403) shows why in place of its list, and the other sections still load.
 
 ## When ant is missing or signed out
 

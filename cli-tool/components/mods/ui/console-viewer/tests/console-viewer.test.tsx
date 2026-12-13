@@ -96,6 +96,8 @@ describe('formatting', () => {
 describe('safety', () => {
   test('API text cannot carry escapes or newlines into the pane', () => {
     const row = SECTIONS[0]!.toRow({ id: 'a', name: 'evil\u001b[31mred\nline' }, NOW)
-    expect(row.name).toBe('evil [31mred line')
+    expect(row.name).toBe('evilred line')
+    expect(reason('\u001b[2Kboom\u001b]8;;http://x\u0007 here')).toBe('boom here')
+    expect(reason('{"message": "a\u001b[31mb"}')).toBe('ab')
   })
 })

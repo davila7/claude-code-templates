@@ -252,9 +252,9 @@ export function classify(text: string): Failure {
 /** The one-line reason an `ant` error gives, for the pane. */
 export function reason(text: string): string {
   const m = text.match(/"message":\s*"([^"]+)"/)
-  if (m) return m[1]!
+  if (m) return str(m[1]!)
   const first = text.split('\n').map(l => l.trim()).find(Boolean)
-  return first ?? 'no output'
+  return first ? str(first) : 'no output'
 }
 
 /** `ant --version` from Anthropic, not Apache Ant (also called `ant`). */
@@ -328,7 +328,10 @@ function day(iso: unknown): string {
 /** A value from the API as one line of plain text: control characters (ANSI escapes, newlines) become spaces. */
 export function str(v: unknown): string {
   const t = typeof v === 'string' ? v : typeof v === 'number' ? `${v}` : ''
-  return t.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
+  return t
+    .replace(/\u001b\[[0-9;?]*[ -\/]*[@-~]/g, '')
+    .replace(/\u001b\][^\u0007\u001b]*(\u0007|\u001b\\)?/g, '')
+    .replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
 }
 
 function num(v: unknown): number {
