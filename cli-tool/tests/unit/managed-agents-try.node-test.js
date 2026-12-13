@@ -644,6 +644,66 @@ test('--try --web: token and host checks, a run streamed over SSE, files served 
   }
 });
 
+test('a signed-out ant runs `ant auth login` at a terminal, never in a script', () => {
+  const token = 'sk-ant-oat01-abcdefghijklmnopqrstuvwxyz';
+  let signedIn = false;
+  const calls = [];
+  const spawn = (cmd, args, opts) => {
+    calls.push({ args, opts });
+    if (args[0] === '--version') return { status: 0, stdout: 'ant 1.4.0' };
+    if (args[1] === 'login') { signedIn = true; return { status: 0 }; }
+    return signedIn ? { status: 0, stdout: token } : { status: 1, stdout: '', stderr: 'not logged in' };
+  };
+  const notes = [];
+  const listeners = process.listenerCount('SIGINT');
+  let guarded = false;
+  const spawnChecked = (cmd, args, opts) => {
+    if (args[1] === 'login') guarded = process.listenerCount('SIGINT') === listeners + 1;
+    return spawn(cmd, args, opts);
+  };
+  const auth = t.resolveAuth({ env: {}, spawn: spawnChecked, interactive: true, write: m => notes.push(m) });
+  assert.equal(guarded, true, 'Ctrl+C during the login does not kill the CLI');
+  assert.equal(process.listenerCount('SIGINT'), listeners, 'the SIGINT guard is removed afterwards');
+  assert.equal(auth.headers.authorization, `Bearer ${token}`);
+  const login = calls.find(c => c.args[1] === 'login');
+  assert.deepEqual(login.args, ['auth', 'login']);
+  assert.equal(login.opts.stdio, 'inherit');
+  assert.equal(login.opts.shell, false);
+  assert.match(notes.join(''), /ant auth login/);
+
+  signedIn = false;
+  calls.length = 0;
+  assert.throws(() => t.resolveAuth({ env: {}, spawn, interactive: false }), /ant auth login/);
+  assert.equal(calls.some(c => c.args[1] === 'login'), false, 'no login prompt without a terminal');
+
+  // A failed or cancelled login ends with the sign-in message.
+  const cancelled = (cmd, args) => args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 1, stdout: '' };
+  assert.throws(() => t.resolveAuth({ env: {}, spawn: cancelled, interactive: true, write: () => {} }), /No Claude Console credentials/);
+});
+
+test('ant auth login is offered only with both TTYs and no CI', () => {
+  const tty = { isTTY: true };
+  const pipe = { isTTY: false };
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: tty, stdout: tty }), true);
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: pipe, stdout: tty }), false);
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: tty, stdout: pipe }), false);
+  assert.equal(t.isInteractiveTerminal({ env: { CI: 'true' }, stdin: tty, stdout: tty }), false);
+  // Without `interactive`, resolveAuth uses that check.
+  const calls = [];
+  const signedOut = (cmd, args) => { calls.push(args); return args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 1, stdout: '' }; };
+  assert.throws(() => t.resolveAuth({ env: {}, spawn: signedOut, write: () => {} }), /No Claude Console credentials/);
+  assert.equal(calls.some(a => a[1] === 'login'), t.isInteractiveTerminal(), 'login is attempted only when the default check sees a terminal');
+  calls.length = 0;
+  assert.throws(() => t.resolveAuth({ env: { CI: '1' }, spawn: signedOut }), /No Claude Console credentials/);
+  assert.equal(calls.some(a => a[1] === 'login'), false, 'CI never gets a login prompt');
+});
+
+test('the sign-in message for --to-cma says an upload costs nothing', () => {
+  const missing = () => ({ error: new Error('ENOENT') });
+  assert.throws(() => t.resolveAuth({ env: {}, spawn: missing, purpose: 'upload', interactive: false }), (e) => /--to-cma/.test(e.message) && /costs nothing/.test(e.message) && !/--try/.test(e.message));
+  assert.throws(() => t.resolveAuth({ env: {}, spawn: missing, interactive: false }), /--try runs/);
+});
+
 test('an ant token can be renewed more than once in a session', () => {
   const tokens = ['tok-first-aaaaaaaaaaaaaaaaaaaa', 'tok-second-bbbbbbbbbbbbbbbbbbb', 'tok-second-bbbbbbbbbbbbbbbbbbb', 'tok-third-cccccccccccccccccccc'];
   let i = 0;

@@ -302,11 +302,19 @@ function looksLikeToken(text) {
   return /^[A-Za-z0-9._~+/=-]{20,}$/.test(text);
 }
 
+// A person at a terminal: stdin and stdout are TTYs and this is not CI.
+function isInteractiveTerminal({ env = process.env, stdin = process.stdin, stdout = process.stdout } = {}) {
+  return Boolean(stdin && stdin.isTTY && stdout && stdout.isTTY && !env.CI);
+}
+
 /**
  * Credentials for the API: { headers, source }. Throws a TryError that says how
- * to sign in when there are none.
+ * to sign in when there are none. purpose: 'run' (--try, billed) or 'upload'
+ * (--to-cma, free), for that message. interactive (default: isInteractiveTerminal)
+ * lets a signed-out ant be fixed by running `ant auth login`.
  */
-function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
+function resolveAuth({ env = process.env, spawn = spawnSync, purpose = 'run', interactive, write } = {}) {
+  if (interactive === undefined) interactive = isInteractiveTerminal({ env });
   if (env.ANTHROPIC_API_KEY) {
     return { headers: { 'x-api-key': env.ANTHROPIC_API_KEY }, source: 'api_key' };
   }
@@ -326,7 +334,22 @@ function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
       const token = String(creds.stdout || '').trim();
       return !creds.error && creds.status === 0 && looksLikeToken(token) ? token : null;
     };
-    const token = readToken();
+    let token = readToken();
+    if (!token && interactive) {
+      // Signed out (or the session was revoked): sign in now and carry on.
+      (write || (m => process.stderr.write(m)))('No ant sign-in found. Running `ant auth login`…\n');
+      // Ctrl+C reaches this process too: a listener keeps it alive so a cancelled
+      // login ends in the sign-in message below instead of killing the CLI.
+      const ignoreInterrupt = () => {};
+      process.on('SIGINT', ignoreInterrupt);
+      let login;
+      try {
+        login = spawn('ant', ['auth', 'login'], { cwd: os.tmpdir(), stdio: 'inherit', timeout: 300000, shell: false, env });
+      } finally {
+        process.removeListener('SIGINT', ignoreInterrupt);
+      }
+      if (!login.error && login.status === 0) token = readToken();
+    }
     if (token) {
       let current = token;
       const auth = { headers: { authorization: `Bearer ${token}` }, source: 'ant' };
@@ -341,7 +364,9 @@ function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
     }
   }
   throw new TryError([
-    'No Claude Console credentials found. --try runs in your own Claude Console organization (API billing, not a Claude.ai plan).',
+    purpose === 'upload'
+      ? 'No Claude Console credentials found. --to-cma uploads to your own Claude Console organization (an upload runs no session and costs nothing).'
+      : 'No Claude Console credentials found. --try runs in your own Claude Console organization (API billing, not a Claude.ai plan).',
     'Sign in with one of:',
     '  ant auth login                      Anthropic\'s CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart',
     '  export ANTHROPIC_API_KEY=sk-ant-…   a Console API key'
@@ -920,7 +945,7 @@ async function toCma({ items }, deps = {}) {
   const write = deps.write || (s => process.stdout.write(s));
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new TryError('--to-cma needs Node.js 18 or later.');
-  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, purpose: 'upload', interactive: deps.isInteractive });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   write(chalk.gray('Loading components from the catalog…\n'));
@@ -974,7 +999,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
-  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.isInteractive });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   write(chalk.gray('Loading components from the catalog…\n'));
@@ -1095,6 +1120,7 @@ module.exports = {
   parseBudget,
   formatListCost,
   resolveAuth,
+  isInteractiveTerminal,
   apiBase,
   createClient,
   parseSse,
