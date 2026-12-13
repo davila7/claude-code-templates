@@ -688,13 +688,11 @@ test('ant auth login is offered only with both TTYs and no CI', () => {
   assert.equal(t.isInteractiveTerminal({ env: {}, stdin: pipe, stdout: tty }), false);
   assert.equal(t.isInteractiveTerminal({ env: {}, stdin: tty, stdout: pipe }), false);
   assert.equal(t.isInteractiveTerminal({ env: { CI: 'true' }, stdin: tty, stdout: tty }), false);
-  // Without `interactive`, resolveAuth uses that check: the test runner has no TTY, so no login.
+  // Without `interactive`, resolveAuth uses that check.
   const calls = [];
   const signedOut = (cmd, args) => { calls.push(args); return args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 1, stdout: '' }; };
-  if (!t.isInteractiveTerminal()) {
-    assert.throws(() => t.resolveAuth({ env: {}, spawn: signedOut }), /No Claude Console credentials/);
-    assert.equal(calls.some(a => a[1] === 'login'), false);
-  }
+  assert.throws(() => t.resolveAuth({ env: {}, spawn: signedOut, write: () => {} }), /No Claude Console credentials/);
+  assert.equal(calls.some(a => a[1] === 'login'), t.isInteractiveTerminal(), 'login is attempted only when the default check sees a terminal');
   calls.length = 0;
   assert.throws(() => t.resolveAuth({ env: { CI: '1' }, spawn: signedOut }), /No Claude Console credentials/);
   assert.equal(calls.some(a => a[1] === 'login'), false, 'CI never gets a login prompt');

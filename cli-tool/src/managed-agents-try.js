@@ -302,16 +302,17 @@ function looksLikeToken(text) {
   return /^[A-Za-z0-9._~+/=-]{20,}$/.test(text);
 }
 
-/**
- * Credentials for the API: { headers, source }. Throws a TryError that says how
- * to sign in when there are none.
- */
-// purpose: 'run' (--try, billed) or 'upload' (--to-cma, free). interactive: a person
-// at a terminal, so a missing ant sign-in can be fixed by running `ant auth login`.
+// A person at a terminal: stdin and stdout are TTYs and this is not CI.
 function isInteractiveTerminal({ env = process.env, stdin = process.stdin, stdout = process.stdout } = {}) {
   return Boolean(stdin && stdin.isTTY && stdout && stdout.isTTY && !env.CI);
 }
 
+/**
+ * Credentials for the API: { headers, source }. Throws a TryError that says how
+ * to sign in when there are none. purpose: 'run' (--try, billed) or 'upload'
+ * (--to-cma, free), for that message. interactive (default: isInteractiveTerminal)
+ * lets a signed-out ant be fixed by running `ant auth login`.
+ */
 function resolveAuth({ env = process.env, spawn = spawnSync, purpose = 'run', interactive, write } = {}) {
   if (interactive === undefined) interactive = isInteractiveTerminal({ env });
   if (env.ANTHROPIC_API_KEY) {
