@@ -36,7 +36,8 @@ export type Section = {
 
 type Obj = Record<string, any>
 
-const MAX_ITEMS = '50'
+/** Most items read per section; `ant` follows the pages up to it. */
+export const MAX_ITEMS = 500
 
 export const SECTIONS: Section[] = [
   {
@@ -238,9 +239,14 @@ for (const s of SECTIONS) {
   }
 }
 
+/** `500+` when a section hit the cap, since there may be more. */
+export function countLabel(n: number): string {
+  return `${n}${n >= MAX_ITEMS ? '+' : ''}`
+}
+
 /** The full argument vector for a section: newest first is the API's order. */
 export function listArgv(s: Section): string[] {
-  return ['ant', ...s.argv, '--max-items', MAX_ITEMS, '--format', 'jsonl']
+  return ['ant', ...s.argv, '--max-items', String(MAX_ITEMS), '--format', 'jsonl']
 }
 
 /** `ant --format jsonl` writes one object per line; anything else is skipped. */

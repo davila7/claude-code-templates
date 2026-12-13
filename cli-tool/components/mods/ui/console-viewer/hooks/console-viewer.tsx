@@ -18,7 +18,7 @@
  *   columns: number   width asked for the docked pane (default 110)
  */
 import type { Register, RenderChildren, RenderSurface } from 'claude-code'
-import { SECTIONS, antVersion, cell, classify, fit, isAnthropicAnt, listArgv, parseJsonl, profileName, reason } from './console.ts'
+import { MAX_ITEMS, SECTIONS, antVersion, cell, classify, countLabel, fit, isAnthropicAnt, listArgv, parseJsonl, profileName, reason } from './console.ts'
 import type { Failure, Row, SectionId } from './console.ts'
 
 const PANE = 'console-viewer'
@@ -49,6 +49,12 @@ let notFound = ''
 let readSeq = 0
 /** Rows opened to show their details, by `section:id`. */
 const openRows = new Set<string>()
+
+/** Items read in all sections, `522+` when any section hit the cap. */
+function totalLabel(): string {
+  const counts = Object.values(results).map(r => r?.rows.length ?? 0)
+  return `${counts.reduce((n, k) => n + k, 0)}${counts.some(k => k >= MAX_ITEMS) ? '+' : ''}`
+}
 
 export const register: Register = (on, options) => {
   const columns = paneColumns(options.columns)
@@ -105,7 +111,7 @@ export const register: Register = (on, options) => {
     if (seq !== readSeq) return {}
     header = { ant: antVersion(version.out), profile: profileName(status.out), readAt: Date.now() }
 
-    const lists = await Promise.all(SECTIONS.map(s => run(listArgv(s))))
+    const lists = await Promise.all(SECTIONS.map(s => run(listArgv(s), 60000)))
     if (seq !== readSeq) return {}
     const now = Date.now()
     const next: typeof results = {}
@@ -123,7 +129,7 @@ export const register: Register = (on, options) => {
     $.ui.invalidate('ui.render')
     if (state === 'signed-out') return { text: 'console-viewer: not signed in to Claude Console. Run `! ant auth login`, then /console' }
     if (isRefresh) return {}
-    const total = Object.values(results).reduce((n, r) => n + (r?.rows.length ?? 0), 0)
+    const total = totalLabel()
     const hint = e.presentation.isFullscreen
       ? 'click a section, or focus the pane (ctrl+x tab) and press 1-8'
       : 'drawn above the prompt; /tui fullscreen docks it beside the transcript'
@@ -168,7 +174,7 @@ export const register: Register = (on, options) => {
     const navW = isWide ? 27 : width
     const mainW = isWide ? width - navW - 2 : width
 
-    const total = Object.values(results).reduce((n, r) => n + (r?.rows.length ?? 0), 0)
+    const total = totalLabel()
     const facts =
       state === 'ready'
         ? [header.ant && `ant ${header.ant}`, header.profile && `profile ${header.profile}`, `${total} items`, `read ${clock(header.readAt)}`]
@@ -261,7 +267,7 @@ export const register: Register = (on, options) => {
       const s = SECTIONS[i]!
       const r = results[s.id]
       const isSel = s.id === selected
-      const count = r?.failure ? '!' : `${r?.rows.length ?? '·'}`
+      const count = r?.failure ? '!' : r ? countLabel(r.rows.length) : '·'
       return (
         <Box key={`n${s.id}`} flexDirection="row" width={navW}>
           <Text key="bar" color={ORANGE}>{sp(isSel ? '▌' : ' ')}</Text>
@@ -283,7 +289,7 @@ export const register: Register = (on, options) => {
     ) : (
       <Box key="nav" flexDirection="row" flexWrap="wrap" columnGap={2} marginBottom={1}>
         {SECTIONS.map((s, i) => (
-          <Button key={`nav:${s.id}`} plain hotkey={`${i + 1}`} dimColor={s.id !== selected} label={sp(`${s.title} ${results[s.id]?.rows.length ?? ''}`)} onPress={noop} />
+          <Button key={`nav:${s.id}`} plain hotkey={`${i + 1}`} dimColor={s.id !== selected} label={sp(`${s.title} ${results[s.id] ? countLabel(results[s.id]!.rows.length) : ''}`)} onPress={noop} />
         ))}
       </Box>
     )
@@ -334,7 +340,7 @@ export const register: Register = (on, options) => {
     const running = rows.filter(r => r.status === 'running' || r.status === 'active').length
     const summary = result?.failure
       ? 'not readable'
-      : [`${rows.length}${rows.length >= 50 ? '+' : ''} ${section.noun}`, running ? `${running} ${section.id === 'sessions' ? 'running' : 'active'}` : '']
+      : [`${countLabel(rows.length)} ${section.noun}`, running ? `${running} ${section.id === 'sessions' ? 'running' : 'active'}` : '']
           .filter(Boolean)
           .join(' · ')
 
