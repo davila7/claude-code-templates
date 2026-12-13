@@ -1,7 +1,7 @@
 // Run with: claude plugin test ui/wrapped
 import { describe, expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { addLines, compact, duration, insights, localDate, mergeYear, modelName, newFileAgg, parseStatsCache } from '../hooks/stats.ts'
+import { addLines, compact, duration, insights, localDate, mergeYear, modelName, newFileAgg, parseStatsCache, repoName } from '../hooks/stats.ts'
 import { bigText, bigWidth } from '../hooks/font.ts'
 
 const Y = 2026
@@ -32,6 +32,10 @@ const CACHE = JSON.stringify({
   hourCounts: { '22': 5, '23': 3, '10': 1 },
   longestSession: { sessionId: 'x', duration: 5_400_000, messageCount: 120, timestamp: '2026-10-11T22:00:00Z' },
   totalSessions: 8,
+  modelUsage: {
+    'claude-opus-5-5': { inputTokens: 0, outputTokens: 2, cacheReadInputTokens: 98, cacheCreationInputTokens: 0 },
+    'claude-sonnet-5-5': { inputTokens: 40, outputTokens: 10, cacheReadInputTokens: 50, cacheCreationInputTokens: 0 },
+  },
 })
 
 describe('stats', () => {
@@ -51,7 +55,7 @@ describe('stats', () => {
     const day = agg.days['2026-12-11']!
     expect(day).toEqual({ messages: 3, sessions: 1, tools: 2, tokens: 4330 })
     expect(agg.tools).toEqual({ Bash: 1, Read: 1 })
-    expect(agg.project).toBe('alpha')
+    expect(agg.project).toBe('/work/alpha')
     expect(agg.startHour).toBe(9)
   })
 
@@ -92,7 +96,34 @@ describe('stats', () => {
     expect(ins.tools[0]).toEqual({ name: 'Bash', count: 2 })
     expect(ins.calendar.levels.length).toBe(365)
     expect(ins.calendar.levels[283]).toBe(4)
-    expect(ins.archetype).toBe('conversationalist')
+    // tool calls against the transcripts' own messages (3 calls in 4 lines), not the whole year's
+    expect(ins.archetype).toBe('operator')
+    // novels count only what Claude wrote: year tokens per model times its output share (haiku: the average)
+    expect(Math.round(year.written)).toBe(Math.round(2_900_000 * 0.02 + 100_000 * 0.1 + 4330 * 0.06))
+    expect(ins.novels).toBe(1)
+    // March 5 to October 10 is empty between two active days: shown as lost data
+    expect(ins.gap).toEqual({ from: '2026-03-05', to: '2026-10-10', days: 220 })
+  })
+
+  test('worktrees count as their repo', () => {
+    // a live worktree: its .git file names the repo
+    expect(repoName('/Users/me/conductor/x/character-select-3d-load-cd2af3', 'gitdir: /Users/me/code/chaos-monkey/.git/worktrees/character-select-3d-load-cd2af3\n')).toBe('chaos-monkey')
+    expect(repoName('C:\\w\\fix-a1b2c3', 'gitdir: C:/code/claude-code-templates/.git/worktrees/fix-a1b2c3')).toBe('claude-code-templates')
+    // gone: the path decides
+    expect(repoName('/Users/me/code/claude-code-templates/.claude/worktrees/levantar-server-994706')).toBe('claude-code-templates')
+    expect(repoName('/Users/me/code/app/.worktrees/feat')).toBe('app')
+    expect(repoName('/Users/me/.claude-worktrees/chaos-monkey/forest-sequoia-scenario-6be5d7')).toBe('chaos-monkey')
+    expect(repoName('/Users/me/conductor/workspaces/chaos-monkey/lima')).toBe('chaos-monkey')
+    expect(repoName('/Users/me/code/claude-code-templates/')).toBe('claude-code-templates')
+    // a submodule's .git file is not a worktree
+    expect(repoName('/r/app/vendor/lib', 'gitdir: ../../.git/modules/lib')).toBe('lib')
+
+    const a = newFileAgg()
+    addLines(a, `${user(ts('2026-12-10', 10), '/c/claude-code-templates/.claude/worktrees/one')}\n`, Y)
+    const b = newFileAgg()
+    addLines(b, `${user(ts('2026-12-10', 11), '/w/two-abc123')}\n${user(ts('2026-12-10', 11, 1), '/w/two-abc123')}\n`, Y)
+    const year = mergeYear(Y, undefined, [a, b], { '/w/two-abc123': 'gitdir: /c/claude-code-templates/.git/worktrees/two-abc123' })
+    expect(year.projects).toEqual({ 'claude-code-templates': { sessions: 2, messages: 3 } })
   })
 
   test('nothing to read is an empty year, never a throw', () => {
