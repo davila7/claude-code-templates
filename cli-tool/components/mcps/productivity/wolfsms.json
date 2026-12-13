@@ -5,5 +5,50 @@
       "type": "http",
       "url": "https://usewolfsms.com/mcp"
     }
+  },
+  "mcpTools": {
+    "wolfsms": [
+      {
+        "name": "link_phone",
+        "title": "Link phone",
+        "description": "Links the user's phone to WolfSMS, or confirms it's already linked.",
+        "readOnly": false
+      },
+      {
+        "name": "list_messages",
+        "title": "List messages",
+        "description": "Lists the SMS messages synced from the user's phones, filtered by sender or time.",
+        "readOnly": true
+      },
+      {
+        "name": "list_devices",
+        "title": "List devices",
+        "description": "Lists the phones linked to the user's account.",
+        "readOnly": true
+      },
+      {
+        "name": "send_message",
+        "title": "Send message",
+        "description": "Sends an SMS from the user's phone.",
+        "readOnly": false
+      },
+      {
+        "name": "unlink_phone",
+        "title": "Unlink phone",
+        "description": "Unlinks one of the user's phones from WolfSMS.",
+        "readOnly": false
+      }
+    ]
+  },
+  "mcpEvents": {
+    "wolfsms": [
+      {
+        "name": "sms.received",
+        "description": "A new SMS was received by one of the user's linked phones.",
+        "delivery": [
+          "webhook"
+        ]
+      }
+    ]
   }
 }
