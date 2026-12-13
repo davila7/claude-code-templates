@@ -22,9 +22,12 @@ The report section is found by a heading at the start of a line such as
 SUBAGENT_REPORT_HEADING environment variable (a Python regex; an invalid one
 falls back to the default). Reports without that section, or with "none" / "-"
 under it, are skipped. Only list items ("-", "*", "1.") in the section are
-read; from each item the first backticked path (a comma- or space-separated
-run of backticked paths counts as one) or else its first word is taken, so
-prose like "see docs/README.md" is not a claim. A ":line" suffix is dropped.
+read, one claim per item: an item that starts with a backticked path claims
+it (a comma- or space-separated run of backticked paths counts as one);
+otherwise the first backticked run, or else of the first two words, that has
+a "." or "/" is taken ("Modified: src/a.py", "Refactored `X` in `src/a.py`"),
+falling back to the first. Prose like "see docs/README.md" is not a claim.
+A ":line" suffix is dropped. Paths that resolve outside the repo are ignored.
 No extension is needed (Dockerfile, .gitignore). Path case follows
 os.path.normcase (ignored on Windows only).
 """
@@ -56,6 +59,7 @@ PATH_TOKEN = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*[A-Z./\\][\w\-./\\]*")
 LIST_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])\s+(.*)$", re.M)
 TICKS = re.compile(r"`[^`\n]+`(?:[\s,]*`[^`\n]+`)*")  # first backticked path(s) in an item
 LINE_SUFFIX = re.compile(r":\d+(?:[-:]\d+)*$")  # src/a.py:12, src/a.py:12-20
+PLACEHOLDERS = ("none", "n/a")
 MAX_LISTED = 5
 MAX_REPORT = 20000  # the regexes are not linear on hostile input; the list is at the end of a report
 
@@ -75,6 +79,10 @@ def read_transcript(path):
     return report, datetime.fromisoformat(start.replace("Z", "+00:00"))
 
 
+def clean(t):
+    return LINE_SUFFIX.sub("", t.strip("*_()[]<>\"';:,"))
+
+
 def claimed(report):
     """File names listed under the changed-files heading; empty set if there is none."""
     report = report[-MAX_REPORT:]
@@ -87,12 +95,13 @@ def claimed(report):
     names = set()
     # Only list items are claims; prose in the section ("see docs/README.md") is not.
     for item in LIST_ITEM.findall(section):
-        ticks = TICKS.search(item)
+        runs = [m.group() for m in TICKS.finditer(item)]
         # shortcut: tokens split on spaces too, so a path containing spaces is missed (no warning, not a false one).
-        tokens = re.split(r"[\s,`]+", ticks.group()) if ticks else item.split()[:1]
-        for t in tokens:
-            t = LINE_SUFFIX.sub("", t.strip("*_()[]<>\"';:,"))
-            if "://" not in t and PATH_TOKEN.fullmatch(t):
+        cands = [[clean(t) for t in re.split(r"[\s,`]+", r)] for r in runs] or [[clean(w)] for w in item.split()[:2]]
+        cands = cands[:1] if item.startswith("`") else cands
+        pick = next((c for c in cands if any("." in t or "/" in t for t in c)), cands[0] if cands else [])
+        for t in pick:
+            if "://" not in t and t.lower() not in PLACEHOLDERS and PATH_TOKEN.fullmatch(t):
                 names.add(t)
     names = (n.replace("\\", "/").rstrip("/.") for n in names)
     return {n for n in names if n and not n.startswith("//")}  # UNC: a stat would reach out over SMB
@@ -127,6 +136,19 @@ def matches(full, name):
     return full == name or full.endswith("/" + name)
 
 
+def inside(root, cwd, name):
+    """True when name (relative to cwd) stays in the repo, first lexically, then with symlinks resolved."""
+    root = os.path.normcase(os.path.realpath(root))
+
+    def under(p):
+        try:
+            return os.path.commonpath((root, os.path.normcase(p))) == root
+        except ValueError:  # another drive
+            return False
+    p = os.path.normpath(os.path.join(os.path.realpath(cwd), name))
+    return under(p) and under(os.path.realpath(p))  # realpath only after the lexical check, so it never opens outside paths
+
+
 def compare(report, start, cwd):
     """(claimed but unchanged, changed but not claimed), or None when there is nothing to check."""
     names = claimed(report)
@@ -136,9 +158,8 @@ def compare(report, start, cwd):
     if not root:
         return None
     root = root.strip()
-    # Git runs only in the session repo: a path in the report must not pick another repo, whose config could run commands.
-    under = os.path.normcase(root).replace("\\", "/").rstrip("/") + "/"
-    names = {n for n in names if not os.path.isabs(n) or os.path.normcase(n).replace("\\", "/").startswith(under)}
+    # Git runs only in the session repo; names outside it (root/../x, symlinks) are dropped before any stat.
+    names = {n for n in names if inside(root, cwd, n)}
     if not names:
         return None
     changed = changed_since(root, start)

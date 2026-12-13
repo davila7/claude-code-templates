@@ -37,6 +37,13 @@ assert claimed('Changed files:\n- a.py\n\nSee docs/README.md for details.\n') ==
 assert claimed('Changed files:\n- `a.py`: now calls `util.parse` as README.md says\n') == {'a.py'}
 assert claimed('Changed files: a.py, b.py\n') == set()
 
+# A label or verb before the path: the first backticked run / early word with a "." or "/" is the claim.
+assert claimed('Changed files:\n- Modified: src/foo.py\n- Refactored `ParseConfig` in `src/config.py`\n') == {'src/foo.py', 'src/config.py'}
+assert claimed('Changed files:\n- `Dockerfile`: copies `app/main.py`\n- `Makefile`\n') == {'Dockerfile', 'Makefile'}
+
+# Placeholders are not claims.
+assert claimed('Changed files:\n- None\n- N/A\n- `none`\n') == set()
+
 # UNC paths are dropped before any stat could reach a remote share.
 assert claimed('Changed files:\n- `//evil/share/a.py`\n- `\\\\evil\\share\\b.py`\n- c.py\n') == {'c.py'}
 
@@ -77,6 +84,11 @@ with tempfile.TemporaryDirectory(prefix='srv-check-') as repo:
         assert os.path.exists(marker), 'fixture: fsmonitor command should run under plain git status'
         os.remove(marker)
         outside = Path(other, 'c.py').as_posix()
+        # root/../ and a relative ../ escape lexically; both are dropped before any stat.
+        long_repo = Path(repo).resolve().as_posix()  # long path, as git rev-parse returns it
+        dotdot = long_repo + '/../' + Path(other).name + '/c.py'
+        assert not srv.inside(long_repo, repo, dotdot) and not srv.inside(long_repo, repo, '../x.py')
+        assert srv.inside(long_repo, repo, 'a.py') and srv.inside(long_repo, repo, long_repo + '/a.py')
         assert claimed(f'Changed files:\n- `{outside}`\n') == {outside}  # the report really names it
         event = {'agent_transcript_path': str(transcript), 'cwd': repo, 'agent_type': 'dev',
                  'last_assistant_message': f'Done.\n\nChanged files:\n- `b.py`\n- `{outside}`\n'}
