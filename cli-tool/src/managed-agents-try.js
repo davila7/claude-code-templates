@@ -661,7 +661,9 @@ const validEntry = e => e && typeof e.skillId === 'string' && typeof e.versionId
 
 /** A missing or broken file is an empty registry; a failed write only costs a duplicate later. */
 function loadSkillRegistry(file = skillRegistryPath()) {
-  // Each change re-reads the file and merges into it, so two CLI runs at once keep each other's entries.
+  // Each change re-reads the file and merges into it, so a run never drops what another run saved
+  // earlier. Best effort, no lock: two writes in the same instant can still lose one entry, which
+  // only costs a duplicate skill on a later upload.
   const update = (id, change) => {
     const skills = readRegistryFile(file);
     const list = (Array.isArray(skills[id]) ? skills[id] : []).filter(validEntry);
