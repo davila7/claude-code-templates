@@ -11,7 +11,7 @@
       {
         "name": "whoami",
         "title": "Who am I",
-        "description": "Confirms the connected Auditmatic account, server mode, token scopes, and current credit balance when the user asks to check their account or connection.",
+        "description": "Shows the connected Auditmatic account, server mode, token scopes and credit balance.",
         "readOnly": false
       },
       {
@@ -35,7 +35,7 @@
       {
         "name": "save_project_website_setup",
         "title": "Save reviewed website setup",
-        "description": "Fill missing website domain, business overview, and competitors after the user confirms setup.",
+        "description": "Saves a website domain, business overview and competitors to a project.",
         "readOnly": false
       },
       {
@@ -161,7 +161,7 @@
       {
         "name": "run_ai_visibility_check",
         "title": "Run AI visibility check",
-        "description": "Start an explicitly approved one-off paid AI check, preserving the schedule.",
+        "description": "Runs a one-off paid AI visibility check without changing the tracking schedule.",
         "readOnly": false
       },
       {
@@ -173,7 +173,7 @@
       {
         "name": "get_ai_visibility_results",
         "title": "Get AI visibility results",
-        "description": "For a normal review make one run-wide call with these top-level arguments (there is no filters object): runId null (or a manual run's runId), topic null, engines null, promptId null, cursor null, competitorGap false; never enumerate every engine or prompt.",
+        "description": "Returns results for an AI visibility check, across all prompts and engines or filtered by run, topic, engine or prompt.",
         "readOnly": true
       },
       {
@@ -185,13 +185,13 @@
       {
         "name": "get_ai_visibility_sources",
         "title": "Get AI visibility sources",
-        "description": "For a normal review make one run-wide call using the result runId and these top-level arguments (there is no filters object): topic null, engines null, promptId null, cursor null, competitorGap false; never enumerate every engine or prompt.",
+        "description": "Returns the sites and pages cited in AI answers, for a whole run or filtered by topic, engine or prompt.",
         "readOnly": true
       },
       {
         "name": "get_ai_visibility_trend",
         "title": "Get AI visibility trend",
-        "description": "Answer whether AI visibility is improving or declining.",
+        "description": "Shows whether AI visibility is improving or declining over time.",
         "readOnly": true
       },
       {
@@ -239,7 +239,7 @@
       {
         "name": "run_rank_tracker",
         "title": "Run rank tracker",
-        "description": "Start an explicit live rank check for every keyword and configured device.",
+        "description": "Runs a live rank check for every tracked keyword and configured device.",
         "readOnly": false
       },
       {
