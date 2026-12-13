@@ -673,6 +673,25 @@ test('a signed-out ant runs `ant auth login` at a terminal, never in a script', 
   assert.throws(() => t.resolveAuth({ env: {}, spawn: cancelled, interactive: true, write: () => {} }), /No Claude Console credentials/);
 });
 
+test('ant auth login is offered only with both TTYs and no CI', () => {
+  const tty = { isTTY: true };
+  const pipe = { isTTY: false };
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: tty, stdout: tty }), true);
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: pipe, stdout: tty }), false);
+  assert.equal(t.isInteractiveTerminal({ env: {}, stdin: tty, stdout: pipe }), false);
+  assert.equal(t.isInteractiveTerminal({ env: { CI: 'true' }, stdin: tty, stdout: tty }), false);
+  // Without `interactive`, resolveAuth uses that check: the test runner has no TTY, so no login.
+  const calls = [];
+  const signedOut = (cmd, args) => { calls.push(args); return args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 1, stdout: '' }; };
+  if (!t.isInteractiveTerminal()) {
+    assert.throws(() => t.resolveAuth({ env: {}, spawn: signedOut }), /No Claude Console credentials/);
+    assert.equal(calls.some(a => a[1] === 'login'), false);
+  }
+  calls.length = 0;
+  assert.throws(() => t.resolveAuth({ env: { CI: '1' }, spawn: signedOut }), /No Claude Console credentials/);
+  assert.equal(calls.some(a => a[1] === 'login'), false, 'CI never gets a login prompt');
+});
+
 test('the sign-in message for --to-cma says an upload costs nothing', () => {
   const missing = () => ({ error: new Error('ENOENT') });
   assert.throws(() => t.resolveAuth({ env: {}, spawn: missing, purpose: 'upload', interactive: false }), (e) => /--to-cma/.test(e.message) && /costs nothing/.test(e.message) && !/--try/.test(e.message));

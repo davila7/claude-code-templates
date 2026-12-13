@@ -308,8 +308,12 @@ function looksLikeToken(text) {
  */
 // purpose: 'run' (--try, billed) or 'upload' (--to-cma, free). interactive: a person
 // at a terminal, so a missing ant sign-in can be fixed by running `ant auth login`.
+function isInteractiveTerminal({ env = process.env, stdin = process.stdin, stdout = process.stdout } = {}) {
+  return Boolean(stdin && stdin.isTTY && stdout && stdout.isTTY && !env.CI);
+}
+
 function resolveAuth({ env = process.env, spawn = spawnSync, purpose = 'run', interactive, write } = {}) {
-  if (interactive === undefined) interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY && !env.CI);
+  if (interactive === undefined) interactive = isInteractiveTerminal({ env });
   if (env.ANTHROPIC_API_KEY) {
     return { headers: { 'x-api-key': env.ANTHROPIC_API_KEY }, source: 'api_key' };
   }
@@ -1106,6 +1110,7 @@ module.exports = {
   parseBudget,
   formatListCost,
   resolveAuth,
+  isInteractiveTerminal,
   apiBase,
   createClient,
   parseSse,
