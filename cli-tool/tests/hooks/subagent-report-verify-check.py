@@ -10,6 +10,7 @@ import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 
+os.environ.pop('SUBAGENT_REPORT_HEADING', None)  # a user override would change HEADING; the checks expect the default
 hook = Path(__file__).resolve().parents[2] / 'components/hooks/quality-gates/subagent-report-verify.py'
 spec = importlib.util.spec_from_file_location('srv', hook)
 srv = importlib.util.module_from_spec(spec)
