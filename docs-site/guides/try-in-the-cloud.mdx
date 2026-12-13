@@ -25,7 +25,7 @@ npx claude-code-templates@latest --try --command documentation/create-architectu
 - **Credentials**, checked in this order:
   1. `ANTHROPIC_API_KEY`, a Console API key.
   2. `ANTHROPIC_AUTH_TOKEN`, a bearer token.
-  3. The sign-in of Anthropic's `ant` CLI: run `ant auth login` once ([install `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). The CLI reads the token with `ant auth print-credentials --access-token` and renews it when it expires. No key is pasted anywhere.
+  3. The sign-in of Anthropic's `ant` CLI: run `ant auth login` once ([install `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). The CLI reads the token with `ant auth print-credentials --access-token` and renews it when it expires. No key is pasted anywhere. If `ant` is installed but signed out, the CLI runs `ant auth login` for you when it runs in a terminal (not in scripts or CI).
 - Node.js 18 or later.
 
 ## What happens
