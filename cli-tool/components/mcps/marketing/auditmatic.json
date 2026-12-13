@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "auditmatic": {
+      "description": "Hosted SEO MCP server from Auditmatic. Run site audits, research keywords and backlinks, track rankings, check how AI assistants mention a brand, and read Google Search Console data. Sign in with your Auditmatic account through the MCP client's OAuth flow; no API key goes in the config. New accounts get $0.50 of data credits once; paid plans start at $5 a month. Lookups spend credits. Docs: https://auditmatic.app/docs",
+      "type": "http",
+      "url": "https://auditmatic.app/mcp"
+    }
+  }
+}
