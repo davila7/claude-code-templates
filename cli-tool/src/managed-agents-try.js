@@ -328,10 +328,12 @@ function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
     };
     const token = readToken();
     if (token) {
+      let current = token;
       const auth = { headers: { authorization: `Bearer ${token}` }, source: 'ant' };
       auth.refresh = () => {
         const next = readToken();
-        if (!next || next === token) return false;
+        if (!next || next === current) return false;
+        current = next;
         auth.headers = { authorization: `Bearer ${next}` };
         return true;
       };
@@ -356,7 +358,8 @@ function apiErrorMessage(status, body) {
   } catch {
     message = String(body || '').slice(0, 300);
   }
-  if (status === 401) return `the API refused the credentials (401)${message ? `: ${message}` : ''}. Sign in again with \`ant auth login\` or check ANTHROPIC_API_KEY.`;
+  message = message.trim().replace(/\.+$/, '');
+  if (status === 401) return `the API refused the credentials (401)${message ? `: ${message}` : ''}. Sign in again with \`ant auth login\` or check ANTHROPIC_API_KEY (with --web, sign in from another terminal and press Run again).`;
   if (status === 403) return `the API refused access (403)${message ? `: ${message}` : ''}. Claude Managed Agents may not be enabled for this organization.`;
   return `HTTP ${status}${message ? `: ${message}` : ''}`;
 }
@@ -900,6 +903,54 @@ function exportForApply(prepared, dir) {
   return { root, agentFile: `agents/${slug}.md`, written };
 }
 
+const CONSOLE_AGENTS = 'https://platform.claude.com/workspaces/default/agents';
+
+/**
+ * --to-cma: upload the skills (and create the agent, when one is given) in
+ * the user's Console organization, without starting a session (no tokens or
+ * session time).
+ * Reuses what an earlier --try or --to-cma made (same content hash).
+ */
+async function toCma({ items }, deps = {}) {
+  const { agentItem, commandItem } = validateItems(items);
+  if (commandItem) {
+    throw new TryError('--to-cma uploads skills and agents. A command is a prompt: send its text as the first message of a session instead.');
+  }
+  const chalk = deps.chalk || require('chalk');
+  const write = deps.write || (s => process.stdout.write(s));
+  const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+  if (!fetchImpl) throw new TryError('--to-cma needs Node.js 18 or later.');
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
+  const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
+
+  write(chalk.gray('Loading components from the catalog…\n'));
+  const prepared = await prepareComponents(items, { fetchImpl, catalogTimeoutMs: deps.catalogTimeoutMs });
+  write(`${chalk.bold('Upload to your Claude Console')} ${chalk.gray('· Claude Managed Agents')}\n`);
+
+  const skills = [];
+  const attached = await attachSkills(client, prepared.skillPlan, (s) => {
+    skills.push(s);
+    const label = { prebuilt: chalk.gray(`already in every Console (Anthropic's pre-built ${s.name})`), reused: chalk.gray('already uploaded'), uploaded: chalk.green('uploaded') }[s.state];
+    write(`  skill  ${s.id}  ${label}\n`);
+  });
+  let agentId = null;
+  if (agentItem) {
+    const plan = agentDefinition({ id: prepared.agentId, markdown: prepared.agentMarkdown, skills: attached });
+    const agent = await ensureAgent(client, plan);
+    agentId = agent.agentId;
+    write(`  agent  ${agentItem.name}  ${agent.reused ? chalk.gray('already created') : chalk.green('created')} ${chalk.gray(`(${plan.definition.name}, ${agentId})`)}\n`);
+    if (prepared.preview.droppedTools.length > 0) write(chalk.gray(`         not available in the cloud: ${prepared.preview.droppedTools.join(', ')}\n`));
+  }
+  write('\n');
+  if (agentId) {
+    write(`Open it in your Console: ${CONSOLE_AGENTS}\n`);
+  } else if (skills.some(s => s.state !== 'prebuilt')) {
+    write('The skills are in your Console under Skills, named "aitmpl <path> <version>". Attach them to an agent there, or add --agent to create one with them.\n');
+  }
+  write(chalk.gray('No session ran, so no tokens or session time were billed.\n'));
+  return { skills, agentId, authSource: auth.source };
+}
+
 /** The session's page in the Claude Console (default workspace). */
 function consoleSessionUrl(sessionId) {
   return `${CONSOLE_SESSIONS}${encodeURIComponent(sessionId)}`;
@@ -1057,6 +1108,7 @@ module.exports = {
   createTrySession,
   exportForApply,
   toYaml,
+  toCma,
   consoleSessionUrl,
   formatUsd,
   runTry

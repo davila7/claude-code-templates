@@ -51,7 +51,15 @@ The page only talks to the CLI that opened it. The CLI keeps your credentials an
 
 [aitmpl.com/try](https://www.aitmpl.com/try) builds this command for you: search skills, add them, copy the command.
 
-## Take it to your Console
+## Upload to your Console
+
+```bash
+npx claude-code-templates@latest --to-cma --skill development/brainstorming,operations/weekly-ops-report
+```
+
+`--to-cma` uploads the skills to your Console organization's Skills in one step, with the same credentials as `--try`, and starts no session, so no tokens or session time are billed. Pre-built Anthropic skills are already in every Console and are skipped. Add `--agent <name>` to also create that agent with the skills attached. Running it again reuses what is already there (skills and agents carry a hash of their content, as with `--try`); a changed component is uploaded as a new one. Skills appear as `aitmpl <path> <hash>`. A `--command` is a prompt, not something to upload, so `--to-cma` refuses it.
+
+## Edit the files first, then apply
 
 ```bash
 npx claude-code-templates@latest --try --export ./aitmpl-agent --skill document-processing/xlsx,operations/weekly-ops-report
@@ -69,6 +77,7 @@ cd aitmpl-agent && ant apply .
 | `--budget <usd>` | `1` | Stop the session at this list cost, in US dollars (0.10 to 100). The last model call can go slightly over. |
 | `--yes` | | Start without asking. Required without a terminal. |
 | `--web` | | Open a local page to write the task, run it and watch the session. `--prompt` and `--yes` are not used. |
+| `--to-cma` | | Upload the `--skill` (and `--agent`) to your Console without running anything. Works without `--try`. |
 | `--export [dir]` | `./aitmpl-agent` | Write the agent and its skills as files for `ant apply` instead of running it. |
 | `--directory <dir>` | current folder | Where `cct-run-<id>/` is created. |
 
@@ -79,4 +88,4 @@ cd aitmpl-agent && ant apply .
 - Components are downloaded from GitHub with a 30-second limit per request; a slow or blocked connection stops the run before anything is created or billed.
 - Managed Agents is in beta. What `--try` reports as list cost is the session's own estimate; your Console's usage page has the billed amount.
 
-What is counted: that a `--try` ran (and whether it was `--web` or `--export`), how many agents, skills and commands it had, how it stopped and how many files came back. Never the prompt, the output or your credentials. Opt out with `CCT_NO_TRACKING=true`.
+What is counted: that a `--try` ran (and whether it was `--web`, `--to-cma` or `--export`), how many agents, skills and commands it had, how it stopped and how many files came back. Never the prompt, the output or your credentials. Opt out with `CCT_NO_TRACKING=true`.

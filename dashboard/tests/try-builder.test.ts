@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   MAX_SKILLS,
   PREBUILT_SKILLS,
-  agentPreview,
+  cmaCommand,
   exportCommands,
   parseSkillsParam,
   searchSkills,
@@ -19,17 +19,11 @@ test('parseSkillsParam keeps catalog-looking paths, once each, at most MAX_SKILL
   assert.equal(parseSkillsParam(many).length, MAX_SKILLS);
 });
 
-test('the two commands carry the skills as one comma list', () => {
+test('the commands carry the skills as one comma list', () => {
   const paths = ['writing/report-style', 'document-processing/xlsx'];
   assert.equal(webCommand(paths), 'npx claude-code-templates@latest --try --web --skill writing/report-style,document-processing/xlsx');
+  assert.equal(cmaCommand(paths), 'npx claude-code-templates@latest --to-cma --skill writing/report-style,document-processing/xlsx');
   assert.equal(exportCommands(paths), 'npx claude-code-templates@latest --try --export ./aitmpl-agent --skill writing/report-style,document-processing/xlsx\ncd aitmpl-agent && ant apply .');
-});
-
-test('agentPreview lists custom skills by folder and pre-built ones once by id', () => {
-  const text = agentPreview(['writing/report-style', 'document-processing/xlsx', 'document-processing/xlsx-official']);
-  assert.match(text, /- \.\.\/skills\/report-style/);
-  assert.equal(text.match(/skill_id: xlsx/g)?.length, 1);
-  assert.doesNotMatch(agentPreview([]), /skills:/);
 });
 
 test('searchSkills needs every word and ranks name matches first', () => {

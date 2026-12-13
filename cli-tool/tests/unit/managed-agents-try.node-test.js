@@ -643,3 +643,55 @@ test('--try --web: token and host checks, a run streamed over SSE, files served 
     fs.rmSync(out, { recursive: true, force: true });
   }
 });
+
+test('an ant token can be renewed more than once in a session', () => {
+  const tokens = ['tok-first-aaaaaaaaaaaaaaaaaaaa', 'tok-second-bbbbbbbbbbbbbbbbbbb', 'tok-second-bbbbbbbbbbbbbbbbbbb', 'tok-third-cccccccccccccccccccc'];
+  let i = 0;
+  const spawn = (cmd, args) => (args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 0, stdout: tokens[i++] });
+  const auth = t.resolveAuth({ env: {}, spawn });
+  assert.equal(auth.refresh(), true);
+  assert.equal(auth.headers.authorization, `Bearer ${tokens[1]}`);
+  assert.equal(auth.refresh(), false, 'the same token again is no renewal');
+  assert.equal(auth.refresh(), true);
+  assert.equal(auth.headers.authorization, `Bearer ${tokens[3]}`);
+});
+
+test('--to-cma uploads skills and creates the agent without a session, then reuses them', async () => {
+  const api = await fakeApi();
+  const items = [
+    { type: 'agent', name: 'business/report-writer' },
+    { type: 'skill', name: 'writing/report-style' },
+    { type: 'skill', name: 'document-processing/docx' }
+  ];
+  const deps = () => {
+    const d = { fetchImpl: catalogFetch(), env: { ANTHROPIC_API_KEY: 'test-key' }, baseUrl: api.base, chalk: plainChalk, printed: '' };
+    d.write = (s) => { d.printed += s; };
+    return d;
+  };
+  try {
+    const first = deps();
+    const result = await t.toCma({ items }, first);
+    assert.deepEqual(result.skills.map(s => [s.id, s.state]), [['writing/report-style', 'uploaded'], ['document-processing/docx', 'prebuilt']]);
+    assert.equal(result.agentId, 'agent_1');
+    assert.deepEqual(api.state.agents[0].skills, [
+      { type: 'custom', skill_id: 'skill_1', version: 'latest' },
+      { type: 'anthropic', skill_id: 'docx' }
+    ]);
+    assert.ok(!api.requests.some(r => r.path === '/v1/sessions' || r.path === '/v1/environments'), 'no session, no environment');
+    assert.match(first.printed, /skill {2}writing\/report-style {2}uploaded/);
+    assert.match(first.printed, /agent {2}business\/report-writer {2}created/);
+    assert.match(first.printed, /no tokens or session time were billed/);
+
+    const second = deps();
+    await t.toCma({ items }, second);
+    assert.equal(api.requests.filter(r => r.method === 'POST' && r.path === '/v1/skills').length, 1);
+    assert.equal(api.requests.filter(r => r.method === 'POST' && r.path === '/v1/agents').length, 1);
+    assert.match(second.printed, /already uploaded/);
+    assert.match(second.printed, /already created/);
+
+    await assert.rejects(t.toCma({ items: [{ type: 'command', name: 'docs/summarize' }] }, deps()), /A command is a prompt/);
+  } finally {
+    api.server.closeAllConnections();
+    api.server.close();
+  }
+});

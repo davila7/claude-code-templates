@@ -47,6 +47,10 @@ export function webCommand(paths: string[]): string {
   return `${CLI} --try --web --skill ${paths.join(',')}`;
 }
 
+export function cmaCommand(paths: string[]): string {
+  return `${CLI} --to-cma --skill ${paths.join(',')}`;
+}
+
 export function exportCommands(paths: string[]): string {
   return `${CLI} --try --export ./${EXPORT_DIR} --skill ${paths.join(',')}\ncd ${EXPORT_DIR} && ant apply .`;
 }
@@ -73,27 +77,4 @@ export function searchSkills(skills: SkillEntry[], query: string, limit = 30): S
   }
   scored.sort((a, b) => b.score - a.score || a.s.path.localeCompare(b.s.path));
   return scored.slice(0, limit).map((x) => x.s);
-}
-
-/**
- * A short preview of agents/aitmpl-agent.md as `--export` writes it. The CLI
- * reads each skill's SKILL.md name; the folder name is the same in the catalog.
- */
-export function agentPreview(paths: string[]): string {
-  const lines = ['---', 'name: aitmpl-agent', 'model: claude-sonnet-5-5', 'tools: bash, read, write, edit, glob, grep, web_fetch, web_search'];
-  const seen = new Set<string>();
-  const skillLines: string[] = [];
-  for (const p of paths) {
-    const prebuilt = PREBUILT_SKILLS[p];
-    if (prebuilt) {
-      if (seen.has(prebuilt)) continue;
-      seen.add(prebuilt);
-      skillLines.push('  - type: anthropic', `    skill_id: ${prebuilt}`);
-    } else {
-      skillLines.push(`  - ../skills/${p.split('/').pop()}`);
-    }
-  }
-  if (skillLines.length) lines.push('skills:', ...skillLines);
-  lines.push('---', 'You are a capable general assistant…');
-  return lines.join('\n');
 }

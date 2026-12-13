@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   MAX_SKILLS,
   PREBUILT_SKILLS,
-  agentPreview,
+  cmaCommand,
   exportCommands,
   parseSkillsParam,
   searchSkills,
@@ -146,15 +146,17 @@ export default function TryBuilderView() {
           </section>
 
           <section className={card}>
-            <h2 className={h2}>Or take it to your Console</h2>
+            <h2 className={h2}>Or upload them to your Console</h2>
             <p className="mt-2 text-[13px] text-[var(--color-text-secondary)]">
-              Writes the agent and its skills as files and creates them in your Claude Console with the ant CLI, so you
-              can keep editing, schedule or share it there. Nothing runs and nothing is spent.
+              Uploads the skills to your Claude Console organization in one step, so you can attach them to your own
+              agents there. Pre-built Anthropic skills are already in every Console. No session runs, so no tokens or
+              session time are billed.
             </p>
-            <div className="mt-3"><CopyBlock text={exportCommands(picked)} label="Copy commands" /></div>
+            <div className="mt-3"><CopyBlock text={cmaCommand(picked)} label="Copy command" /></div>
             <details className="mt-3">
-              <summary className="text-[12px] text-[var(--color-text-secondary)] cursor-pointer">Preview agents/aitmpl-agent.md</summary>
-              <pre className="mt-2 text-[12px] whitespace-pre-wrap bg-[var(--color-surface-2)] rounded-lg p-3 text-[var(--color-text-secondary)] font-mono">{agentPreview(picked)}</pre>
+              <summary className="text-[12px] text-[var(--color-text-secondary)] cursor-pointer">Prefer files you can edit first? Export for ant apply</summary>
+              <p className={`mt-2 ${muted}`}>Writes an agent file and the skill folders, then creates them with Anthropic's ant CLI.</p>
+              <div className="mt-2"><CopyBlock text={exportCommands(picked)} label="Copy commands" /></div>
             </details>
           </section>
         </>
