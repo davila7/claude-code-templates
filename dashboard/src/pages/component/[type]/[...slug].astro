@@ -346,7 +346,7 @@ const cmaPath = component?.path?.replace(/\.(md|json)$/, '') ?? '';
 const cmaCommands = component && (typePlural === 'skills' || typePlural === 'agents') && cmaPath
   ? [
       { label: 'Run it and watch the session', cmd: installCmd.replace('@latest ', '@latest --try --web ') },
-      { label: 'Upload it to your Console', cmd: installCmd.replace('@latest ', '@latest --to-cma ') },
+      { label: 'Upload it to your', link: { text: 'Claude Console', href: 'https://platform.claude.com/workspaces/default/agents' }, cmd: installCmd.replace('@latest ', '@latest --to-cma ') },
     ]
   : [];
 // The command wraps only between its words (each word breaks inside only when it is wider than the box).
@@ -524,9 +524,11 @@ const componentSchema = component
                   Run it in a cloud session, or upload it to your Claude Console. Uses your own Console organization (<code>ant auth login</code> or ANTHROPIC_API_KEY); a run is billed there, an upload is not.
                 </p>
                 <div class="flex flex-col gap-3">
-                  {cmaCommands.map(({ label, cmd }) => (
+                  {cmaCommands.map(({ label, link, cmd }) => (
                     <div>
-                      <p class="text-[12px] text-[var(--color-text-secondary)] mb-1">{label}</p>
+                      <p class="text-[12px] text-[var(--color-text-secondary)] mb-1">
+                        {label}{link && <Fragment> <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)]">{link.text} ↗</a></Fragment>}
+                      </p>
                       <div class="flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] py-1.5 pl-3 pr-1.5">
                         <code class="flex-1 min-w-0 font-mono text-[12px] leading-relaxed text-[var(--color-text-primary)] [overflow-wrap:anywhere]">
                           {cmd.split(' ').map((part, i) => (
@@ -537,7 +539,7 @@ const componentSchema = component
                           type="button"
                           data-copy-cmd
                           data-cmd={cmd}
-                          aria-label={`Copy: ${label}`}
+                          aria-label={`Copy: ${label}${link ? ` ${link.text}` : ''}`}
                           class="inline-flex items-center justify-center h-9 w-9 rounded-md border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors shrink-0"
                         >
                           <svg data-copy-icon class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" /><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" /></svg>
