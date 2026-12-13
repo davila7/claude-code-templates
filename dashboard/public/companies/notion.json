@@ -7,9 +7,10 @@
  "accent": "#ededed",
  "logo": "/companies/logos/notion.svg",
  "relationship": null,
+ "listedBy": null,
  "components": 6,
  "official": 1,
- "installs": 1394,
+ "installs": 1439,
  "counts": {
   "skills": 5,
   "mcps": 1
@@ -21,7 +22,7 @@
    "path": "productivity/notion",
    "name": "notion",
    "description": "Official MCP server for Notion API",
-   "installs": 866,
+   "installs": 896,
    "official": true,
    "signal": "package @notionhq/notion-mcp-server",
    "addedAt": "2025-09-18"
@@ -31,7 +32,7 @@
    "path": "productivity/notion-knowledge-capture",
    "name": "notion-knowledge-capture",
    "description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
-   "installs": 157,
+   "installs": 160,
    "official": false,
    "signal": null,
    "addedAt": "2025-12-28"
@@ -41,7 +42,7 @@
    "path": "productivity/notion-template-business",
    "name": "notion-template-business",
    "description": "Expert in building and selling Notion templates as a business - not just making templates, but building a sustainable digital product business. Covers template design, pricing, marketplaces, marketing, and scaling to real revenue. Use when: notion template, sell templates, digital product, notion business, gumroad.",
-   "installs": 132,
+   "installs": 137,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-25"
@@ -51,7 +52,7 @@
    "path": "productivity/notion-research-documentation",
    "name": "notion-research-documentation",
    "description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
-   "installs": 105,
+   "installs": 108,
    "official": false,
    "signal": null,
    "addedAt": "2025-12-28"
@@ -61,7 +62,7 @@
    "path": "productivity/notion-spec-to-implementation",
    "name": "notion-spec-to-implementation",
    "description": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them.",
-   "installs": 77,
+   "installs": 79,
    "official": false,
    "signal": null,
    "addedAt": "2025-12-28"
@@ -71,7 +72,7 @@
    "path": "productivity/notion-meeting-intelligence",
    "name": "notion-meeting-intelligence",
    "description": "Prepare meeting materials with Notion context and Codex research; use when gathering context, drafting agendas/pre-reads, and tailoring materials to attendees.",
-   "installs": 57,
+   "installs": 59,
    "official": false,
    "signal": null,
    "addedAt": "2025-12-28"
