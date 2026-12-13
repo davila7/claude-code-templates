@@ -5,5 +5,429 @@
       "type": "http",
       "url": "https://auditmatic.app/mcp"
     }
+  },
+  "mcpTools": {
+    "auditmatic": [
+      {
+        "name": "whoami",
+        "title": "Who am I",
+        "description": "Confirms the connected Auditmatic account, server mode, token scopes, and current credit balance when the user asks to check their account or connection.",
+        "readOnly": false
+      },
+      {
+        "name": "list_projects",
+        "title": "List projects",
+        "description": "Lists the user's projects.",
+        "readOnly": true
+      },
+      {
+        "name": "create_project",
+        "title": "Create project",
+        "description": "Create a new project in the user's organization.",
+        "readOnly": false
+      },
+      {
+        "name": "research_project_website",
+        "title": "Research project website",
+        "description": "Fill missing project basics, business competitors, and Prompt Research topics using saved context and verified website pages.",
+        "readOnly": false
+      },
+      {
+        "name": "save_project_website_setup",
+        "title": "Save reviewed website setup",
+        "description": "Fill missing website domain, business overview, and competitors after the user confirms setup.",
+        "readOnly": false
+      },
+      {
+        "name": "get_project_context",
+        "title": "Get project context",
+        "description": "Reads a project's shared memory: business overview, current goal, positioning, writing preferences, custom sections, competitors, key pages, and the recent research log.",
+        "readOnly": true
+      },
+      {
+        "name": "update_project_context",
+        "title": "Update project context",
+        "description": "Adds, edits, or deletes a project's shared memory so the app, Fixie, and other agents see it.",
+        "readOnly": false
+      },
+      {
+        "name": "list_saved_keywords",
+        "title": "List saved keywords",
+        "description": "Lists keywords saved to a project (with cached metrics like search volume, difficulty, CPC, and tags if available).",
+        "readOnly": true
+      },
+      {
+        "name": "remove_saved_keywords",
+        "title": "Remove saved keywords",
+        "description": "Permanently deletes keywords from a project's saved-keywords list by their row ID.",
+        "readOnly": false
+      },
+      {
+        "name": "research_keywords",
+        "title": "Research keywords (bulk)",
+        "description": "Research keyword data (search volume, difficulty, CPC, related ideas) for 1-5 seed keywords in one call.",
+        "readOnly": false
+      },
+      {
+        "name": "save_keywords",
+        "title": "Save keywords",
+        "description": "Save keywords to a project's saved-keywords list.",
+        "readOnly": false
+      },
+      {
+        "name": "get_domain_overview",
+        "title": "Get domain overview",
+        "description": "Returns a high-level view of a domain's organic footprint: estimated organic traffic, organic keyword count, backlinks, and referring domains.",
+        "readOnly": false
+      },
+      {
+        "name": "get_domain_keyword_suggestions",
+        "title": "Get domain keyword opportunities",
+        "description": "Returns the organic keywords a domain ranks for, including position and available metrics.",
+        "readOnly": false
+      },
+      {
+        "name": "get_backlinks_overview",
+        "title": "Get backlinks overview",
+        "description": "Returns a backlinks profile summary (total backlinks, referring domains, top referring domains).",
+        "readOnly": false
+      },
+      {
+        "name": "get_backlinks_profile",
+        "title": "Get backlinks profile",
+        "description": "Returns one bounded page of detailed backlink rows for a domain or page: linking URLs, target URLs, anchors, dofollow/nofollow, authority/spam signals, and lost/broken status.",
+        "readOnly": false
+      },
+      {
+        "name": "get_serp_results",
+        "title": "Get Google SERP results",
+        "description": "Fetch live Google organic search results for 1-10 keywords.",
+        "readOnly": false
+      },
+      {
+        "name": "search_serp_locations",
+        "title": "Search SERP locations",
+        "description": "Find the exact DataForSEO location name of a city, county, or region.",
+        "readOnly": true
+      },
+      {
+        "name": "get_ai_visibility_tracker",
+        "title": "Get AI visibility tracker",
+        "description": "Read AI tracking setup, topics, exact prompts, the project-context brand and competitors that answers are matched against, engine/country capabilities, and recent runs.",
+        "readOnly": true
+      },
+      {
+        "name": "explore_prompt",
+        "title": "Explore an AI prompt",
+        "description": "Ask one prompt in ChatGPT, or compare answers from selected AI models.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_ai_visibility_prompts",
+        "title": "Generate AI tracking prompts",
+        "description": "Generate editable topic and prompt suggestions from shared Project context.",
+        "readOnly": false
+      },
+      {
+        "name": "research_ai_visibility_prompts",
+        "title": "Research AI prompts",
+        "description": "Find questions about a keyword with ChatGPT's answers to them (DataForSEO has US English data only).",
+        "readOnly": true
+      },
+      {
+        "name": "complete_ai_research_setup",
+        "title": "Complete AI research setup",
+        "description": "Set up Prompt Research keywords for a project with a saved website.",
+        "readOnly": false
+      },
+      {
+        "name": "save_ai_visibility_tracker",
+        "title": "Save AI visibility tracker",
+        "description": "Bulk create or patch AI tracking prompts, their topics, engines, country, and language.",
+        "readOnly": false
+      },
+      {
+        "name": "estimate_ai_visibility_cost",
+        "title": "Estimate AI visibility cost",
+        "description": "Estimate one scheduled check, one-off check, and the monthly cost of a daily, weekly, or monthly schedule without collecting answers.",
+        "readOnly": true
+      },
+      {
+        "name": "set_ai_visibility_schedule",
+        "title": "Set AI visibility schedule",
+        "description": "Enable daily, weekly, or monthly AI tracking, change the cadence or run time, or pause future checks.",
+        "readOnly": false
+      },
+      {
+        "name": "run_ai_visibility_check",
+        "title": "Run AI visibility check",
+        "description": "Start an explicitly approved one-off paid AI check, preserving the schedule.",
+        "readOnly": false
+      },
+      {
+        "name": "get_ai_visibility_run",
+        "title": "Get AI visibility run",
+        "description": "Read AI run progress: completed, failed, and pending answer counts, and the recommended next poll interval.",
+        "readOnly": true
+      },
+      {
+        "name": "get_ai_visibility_results",
+        "title": "Get AI visibility results",
+        "description": "For a normal review make one run-wide call with these top-level arguments (there is no filters object): runId null (or a manual run's runId), topic null, engines null, promptId null, cursor null, competitorGap false; never enumerate every engine or prompt.",
+        "readOnly": true
+      },
+      {
+        "name": "get_ai_visibility_answer",
+        "title": "Get AI visibility answer",
+        "description": "Read one retained exact prompt and answer, where each brand is mentioned, and the pages the answer cites, with the requested collection market.",
+        "readOnly": true
+      },
+      {
+        "name": "get_ai_visibility_sources",
+        "title": "Get AI visibility sources",
+        "description": "For a normal review make one run-wide call using the result runId and these top-level arguments (there is no filters object): topic null, engines null, promptId null, cursor null, competitorGap false; never enumerate every engine or prompt.",
+        "readOnly": true
+      },
+      {
+        "name": "get_ai_visibility_trend",
+        "title": "Get AI visibility trend",
+        "description": "Answer whether AI visibility is improving or declining.",
+        "readOnly": true
+      },
+      {
+        "name": "export_ai_visibility_data",
+        "title": "Export AI visibility data",
+        "description": "Create a private project-authorized CSV or JSON download of retained AI visibility observations in the requested scope.",
+        "readOnly": true
+      },
+      {
+        "name": "create_rank_tracker",
+        "title": "Create rank tracker",
+        "description": "Create a rank tracking configuration for a project.",
+        "readOnly": false
+      },
+      {
+        "name": "get_rank_tracker",
+        "title": "Get rank tracker",
+        "description": "Read-only access to rank tracker configs and their latest results.",
+        "readOnly": true
+      },
+      {
+        "name": "add_rank_tracking_keywords",
+        "title": "Add rank tracking keywords",
+        "description": "Add keywords to an existing rank tracker.",
+        "readOnly": false
+      },
+      {
+        "name": "remove_rank_tracking_keywords",
+        "title": "Remove rank tracking keywords",
+        "description": "Stop tracking keywords by their trackingKeywordId.",
+        "readOnly": false
+      },
+      {
+        "name": "pin_rank_tracking_keywords",
+        "title": "Pin rank tracking keywords",
+        "description": "Pin or unpin tracked keywords by their trackingKeywordId.",
+        "readOnly": false
+      },
+      {
+        "name": "estimate_rank_tracker_cost",
+        "title": "Estimate rank tracker cost",
+        "description": "Estimate rank tracker cost without spending credits or starting a check.",
+        "readOnly": true
+      },
+      {
+        "name": "run_rank_tracker",
+        "title": "Run rank tracker",
+        "description": "Start an explicit live rank check for every keyword and configured device.",
+        "readOnly": false
+      },
+      {
+        "name": "get_ranked_keywords",
+        "title": "Get ranked keywords",
+        "description": "Returns market-specific keyword, URL, rank, search volume, CPC, intent, and traffic rows for a domain or page.",
+        "readOnly": false
+      },
+      {
+        "name": "find_serp_competitors",
+        "title": "Find SERP competitors",
+        "description": "Compares domains competing in Google results for a supplied keyword set in a country-level DataForSEO Labs market.",
+        "readOnly": false
+      },
+      {
+        "name": "search_local_businesses",
+        "title": "Search local businesses",
+        "description": "Searches local business listings near a coordinate, with optional rating, review-count, and claimed-status filters.",
+        "readOnly": false
+      },
+      {
+        "name": "get_local_serp_results",
+        "title": "Get local SERP results",
+        "description": "Fetches one Google Maps or Local Finder SERP near a coordinate.",
+        "readOnly": false
+      },
+      {
+        "name": "get_google_business_questions",
+        "title": "Get Google business questions",
+        "description": "Fetches Google Business Profile questions and answers for one business (by businessName, cid, or placeId) near a coordinate.",
+        "readOnly": false
+      },
+      {
+        "name": "get_business_profile",
+        "title": "Get business profile",
+        "description": "Reads one Google Business Profile by name, cid, or placeId: categories, rating and review count, rating breakdown, address, phone, website, claimed status, opening hours, and photo count.",
+        "readOnly": false
+      },
+      {
+        "name": "get_business_reviews",
+        "title": "Get business reviews",
+        "description": "Collects Google reviews for a business, with rating, author, text, and the owner's reply.",
+        "readOnly": false
+      },
+      {
+        "name": "get_business_updates",
+        "title": "Get business updates",
+        "description": "Collects the posts (updates, offers, events) published on a Google Business Profile.",
+        "readOnly": false
+      },
+      {
+        "name": "list_business_categories",
+        "title": "List business categories",
+        "description": "Lists the Google Business categories DataForSEO recognizes, ranked by how many businesses use them.",
+        "readOnly": true
+      },
+      {
+        "name": "get_local_rank_grid",
+        "title": "Get local rank grid",
+        "description": "Runs one Google Maps search per point of a square grid around a coordinate and reports where the target business ranks at each point \u2014 plus each point's result count and #1 business \u2014 revealing how far its Maps visibility reaches.",
+        "readOnly": false
+      },
+      {
+        "name": "get_keyword_metrics",
+        "title": "Get keyword metrics",
+        "description": "Hydrate up to 700 known keywords with search volume, keyword difficulty (KD), search intent, CPC, competition, and monthly trends in a single call.",
+        "readOnly": false
+      },
+      {
+        "name": "list_search_console_sites",
+        "title": "List Search Console sites",
+        "description": "Lists the Search Console properties visible to each Google account the calling user has connected in the Auditmatic dashboard, and flags the one bound to the project.",
+        "readOnly": true
+      },
+      {
+        "name": "set_search_console_site",
+        "title": "Set project Search Console site",
+        "description": "Binds a project to a verified Search Console property through a Google account the user already connected in the Auditmatic dashboard (gscAccountId from list_search_console_sites).",
+        "readOnly": false
+      },
+      {
+        "name": "get_search_console_performance",
+        "title": "Get Google Search Console performance",
+        "description": "Get Google Search Console performance for the project's connected property (website, domain, or verified YouTube/Instagram/TikTok/X platform property): clicks, impressions, CTR, and average position by query, page, country, device, date, or brandedClassification.",
+        "readOnly": true
+      },
+      {
+        "name": "inspect_urls",
+        "title": "Inspect URLs in Google Search Console",
+        "description": "Check whether Google has indexed up to 10 pages, and why not: index and coverage state, last crawl time, the canonical Google selected versus the declared one, and mobile and rich-results verdicts.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_indexnow_urls",
+        "title": "Submit URLs to IndexNow",
+        "description": "Tells Bing, Yandex, Seznam, Naver, Yep and other IndexNow search engines that pages on the project's website changed, so they recrawl them sooner.",
+        "readOnly": false
+      },
+      {
+        "name": "run_site_audit",
+        "title": "Run site audit",
+        "description": "Start a site audit: crawls the site (robots.txt-aware, same-origin), checks every page for SEO issues (broken links, duplicate/missing titles and descriptions, redirect chains, orphan pages, canonical problems, thin content, and more), and optionally runs Lighthouse on a sample of pages.",
+        "readOnly": false
+      },
+      {
+        "name": "list_site_audits",
+        "title": "List site audits",
+        "description": "Lists this project's site audits with IDs, URLs, status, page counts, and dates, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "delete_site_audit",
+        "title": "Delete site audit",
+        "description": "Permanently deletes one site audit and its crawled pages, issues, and Lighthouse results, freeing audit capacity.",
+        "readOnly": false
+      },
+      {
+        "name": "get_audit_status",
+        "title": "Get site audit status",
+        "description": "Check the progress of a site audit (phase, pages crawled, Lighthouse progress).",
+        "readOnly": false
+      },
+      {
+        "name": "get_audit_issues",
+        "title": "Get site audit issues",
+        "description": "Read the raw crawl issues from a completed site audit: page-by-page checks such as missing or duplicate titles, broken links, redirect chains and thin content, each with a how_to_fix.",
+        "readOnly": true
+      },
+      {
+        "name": "get_audit_report",
+        "title": "Get site audit report",
+        "description": "Read the report the dashboard's Findings tab shows for a completed site audit: the score, the counts of errors, warnings and notices, and every finding worst first, each with why it matters, how to fix it, the pages it affects and a rough time to fix.",
+        "readOnly": true
+      },
+      {
+        "name": "get_audit_pages",
+        "title": "Get site audit pages",
+        "description": "List crawled pages from a site audit with per-page SEO data (status, title, description, word count, indexability, crawl depth, link counts).",
+        "readOnly": true
+      },
+      {
+        "name": "save_report",
+        "title": "Save report",
+        "description": "Saves a finished HTML report to this project, where anyone in the workspace can read and print it.",
+        "readOnly": false
+      },
+      {
+        "name": "list_reports",
+        "title": "List reports",
+        "description": "Lists this project's saved reports, newest update first: id, title, skill, who saved it, when, and a short summary preview.",
+        "readOnly": true
+      },
+      {
+        "name": "get_report",
+        "title": "Get report",
+        "description": "Reads one saved report: title, skill, attribution, size, the full summary, and shareUrl (null when private or public sharing is unavailable on this deployment).",
+        "readOnly": true
+      },
+      {
+        "name": "set_report_sharing",
+        "title": "Set report sharing",
+        "description": "Enables or revokes public sharing for one saved report.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_report",
+        "title": "Delete report",
+        "description": "Permanently deletes one saved report and makes its shared link unavailable.",
+        "readOnly": false
+      },
+      {
+        "name": "list_report_templates",
+        "title": "List report templates",
+        "description": "Lists this project's report templates.",
+        "readOnly": true
+      },
+      {
+        "name": "save_report_template",
+        "title": "Save report template",
+        "description": "Saves a reusable report brief to this project.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_report_template",
+        "title": "Delete report template",
+        "description": "Permanently deletes one reusable report template from this project.",
+        "readOnly": false
+      }
+    ]
   }
 }
