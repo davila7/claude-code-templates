@@ -69,9 +69,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations",
-          "ChatGPT",
-          "Basics"
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
@@ -90,8 +88,7 @@
         "topics": [
           "AI",
           "Applied",
-          "Workflows",
-          "ChatGPT"
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
@@ -110,8 +107,7 @@
         "topics": [
           "AI",
           "Agents",
-          "Workflows",
-          "Management"
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -148,8 +144,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Evaluations",
-          "Applications"
+          "Applications",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -167,8 +163,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Design",
-          "Agentic Systems"
+          "Agentic Systems",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -186,7 +182,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Retrieval-Augmented Generation"
+          "Retrieval-Augmented Generation",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -204,8 +201,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Optimization",
-          "Application Performance"
+          "Performance",
+          "OpenAI API"
         ],
         "source": "openai-academy",
         "price": null,
@@ -222,9 +219,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Codex",
-          "Development"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -241,9 +236,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Codex",
-          "Workflows"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -260,9 +253,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Codex",
-          "Team Coordination"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -280,8 +271,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Leadership",
-          "Strategy"
+          "Leadership"
         ],
         "source": "openai-academy",
         "price": null,
@@ -299,8 +289,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Education",
-          "Teaching"
+          "Education"
         ],
         "source": "openai-academy",
         "price": null,
@@ -318,8 +307,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "College",
-          "Career"
+          "Education",
+          "College"
         ],
         "source": "openai-academy",
         "price": null,
@@ -356,7 +345,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
+        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel.",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -821,7 +810,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -839,7 +828,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science"
+          "Accelerated Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -857,7 +846,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "LLM"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -874,7 +864,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Agentic AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -891,7 +881,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "LLM"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -908,7 +899,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI"
+          "Generative AI",
+          "Multimodal"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -925,7 +917,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model Development"
+          "AI Model Development",
+          "Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -942,7 +935,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD"
+          "OpenUSD Development"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -959,7 +952,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD"
+          "OpenUSD",
+          "Foundations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
