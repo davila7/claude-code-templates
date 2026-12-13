@@ -1,0 +1,71 @@
+{
+ "slug": "zai",
+ "name": "Z.ai",
+ "description": "Claude Code components from Z.ai: the GLM Coding Plan for Claude Code and Z.ai's MCP servers for web search, reading and vision.",
+ "website": "https://z.ai",
+ "github": "zai-org",
+ "accent": "#2563eb",
+ "logo": "/companies/logos/zai.svg",
+ "relationship": "sponsor",
+ "listedBy": null,
+ "components": 5,
+ "official": 5,
+ "installs": 1433,
+ "counts": {
+  "mcps": 4,
+  "settings": 1
+ },
+ "lastAdded": "2026-01-08",
+ "members": [
+  {
+   "type": "settings",
+   "path": "partnerships/glm-coding-plan",
+   "name": "glm-coding-plan",
+   "description": "GLM Coding Plan - Top-tier open-source coding performance powered by GLM-4.6, the top-ranked model on Code Arena leaderboard. Starting at $3/month with state-of-the-art reasoning, debugging, and code generation. Seamlessly integrates with Claude Code and 10+ AI coding tools. Includes native MCP support for image recognition and web search. Get 10% OFF with code: https://z.ai/subscribe?ic=8JVLJQFSKB",
+   "installs": 467,
+   "official": true,
+   "signal": "upstream https://docs.z.ai/devpack/tool/claude",
+   "addedAt": "2025-12-02"
+  },
+  {
+   "type": "mcps",
+   "path": "web/web-reader",
+   "name": "web-reader",
+   "description": "Web Reader MCP Server - Z.AI implementation based on the Model Context Protocol (MCP). Provides Claude Code, Cline, and other MCP-compatible clients with powerful web content extraction capabilities, including full-page content retrieval and structured data extraction.",
+   "installs": 333,
+   "official": true,
+   "signal": "endpoint api.z.ai",
+   "addedAt": "2026-01-08"
+  },
+  {
+   "type": "mcps",
+   "path": "web/web-search-prime",
+   "name": "web-search-prime",
+   "description": "Web Search MCP Server - Z.AI search capability implementation based on the Model Context Protocol (MCP), providing powerful Z.AI search capabilities for MCP-compatible clients such as Claude Code and Cline, including web search, real-time information retrieval, and other features.",
+   "installs": 314,
+   "official": true,
+   "signal": "endpoint api.z.ai",
+   "addedAt": "2026-01-08"
+  },
+  {
+   "type": "mcps",
+   "path": "devtools/zai-mcp-server",
+   "name": "zai-mcp-server",
+   "description": "Vision MCP Server - Z.AI capability implementation based on the Model Context Protocol (MCP), providing powerful Z.AI GLM-4.6V capabilities for MCP-compatible clients such as Claude Code and Cline, including image analysis, video understanding, and other features.",
+   "installs": 168,
+   "official": true,
+   "signal": "package @z_ai/mcp-server",
+   "addedAt": "2026-01-08"
+  },
+  {
+   "type": "mcps",
+   "path": "web/zread",
+   "name": "zread",
+   "description": "Zread MCP Server - Z.AI implementation based on the Model Context Protocol (MCP). Powered by zread.ai, it provides Claude Code, Cline, and other MCP-compatible clients with knowledge documentation and code access capabilities for open source repositories.",
+   "installs": 151,
+   "official": true,
+   "signal": "endpoint api.z.ai",
+   "addedAt": "2026-01-08"
+  }
+ ]
+}
