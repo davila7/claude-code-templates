@@ -1,0 +1,126 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "description": "Claude Code components from Anthropic: the official Agent Skills (documents, design, skill and MCP building) and plugins.",
+  "website": "https://www.anthropic.com",
+  "github": [
+    "anthropics"
+  ],
+  "authors": [
+    "Anthropic"
+  ],
+  "npmScopes": [
+    "@anthropic-ai"
+  ],
+  "mcpHosts": [],
+  "upstream": [
+    {
+      "path": "skills/*/algorithmic-art",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/artifacts-builder",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/brand-guidelines",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/brand-guidelines-anthropic",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/canvas-design",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/claude-api",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/doc-coauthoring",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/docx",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/docx-official",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/frontend-design",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/internal-comms",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/internal-comms-anthropic",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/mcp-builder",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/pdf",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/pdf-anthropic",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/pdf-official",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/pptx",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/pptx-official",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/skill-creator",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/slack-gif-creator",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/theme-factory",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/web-artifacts-builder",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/webapp-testing",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/xlsx",
+      "evidence": "https://github.com/anthropics/skills"
+    },
+    {
+      "path": "skills/*/xlsx-official",
+      "evidence": "https://github.com/anthropics/skills"
+    }
+  ],
+  "include": [],
+  "exclude": [],
+  "accent": "#d97757",
+  "logo": "anthropic.svg",
+  "relationship": null,
+  "aliases": [
+    "claude"
+  ]
+}

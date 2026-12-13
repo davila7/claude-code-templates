@@ -7,9 +7,10 @@
  "accent": "#b59cff",
  "logo": "/companies/logos/sentry.svg",
  "relationship": null,
+ "listedBy": null,
  "components": 8,
  "official": 6,
- "installs": 2700,
+ "installs": 2820,
  "counts": {
   "skills": 6,
   "mcps": 2
@@ -21,7 +22,7 @@
    "path": "sentry/find-bugs",
    "name": "find-bugs",
    "description": "Find bugs, security vulnerabilities, and code quality issues in local branch changes. Use when asked to review changes, find bugs, security review, or audit code on the current branch.",
-   "installs": 1044,
+   "installs": 1076,
    "official": true,
    "signal": "upstream https://github.com/getsentry/skills",
    "addedAt": "2026-01-06"
@@ -31,7 +32,7 @@
    "path": "sentry/code-review",
    "name": "code-review",
    "description": "Perform code reviews following Sentry engineering practices. Use when reviewing pull requests, examining code changes, or providing feedback on code quality. Covers security, performance, testing, and design review.",
-   "installs": 475,
+   "installs": 489,
    "official": true,
    "signal": "upstream https://github.com/getsentry/skills",
    "addedAt": "2026-01-06"
@@ -41,7 +42,7 @@
    "path": "devtools/sentry",
    "name": "sentry",
    "description": "This service implements the Model Context Protocol (MCP) for interacting with Sentry, focused on human-in-the-loop coding agents and developer workflows rather than general-purpose API access.",
-   "installs": 423,
+   "installs": 441,
    "official": true,
    "signal": "endpoint mcp.sentry.dev",
    "addedAt": "2025-09-18"
@@ -51,7 +52,7 @@
    "path": "sentry/commit",
    "name": "commit",
    "description": "Create commit messages following Sentry conventions. Use when committing code changes, writing commit messages, or formatting git history. Follows conventional commits with Sentry-specific issue references.",
-   "installs": 99,
+   "installs": 102,
    "official": true,
    "signal": "upstream https://github.com/getsentry/skills",
    "addedAt": "2026-01-06"
@@ -61,7 +62,7 @@
    "path": "devtools/sentry-local",
    "name": "sentry-local",
    "description": "Official Sentry MCP Server (local). Run Sentry integration locally via npx for debugging, error tracking, and performance monitoring.",
-   "installs": 78,
+   "installs": 95,
    "official": true,
    "signal": "package @sentry/mcp-server",
    "addedAt": "2026-04-05"
@@ -71,7 +72,7 @@
    "path": "sentry/iterate-pr",
    "name": "iterate-pr",
    "description": "Iterate on a PR until CI passes. Use when you need to fix CI failures, address review feedback, or continuously push fixes until all checks are green. Automates the feedback-fix-push-wait cycle.",
-   "installs": 38,
+   "installs": 42,
    "official": true,
    "signal": "upstream https://github.com/getsentry/skills",
    "addedAt": "2026-01-06"
@@ -81,7 +82,7 @@
    "path": "sentry/deslop",
    "name": "deslop",
    "description": "Remove AI-generated code slop from a branch. Use when cleaning up AI-generated code, removing unnecessary comments, defensive checks, or type casts. Checks diff against main and fixes style inconsistencies.",
-   "installs": 488,
+   "installs": 516,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-06"
@@ -91,7 +92,7 @@
    "path": "sentry/create-pr",
    "name": "create-pr",
    "description": "Create pull requests following Sentry conventions. Use when opening PRs, writing PR descriptions, or preparing changes for review. Follows Sentry's code review guidelines.",
-   "installs": 55,
+   "installs": 59,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-06"

@@ -1,6 +1,25 @@
 {
  "companies": [
   {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "description": "Claude Code components from Anthropic: the official Agent Skills (documents, design, skill and MCP building) and plugins.",
+   "website": "https://www.anthropic.com",
+   "github": "anthropics",
+   "accent": "#d97757",
+   "logo": "/companies/logos/anthropic.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 30,
+   "official": 30,
+   "installs": 134667,
+   "counts": {
+    "skills": 29,
+    "plugins": 1
+   },
+   "lastAdded": "2026-11-06"
+  },
+  {
    "slug": "vercel",
    "name": "Vercel",
    "description": "Claude Code components for Vercel and Next.js: deployment, App Router, React performance.",
@@ -12,7 +31,7 @@
    "listedBy": null,
    "components": 29,
    "official": 1,
-   "installs": 35560,
+   "installs": 36365,
    "counts": {
     "commands": 11,
     "skills": 6,
@@ -35,7 +54,7 @@
    "listedBy": null,
    "components": 15,
    "official": 3,
-   "installs": 22204,
+   "installs": 22685,
    "counts": {
     "commands": 8,
     "skills": 3,
@@ -57,7 +76,7 @@
    "listedBy": null,
    "components": 28,
    "official": 3,
-   "installs": 16182,
+   "installs": 16764,
    "counts": {
     "agents": 15,
     "mcps": 6,
@@ -78,7 +97,7 @@
    "listedBy": null,
    "components": 71,
    "official": 64,
-   "installs": 8225,
+   "installs": 9314,
    "counts": {
     "commands": 48,
     "skills": 16,
@@ -86,6 +105,27 @@
     "mcps": 3
    },
    "lastAdded": "2026-11-15"
+  },
+  {
+   "slug": "github",
+   "name": "GitHub",
+   "description": "Claude Code components for GitHub: the official GitHub MCP server, Actions, pull requests and issue workflows.",
+   "website": "https://github.com",
+   "github": "github",
+   "accent": "#8b949e",
+   "logo": "/companies/logos/github.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 10,
+   "official": 1,
+   "installs": 7018,
+   "counts": {
+    "skills": 5,
+    "commands": 2,
+    "mcps": 2,
+    "agents": 1
+   },
+   "lastAdded": "2026-04-05"
   },
   {
    "slug": "openai",
@@ -99,7 +139,7 @@
    "listedBy": null,
    "components": 24,
    "official": 21,
-   "installs": 6495,
+   "installs": 6908,
    "counts": {
     "skills": 23,
     "agents": 1
@@ -118,7 +158,7 @@
    "listedBy": null,
    "components": 7,
    "official": 4,
-   "installs": 5711,
+   "installs": 5844,
    "counts": {
     "skills": 6,
     "mcps": 1
@@ -137,7 +177,7 @@
    "listedBy": null,
    "components": 14,
    "official": 2,
-   "installs": 3280,
+   "installs": 3419,
    "counts": {
     "agents": 5,
     "skills": 4,
@@ -159,7 +199,7 @@
    "listedBy": null,
    "components": 8,
    "official": 6,
-   "installs": 2702,
+   "installs": 2820,
    "counts": {
     "skills": 6,
     "mcps": 2
@@ -178,7 +218,7 @@
    "listedBy": null,
    "components": 13,
    "official": 13,
-   "installs": 1833,
+   "installs": 1911,
    "counts": {
     "skills": 12,
     "mcps": 1
@@ -197,12 +237,31 @@
    "listedBy": null,
    "components": 6,
    "official": 1,
-   "installs": 1394,
+   "installs": 1439,
    "counts": {
     "skills": 5,
     "mcps": 1
    },
    "lastAdded": "2026-01-25"
+  },
+  {
+   "slug": "zai",
+   "name": "Z.ai",
+   "description": "Claude Code components from Z.ai: the GLM Coding Plan for Claude Code and Z.ai's MCP servers for web search, reading and vision.",
+   "website": "https://z.ai",
+   "github": "zai-org",
+   "accent": "#2563eb",
+   "logo": "/companies/logos/zai.svg",
+   "relationship": "sponsor",
+   "listedBy": null,
+   "components": 5,
+   "official": 5,
+   "installs": 1433,
+   "counts": {
+    "mcps": 4,
+    "settings": 1
+   },
+   "lastAdded": "2026-01-08"
   },
   {
    "slug": "firecrawl",
@@ -216,7 +275,7 @@
    "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
    "components": 3,
    "official": 2,
-   "installs": 1097,
+   "installs": 1148,
    "counts": {
     "skills": 2,
     "mcps": 1
