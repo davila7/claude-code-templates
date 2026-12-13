@@ -221,6 +221,23 @@ export const SECTIONS: Section[] = [
   },
 ]
 
+// every string a row carries passes through `str()`, whichever field it came from
+for (const s of SECTIONS) {
+  const toRow = s.toRow
+  s.toRow = (o, now) => {
+    const r = toRow(o, now)
+    return {
+      ...r,
+      id: str(r.id),
+      name: str(r.name),
+      status: r.status === undefined ? undefined : str(r.status),
+      detail: str(r.detail),
+      when: str(r.when),
+      leaves: r.leaves.map(l => ({ label: str(l.label), value: str(l.value) })),
+    }
+  }
+}
+
 /** The full argument vector for a section: newest first is the API's order. */
 export function listArgv(s: Section): string[] {
   return ['ant', ...s.argv, '--max-items', MAX_ITEMS, '--format', 'jsonl']

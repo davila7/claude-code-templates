@@ -97,6 +97,21 @@ describe('safety', () => {
   test('API text cannot carry escapes or newlines into the pane', () => {
     const row = SECTIONS[0]!.toRow({ id: 'a', name: 'evil\u001b[31mred\nline' }, NOW)
     expect(row.name).toBe('evilred line')
+    // every field of every section, nested lists and object keys included
+    const bad = 'x\u001b[31my\n\u0007z'
+    const evil = {
+      id: bad, name: bad, title: bad, display_name: bad, filename: bad, description: bad, status: bad, mime_type: bad,
+      model: { id: bad }, agent: { id: bad, name: bad, model: { id: bad } }, environment_id: bad, vault_ids: [bad],
+      tools: [{ type: bad, mcp_server_name: bad }], skills: [{ skill_id: bad }], mcp_servers: [{ name: bad }],
+      schedule: { expression: bad, timezone: bad, last_run_at: bad + bad, upcoming_runs_at: [bad + bad] },
+      paused_reason: { type: bad }, config: { type: bad, networking: { type: bad, allowed_hosts: [bad] }, packages: { [bad]: [bad] } },
+      scope: { id: bad, type: bad }, source: { type: bad }, latest_version_id: bad, created_at: bad + bad, updated_at: bad,
+    }
+    for (const s of SECTIONS) {
+      const r = s.toRow(evil, NOW)
+      const texts = [r.id, r.name, r.status ?? '', r.detail, r.when, ...r.leaves.flatMap(l => [l.label, l.value])]
+      for (const t of texts) expect(/[\u0000-\u001f\u007f-\u009f]/.test(t)).toBe(false)
+    }
     expect(reason('\u001b[2Kboom\u001b]8;;http://x\u0007 here')).toBe('boom here')
     expect(reason('{"message": "a\u001b[31mb"}')).toBe('ab')
   })
