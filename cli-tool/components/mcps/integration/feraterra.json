@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "feraterra": {
-      "description": "Free zero-install remote Streamable HTTP MCP server for Fera Terra: run queue-accurate C++23 L3 Price-Time FIFO vs. Naive order-book backtests, Polymarket quadratic fee & queue math, and Hyperliquid 5-sigma crash simulations with no API key required.",
+      "description": "Read-only remote Streamable HTTP MCP server for Fera Terra (https://feraterra.app): rank live copyable Polymarket and Hyperliquid whales after L2 slippage and reaction lag, audit @username or 0x wallet execution quality, stream 24/7 L2 arbitrage and funding-carry radar signals, and run C++23 L3 Price-Time FIFO order-book simulations. Free Hobby tier with zero signup or API key required.",
       "type": "http",
       "url": "https://mcp.feraterra.app/mcp"
     }
