@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quantus-cloud": {
+      "description": "Quantus Cloud remote MCP server (Streamable HTTP + OAuth). Provides 18 tools to test stock ideas on real Korean (KOSPI/KOSDAQ) and US market data (backtesting, financials, factors, data coverage checks) and turn order sentences into human-confirmed order cards (executed only after you confirm on Quantus via your connected Korea Investment & Securities or DB Securities official API). Past results do not guarantee future returns; not investment advice. Sign in through the client browser OAuth flow; no API key goes in the config. Docs: https://www.quantus.kr/mcp",
+      "type": "http",
+      "url": "https://vibe-api.quantus.kr/mcp/cloud"
+    }
+  }
+}
