@@ -47,8 +47,8 @@ export function webCommand(paths: string[]): string {
   return `${CLI} --try --web --skill ${paths.join(',')}`;
 }
 
-export function consoleCommand(paths: string[]): string {
-  return `${CLI} --to-console --skill ${paths.join(',')}`;
+export function cmaCommand(paths: string[]): string {
+  return `${CLI} --to-cma --skill ${paths.join(',')}`;
 }
 
 export function exportCommands(paths: string[]): string {

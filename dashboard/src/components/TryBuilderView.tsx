@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   MAX_SKILLS,
   PREBUILT_SKILLS,
-  consoleCommand,
+  cmaCommand,
   exportCommands,
   parseSkillsParam,
   searchSkills,
@@ -152,7 +152,7 @@ export default function TryBuilderView() {
               agents there. Pre-built Anthropic skills are already in every Console. No session runs, so no tokens or
               session time are billed.
             </p>
-            <div className="mt-3"><CopyBlock text={consoleCommand(picked)} label="Copy command" /></div>
+            <div className="mt-3"><CopyBlock text={cmaCommand(picked)} label="Copy command" /></div>
             <details className="mt-3">
               <summary className="text-[12px] text-[var(--color-text-secondary)] cursor-pointer">Prefer files you can edit first? Export for ant apply</summary>
               <p className={`mt-2 ${muted}`}>Writes an agent file and the skill folders, then creates them with Anthropic's ant CLI.</p>

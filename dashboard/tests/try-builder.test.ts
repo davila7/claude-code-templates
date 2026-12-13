@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   MAX_SKILLS,
   PREBUILT_SKILLS,
-  consoleCommand,
+  cmaCommand,
   exportCommands,
   parseSkillsParam,
   searchSkills,
@@ -22,7 +22,7 @@ test('parseSkillsParam keeps catalog-looking paths, once each, at most MAX_SKILL
 test('the commands carry the skills as one comma list', () => {
   const paths = ['writing/report-style', 'document-processing/xlsx'];
   assert.equal(webCommand(paths), 'npx claude-code-templates@latest --try --web --skill writing/report-style,document-processing/xlsx');
-  assert.equal(consoleCommand(paths), 'npx claude-code-templates@latest --to-console --skill writing/report-style,document-processing/xlsx');
+  assert.equal(cmaCommand(paths), 'npx claude-code-templates@latest --to-cma --skill writing/report-style,document-processing/xlsx');
   assert.equal(exportCommands(paths), 'npx claude-code-templates@latest --try --export ./aitmpl-agent --skill writing/report-style,document-processing/xlsx\ncd aitmpl-agent && ant apply .');
 });
 

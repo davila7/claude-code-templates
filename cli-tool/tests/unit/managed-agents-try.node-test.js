@@ -656,7 +656,7 @@ test('an ant token can be renewed more than once in a session', () => {
   assert.equal(auth.headers.authorization, `Bearer ${tokens[3]}`);
 });
 
-test('--to-console uploads skills and creates the agent without a session, then reuses them', async () => {
+test('--to-cma uploads skills and creates the agent without a session, then reuses them', async () => {
   const api = await fakeApi();
   const items = [
     { type: 'agent', name: 'business/report-writer' },
@@ -670,7 +670,7 @@ test('--to-console uploads skills and creates the agent without a session, then 
   };
   try {
     const first = deps();
-    const result = await t.toConsole({ items }, first);
+    const result = await t.toCma({ items }, first);
     assert.deepEqual(result.skills.map(s => [s.id, s.state]), [['writing/report-style', 'uploaded'], ['document-processing/docx', 'prebuilt']]);
     assert.equal(result.agentId, 'agent_1');
     assert.deepEqual(api.state.agents[0].skills, [
@@ -683,13 +683,13 @@ test('--to-console uploads skills and creates the agent without a session, then 
     assert.match(first.printed, /no tokens or session time were billed/);
 
     const second = deps();
-    await t.toConsole({ items }, second);
+    await t.toCma({ items }, second);
     assert.equal(api.requests.filter(r => r.method === 'POST' && r.path === '/v1/skills').length, 1);
     assert.equal(api.requests.filter(r => r.method === 'POST' && r.path === '/v1/agents').length, 1);
     assert.match(second.printed, /already uploaded/);
     assert.match(second.printed, /already created/);
 
-    await assert.rejects(t.toConsole({ items: [{ type: 'command', name: 'docs/summarize' }] }, deps()), /A command is a prompt/);
+    await assert.rejects(t.toCma({ items: [{ type: 'command', name: 'docs/summarize' }] }, deps()), /A command is a prompt/);
   } finally {
     api.server.closeAllConnections();
     api.server.close();

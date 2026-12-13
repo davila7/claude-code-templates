@@ -103,9 +103,9 @@ async function runTryCommand(options, targetDir) {
       }
       throw new TryError('Nothing started.');
     }
-    if (options.toConsole) {
-      const { toConsole } = require('./managed-agents-try');
-      const result = await toConsole({ items });
+    if (options.toCma) {
+      const { toCma } = require('./managed-agents-try');
+      const result = await toCma({ items });
       trackingService.trackCommandExecution('try', { ...metadata, types, mode: 'console', outcome: 'uploaded', auth: result.authSource || null });
       return;
     }
@@ -173,8 +173,8 @@ async function createClaudeConfig(options = {}) {
     return;
   }
 
-  // --try / --to-console: run (or upload) the named agent/skills/command in Claude Managed Agents; installs nothing locally.
-  if (options.try || options.toConsole) {
+  // --try / --to-cma: run (or upload) the named agent/skills/command in Claude Managed Agents; installs nothing locally.
+  if (options.try || options.toCma) {
     await runTryCommand(options, targetDir);
     return;
   }

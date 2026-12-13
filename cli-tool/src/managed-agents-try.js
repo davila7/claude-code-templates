@@ -906,20 +906,20 @@ function exportForApply(prepared, dir) {
 const CONSOLE_AGENTS = 'https://platform.claude.com/workspaces/default/agents';
 
 /**
- * --to-console: upload the skills (and create the agent, when one is given) in
+ * --to-cma: upload the skills (and create the agent, when one is given) in
  * the user's Console organization, without starting a session (no tokens or
  * session time).
- * Reuses what an earlier --try or --to-console made (same content hash).
+ * Reuses what an earlier --try or --to-cma made (same content hash).
  */
-async function toConsole({ items }, deps = {}) {
+async function toCma({ items }, deps = {}) {
   const { agentItem, commandItem } = validateItems(items);
   if (commandItem) {
-    throw new TryError('--to-console uploads skills and agents. A command is a prompt: send its text as the first message of a session instead.');
+    throw new TryError('--to-cma uploads skills and agents. A command is a prompt: send its text as the first message of a session instead.');
   }
   const chalk = deps.chalk || require('chalk');
   const write = deps.write || (s => process.stdout.write(s));
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
-  if (!fetchImpl) throw new TryError('--to-console needs Node.js 18 or later.');
+  if (!fetchImpl) throw new TryError('--to-cma needs Node.js 18 or later.');
   const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
@@ -1108,7 +1108,7 @@ module.exports = {
   createTrySession,
   exportForApply,
   toYaml,
-  toConsole,
+  toCma,
   consoleSessionUrl,
   formatUsd,
   runTry
