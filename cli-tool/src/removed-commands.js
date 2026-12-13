@@ -25,7 +25,7 @@ const REMOVED_COMMANDS = [
   // on an unauthenticated public URL, which is why --tunnel was removed.
   { flag: '--tunnel', noFallback: true, use: 'The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: ssh -L 3333:localhost:3333 <host> (9876 for --chats).' },
   { flag: '--studio' },
-  { flag: '--sandbox', takesValue: true, use: 'The sandbox launchers are still in the repository: https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/sandbox' },
+  { flag: '--sandbox', takesValue: true, use: 'Use --try to run agents, skills and commands in a Claude Managed Agents cloud sandbox: https://docs.aitmpl.com/guides/try-in-the-cloud' },
   // Options of --sandbox: reported on their own only when --sandbox is absent.
   { flag: '--e2b-api-key', takesValue: true, partOf: '--sandbox', noFallback: true, use: 'It only worked with --sandbox, which was removed too.' },
   { flag: '--anthropic-api-key', takesValue: true, partOf: '--sandbox', noFallback: true, use: 'It only worked with --sandbox, which was removed too.' },

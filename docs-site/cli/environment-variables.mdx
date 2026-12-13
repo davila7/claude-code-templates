@@ -11,6 +11,9 @@ description: "Environment variables that change what the claude-code-templates C
 | `CCT_ERROR_REPORTING` | unset | `true` sends crash reports to the project's Sentry. Off unless you set it, and always off when tracking is off. |
 | `CCT_SENTRY_DSN` | the project's DSN | Send error reports to a different Sentry project (for testing). |
 | `CCT_DEBUG` | unset | `true` prints debug output. |
+| `ANTHROPIC_API_KEY` | unset | Console API key used by `--try`. Takes precedence over the `ant auth login` sign-in. |
+| `ANTHROPIC_AUTH_TOKEN` | unset | Bearer token used by `--try` when `ANTHROPIC_API_KEY` is unset. |
+| `CCT_TRY_API_BASE` | `https://api.anthropic.com` | API host for `--try` (for testing). Only https, or http on localhost. |
 | `CCT_CATALOG_URL` | `https://www.aitmpl.com/api/v1` | Where the catalog browser reads the catalog. The GitHub copy is the fallback. |
 
 What a download count contains, and what it never contains, is on [Download tracking](/developers/download-tracking).

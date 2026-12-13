@@ -69,8 +69,9 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Large Language Models",
-          "ChatGPT"
+          "Foundations",
+          "ChatGPT",
+          "Basics"
         ],
         "source": "openai-academy",
         "price": null,
@@ -88,6 +89,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
+          "Applied",
           "Workflows",
           "ChatGPT"
         ],
@@ -106,9 +108,10 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Agents",
           "Workflows",
-          "AI"
+          "Management"
         ],
         "source": "openai-academy",
         "price": null,
@@ -125,7 +128,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Solutions",
+          "AI",
+          "Solutions",
           "OpenAI API"
         ],
         "source": "openai-academy",
@@ -143,8 +147,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Applications",
-          "OpenAI API"
+          "AI",
+          "Evaluations",
+          "Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -161,8 +166,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic Systems",
-          "OpenAI API"
+          "AI",
+          "Design",
+          "Agentic Systems"
         ],
         "source": "openai-academy",
         "price": null,
@@ -179,8 +185,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval-Augmented Generation",
-          "OpenAI API"
+          "AI",
+          "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -197,8 +203,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Performance",
-          "OpenAI API"
+          "AI",
+          "Optimization",
+          "Application Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -215,8 +222,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "AI"
+          "Development"
         ],
         "source": "openai-academy",
         "price": null,
@@ -233,6 +241,7 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
           "Workflows"
         ],
@@ -251,8 +260,9 @@
         ],
         "eligibility": "public",
         "topics": [
+          "AI",
           "Codex",
-          "Governed Teams"
+          "Team Coordination"
         ],
         "source": "openai-academy",
         "price": null,
@@ -270,7 +280,8 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Leadership"
+          "Leadership",
+          "Strategy"
         ],
         "source": "openai-academy",
         "price": null,
@@ -287,8 +298,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "ChatGPT",
-          "Educators",
+          "AI",
+          "Education",
           "Teaching"
         ],
         "source": "openai-academy",
@@ -306,9 +317,9 @@
         ],
         "eligibility": "public",
         "topics": [
-          "ChatGPT",
-          "College Students",
-          "Study"
+          "AI",
+          "College",
+          "Career"
         ],
         "source": "openai-academy",
         "price": null,
@@ -707,8 +718,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Infrastructure",
-          "Certification"
+          "AI Infrastructure"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -725,8 +735,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Operations",
-          "Certification"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -743,8 +752,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Networking",
-          "Certification"
+          "AI Networking"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -761,8 +769,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Rack",
-          "Certification"
+          "AI Rack and Interconnect"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -780,7 +787,7 @@
         "eligibility": "public",
         "topics": [
           "AI Infrastructure",
-          "Certification"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -797,8 +804,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Power",
-          "Certification"
+          "AI Power and Cooling"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -815,8 +821,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science",
-          "Certification"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -834,8 +839,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science",
-          "Certification"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -853,8 +857,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Certification"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -871,8 +874,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agentic AI",
-          "Certification"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -889,8 +891,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Certification"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -907,8 +908,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "Certification"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -925,8 +925,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI Model Development",
-          "Certification"
+          "AI Model Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
@@ -943,8 +942,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "Certification"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -961,8 +959,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "Certification"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Entry",

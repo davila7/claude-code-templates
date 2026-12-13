@@ -64,7 +64,7 @@
           },
           {
             "group": "Guides",
-            "pages": ["guides/stacks", "guides/local-dashboards", "guides/security"]
+            "pages": ["guides/stacks", "guides/try-in-the-cloud", "guides/local-dashboards", "guides/security"]
           }
         ]
       },

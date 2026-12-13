@@ -16,7 +16,7 @@
 | `--2025` | No replacement. |
 | `--tunnel` | The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: `ssh -L 3333:localhost:3333 <host>` (9876 for `--chats`). |
 | `--studio` | No replacement. |
-| `--sandbox` | The sandbox launchers are still in the repository: https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/sandbox |
+| `--sandbox` | Use --try to run agents, skills and commands in a Claude Managed Agents cloud sandbox: https://docs.aitmpl.com/guides/try-in-the-cloud |
 | `--create-agent` | Install the agent into Claude Code instead: `npx claude-code-templates@latest --agent <category/name>`. Global agents created before 1.31.0 keep working. |
 | `--list-agents` | Global agents created with earlier versions are in `~/.claude-code-templates/agents/` and keep working. |
 | `--remove-agent` | To delete a global agent by hand, remove `~/.claude-code-templates/bin/<name>` (or `/usr/local/bin/<name>`) and `~/.claude-code-templates/agents/<name>.md`. |

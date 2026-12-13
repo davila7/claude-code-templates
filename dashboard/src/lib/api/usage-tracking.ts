@@ -26,6 +26,8 @@ export const VALID_COMMANDS = [
   'workflow',
   // 1.33.0+: --search (only that it ran and how many results; never the words)
   'search',
+  // --try: a Claude Managed Agents cloud run (component counts and the stop reason; never the prompt)
+  'try',
   // reserved for 1.34 (--check-updates / --update), accepted ahead of the CLI release
   'check-updates',
   'update',
