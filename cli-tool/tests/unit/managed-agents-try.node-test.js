@@ -655,7 +655,15 @@ test('a signed-out ant runs `ant auth login` at a terminal, never in a script', 
     return signedIn ? { status: 0, stdout: token } : { status: 1, stdout: '', stderr: 'not logged in' };
   };
   const notes = [];
-  const auth = t.resolveAuth({ env: {}, spawn, interactive: true, write: m => notes.push(m) });
+  const listeners = process.listenerCount('SIGINT');
+  let guarded = false;
+  const spawnChecked = (cmd, args, opts) => {
+    if (args[1] === 'login') guarded = process.listenerCount('SIGINT') === listeners + 1;
+    return spawn(cmd, args, opts);
+  };
+  const auth = t.resolveAuth({ env: {}, spawn: spawnChecked, interactive: true, write: m => notes.push(m) });
+  assert.equal(guarded, true, 'Ctrl+C during the login does not kill the CLI');
+  assert.equal(process.listenerCount('SIGINT'), listeners, 'the SIGINT guard is removed afterwards');
   assert.equal(auth.headers.authorization, `Bearer ${token}`);
   const login = calls.find(c => c.args[1] === 'login');
   assert.deepEqual(login.args, ['auth', 'login']);

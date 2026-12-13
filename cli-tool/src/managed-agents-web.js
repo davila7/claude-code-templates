@@ -69,7 +69,7 @@ async function startTryWeb({ items, budget, targetDir }, deps = {}) {
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new t.TryError('--try needs Node.js 18 or later.');
 
-  const auth = t.resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.interactive });
+  const auth = t.resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.isInteractive });
   const client = t.createClient({ auth, fetchImpl, baseUrl: t.apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   write(chalk.gray('Loading components from the catalog…\n'));

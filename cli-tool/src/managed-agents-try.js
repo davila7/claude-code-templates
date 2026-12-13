@@ -337,7 +337,16 @@ function resolveAuth({ env = process.env, spawn = spawnSync, purpose = 'run', in
     if (!token && interactive) {
       // Signed out (or the session was revoked): sign in now and carry on.
       (write || (m => process.stderr.write(m)))('No ant sign-in found. Running `ant auth login`…\n');
-      const login = spawn('ant', ['auth', 'login'], { cwd: os.tmpdir(), stdio: 'inherit', timeout: 300000, shell: false, env });
+      // Ctrl+C reaches this process too: a listener keeps it alive so a cancelled
+      // login ends in the sign-in message below instead of killing the CLI.
+      const ignoreInterrupt = () => {};
+      process.on('SIGINT', ignoreInterrupt);
+      let login;
+      try {
+        login = spawn('ant', ['auth', 'login'], { cwd: os.tmpdir(), stdio: 'inherit', timeout: 300000, shell: false, env });
+      } finally {
+        process.removeListener('SIGINT', ignoreInterrupt);
+      }
       if (!login.error && login.status === 0) token = readToken();
     }
     if (token) {
@@ -935,7 +944,7 @@ async function toCma({ items }, deps = {}) {
   const write = deps.write || (s => process.stdout.write(s));
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new TryError('--to-cma needs Node.js 18 or later.');
-  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, purpose: 'upload', interactive: deps.interactive });
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, purpose: 'upload', interactive: deps.isInteractive });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   write(chalk.gray('Loading components from the catalog…\n'));
@@ -989,7 +998,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
-  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.interactive });
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.isInteractive });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
   write(chalk.gray('Loading components from the catalog…\n'));
