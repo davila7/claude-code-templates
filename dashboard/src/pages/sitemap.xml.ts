@@ -85,6 +85,7 @@ export const GET: APIRoute = () => {
   urls.push(buildUrl('/plugins/', { priority: '0.9', changefreq: 'weekly' }));
   urls.push(buildUrl('/trending/', { priority: '0.8', changefreq: 'daily' }));
   urls.push(buildUrl('/leaderboard/', { priority: '0.7', changefreq: 'daily' }));
+  urls.push(buildUrl('/try/', { priority: '0.6', changefreq: 'weekly' }));
   urls.push(buildUrl('/jobs/', { priority: '0.6', changefreq: 'weekly' }));
   urls.push(buildUrl('/certifications/', { priority: '0.6', changefreq: 'weekly' }));
   urls.push(buildUrl('/about/', { priority: '0.5', changefreq: 'monthly' }));
