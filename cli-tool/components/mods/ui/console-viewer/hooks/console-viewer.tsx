@@ -102,6 +102,7 @@ export const register: Register = (on, options) => {
       return { text: `console-viewer: ${notFound}. Install it with: ${INSTALL}` }
     }
     const status = await run(['ant', 'auth', 'status'], 10000)
+    if (seq !== readSeq) return {}
     header = { ant: antVersion(version.out), profile: profileName(status.out), readAt: Date.now() }
 
     const lists = await Promise.all(SECTIONS.map(s => run(listArgv(s))))
