@@ -341,11 +341,10 @@ const installTarget = typePlural === 'mcps'
       : targetDir
       ? (targetDir.endsWith('/') && fileTotals.files > 0 ? `Writes ${formatCount(fileTotals.files, 'file', 'files')} to ${targetDir}` : `Writes ${targetDir}`)
       : '';
-// Skills and agents can also run in, or be uploaded to, Claude Managed Agents (CLI 1.34.1+: --try, --to-cma).
+// Skills and agents can also be uploaded to Claude Managed Agents (CLI 1.34.1+: --to-cma).
 const cmaPath = component?.path?.replace(/\.(md|json)$/, '') ?? '';
 const cmaCommands = component && (typePlural === 'skills' || typePlural === 'agents') && cmaPath
   ? [
-      { label: 'Run it and watch the session', cmd: installCmd.replace('@latest ', '@latest --try --web ') },
       { label: 'Upload it to your', link: { text: 'Claude Console', href: 'https://platform.claude.com/workspaces/default/agents' }, cmd: installCmd.replace('@latest ', '@latest --to-cma ') },
     ]
   : [];
@@ -521,7 +520,7 @@ const componentSchema = component
               <section aria-labelledby="cma-h" class="border-t border-[var(--color-border)] pt-5">
                 <h2 id="cma-h" class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-1">Claude Managed Agents</h2>
                 <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)] mb-3">
-                  Run it in a cloud session, or upload it to your Claude Console. Uses your own Console organization (<code>ant auth login</code> or ANTHROPIC_API_KEY); a run is billed there, an upload is not.
+                  Uses your own Console organization (<code>ant auth login</code> or ANTHROPIC_API_KEY). No session runs, so nothing is billed.
                 </p>
                 <div class="flex flex-col gap-3">
                   {cmaCommands.map(({ label, link, cmd }) => (
@@ -550,8 +549,7 @@ const componentSchema = component
                   ))}
                 </div>
                 <p class="mt-3 text-[12.5px] text-[var(--color-text-tertiary)]">
-                  {typePlural === 'skills' && <Fragment><a href={`/try/?skills=${encodeURIComponent(cmaPath)}`} class="text-[var(--color-accent)]">Combine it with other skills</a> · </Fragment>}
-                  <a href="https://docs.aitmpl.com/guides/try-in-the-cloud" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)]">How it works ↗</a>
+                  <a href="https://docs.aitmpl.com/guides/try-in-the-cloud#upload-to-your-console" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)]">How it works ↗</a>
                 </p>
               </section>
             )}
