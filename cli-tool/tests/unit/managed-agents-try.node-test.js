@@ -8,6 +8,8 @@ const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
+// The skill registry (cma-skills.json) goes to a scratch folder, never the real ~/.cache.
+process.env.XDG_CACHE_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-cma-cache-'));
 const t = require('../../src/managed-agents-try');
 
 const plainChalk = new Proxy({}, { get: () => Object.assign((s) => s, { bold: (s) => s }) });
@@ -184,9 +186,21 @@ function fakeApi({ existingAgent = null } = {}) {
     if (req.headers['x-api-key'] !== 'test-key') return sendJson(res, 401, { error: { message: 'bad key' } });
     if (req.method === 'GET' && url.pathname === '/v1/skills') return sendJson(res, 200, { data: state.skills, next_page: null });
     if (req.method === 'POST' && url.pathname === '/v1/skills') {
-      const skill = { id: `skill_${state.skills.length + 1}`, display_name: raw.toString().match(/name="display_name"\r\n\r\n([^\r]+)/)[1] };
+      const n = state.skills.length + 1;
+      const skill = { id: `skill_${n}`, display_name: raw.toString().match(/name="display_name"\r\n\r\n([^\r]+)/)[1], latest_version_id: `skver_${n}_1`, versions: 1 };
       state.skills.push(skill);
       return sendJson(res, 200, skill);
+    }
+    const skillPath = url.pathname.match(/^\/v1\/skills\/([^/]+)(\/versions)?$/);
+    if (skillPath) {
+      const skill = state.skills.find(sk => sk.id === skillPath[1]);
+      if (!skill) return sendJson(res, 404, { error: { message: 'skill not found' } });
+      if (req.method === 'GET' && !skillPath[2]) return sendJson(res, 200, skill);
+      if (req.method === 'POST' && skillPath[2]) {
+        skill.versions += 1;
+        skill.latest_version_id = `skver_${skill.id.slice(6)}_${skill.versions}`;
+        return sendJson(res, 200, { id: skill.latest_version_id, skill_id: skill.id, type: 'skill_version' });
+      }
     }
     if (req.method === 'GET' && url.pathname === '/v1/agents') return sendJson(res, 200, { data: state.agents, next_page: null });
     if (req.method === 'POST' && url.pathname === '/v1/agents') {
@@ -315,11 +329,11 @@ test('runTry end to end against a fake API: uploads, creates, streams, downloads
       assert.equal(r.headers['anthropic-version'], '2026-10-21');
       assert.equal(r.headers['anthropic-beta'], 'managed-agents-2026-04-01');
     }
-    // skill upload: multipart, files under the skill name, hash in display_name
+    // skill upload: multipart, files under the skill name, the SKILL.md name as display_name
     const upload = api.requests.find(r => r.method === 'POST' && r.path === '/v1/skills');
     assert.match(upload.headers['content-type'], /^multipart\/form-data/);
     assert.match(upload.body.toString(), /filename="report-style\/SKILL\.md"/);
-    assert.match(api.state.skills[0].display_name, /^aitmpl writing\/report-style [0-9a-f]{16}$/);
+    assert.equal(api.state.skills[0].display_name, 'report-style');
     // agent: tools mapped, Task dropped, read added for the skill, skill attached
     const agent = api.state.agents[0];
     assert.equal(agent.model, 'claude-sonnet-5-5');
@@ -679,6 +693,54 @@ test('a signed-out ant runs `ant auth login` at a terminal, never in a script', 
   // A failed or cancelled login ends with the sign-in message.
   const cancelled = (cmd, args) => args[0] === '--version' ? { status: 0, stdout: 'ant 1.4.0' } : { status: 1, stdout: '' };
   assert.throws(() => t.resolveAuth({ env: {}, spawn: cancelled, interactive: true, write: () => {} }), /No Claude Console credentials/);
+});
+
+test('skills: reused by content, a new version when it changes, a new skill when the old one is gone', async () => {
+  const api = await fakeApi();
+  try {
+    const client = t.createClient({ auth: { headers: { 'x-api-key': 'test-key' } }, fetchImpl: fetch, baseUrl: api.base });
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+    const registry = t.loadSkillRegistry(file);
+    const plan = (text) => [{ id: 'writing/report-style', upload: t.skillUpload('writing/report-style', { 'SKILL.md': { content: Buffer.from(`---\nname: report-style\ndescription: d\n---\n${text}`) } }) }];
+    const states = [];
+    const run = (text) => t.attachSkills(client, plan(text), s => states.push(s.state), registry);
+
+    const first = await run('v1');
+    assert.deepEqual(first, [{ type: 'custom', skillId: 'skill_1', versionId: 'skver_1_1' }]);
+    assert.equal(api.state.skills[0].display_name, 'report-style');
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).skills['writing/report-style'].skillId, 'skill_1');
+
+    assert.deepEqual(await run('v1'), first, 'same content: same skill and version');
+    const second = await run('v2');
+    assert.deepEqual(second, [{ type: 'custom', skillId: 'skill_1', versionId: 'skver_1_2' }], 'changed content: a new version of the same skill');
+    assert.equal(api.state.skills.length, 1);
+    // A reloaded registry (next CLI run) remembers it.
+    assert.deepEqual(await t.attachSkills(client, plan('v2'), () => {}, t.loadSkillRegistry(file)), second);
+
+    // The Console skill was deleted: start a new one rather than fail.
+    api.state.skills.length = 0;
+    const third = await run('v2');
+    assert.equal(third[0].skillId, 'skill_1');
+    assert.equal(api.state.skills.length, 1);
+    assert.deepEqual(states, ['uploaded', 'reused', 'updated', 'uploaded']);
+
+    // An agent with a new skill version is a new agent ('latest' resolves at creation).
+    const a = t.agentDefinition({ id: 'x/y', skills: first });
+    const b = t.agentDefinition({ id: 'x/y', skills: second });
+    assert.notEqual(a.hash, b.hash);
+    assert.deepEqual(a.definition.skills, b.definition.skills);
+  } finally {
+    api.server.closeAllConnections();
+    api.server.close();
+  }
+});
+
+test('the skill registry lives in the CLI cache folder and survives a broken file', () => {
+  assert.equal(t.skillRegistryPath({ XDG_CACHE_HOME: '/tmp/x' }), path.join('/tmp/x', 'claude-code-templates', 'cma-skills.json'));
+  assert.equal(t.skillRegistryPath({}), path.join(os.homedir(), '.cache', 'claude-code-templates', 'cma-skills.json'));
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cct-reg-')), 'cma-skills.json');
+  fs.writeFileSync(file, '{not json');
+  assert.equal(t.loadSkillRegistry(file).get('a/b'), null);
 });
 
 test('ant auth login is offered only with both TTYs and no CI', () => {

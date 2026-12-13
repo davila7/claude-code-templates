@@ -12,8 +12,12 @@
  *   and model from the frontmatter). Without --agent a plain default agent runs.
  * - Each skill folder is uploaded to /v1/skills and attached to the agent.
  * - A command's body (with $ARGUMENTS filled from --prompt) is the first message.
- * - Agents and skills are reused across runs: they are found again by a
- *   content hash, so a second run of the same component uploads nothing.
+ * - Agents and skills are reused across runs, so a second run of the same
+ *   component uploads nothing. Agents are found again by a content hash in
+ *   their metadata. Skills carry their own SKILL.md name in the Console; this
+ *   machine remembers which skill it uploaded for each catalog id and with
+ *   which content (~/.cache/claude-code-templates/cma-skills.json), and a
+ *   changed skill becomes a new version of the same Console skill.
  * - The session runs in a cloud environment with limited networking (package
  *   managers allowed) under a list-cost budget (--budget, USD 1 by default).
  *   Nothing ever runs on this machine: there is no local fallback.
@@ -230,7 +234,8 @@ function agentDefinition({ id, markdown, skills = [] }) {
       ? { type: 'anthropic', skill_id: s.skillId }
       : { type: 'custom', skill_id: s.skillId, version: 'latest' }))
   };
-  const hash = shortHash([JSON.stringify(definition)]);
+  // 'latest' resolves when the agent is created, so a new skill version must make a new agent.
+  const hash = shortHash([JSON.stringify(definition), ...skills.map(sk => sk.versionId || '')]);
   definition.metadata = { aitmpl_id: id, aitmpl_hash: hash };
   return { definition, hash, droppedTools: dropped };
 }
@@ -632,17 +637,74 @@ async function loadSkillFiles(name, fetchImpl) {
 
 // ---------------------------------------------------------------- Managed Agents resources
 
-async function ensureSkill(client, id, upload) {
-  const displayName = `aitmpl ${id} ${upload.hash}`;
-  const existing = (await client.list('/v1/skills?source=custom&limit=100')).find(s => s.display_name === displayName);
-  if (existing) return { skillId: existing.id, reused: true };
+/** Where this machine remembers the skills it uploaded: catalog id -> { skillId, versionId, hash }. */
+function skillRegistryPath(env = process.env) {
+  const base = env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache');
+  return path.join(base, 'claude-code-templates', 'cma-skills.json');
+}
+
+/** A missing or broken file is an empty registry; a failed write only costs a duplicate later. */
+function loadSkillRegistry(file = skillRegistryPath()) {
+  let skills = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (parsed && parsed.skills && typeof parsed.skills === 'object') skills = parsed.skills;
+  } catch { /* none yet */ }
+  return {
+    get(id) {
+      const e = skills[id];
+      return e && typeof e.skillId === 'string' && typeof e.versionId === 'string' && typeof e.hash === 'string' ? e : null;
+    },
+    set(id, entry) {
+      skills[id] = entry;
+      try {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        const tmp = `${file}.${process.pid}.tmp`;
+        fs.writeFileSync(tmp, `${JSON.stringify({ version: 1, skills }, null, 2)}\n`, { mode: 0o600 });
+        fs.renameSync(tmp, file);
+      } catch { /* read-only home: the next upload makes a new skill */ }
+    }
+  };
+}
+
+function skillForm(upload, displayName) {
   const form = new FormData();
-  form.append('display_name', displayName);
-  for (const file of upload.files) {
-    form.append('files[]', new Blob([file.content]), file.path);
+  if (displayName) form.append('display_name', displayName);
+  for (const file of upload.files) form.append('files[]', new Blob([file.content]), file.path);
+  return form;
+}
+
+/**
+ * The Console skill for a catalog skill: the one this machine uploaded before
+ * (same content: reused; new content: a new version of it), else a new skill
+ * named after its SKILL.md. Never adopts a skill by name, so a skill of the
+ * user's own with the same name is left alone.
+ */
+async function ensureSkill(client, id, upload, registry) {
+  const known = registry.get(id);
+  if (known) {
+    let exists = true;
+    try {
+      await client.get(`/v1/skills/${encodeURIComponent(known.skillId)}`);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      exists = false;
+    }
+    if (exists && known.hash === upload.hash) return { skillId: known.skillId, versionId: known.versionId, state: 'reused' };
+    if (exists) {
+      try {
+        const version = await client.postForm(`/v1/skills/${encodeURIComponent(known.skillId)}/versions`, skillForm(upload));
+        registry.set(id, { skillId: known.skillId, versionId: version.id, hash: upload.hash });
+        return { skillId: known.skillId, versionId: version.id, state: 'updated' };
+      } catch (error) {
+        // A renamed SKILL.md cannot be a version of the old skill (its slug is fixed): start a new one.
+        if (error.status !== 400) throw error;
+      }
+    }
   }
-  const created = await client.postForm('/v1/skills', form);
-  return { skillId: created.id, reused: false };
+  const created = await client.postForm('/v1/skills', skillForm(upload, upload.name));
+  registry.set(id, { skillId: created.id, versionId: created.latest_version_id, hash: upload.hash });
+  return { skillId: created.id, versionId: created.latest_version_id, state: 'uploaded' };
 }
 
 async function ensureAgent(client, { definition, hash }) {
@@ -827,7 +889,7 @@ async function prepareComponents(items, { fetchImpl, catalogTimeoutMs }) {
 }
 
 /** Upload (or reuse) the custom skills; returns the agent's skill references. */
-async function attachSkills(client, skillPlan, onSkill = () => {}) {
+async function attachSkills(client, skillPlan, onSkill = () => {}, registry = loadSkillRegistry()) {
   const attached = [];
   for (const s of skillPlan) {
     if (s.prebuilt) {
@@ -835,9 +897,9 @@ async function attachSkills(client, skillPlan, onSkill = () => {}) {
       attached.push({ type: 'anthropic', skillId: s.prebuilt });
       continue;
     }
-    const { skillId, reused } = await ensureSkill(client, s.id, s.upload);
-    onSkill({ id: s.id, name: s.upload.name, state: reused ? 'reused' : 'uploaded' });
-    attached.push({ type: 'custom', skillId });
+    const { skillId, versionId, state } = await ensureSkill(client, s.id, s.upload, registry);
+    onSkill({ id: s.id, name: s.upload.name, state });
+    attached.push({ type: 'custom', skillId, versionId });
   }
   return attached;
 }
@@ -955,7 +1017,7 @@ async function toCma({ items }, deps = {}) {
   const skills = [];
   const attached = await attachSkills(client, prepared.skillPlan, (s) => {
     skills.push(s);
-    const label = { prebuilt: chalk.gray(`already in every Console (Anthropic's pre-built ${s.name})`), reused: chalk.gray('already uploaded'), uploaded: chalk.green('uploaded') }[s.state];
+    const label = { prebuilt: chalk.gray(`already in every Console (Anthropic's pre-built ${s.name})`), reused: chalk.gray('already uploaded'), updated: chalk.green('new version uploaded'), uploaded: chalk.green('uploaded') }[s.state];
     write(`  skill  ${s.id}  ${label}\n`);
   });
   let agentId = null;
@@ -1034,7 +1096,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   }
 
   const attached = await attachSkills(client, skillPlan, ({ name, state }) => {
-    if (state !== 'prebuilt') write(chalk.gray(`  ${state === 'reused' ? 'reusing' : 'uploaded'} skill ${name}\n`));
+    if (state !== 'prebuilt') write(chalk.gray(`  ${{ reused: 'reusing', updated: 'uploaded a new version of', uploaded: 'uploaded' }[state]} skill ${name}\n`));
   });
   const { sessionId } = await createTrySession(client, prepared, attached, budgetUsd);
   write(chalk.gray(`  session ${sessionId}\n\n`));
@@ -1131,6 +1193,8 @@ module.exports = {
   validateItems,
   prepareComponents,
   attachSkills,
+  loadSkillRegistry,
+  skillRegistryPath,
   createTrySession,
   exportForApply,
   toYaml,

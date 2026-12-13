@@ -148,7 +148,7 @@ const SCRIPT = `
         break;
       case 'local.status': setStatus('live', e.text); break;
       case 'local.skill':
-        add(el('div', { class: 'sys', text: e.state === 'prebuilt' ? 'Skill ' + e.name + ' (Anthropic pre-built)' : (e.state === 'reused' ? 'Reusing skill ' : 'Uploaded skill ') + e.name }));
+        add(el('div', { class: 'sys', text: e.state === 'prebuilt' ? 'Skill ' + e.name + ' (Anthropic pre-built)' : (e.state === 'reused' ? 'Reusing skill ' : e.state === 'updated' ? 'Uploaded a new version of skill ' : 'Uploaded skill ') + e.name }));
         break;
       case 'local.session':
         $('consoleLink').href = e.consoleUrl;
