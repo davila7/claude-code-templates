@@ -1,6 +1,6 @@
 {
   "name": "wrapped",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "/wrapped shows your year with Claude Code as a carousel of animated slides, like a story: a welcome, the year in numbers, a calendar that fills week by week, month by month, your busiest day, your hour, your favorite model, tokens, top tools, top projects, your records and your Claude Code personality, ending with a thank-you from Claude Code and aitmpl.com. Built from your own stats-cache.json and this year's transcripts; nothing leaves the machine. Full window by default, or the side pane with /wrapped side. Needs Claude Code 2.1.337 or later.",
   "author": {
     "name": "claude-code-templates",

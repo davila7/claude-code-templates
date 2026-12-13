@@ -26,6 +26,11 @@ export function monthShort(lang: Lang): string[] {
   return MONTHS[lang].map(m => m.charAt(0).toUpperCase() + m.slice(1, 3))
 }
 
+export function shortDate(lang: Lang, date: string): string {
+  const [, m, d] = date.split('-').map(Number) as [number, number, number]
+  return lang === 'es' ? `${d} ${MONTHS.es[m - 1]!.slice(0, 3)}` : `${MONTHS.en[m - 1]!.slice(0, 3)} ${d}`
+}
+
 export function longDate(lang: Lang, date: string): string {
   const [y, m, d] = date.split('-').map(Number) as [number, number, number]
   const wd = WEEKDAYS[lang][new Date(y, m - 1, d).getDay()]
@@ -82,6 +87,10 @@ export function strings(lang: Lang) {
     toolCalls: es ? 'llamadas a herramientas' : 'tool calls',
     acrossDays: (d: number) => (es ? `en ${n(d)} días activos` : `across ${n(d)} active days`),
     calendarTitle: (d: number) => (es ? `Apareciste ${n(d)} días` : `You showed up on ${n(d)} days`),
+    gap: (from: string, to: string) =>
+      es
+        ? `Sin datos del ${shortDate('es', from)} al ${shortDate('es', to)}: se borraron antes de que /stats los guardara`
+        : `No data ${shortDate('en', from)} – ${shortDate('en', to)}: deleted before /stats saved them`,
     calendarSub: (s: number) => (es ? `Tu racha más larga: ${n(s)} días seguidos` : `Longest streak: ${n(s)} days in a row`),
     less: es ? 'menos' : 'less',
     more: es ? 'más' : 'more',
@@ -98,7 +107,7 @@ export function strings(lang: Lang) {
     modelShare: (p: number) => (es ? `${p}% de tus tokens` : `${p}% of your tokens`),
     tokensTitle: es ? 'Tokens con Claude' : 'Tokens through Claude',
     tokensSub: es ? 'tokens entre lectura, escritura y caché' : 'tokens read, written and cached',
-    novels: (v: number) => (es ? `Eso es como ${n(v)} novelas de texto` : `That is about ${n(v)} novels' worth of text`),
+    novels: (v: number) => (es ? `Claude escribió el equivalente a ${n(v)} novelas` : `Claude wrote about ${n(v)} novels' worth of text`),
     toolsTitle: es ? 'Tus herramientas' : 'Your top tools',
     projectsTitle: es ? 'Donde pasaste el tiempo' : 'Where you spent your time',
     projectLine: (s: number, m: number) => (es ? `${n(s)} sesiones · ${n(m)} mensajes` : `${n(s)} sessions · ${n(m)} messages`),
