@@ -10,7 +10,7 @@
  "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
  "components": 3,
  "official": 2,
- "installs": 1097,
+ "installs": 1148,
  "counts": {
   "skills": 2,
   "mcps": 1
@@ -22,7 +22,7 @@
    "path": "devtools/firecrawl",
    "name": "firecrawl",
    "description": "A Model Context Protocol (MCP) server implementation that integrates with Firecrawl for web scraping capabilities.",
-   "installs": 655,
+   "installs": 685,
    "official": true,
    "signal": "package firecrawl-mcp",
    "addedAt": "2025-09-18"
@@ -32,7 +32,7 @@
    "path": "web-data/firecrawl",
    "name": "firecrawl",
    "description": "Any live-web task via the Firecrawl CLI — including ordinary web research: searching the web, reading or extracting pages, gathering sources, discovering site URLs, bulk extraction, downloading a site, change alerts, or pages needing clicks/login — web only; local files route to firecrawl-parse. For US legal or regulatory questions use gov; for papers use firecrawl-research-index; for library, API, error, or bug questions use firecrawl-developer-index.",
-   "installs": 0,
+   "installs": 2,
    "official": true,
    "signal": "repo github.com/firecrawl/skills",
    "addedAt": "2026-11-30"
@@ -42,7 +42,7 @@
    "path": "web-development/firecrawl-scraper",
    "name": "firecrawl-scraper",
    "description": "Deep web scraping, screenshots, PDF parsing, and website crawling using Firecrawl API",
-   "installs": 442,
+   "installs": 461,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-25"
