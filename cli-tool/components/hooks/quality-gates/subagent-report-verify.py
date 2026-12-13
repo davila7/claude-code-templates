@@ -13,11 +13,13 @@ Warn-only: it never blocks or resumes the subagent. The warning goes out as
 `systemMessage` (shown to the user). Any error exits 0 silently. No network;
 it only runs read-only git commands (rev-parse, log, status).
 
-The report section is found by a heading such as "Changed files:",
-"Files changed", "Modified files" or "Files modified" (case-insensitive,
-markdown bold/heading allowed). Override with the SUBAGENT_REPORT_HEADING
-environment variable (a Python regex). Reports without that section, or with
-"none" / "-" under it, are skipped.
+The report section is found by a heading at the start of a line such as
+"Changed files:", "Files changed", "Modified files" or "Files modified"
+(case-insensitive, markdown bold/heading allowed). Override with the
+SUBAGENT_REPORT_HEADING environment variable (a Python regex; an invalid one
+falls back to the default). Reports without that section, or with "none" / "-"
+under it, are skipped. If the section has list items, only those are read.
+Names need an extension unless wrapped in backticks (`Dockerfile`).
 """
 
 import json
@@ -27,15 +29,29 @@ import subprocess
 import sys
 from datetime import datetime
 
-HEADING = re.compile(
-    os.environ.get("SUBAGENT_REPORT_HEADING")
-    or r"(?:changed|modified|edited)\s+files|files\s+(?:changed|modified|edited)",
-    re.I,
-)
+DEFAULT_HEADING = r"\b(?:(?:changed|modified|edited)\s+files|files\s+(?:changed|modified|edited))\b"
+
+
+def heading(pattern):
+    """The heading regex, anchored to a line start (markdown #, *, _, >, - allowed before it)."""
+    try:
+        return re.compile(rf"^[ \t#*_>-]*(?:{pattern})", re.I | re.M)
+    except re.error:  # a bad override must not crash the hook (fail-open)
+        return re.compile(rf"^[ \t#*_>-]*(?:{DEFAULT_HEADING})", re.I | re.M)
+
+
+HEADING = heading(os.environ.get("SUBAGENT_REPORT_HEADING") or DEFAULT_HEADING)
 # The section ends at the next markdown heading, bold label or "Label:" line.
 NEXT_SECTION = re.compile(r"\n\s*(?:#|\*\*|[A-Z][A-Za-z /-]{1,40}:)")
 # A file name or path with an extension; no spaces (wrap paths with spaces in backticks).
 FILE = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*\w\.[A-Za-z][A-Za-z0-9]{0,5}\b")
+# Inside backticks extensionless names count too (Dockerfile, .gitignore, bin/run).
+# shortcut: it needs a capital, dot or slash so `none` / `-` stay words; lowercase root names (`gradlew`) are missed.
+PATH_TOKEN = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*[A-Z./\\][\w\-./\\]*")
+LIST_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])\s.*$", re.M)
+LINE_SUFFIX = re.compile(r":\d+(?:[-:]\d+)*$")  # src/a.py:12, src/a.py:12-20
+# Windows and macOS file systems are case-insensitive by default.
+CASELESS = sys.platform in ("win32", "darwin")
 MAX_LISTED = 5
 
 
@@ -59,16 +75,20 @@ def claimed(report):
     m = HEADING.search(report)
     if not m:
         return set()
-    section = report[m.end():].lstrip(":*# \t\r\n")
+    section = report[m.end():].lstrip(":*# \t")  # rest of the heading line only; a "* " bullet below stays
     end = NEXT_SECTION.search(section)
     section = section[:end.start()] if end else section
+    # A list, when there is one, is the claim; prose around it ("see docs/README.md") is not.
+    section = "\n".join(LIST_ITEM.findall(section)) or section
     names = set()
-    for t in re.findall(r"`([^`\n]+)`", section):  # backticks keep paths with spaces intact
-        if FILE.search(t) and "://" not in t:
-            names.add(t.strip())
+    for span in re.findall(r"`([^`\n]+)`", section):  # backticks keep paths with spaces intact
+        for t in span.split(","):
+            t = LINE_SUFFIX.sub("", t.strip())
+            if t and "://" not in t and (FILE.search(t) or PATH_TOKEN.fullmatch(t)):
+                names.add(t)
     for t in FILE.findall(re.sub(r"`[^`\n]+`|\S+://\S+", " ", section)):
         names.add(t)
-    return {n.replace("\\", "/").rstrip("/.") for n in names}
+    return {n for n in (n.replace("\\", "/").rstrip("/.") for n in names) if n}
 
 
 def git(cwd, *args):
@@ -94,7 +114,8 @@ def changed_since(root, start):
 
 
 def matches(full, name):
-    full, name = full.lower(), name.lower()
+    if CASELESS:
+        full, name = full.lower(), name.lower()
     name = name[2:] if name.startswith("./") else name
     return full == name or full.endswith("/" + name)
 
