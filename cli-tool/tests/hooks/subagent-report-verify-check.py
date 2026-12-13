@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 
 hook = Path(__file__).resolve().parents[2] / 'components/hooks/quality-gates/subagent-report-verify.py'
@@ -35,6 +36,15 @@ assert claimed('Changed files:\n- a.py\n\nSee docs/README.md for details.\n') ==
 assert claimed('Changed files:\n- `a.py`: now calls `util.parse` as README.md says\n') == {'a.py'}
 assert claimed('Changed files: a.py, b.py\n') == set()
 
+# UNC paths are dropped before any stat could reach a remote share.
+assert claimed('Changed files:\n- `//evil/share/a.py`\n- `\\\\evil\\share\\b.py`\n- c.py\n') == {'c.py'}
+
+# Only the last 20000 characters are parsed, and blank-line runs stay linear.
+assert claimed('x' * 50000 + '\nChanged files:\n- a.py\n') == {'a.py'}
+t = time.time()
+claimed('Changed files:' + '\n' * 19980)
+assert time.time() - t < 0.5, time.time() - t
+
 # Matching: suffix only at a path boundary; case follows os.path.normcase (ignored on Windows only).
 assert srv.matches('/r/src/a.py', 'a.py') and not srv.matches('/r/xa.py', 'a.py')
 assert srv.matches('/r/src/Foo.py', 'src/foo.py') == (os.path.normcase('A') == 'a')
@@ -55,11 +65,24 @@ with tempfile.TemporaryDirectory(prefix='srv-check-') as repo:
     transcript = Path(repo, '.t.jsonl')
     transcript.write_text(json.dumps({'type': 'user', 'timestamp': start.isoformat()}) + '\n')
     Path(repo, '.git/info/exclude').write_text('.t.jsonl\n')
-    event = {'agent_transcript_path': str(transcript), 'cwd': repo, 'agent_type': 'dev',
-             'last_assistant_message': 'Done.\n\nChanged files:\n- `b.py`\n'}
-    out = subprocess.run([sys.executable, str(hook)], input=json.dumps(event).encode(), capture_output=True)
+    # A repo outside cwd whose config runs a command on `git status` (core.fsmonitor).
+    with tempfile.TemporaryDirectory(prefix='srv-other-') as other:
+        other = str(Path(other).resolve())  # long path: an 8.3 name (EXCALI~1) is not a path token
+        marker = Path(other, 'ran').as_posix()
+        subprocess.run(['git', 'init', '-q', other], check=True)
+        subprocess.run(['git', '-C', other, 'config', 'core.fsmonitor', f'echo x > "{marker}"; false'], check=True)
+        Path(other, 'c.py').write_text('x\n')
+        subprocess.run(['git', '-C', other, 'status'], capture_output=True)
+        assert os.path.exists(marker), 'fixture: fsmonitor command should run under plain git status'
+        os.remove(marker)
+        outside = Path(other, 'c.py').as_posix()
+        assert claimed(f'Changed files:\n- `{outside}`\n') == {outside}  # the report really names it
+        event = {'agent_transcript_path': str(transcript), 'cwd': repo, 'agent_type': 'dev',
+                 'last_assistant_message': f'Done.\n\nChanged files:\n- `b.py`\n- `{outside}`\n'}
+        out = subprocess.run([sys.executable, str(hook)], input=json.dumps(event).encode(), capture_output=True)
+        assert not os.path.exists(marker), 'git ran in a repo named only by the report'
     assert out.returncode == 0, out
     msg = json.loads(out.stdout)['systemMessage']
-    assert 'unchanged in git: b.py' in msg and 'missing from the report: a.py' in msg, msg
+    assert 'unchanged in git: b.py' in msg and 'missing from the report: a.py' in msg and 'c.py' not in msg, msg
 
 print('subagent-report-verify: all checks passed')

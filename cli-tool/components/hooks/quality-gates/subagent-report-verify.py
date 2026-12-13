@@ -11,7 +11,10 @@ when they disagree:
 
 Warn-only: it never blocks or resumes the subagent. The warning goes out as
 `systemMessage` (shown to the user). Any error exits 0 silently. No network;
-it only runs read-only git commands (rev-parse, log, status).
+it only runs read-only git commands (rev-parse, log, status), and only in the
+session's own repo (cwd): absolute paths in the report outside it are ignored,
+UNC paths (//host/share) are never touched, and the report is cut to its last
+20000 characters before parsing.
 
 The report section is found by a heading at the start of a line such as
 "Changed files:", "Files changed", "Modified files" or "Files modified"
@@ -46,7 +49,7 @@ def heading(pattern):
 
 HEADING = heading(os.environ.get("SUBAGENT_REPORT_HEADING") or DEFAULT_HEADING)
 # The section ends at the next markdown heading, bold label or "Label:" line.
-NEXT_SECTION = re.compile(r"\n\s*(?:#|\*\*|[A-Z][A-Za-z /-]{1,40}:)")
+NEXT_SECTION = re.compile(r"\n[ \t]*(?:#|\*\*|[A-Z][A-Za-z /-]{1,40}:)")
 # A path-like token, extension optional (Dockerfile, .gitignore, bin/run).
 # shortcut: it needs a capital, dot or slash so `none` / `-` stay words; lowercase root names (`gradlew`) are missed.
 PATH_TOKEN = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*[A-Z./\\][\w\-./\\]*")
@@ -54,6 +57,7 @@ LIST_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])\s+(.*)$", re.M)
 TICKS = re.compile(r"`[^`\n]+`(?:[\s,]*`[^`\n]+`)*")  # first backticked path(s) in an item
 LINE_SUFFIX = re.compile(r":\d+(?:[-:]\d+)*$")  # src/a.py:12, src/a.py:12-20
 MAX_LISTED = 5
+MAX_REPORT = 20000  # the regexes are not linear on hostile input; the list is at the end of a report
 
 
 def read_transcript(path):
@@ -73,6 +77,7 @@ def read_transcript(path):
 
 def claimed(report):
     """File names listed under the changed-files heading; empty set if there is none."""
+    report = report[-MAX_REPORT:]
     m = HEADING.search(report)
     if not m:
         return set()
@@ -89,11 +94,12 @@ def claimed(report):
             t = LINE_SUFFIX.sub("", t.strip("*_()[]<>\"';:,"))
             if "://" not in t and PATH_TOKEN.fullmatch(t):
                 names.add(t)
-    return {n for n in (n.replace("\\", "/").rstrip("/.") for n in names) if n}
+    names = (n.replace("\\", "/").rstrip("/.") for n in names)
+    return {n for n in names if n and not n.startswith("//")}  # UNC: a stat would reach out over SMB
 
 
 def git(cwd, *args):
-    p = subprocess.run(["git", "-C", cwd, "-c", "core.quotepath=false", *args], capture_output=True, timeout=4)
+    p = subprocess.run(["git", "-C", cwd, "-c", "core.quotepath=false", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=", *args], capture_output=True, timeout=4)
     return p.stdout.decode("utf-8", "replace") if p.returncode == 0 else None
 
 
@@ -126,14 +132,16 @@ def compare(report, start, cwd):
     names = claimed(report)
     if not names:
         return None
-    roots = set()
-    for d in [cwd] + [os.path.dirname(n) for n in names if os.path.isabs(n)]:
-        r = os.path.isdir(d) and git(d, "rev-parse", "--show-toplevel")
-        if r:
-            roots.add(r.strip())
-    if not roots:
+    root = os.path.isdir(cwd) and git(cwd, "rev-parse", "--show-toplevel")
+    if not root:
         return None
-    changed = set().union(*(changed_since(r, start) for r in roots))
+    root = root.strip()
+    # Git runs only in the session repo: a path in the report must not pick another repo, whose config could run commands.
+    under = os.path.normcase(root).replace("\\", "/").rstrip("/") + "/"
+    names = {n for n in names if not os.path.isabs(n) or os.path.normcase(n).replace("\\", "/").startswith(under)}
+    if not names:
+        return None
+    changed = changed_since(root, start)
     missing = []
     for n in sorted(names):
         if any(matches(c, n) for c in changed):
@@ -142,8 +150,7 @@ def compare(report, start, cwd):
         if os.path.isfile(n if os.path.isabs(n) else os.path.join(cwd, n)):
             missing.append(n)
     extra = sorted(c for c in changed if not any(matches(c, n) for n in names))
-    if len(roots) == 1:  # one repo: show repo-relative paths
-        extra = [c[len(next(iter(roots))) + 1:] for c in extra]
+    extra = [c[len(root.rstrip("/")) + 1:] for c in extra]  # repo-relative
     return missing, extra
 
 
