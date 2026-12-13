@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""
+Subagent Report Verify (SubagentStop)
+
+Compares the "Changed files" list in a subagent's final report with what git
+says actually changed while the subagent ran, and shows a warning to the user
+when they disagree:
+
+  - files the report claims to have changed that git shows unchanged
+  - files git shows changed that the report does not mention
+
+Warn-only: it never blocks or resumes the subagent. The warning goes out as
+`systemMessage` (shown to the user). Any error exits 0 silently. No network;
+it only runs read-only git commands (rev-parse, log, status).
+
+The report section is found by a heading such as "Changed files:",
+"Files changed", "Modified files" or "Files modified" (case-insensitive,
+markdown bold/heading allowed). Override with the SUBAGENT_REPORT_HEADING
+environment variable (a Python regex). Reports without that section, or with
+"none" / "-" under it, are skipped.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime
+
+HEADING = re.compile(
+    os.environ.get("SUBAGENT_REPORT_HEADING")
+    or r"(?:changed|modified|edited)\s+files|files\s+(?:changed|modified|edited)",
+    re.I,
+)
+# The section ends at the next markdown heading, bold label or "Label:" line.
+NEXT_SECTION = re.compile(r"\n\s*(?:#|\*\*|[A-Z][A-Za-z /-]{1,40}:)")
+# A file name or path with an extension; no spaces (wrap paths with spaces in backticks).
+FILE = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*\w\.[A-Za-z][A-Za-z0-9]{0,5}\b")
+MAX_LISTED = 5
+
+
+def read_transcript(path):
+    """(text of the last assistant message, timestamp of the first entry)."""
+    report, start = "", None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            entry = json.loads(line)
+            start = start or entry.get("timestamp")
+            if entry.get("type") != "assistant":
+                continue
+            for c in (entry.get("message") or {}).get("content") or []:
+                if c.get("type") == "text" and c.get("text", "").strip():
+                    report = c["text"]
+    return report, datetime.fromisoformat(start.replace("Z", "+00:00"))
+
+
+def claimed(report):
+    """File names listed under the changed-files heading; empty set if there is none."""
+    m = HEADING.search(report)
+    if not m:
+        return set()
+    section = report[m.end():].lstrip(":*# \t\r\n")
+    end = NEXT_SECTION.search(section)
+    section = section[:end.start()] if end else section
+    names = set()
+    for t in re.findall(r"`([^`\n]+)`", section):  # backticks keep paths with spaces intact
+        if FILE.search(t) and "://" not in t:
+            names.add(t.strip())
+    for t in FILE.findall(re.sub(r"`[^`\n]+`|\S+://\S+", " ", section)):
+        names.add(t)
+    return {n.replace("\\", "/").rstrip("/.") for n in names}
+
+
+def git(cwd, *args):
+    p = subprocess.run(["git", "-C", cwd, "-c", "core.quotepath=false", *args], capture_output=True, timeout=4)
+    return p.stdout.decode("utf-8", "replace") if p.returncode == 0 else None
+
+
+def changed_since(root, start):
+    """Absolute paths (with /) changed in the repo since the subagent started."""
+    # shortcut: commits are matched by time (--since), so a parallel agent's commits in the same repo count too.
+    paths = set(filter(None, (git(root, "log", f"--since={start.isoformat()}", "--name-only", "--format=", "-z") or "").split("\0")))
+    status = (git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all") or "").split("\0")
+    i = 0
+    while i < len(status):
+        e = status[i]
+        if len(e) > 3:
+            full = os.path.join(root, e[3:])
+            # shortcut: an uncommitted change counts when its mtime is after the start; deleted files are skipped.
+            if os.path.exists(full) and os.path.getmtime(full) >= start.timestamp():
+                paths.add(e[3:])
+        i += 2 if e[:1] in ("R", "C") else 1  # with -z a rename's old path is a separate field
+    return {os.path.join(root, p).replace("\\", "/") for p in paths}
+
+
+def matches(full, name):
+    full, name = full.lower(), name.lower()
+    name = name[2:] if name.startswith("./") else name
+    return full == name or full.endswith("/" + name)
+
+
+def compare(report, start, cwd):
+    """(claimed but unchanged, changed but not claimed), or None when there is nothing to check."""
+    names = claimed(report)
+    if not names:
+        return None
+    roots = set()
+    for d in [cwd] + [os.path.dirname(n) for n in names if os.path.isabs(n)]:
+        r = os.path.isdir(d) and git(d, "rev-parse", "--show-toplevel")
+        if r:
+            roots.add(r.strip())
+    if not roots:
+        return None
+    changed = set().union(*(changed_since(r, start) for r in roots))
+    missing = []
+    for n in sorted(names):
+        if any(matches(c, n) for c in changed):
+            continue
+        # shortcut: only names that exist on disk are reported, so words like "Next.js" stay quiet; gitignored files can false-alarm.
+        if os.path.isfile(n if os.path.isabs(n) else os.path.join(cwd, n)):
+            missing.append(n)
+    extra = sorted(c for c in changed if not any(matches(c, n) for n in names))
+    if len(roots) == 1:  # one repo: show repo-relative paths
+        extra = [c[len(next(iter(roots))) + 1:] for c in extra]
+    return missing, extra
+
+
+def message(agent, missing, extra):
+    def short(xs):
+        return ", ".join(xs[:MAX_LISTED]) + (f" (+{len(xs) - MAX_LISTED} more)" if len(xs) > MAX_LISTED else "")
+    parts = []
+    if missing:
+        parts.append("reported as changed but unchanged in git: " + short(missing))
+    if extra:
+        parts.append("changed in git but missing from the report: " + short(extra))
+    return f"Subagent report check ({agent}): " + "; ".join(parts) if parts else None
+
+
+def main():
+    try:
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+        report, start = read_transcript(data["agent_transcript_path"])
+        report = data.get("last_assistant_message") or report
+        result = compare(report, start, data.get("cwd") or os.getcwd())
+        msg = result and message((data.get("agent_type") or "subagent").split(":")[-1], *result)
+        if msg:
+            sys.stdout.write(json.dumps({"systemMessage": msg}))
+    except Exception:
+        pass  # fail-open: never break the session
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
