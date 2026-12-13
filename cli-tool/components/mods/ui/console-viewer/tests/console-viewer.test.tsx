@@ -1,6 +1,6 @@
 // Run with: claude plugin test ui/console-viewer
 import { describe, expect, test } from 'claude-code/testing'
-import { SECTIONS, ago, antVersion, bytes, classify, compact, isAnthropicAnt, listArgv, parseJsonl, profileName, reason } from '../hooks/console.ts'
+import { SECTIONS, ago, antVersion, bytes, classify, compact, countLabel, isAnthropicAnt, listArgv, parseJsonl, profileName, reason } from '../hooks/console.ts'
 
 const NOW = Date.parse('2026-12-13T15:40:00Z')
 const section = (id: string) => SECTIONS.find(s => s.id === id)!
@@ -13,8 +13,13 @@ describe('ant', () => {
   })
 
   test('lists every section as jsonl with a cap, no shell', () => {
-    expect(listArgv(section('sessions'))).toEqual(['ant', 'beta:sessions', 'list', '--max-items', '50', '--format', 'jsonl'])
+    expect(listArgv(section('sessions'))).toEqual(['ant', 'beta:sessions', 'list', '--max-items', '500', '--format', 'jsonl'])
     expect(SECTIONS.map(s => s.id)).toEqual(['agents', 'sessions', 'deployments', 'environments', 'memory', 'vaults', 'files', 'skills'])
+  })
+
+  test('marks a section that hit the cap', () => {
+    expect(countLabel(50)).toBe('50')
+    expect(countLabel(500)).toBe('500+')
   })
 
   test('reads the active profile from auth status', () => {

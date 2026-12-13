@@ -1,6 +1,6 @@
 {
   "name": "console-viewer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A side pane with what your Claude Console holds, read through Anthropic's CLI (ant): agents, sessions, deployments, environments, memory stores and credential vaults, plus files and skills. The sidebar follows the Console's sections; each item opens to its details. Says how to install ant when it is missing and how to sign in when it is signed out. Read-only.",
   "author": {
     "name": "claude-code-templates",
