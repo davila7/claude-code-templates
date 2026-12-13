@@ -18,8 +18,12 @@ The report section is found by a heading at the start of a line such as
 (case-insensitive, markdown bold/heading allowed). Override with the
 SUBAGENT_REPORT_HEADING environment variable (a Python regex; an invalid one
 falls back to the default). Reports without that section, or with "none" / "-"
-under it, are skipped. If the section has list items, only those are read.
-Names need an extension unless wrapped in backticks (`Dockerfile`).
+under it, are skipped. Only list items ("-", "*", "1.") in the section are
+read; from each item the first backticked path (a comma- or space-separated
+run of backticked paths counts as one) or else its first word is taken, so
+prose like "see docs/README.md" is not a claim. A ":line" suffix is dropped.
+No extension is needed (Dockerfile, .gitignore). Path case follows
+os.path.normcase (ignored on Windows only).
 """
 
 import json
@@ -43,15 +47,12 @@ def heading(pattern):
 HEADING = heading(os.environ.get("SUBAGENT_REPORT_HEADING") or DEFAULT_HEADING)
 # The section ends at the next markdown heading, bold label or "Label:" line.
 NEXT_SECTION = re.compile(r"\n\s*(?:#|\*\*|[A-Z][A-Za-z /-]{1,40}:)")
-# A file name or path with an extension; no spaces (wrap paths with spaces in backticks).
-FILE = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*\w\.[A-Za-z][A-Za-z0-9]{0,5}\b")
-# Inside backticks extensionless names count too (Dockerfile, .gitignore, bin/run).
+# A path-like token, extension optional (Dockerfile, .gitignore, bin/run).
 # shortcut: it needs a capital, dot or slash so `none` / `-` stay words; lowercase root names (`gradlew`) are missed.
 PATH_TOKEN = re.compile(r"(?:[A-Za-z]:)?[\w\-./\\]*[A-Z./\\][\w\-./\\]*")
-LIST_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])\s.*$", re.M)
+LIST_ITEM = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])\s+(.*)$", re.M)
+TICKS = re.compile(r"`[^`\n]+`(?:[\s,]*`[^`\n]+`)*")  # first backticked path(s) in an item
 LINE_SUFFIX = re.compile(r":\d+(?:[-:]\d+)*$")  # src/a.py:12, src/a.py:12-20
-# Windows and macOS file systems are case-insensitive by default.
-CASELESS = sys.platform in ("win32", "darwin")
 MAX_LISTED = 5
 
 
@@ -78,16 +79,16 @@ def claimed(report):
     section = report[m.end():].lstrip(":*# \t")  # rest of the heading line only; a "* " bullet below stays
     end = NEXT_SECTION.search(section)
     section = section[:end.start()] if end else section
-    # A list, when there is one, is the claim; prose around it ("see docs/README.md") is not.
-    section = "\n".join(LIST_ITEM.findall(section)) or section
     names = set()
-    for span in re.findall(r"`([^`\n]+)`", section):  # backticks keep paths with spaces intact
-        for t in span.split(","):
-            t = LINE_SUFFIX.sub("", t.strip())
-            if t and "://" not in t and (FILE.search(t) or PATH_TOKEN.fullmatch(t)):
+    # Only list items are claims; prose in the section ("see docs/README.md") is not.
+    for item in LIST_ITEM.findall(section):
+        ticks = TICKS.search(item)
+        # shortcut: tokens split on spaces too, so a path containing spaces is missed (no warning, not a false one).
+        tokens = re.split(r"[\s,`]+", ticks.group()) if ticks else item.split()[:1]
+        for t in tokens:
+            t = LINE_SUFFIX.sub("", t.strip("*_()[]<>\"';:,"))
+            if "://" not in t and PATH_TOKEN.fullmatch(t):
                 names.add(t)
-    for t in FILE.findall(re.sub(r"`[^`\n]+`|\S+://\S+", " ", section)):
-        names.add(t)
     return {n for n in (n.replace("\\", "/").rstrip("/.") for n in names) if n}
 
 
@@ -114,8 +115,8 @@ def changed_since(root, start):
 
 
 def matches(full, name):
-    if CASELESS:
-        full, name = full.lower(), name.lower()
+    # normcase lowercases on Windows only (and turns / into \\, so it is undone).
+    full, name = (os.path.normcase(x).replace("\\", "/") for x in (full, name))
     name = name[2:] if name.startswith("./") else name
     return full == name or full.endswith("/" + name)
 

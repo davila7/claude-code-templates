@@ -25,21 +25,20 @@ assert claimed('Unchanged files:\n- a.py\n') == set()
 assert claimed('No files changed in docs/x.md, as asked.\n\n## Changed files\n- b.py\n') == {'b.py'}
 assert claimed('**Files modified:**\n* a.py\n* b.py\n') == {'a.py', 'b.py'}
 
-# Backticks: extensionless names, :line suffixes, comma-separated paths; plain words stay words.
-assert claimed('Changed files:\n- `Dockerfile`\n- `.gitignore`\n- `bin/run`\n') == {'Dockerfile', '.gitignore', 'bin/run'}
+# Extensionless names, :line suffixes, comma/space-separated backtick paths; plain words stay words.
+assert claimed('Changed files:\n- `Dockerfile`\n- `.gitignore`\n- `bin/run`\n- Makefile: new target\n') == {'Dockerfile', '.gitignore', 'bin/run', 'Makefile'}
 assert claimed('Changed files:\n- `none`\n') == set()
-assert claimed('Changed files:\n- `src/a.py:12`, `b.py:3-9`\n- `c.py, d/e.py`\n') == {'src/a.py', 'b.py', 'c.py', 'd/e.py'}
+assert claimed('Changed files:\n- `src/a.py:12`, `b.py:3-9`\n- `c.py, d/e.py`\n- `f.py g.py`\n3. h.py:7\n') == {'src/a.py', 'b.py', 'c.py', 'd/e.py', 'f.py', 'g.py', 'h.py'}
 
-# With a list, prose in the section is not a claim; without one, an inline list still works.
+# Only list items count, and only their first path: prose and descriptions are not claims.
 assert claimed('Changed files:\n- a.py\n\nSee docs/README.md for details.\n') == {'a.py'}
-assert claimed('Changed files: a.py, b.py\n') == {'a.py', 'b.py'}
+assert claimed('Changed files:\n- `a.py`: now calls `util.parse` as README.md says\n') == {'a.py'}
+assert claimed('Changed files: a.py, b.py\n') == set()
 
-# Matching: suffix only at a path boundary; case only ignored on case-insensitive platforms.
+# Matching: suffix only at a path boundary; case follows os.path.normcase (ignored on Windows only).
 assert srv.matches('/r/src/a.py', 'a.py') and not srv.matches('/r/xa.py', 'a.py')
-srv.CASELESS = False
-assert not srv.matches('/r/src/Foo.py', 'src/foo.py')
-srv.CASELESS = True
-assert srv.matches('/r/src/Foo.py', 'src/foo.py')
+assert srv.matches('/r/src/Foo.py', 'src/foo.py') == (os.path.normcase('A') == 'a')
+assert srv.matches('/r/src/Foo.py', 'src/Foo.py')
 
 # End to end: the report claims b.py, git shows a.py changed.
 with tempfile.TemporaryDirectory(prefix='srv-check-') as repo:
