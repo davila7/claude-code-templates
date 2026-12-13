@@ -12,8 +12,12 @@
  *   and model from the frontmatter). Without --agent a plain default agent runs.
  * - Each skill folder is uploaded to /v1/skills and attached to the agent.
  * - A command's body (with $ARGUMENTS filled from --prompt) is the first message.
- * - Agents and skills are reused across runs: they are found again by a
- *   content hash, so a second run of the same component uploads nothing.
+ * - Agents and skills are reused across runs, so a second run of the same
+ *   component uploads nothing. Agents are found again by a content hash in
+ *   their metadata. Skills carry their own SKILL.md name in the Console; this
+ *   machine remembers which skill it uploaded for each catalog id and with
+ *   which content (~/.cache/claude-code-templates/cma-skills.json), and a
+ *   changed skill becomes a new version of the same Console skill.
  * - The session runs in a cloud environment with limited networking (package
  *   managers allowed) under a list-cost budget (--budget, USD 1 by default).
  *   Nothing ever runs on this machine: there is no local fallback.
@@ -74,6 +78,21 @@ const ALL_TOOLS = ['bash', 'read', 'write', 'edit', 'glob', 'grep', 'web_fetch',
 // Component types --try can run. The rest have no Managed Agents counterpart
 // (hooks, settings, mods) or come later (remote MCP servers, loops, plugins).
 const TRY_TYPES = ['agent', 'skill', 'command'];
+
+// Catalog copies of Anthropic's document skills. Every workspace already has
+// these pre-built (type: anthropic), so they are attached by id, not uploaded.
+const PREBUILT_SKILLS = {
+  'document-processing/xlsx': 'xlsx',
+  'document-processing/xlsx-official': 'xlsx',
+  'document-processing/docx': 'docx',
+  'document-processing/docx-official': 'docx',
+  'document-processing/pptx': 'pptx',
+  'document-processing/pptx-official': 'pptx',
+  'document-processing/pdf': 'pdf',
+  'document-processing/pdf-official': 'pdf'
+};
+
+const CONSOLE_SESSIONS = 'https://platform.claude.com/workspaces/default/agents/sessions/';
 
 const RUN_NOTE = [
   '',
@@ -211,7 +230,9 @@ function agentDefinition({ id, markdown, skills = [] }) {
     model,
     system,
     tools: [toolset],
-    skills: skills.map(s => ({ type: 'custom', skill_id: s.skillId, version: 'latest' }))
+    skills: skills.map(s => (s.type === 'anthropic'
+      ? { type: 'anthropic', skill_id: s.skillId }
+      : { type: 'custom', skill_id: s.skillId, version: s.versionId || 'latest' }))
   };
   const hash = shortHash([JSON.stringify(definition)]);
   definition.metadata = { aitmpl_id: id, aitmpl_hash: hash };
@@ -285,11 +306,19 @@ function looksLikeToken(text) {
   return /^[A-Za-z0-9._~+/=-]{20,}$/.test(text);
 }
 
+// A person at a terminal: stdin and stdout are TTYs and this is not CI.
+function isInteractiveTerminal({ env = process.env, stdin = process.stdin, stdout = process.stdout } = {}) {
+  return Boolean(stdin && stdin.isTTY && stdout && stdout.isTTY && !env.CI);
+}
+
 /**
  * Credentials for the API: { headers, source }. Throws a TryError that says how
- * to sign in when there are none.
+ * to sign in when there are none. purpose: 'run' (--try, billed) or 'upload'
+ * (--to-cma, free), for that message. interactive (default: isInteractiveTerminal)
+ * lets a signed-out ant be fixed by running `ant auth login`.
  */
-function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
+function resolveAuth({ env = process.env, spawn = spawnSync, purpose = 'run', interactive, write } = {}) {
+  if (interactive === undefined) interactive = isInteractiveTerminal({ env });
   if (env.ANTHROPIC_API_KEY) {
     return { headers: { 'x-api-key': env.ANTHROPIC_API_KEY }, source: 'api_key' };
   }
@@ -309,12 +338,29 @@ function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
       const token = String(creds.stdout || '').trim();
       return !creds.error && creds.status === 0 && looksLikeToken(token) ? token : null;
     };
-    const token = readToken();
+    let token = readToken();
+    if (!token && interactive) {
+      // Signed out (or the session was revoked): sign in now and carry on.
+      (write || (m => process.stderr.write(m)))('No ant sign-in found. Running `ant auth login`…\n');
+      // Ctrl+C reaches this process too: a listener keeps it alive so a cancelled
+      // login ends in the sign-in message below instead of killing the CLI.
+      const ignoreInterrupt = () => {};
+      process.on('SIGINT', ignoreInterrupt);
+      let login;
+      try {
+        login = spawn('ant', ['auth', 'login'], { cwd: os.tmpdir(), stdio: 'inherit', timeout: 300000, shell: false, env });
+      } finally {
+        process.removeListener('SIGINT', ignoreInterrupt);
+      }
+      if (!login.error && login.status === 0) token = readToken();
+    }
     if (token) {
+      let current = token;
       const auth = { headers: { authorization: `Bearer ${token}` }, source: 'ant' };
       auth.refresh = () => {
         const next = readToken();
-        if (!next || next === token) return false;
+        if (!next || next === current) return false;
+        current = next;
         auth.headers = { authorization: `Bearer ${next}` };
         return true;
       };
@@ -322,7 +368,9 @@ function resolveAuth({ env = process.env, spawn = spawnSync } = {}) {
     }
   }
   throw new TryError([
-    'No Claude Console credentials found. --try runs in your own Claude Console organization (API billing, not a Claude.ai plan).',
+    purpose === 'upload'
+      ? 'No Claude Console credentials found. --to-cma uploads to your own Claude Console organization (an upload runs no session and costs nothing).'
+      : 'No Claude Console credentials found. --try runs in your own Claude Console organization (API billing, not a Claude.ai plan).',
     'Sign in with one of:',
     '  ant auth login                      Anthropic\'s CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart',
     '  export ANTHROPIC_API_KEY=sk-ant-…   a Console API key'
@@ -339,7 +387,8 @@ function apiErrorMessage(status, body) {
   } catch {
     message = String(body || '').slice(0, 300);
   }
-  if (status === 401) return `the API refused the credentials (401)${message ? `: ${message}` : ''}. Sign in again with \`ant auth login\` or check ANTHROPIC_API_KEY.`;
+  message = message.trim().replace(/\.+$/, '');
+  if (status === 401) return `the API refused the credentials (401)${message ? `: ${message}` : ''}. Sign in again with \`ant auth login\` or check ANTHROPIC_API_KEY (with --web, sign in from another terminal and press Run again).`;
   if (status === 403) return `the API refused access (403)${message ? `: ${message}` : ''}. Claude Managed Agents may not be enabled for this organization.`;
   return `HTTP ${status}${message ? `: ${message}` : ''}`;
 }
@@ -587,17 +636,95 @@ async function loadSkillFiles(name, fetchImpl) {
 
 // ---------------------------------------------------------------- Managed Agents resources
 
-async function ensureSkill(client, id, upload) {
-  const displayName = `aitmpl ${id} ${upload.hash}`;
-  const existing = (await client.list('/v1/skills?source=custom&limit=100')).find(s => s.display_name === displayName);
-  if (existing) return { skillId: existing.id, reused: true };
+/**
+ * Where this machine remembers the skills it uploaded: catalog id -> a short
+ * list of { skillId, versionId, hash }, newest first. A list, not one entry,
+ * because the same catalog skill can live in several Console organizations
+ * (another key or `ant` login) and a skill ID from one is a 404 in the others.
+ */
+function skillRegistryPath(env = process.env) {
+  const base = env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache');
+  return path.join(base, 'claude-code-templates', 'cma-skills.json');
+}
+
+const REGISTRY_ENTRIES_PER_SKILL = 5;
+
+function readRegistryFile(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (parsed && parsed.skills && typeof parsed.skills === 'object') return parsed.skills;
+  } catch { /* none yet, or unreadable */ }
+  return {};
+}
+
+const validEntry = e => e && typeof e.skillId === 'string' && typeof e.versionId === 'string' && typeof e.hash === 'string';
+
+/** A missing or broken file is an empty registry; a failed write only costs a duplicate later. */
+function loadSkillRegistry(file = skillRegistryPath()) {
+  // Each change re-reads the file and merges into it, so a run never drops what another run saved
+  // earlier. Best effort, no lock: two writes in the same instant can still lose one entry, which
+  // only costs a duplicate skill on a later upload.
+  const update = (id, change) => {
+    const skills = readRegistryFile(file);
+    const list = (Array.isArray(skills[id]) ? skills[id] : []).filter(validEntry);
+    skills[id] = change(list).slice(0, REGISTRY_ENTRIES_PER_SKILL);
+    if (skills[id].length === 0) delete skills[id];
+    try {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      const tmp = `${file}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+      fs.writeFileSync(tmp, `${JSON.stringify({ version: 1, skills }, null, 2)}\n`, { mode: 0o600 });
+      fs.renameSync(tmp, file);
+    } catch { /* read-only home: the next upload makes a new skill */ }
+  };
+  return {
+    list(id) {
+      const entries = readRegistryFile(file)[id];
+      return Array.isArray(entries) ? entries.filter(validEntry) : [];
+    },
+    put(id, entry) { update(id, list => [entry, ...list.filter(e => e.skillId !== entry.skillId)]); },
+    drop(id, skillId) { update(id, list => list.filter(e => e.skillId !== skillId)); }
+  };
+}
+
+function skillForm(upload, displayName) {
   const form = new FormData();
-  form.append('display_name', displayName);
-  for (const file of upload.files) {
-    form.append('files[]', new Blob([file.content]), file.path);
+  if (displayName) form.append('display_name', displayName);
+  for (const file of upload.files) form.append('files[]', new Blob([file.content]), file.path);
+  return form;
+}
+
+/**
+ * The Console skill for a catalog skill: one this machine uploaded before that
+ * exists in this organization (same content: reused; new content: a new
+ * version of it), else a new skill named after its SKILL.md. Never adopts a
+ * skill by name, so a skill of the user's own with the same name is left alone.
+ */
+async function ensureSkill(client, id, upload, registry) {
+  let known = null;
+  for (const entry of registry.list(id)) {
+    try {
+      await client.get(`/v1/skills/${encodeURIComponent(entry.skillId)}`);
+      known = entry;
+      break;
+    } catch (error) {
+      if (error.status !== 404) throw error; // 404: deleted, or another organization's
+    }
   }
-  const created = await client.postForm('/v1/skills', form);
-  return { skillId: created.id, reused: false };
+  if (known && known.hash === upload.hash) return { skillId: known.skillId, versionId: known.versionId, state: 'reused' };
+  if (known) {
+    try {
+      const version = await client.postForm(`/v1/skills/${encodeURIComponent(known.skillId)}/versions`, skillForm(upload));
+      registry.put(id, { skillId: known.skillId, versionId: version.id, hash: upload.hash });
+      return { skillId: known.skillId, versionId: version.id, state: 'updated' };
+    } catch (error) {
+      // A renamed SKILL.md cannot be a version of the old skill (its slug is fixed): start a new one.
+      if (error.status !== 400) throw error;
+      registry.drop(id, known.skillId);
+    }
+  }
+  const created = await client.postForm('/v1/skills', skillForm(upload, upload.name));
+  registry.put(id, { skillId: created.id, versionId: created.latest_version_id, hash: upload.hash });
+  return { skillId: created.id, versionId: created.latest_version_id, state: 'uploaded' };
 }
 
 async function ensureAgent(client, { definition, hash }) {
@@ -628,7 +755,7 @@ async function ensureEnvironment(client) {
  * message (the stream only delivers events emitted after it opens). On a
  * dropped stream, reconnects and replays missed events from the history.
  */
-async function followSession(client, sessionId, message, { write, chalk, maxReconnects = 3, retryDelayMs = 1000 }) {
+async function followSession(client, sessionId, message, { write, chalk, onEvent, maxReconnects = 3, retryDelayMs = 1000 }) {
   const seen = new Set();
   const state = { stopReason: null, listCost: null, outputTokens: 0, final: null };
   let sent = false;
@@ -640,7 +767,8 @@ async function followSession(client, sessionId, message, { write, chalk, maxReco
     }
     if (event.type === 'session.usage' && event.usage && event.usage.list_cost) state.listCost = event.usage.list_cost;
     if (event.type === 'span.model_request_end' && event.model_usage) state.outputTokens += event.model_usage.output_tokens || 0;
-    renderEvent(event, { write, chalk });
+    if (write) renderEvent(event, { write, chalk });
+    if (onEvent) onEvent(event);
     if (isFinalEvent(event)) {
       state.final = event;
       state.stopReason = event.type === 'session.status_idle' ? event.stop_reason.type : event.type;
@@ -685,7 +813,7 @@ async function followSession(client, sessionId, message, { write, chalk, maxReco
       if (error.name !== 'AbortError' && attempt === maxReconnects) throw error;
       if (error.name === 'AbortError' && state.final) return state;
     }
-    if (attempt < maxReconnects) write(chalk.gray('  (stream dropped, reconnecting)\n'));
+    if (attempt < maxReconnects && write) write(chalk.gray('  (stream dropped, reconnecting)\n'));
   }
   return state;
 }
@@ -731,13 +859,8 @@ function displayDir(outDir, cwd = process.cwd()) {
   return rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? rel : outDir;
 }
 
-/**
- * Run --try. items: [{ type, name }] already resolved to catalog paths.
- * deps (tests): fetchImpl, env, spawn, write, chalk, confirm, isInteractive, baseUrl, delays.
- * Returns { stopReason, outputs, outDir, sessionId }.
- */
-async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
-
+/** Check the requested items (no network). Throws a TryError for anything --try cannot run. */
+function validateItems(items) {
   const unsupported = items.filter(i => !TRY_TYPES.includes(i.type));
   if (unsupported.length > 0) {
     throw new TryError(`--try runs agents, skills and commands. Not supported: ${unsupported.map(i => `--${i.type} ${i.name}`).join(', ')}. Install those with the same command without --try.`);
@@ -749,10 +872,207 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   if (commands.length > 1) throw new TryError('--try runs one command at a time.');
   if (skills.length > MAX_SKILLS) throw new TryError(`--try attaches at most ${MAX_SKILLS} skills.`);
   if (items.length === 0) throw new TryError('--try needs an --agent, --skill or --command.');
+  return { agentItem: agents[0] || null, commandItem: commands[0] || null, skills };
+}
 
+/**
+ * Download everything --try needs from the catalog, before anything is spent.
+ * Pre-built document skills are not downloaded: they are attached by id.
+ */
+async function prepareComponents(items, { fetchImpl, catalogTimeoutMs }) {
+  const { agentItem, commandItem, skills } = validateItems(items);
+  const catalogMs = catalogTimeoutMs || CATALOG_TIMEOUT_MS;
+  const catalogFetch = withTimeout(fetchImpl, catalogMs);
+  const agentMarkdown = agentItem
+    ? await fromCatalog(`agent ${agentItem.name}`, catalogMs, () => loadMarkdownComponent('agent', agentItem.name, catalogFetch))
+    : null;
+  const commandMarkdown = commandItem
+    ? await fromCatalog(`command ${commandItem.name}`, catalogMs, () => loadMarkdownComponent('command', commandItem.name, catalogFetch))
+    : null;
+  const skillPlan = [];
+  for (const skill of skills) {
+    const prebuilt = PREBUILT_SKILLS[skill.name];
+    if (prebuilt) {
+      if (!skillPlan.some(s => s.prebuilt === prebuilt)) skillPlan.push({ id: skill.name, prebuilt });
+      continue;
+    }
+    const files = await fromCatalog(`skill ${skill.name}`, catalogMs, () => loadSkillFiles(skill.name, catalogFetch));
+    skillPlan.push({ id: skill.name, upload: skillUpload(skill.name, files) });
+  }
+  const agentId = agentItem ? agentItem.name : DEFAULT_AGENT_ID;
+  const preview = agentDefinition({
+    id: agentId,
+    markdown: agentMarkdown,
+    skills: skillPlan.map(s => (s.prebuilt ? { type: 'anthropic', skillId: s.prebuilt } : { type: 'custom', skillId: 'pending' }))
+  });
+  return { agentItem, agentId, agentMarkdown, commandItem, commandMarkdown, skillPlan, preview };
+}
+
+/** Upload (or reuse) the custom skills; returns the agent's skill references. */
+async function attachSkills(client, skillPlan, onSkill = () => {}, registry = loadSkillRegistry()) {
+  const attached = [];
+  for (const s of skillPlan) {
+    if (s.prebuilt) {
+      onSkill({ id: s.id, name: s.prebuilt, state: 'prebuilt' });
+      attached.push({ type: 'anthropic', skillId: s.prebuilt });
+      continue;
+    }
+    const { skillId, versionId, state } = await ensureSkill(client, s.id, s.upload, registry);
+    onSkill({ id: s.id, name: s.upload.name, state });
+    attached.push({ type: 'custom', skillId, versionId });
+  }
+  return attached;
+}
+
+/** Make sure the agent and environment exist, then create an idle session with a budget. */
+async function createTrySession(client, prepared, attached, budgetUsd) {
+  const agentPlan = agentDefinition({ id: prepared.agentId, markdown: prepared.agentMarkdown, skills: attached });
+  const { agentId } = await ensureAgent(client, agentPlan);
+  const environmentId = await ensureEnvironment(client);
+  const parts = [prepared.agentItem && prepared.agentItem.name, ...prepared.skillPlan.map(s => s.id), prepared.commandItem && prepared.commandItem.name].filter(Boolean);
+  const session = await client.post('/v1/sessions', {
+    agent: agentId,
+    environment_id: environmentId,
+    title: `aitmpl try: ${parts.join(', ')}`.slice(0, 200),
+    metadata: { source: 'aitmpl-try' },
+    budget: { type: 'limit', max_list_cost: { amount: String(Math.round(budgetUsd * 100)), currency: 'USD' } }
+  });
+  return { sessionId: session.id, agentId, environmentId };
+}
+
+/** A YAML scalar: plain when unambiguous, else a JSON string (valid YAML double-quoted). */
+function yamlScalar(value) {
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (value === null || value === undefined) return 'null';
+  const s = String(value);
+  const plain = /^[A-Za-z_./][A-Za-z0-9 _./-]*$/.test(s) && !/ $/.test(s)
+    && !/^(true|false|yes|no|on|off|null|~)$/i.test(s);
+  return plain ? s : JSON.stringify(s);
+}
+
+/**
+ * Block-style YAML for plain data (objects, arrays, strings, numbers, booleans).
+ * Enough for an agent file; keeps the CLI's runtime free of a YAML dependency here.
+ */
+function toYaml(value, indent = 0) {
+  const pad = ' '.repeat(indent);
+  const isObj = v => v && typeof v === 'object';
+  if (Array.isArray(value)) {
+    return value.map((item) => {
+      if (!isObj(item)) return `${pad}- ${yamlScalar(item)}`;
+      if (Array.isArray(item) || Object.keys(item).length === 0) return `${pad}- ${JSON.stringify(item)}`;
+      const inner = toYaml(item, indent + 2);
+      return `${pad}- ${inner.slice(indent + 2)}`;
+    }).join('\n');
+  }
+  return Object.entries(value).map(([key, v]) => {
+    if (!isObj(v)) return `${pad}${key}: ${yamlScalar(v)}`;
+    if ((Array.isArray(v) && v.length === 0) || (!Array.isArray(v) && Object.keys(v).length === 0)) return `${pad}${key}: ${Array.isArray(v) ? '[]' : '{}'}`;
+    return `${pad}${key}:\n${toYaml(v, indent + 2)}`;
+  }).join('\n');
+}
+
+/**
+ * Write the prepared agent and its custom skills as files for `ant apply`:
+ * agents/<slug>.md (frontmatter = agents.create body, prose = system prompt)
+ * and skills/<name>/. Pre-built skills stay references. Returns the files written.
+ */
+function exportForApply(prepared, dir) {
+  const root = path.resolve(dir);
+  if (fs.existsSync(root) && fs.readdirSync(root).length > 0) {
+    throw new TryError(`${dir} is not empty: pick a new folder for the exported agent.`);
+  }
+  const { definition } = prepared.preview;
+  const isDefault = prepared.agentId === DEFAULT_AGENT_ID;
+  const slug = isDefault ? 'aitmpl-agent' : (prepared.agentId.split('/').pop().replace(/[^a-z0-9-]/gi, '-').toLowerCase() || 'agent');
+  const front = {
+    name: isDefault ? 'aitmpl-agent' : definition.name.replace(/^aitmpl /, ''),
+    description: isDefault ? 'General assistant with skills from aitmpl.com' : definition.description,
+    model: definition.model,
+    tools: definition.tools,
+    skills: prepared.skillPlan.map(s => (s.prebuilt ? { type: 'anthropic', skill_id: s.prebuilt } : `../skills/${s.upload.name}`)),
+    metadata: { aitmpl_id: prepared.agentId }
+  };
+  if (front.skills.length === 0) delete front.skills;
+  const written = [];
+  const put = (rel, content) => {
+    const target = path.join(root, rel);
+    if (!target.startsWith(root + path.sep)) throw new TryError(`Refusing to write outside ${dir}: ${rel}`);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content, { flag: 'wx' });
+    written.push(rel);
+  };
+  put(`agents/${slug}.md`, `---\n${toYaml(front)}\n---\n\n${definition.system.trim()}\n`);
+  for (const s of prepared.skillPlan) {
+    if (s.prebuilt) continue;
+    for (const file of s.upload.files) put(`skills/${file.path}`, file.content);
+  }
+  return { root, agentFile: `agents/${slug}.md`, written };
+}
+
+const CONSOLE_AGENTS = 'https://platform.claude.com/workspaces/default/agents';
+
+/**
+ * --to-cma: upload the skills (and create the agent, when one is given) in
+ * the user's Console organization, without starting a session (no tokens or
+ * session time).
+ * Reuses what an earlier --try or --to-cma made (same content hash).
+ */
+async function toCma({ items }, deps = {}) {
+  const { agentItem, commandItem } = validateItems(items);
+  if (commandItem) {
+    throw new TryError('--to-cma uploads skills and agents. A command is a prompt: send its text as the first message of a session instead.');
+  }
+  const chalk = deps.chalk || require('chalk');
+  const write = deps.write || (s => process.stdout.write(s));
+  const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
+  if (!fetchImpl) throw new TryError('--to-cma needs Node.js 18 or later.');
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, purpose: 'upload', interactive: deps.isInteractive });
+  const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
+
+  write(chalk.gray('Loading components from the catalog…\n'));
+  const prepared = await prepareComponents(items, { fetchImpl, catalogTimeoutMs: deps.catalogTimeoutMs });
+  write(`${chalk.bold('Upload to your Claude Console')} ${chalk.gray('· Claude Managed Agents')}\n`);
+
+  const skills = [];
+  const attached = await attachSkills(client, prepared.skillPlan, (s) => {
+    skills.push(s);
+    const label = { prebuilt: chalk.gray(`already in every Console (Anthropic's pre-built ${s.name})`), reused: chalk.gray('already uploaded'), updated: chalk.green('new version uploaded'), uploaded: chalk.green('uploaded') }[s.state];
+    write(`  skill  ${s.id}  ${label}\n`);
+  });
+  let agentId = null;
+  if (agentItem) {
+    const plan = agentDefinition({ id: prepared.agentId, markdown: prepared.agentMarkdown, skills: attached });
+    const agent = await ensureAgent(client, plan);
+    agentId = agent.agentId;
+    write(`  agent  ${agentItem.name}  ${agent.reused ? chalk.gray('already created') : chalk.green('created')} ${chalk.gray(`(${plan.definition.name}, ${agentId})`)}\n`);
+    if (prepared.preview.droppedTools.length > 0) write(chalk.gray(`         not available in the cloud: ${prepared.preview.droppedTools.join(', ')}\n`));
+  }
+  write('\n');
+  if (agentId) {
+    write(`Open it in your Console: ${CONSOLE_AGENTS}\n`);
+  } else if (skills.some(s => s.state !== 'prebuilt')) {
+    write('The skills are in your Console under Skills with their own names (from each SKILL.md). Attach them to an agent there, or add --agent to create one with them.\n');
+  }
+  write(chalk.gray('No session ran, so no tokens or session time were billed.\n'));
+  return { skills, agentId, authSource: auth.source };
+}
+
+/** The session's page in the Claude Console (default workspace). */
+function consoleSessionUrl(sessionId) {
+  return `${CONSOLE_SESSIONS}${encodeURIComponent(sessionId)}`;
+}
+
+/**
+ * Run --try. items: [{ type, name }] already resolved to catalog paths.
+ * deps (tests): fetchImpl, env, spawn, write, chalk, confirm, isInteractive, baseUrl, delays.
+ * Returns { stopReason, outputs, outDir, sessionId }.
+ */
+async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
+  const { commandItem } = validateItems(items);
   const budgetUsd = parseBudget(budget);
   const userPrompt = typeof prompt === 'string' ? prompt.trim() : '';
-  if (!userPrompt && commands.length === 0) {
+  if (!userPrompt && !commandItem) {
     throw new TryError('--try needs a task: add --prompt "what the agent should do".');
   }
 
@@ -761,33 +1081,19 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
   const fetchImpl = deps.fetchImpl || (typeof fetch === 'function' ? fetch : null);
   if (!fetchImpl) throw new TryError('--try needs Node.js 18 or later.');
 
-  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn });
+  const auth = resolveAuth({ env: deps.env, spawn: deps.spawn, interactive: deps.isInteractive });
   const client = createClient({ auth, fetchImpl, baseUrl: apiBase(deps.baseUrl || (deps.env || process.env).CCT_TRY_API_BASE), timeoutMs: deps.apiTimeoutMs });
 
-  // Load everything from the catalog before spending anything.
   write(chalk.gray('Loading components from the catalog…\n'));
-  const catalogMs = deps.catalogTimeoutMs || CATALOG_TIMEOUT_MS;
-  const catalogFetch = withTimeout(fetchImpl, catalogMs);
-  const agentItem = agents[0];
-  const agentMarkdown = agentItem
-    ? await fromCatalog(`agent ${agentItem.name}`, catalogMs, () => loadMarkdownComponent('agent', agentItem.name, catalogFetch))
-    : null;
-  const commandMarkdown = commands[0]
-    ? await fromCatalog(`command ${commands[0].name}`, catalogMs, () => loadMarkdownComponent('command', commands[0].name, catalogFetch))
-    : null;
-  const skillUploads = [];
-  for (const skill of skills) {
-    const files = await fromCatalog(`skill ${skill.name}`, catalogMs, () => loadSkillFiles(skill.name, catalogFetch));
-    skillUploads.push({ id: skill.name, upload: skillUpload(skill.name, files) });
-  }
+  const prepared = await prepareComponents(items, { fetchImpl, catalogTimeoutMs: deps.catalogTimeoutMs });
+  const { agentItem, commandMarkdown, skillPlan, preview } = prepared;
   const message = commandMarkdown ? commandPrompt(commandMarkdown, userPrompt) : userPrompt;
-  const preview = agentDefinition({ id: agentItem ? agentItem.name : DEFAULT_AGENT_ID, markdown: agentMarkdown, skills: skillUploads.map(() => ({ skillId: 'pending' })) });
 
   write(`${chalk.bold('Try in the cloud')} ${chalk.gray('· Claude Managed Agents')}\n`);
   if (agentItem) write(`  agent    ${agentItem.name} ${chalk.gray(`(${preview.definition.model})`)}\n`);
   else write(`  agent    default ${chalk.gray(`(${preview.definition.model})`)}\n`);
-  for (const s of skillUploads) write(`  skill    ${s.id}\n`);
-  if (commands[0]) write(`  command  ${commands[0].name}\n`);
+  for (const s of skillPlan) write(`  skill    ${s.id}${s.prebuilt ? chalk.gray(` (Anthropic's pre-built ${s.prebuilt})`) : ''}\n`);
+  if (commandItem) write(`  command  ${commandItem.name}\n`);
   write(`  network  limited (package managers only)\n`);
   write(`  budget   ${formatUsd(budgetUsd)} of list cost, billed to your Console organization\n`);
   write(chalk.gray('           checked after each model call, so the last call can take it slightly over\n'));
@@ -809,21 +1115,10 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
     }
   }
 
-  const attached = [];
-  for (const s of skillUploads) {
-    const { skillId, reused } = await ensureSkill(client, s.id, s.upload);
-    write(chalk.gray(`  ${reused ? 'reusing' : 'uploaded'} skill ${s.upload.name}\n`));
-    attached.push({ skillId });
-  }
-  const agentPlan = agentDefinition({ id: agentItem ? agentItem.name : DEFAULT_AGENT_ID, markdown: agentMarkdown, skills: attached });
-  const { agentId } = await ensureAgent(client, agentPlan);
-  const environmentId = await ensureEnvironment(client);
-  const session = await client.post('/v1/sessions', {
-    agent: agentId,
-    environment_id: environmentId,
-    budget: { type: 'limit', max_list_cost: { amount: String(Math.round(budgetUsd * 100)), currency: 'USD' } }
+  const attached = await attachSkills(client, skillPlan, ({ name, state }) => {
+    if (state !== 'prebuilt') write(chalk.gray(`  ${{ reused: 'reusing', updated: 'uploaded a new version of', uploaded: 'uploaded' }[state]} skill ${name}\n`));
   });
-  const sessionId = session.id;
+  const { sessionId } = await createTrySession(client, prepared, attached, budgetUsd);
   write(chalk.gray(`  session ${sessionId}\n\n`));
 
   // Ctrl+C: first press interrupts the agent (outputs are still downloaded), second exits.
@@ -882,6 +1177,7 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
     write(chalk.gray('  no output files\n'));
   }
   write(chalk.gray(`  session ${sessionId} (archived; history stays in your Console)\n`));
+  write(chalk.gray(`  ${consoleSessionUrl(sessionId)}\n`));
 
   return { stopReason: state.stopReason, outputs, outDir: outputs.length > 0 ? outDir : null, sessionId, authSource: auth.source };
 }
@@ -889,7 +1185,9 @@ async function runTry({ items, prompt, budget, yes, targetDir }, deps = {}) {
 module.exports = {
   TryError,
   TRY_TYPES,
+  PREBUILT_SKILLS,
   ENVIRONMENT_NAME,
+  CATALOG_TIMEOUT_MS,
   parseFrontmatter,
   mapModel,
   mapTools,
@@ -904,6 +1202,7 @@ module.exports = {
   parseBudget,
   formatListCost,
   resolveAuth,
+  isInteractiveTerminal,
   apiBase,
   createClient,
   parseSse,
@@ -911,5 +1210,16 @@ module.exports = {
   isFinalEvent,
   followSession,
   downloadOutputs,
+  validateItems,
+  prepareComponents,
+  attachSkills,
+  loadSkillRegistry,
+  skillRegistryPath,
+  createTrySession,
+  exportForApply,
+  toYaml,
+  toCma,
+  consoleSessionUrl,
+  formatUsd,
   runTry
 };
