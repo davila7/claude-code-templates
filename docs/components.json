@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.1.6",
+        "version": "2.1.7",
         "title": "Fera Terra: Polymarket & Hyperliquid Orderbook Backtester",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,7 +30746,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31451,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31655,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32001,7 +32001,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32113,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32284,7 +32284,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32330,7 +32330,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32376,7 +32376,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-13T17:28:53Z",
+        "checkedAt": "2026-12-13T20:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -148930,7 +148930,7 @@
       "description": "A side pane with what your Claude Console holds, read through Anthropic's CLI (ant): agents, sessions, deployments, environments, memory stores and credential vaults, plus files and skills. The sidebar follows the Console's sections; each item opens to its details. Says how to install ant when it is missing and how to sign in when it is signed out. Read-only.",
       "author": "claude-code-templates",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "keywords": [
         "mod",
@@ -148990,7 +148990,7 @@
             "severity": "MEDIUM",
             "title": "External Transmission",
             "file": "tests/console-viewer.test.tsx",
-            "line": 34,
+            "line": 39,
             "count": 1
           }
         ],
@@ -148998,9 +148998,9 @@
           "Data Exfiltration": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "b3998f211b4656e2",
+        "hash": "e0b14d9ed6af9da0",
         "version": "2.12.0",
-        "scannedAt": "2026-12-13T17:28:45Z"
+        "scannedAt": "2026-12-13T20:06:46Z"
       }
     },
     {
