@@ -325,8 +325,10 @@ function day(iso: unknown): string {
   return typeof iso === 'string' && iso.length >= 10 ? iso.slice(0, 16).replace('T', ' ') : '—'
 }
 
-function str(v: unknown): string {
-  return typeof v === 'string' ? v : typeof v === 'number' ? `${v}` : ''
+/** A value from the API as one line of plain text: control characters (ANSI escapes, newlines) become spaces. */
+export function str(v: unknown): string {
+  const t = typeof v === 'string' ? v : typeof v === 'number' ? `${v}` : ''
+  return t.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
 }
 
 function num(v: unknown): number {
