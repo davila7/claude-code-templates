@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "oim": {
+      "description": "Official OIM (Object Interactive Media) remote MCP server (streamable HTTP, OAuth sign-in at studio.oim.media). Design, localize, preview, and export cryptographically signed multilingual .oim.png interactive images with live layers, animations, and zero extra network requests. This configuration points to the hosted service; this repository does not contain its server implementation. Guide: https://oim.media/docs/api/mcp",
+      "type": "http",
+      "url": "https://mcp.oim.media/mcp"
+    }
+  }
+}
