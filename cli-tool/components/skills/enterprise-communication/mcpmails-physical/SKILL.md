@@ -2,7 +2,7 @@
 name: mcpmails-physical
 description: >-
   Send real physical USPS mail end-to-end from AI agents via MCPMails (https://mcpmails.com/mcp):
-  4x6 & 6x9 full-bleed postcards ($1.99 / $1.49 w/ watermark), First-Class & Legal letters ($2.49),
+  4x6 postcards ($1.99 or $1.49 with watermark), 6x9 postcards ($2.49 or $1.87 with watermark), First-Class letters ($2.49),
   USPS Certified Mail + Electronic Return Receipt ($12.99), MICR checks, 5,000-recipient Bulk CSV campaigns,
   and USPS EDDM saturation drops ($0.260/pc postage) — settled via HTTP x402 Base Mainnet USDC, Stripe Checkout,
   or zero-signup $5 Agent Mail Vouchers (`physical_send_with_voucher`), with automated USPS email tracking.
@@ -22,9 +22,9 @@ Discovery cards: **`https://mcpmails.com/.well-known/mcp.json`** · **`https://m
 claude mcp add --transport http mcpmails https://mcpmails.com/mcp
 ```
 
-If the user has a `$5` creator/newsletter voucher code (e.g. `AGENT5-...`), you can design and ship real USPS postcards or letters immediately with **zero signup, zero API key, and zero credit card**:
+If the user has a `$5` creator/newsletter voucher code (e.g. `AGENT5-...`), you can prepare USPS postcards or letters with **zero signup, zero API key, and zero credit card**:
 1. Check remaining balance: `physical_check_voucher({ voucherCode: "AGENT5-..." })`
-2. Design custom `frontHtml` + `backHtml` (or pass `headline` + `message`) and dispatch immediately:
+2. Design custom `frontHtml` + `backHtml` (or pass `headline` + `message`) and prepare a preview. Before calling `physical_send_with_voucher`, show the user the final proof, recipient and full address, itemized total, and voucher amount to be debited. Obtain explicit confirmation for this mailing. If anything changes, ask again before sending.
    ```json
    {
      "voucherCode": "AGENT5-...",
@@ -53,7 +53,7 @@ Create a scoped Bearer key (`read`, `write`, `send`) at **https://mcpmails.com/w
 
 ## 2. Published All-In Pricing (July 12, 2026 USPS Rates)
 
-| Format | All-In Price (1 pc) | With Watermark (-25%) |
+| Format | All-In Price (1 pc) | With Watermark (varies by product) |
 | --- | --- | --- |
 | 4" × 6" Full-Bleed Photo Postcard | **$1.99** | **$1.49** |
 | 6" × 9" Full-Bleed QR Postcard | **$2.49** | **$1.87** |
@@ -74,8 +74,10 @@ Create a scoped Bearer key (`read`, `write`, `send`) at **https://mcpmails.com/w
    - Bulk CSV (up to 5,000 personalized pieces): `physical_create_bulk_campaign` with `{{merge_vars}}`.
    - Neighborhood Saturation (EDDM Retail, $0.260/pc): `physical_create_eddm_plan` (generates 2-sided `ECRWSS` flat proof + tear-off PS Form 3587-B facing slips PDF).
 
-3. **Settle Payment & Auto-Dispatch:**
-   - **Autonomous Crypto Rail (HTTP `x402` / Base Mainnet USDC — zero human checkout click):**
+3. **Confirm the mailing and payment.** Show the final proof and content, all recipients and addresses or routes, quantity, itemized costs, total, and payment method. Explain that settlement triggers dispatch. Require explicit approval before creating any payment or checkout, signing an `X-PAYMENT` authorization, spending a voucher, settling, or sending. Stop if approval is missing. Reconfirm if the proof, recipient list, price, or payment method changes.
+
+4. **Settle the approved payment and dispatch:**
+   - **Crypto payment (HTTP `x402` / Base Mainnet USDC):**
      1. Call `physical_create_crypto_payment({ mailpieceId | campaignId })` to receive the `x402` payment challenge (`eip155:8453`, Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, exact atomic amount, `payTo`).
      2. Pay on Base Mainnet (or sign an `x402` EIP-3009 `X-PAYMENT` authorization) and call `physical_settle_crypto_payment({ mailpieceId | campaignId, txHash | x402PaymentHeader })` (or `POST https://mcpmails.com/api/physical/x402/pay`).
      3. MCPMails verifies the Base USDC transfer on-chain (with D1 anti-replay protection) and **immediately prints and injects your order into the nearest regional USPS hub**.
