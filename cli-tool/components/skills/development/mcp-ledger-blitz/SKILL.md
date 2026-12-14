@@ -43,7 +43,9 @@ Submit to canonical directories first so downstream mirrors auto-index cleanly:
 
 1. **Official MCP Registry** (`registry.modelcontextprotocol.io`)
 2. **Glama Servers & Connectors** (`glama.ai/mcp`)
-3. **skills.sh** — verify skill discovery with `npx skills add OWNER/REPO --list`, and install the specific skill (`npx skills add OWNER/REPO --skill <name>`) to trigger indexing
+3. **skills.sh** — Use the project's reviewed, locally installed Skills CLI. If it is missing, stop and ask before downloading any package. Substitute the verified repository and skill name below.
+   - Check discovery with `npx --no-install skills add OWNER/REPO --list`. Listing alone does not publish a skill.
+   - Only after reviewing the skill and obtaining approval to install it, run `npx --no-install skills add OWNER/REPO --skill <name>`. Verify indexing separately on skills.sh.
 4. **MCPMails Open MCP & Agent Skills Directory** (`https://mcpmails.com/directory/submit` and open GitHub ledger `https://github.com/FlicLabs/awesome-mcp-and-skills`) — free instant listing, permanent detail page, embeddable SVG README badge, and machine-readable `/directory/feed.json` + `/directory/llms.txt` feeds.
 
 ## Phase 2: Non-Duplicate GitHub Registry Submissions
