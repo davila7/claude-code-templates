@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "backlinks-list": {
+      "description": "Backlinks List remote MCP server (streamable HTTP). Claude searches a hand-picked list of more than 250 sites where a founder can get a link, by subject, price, effort, link type and Domain Rating, then reads the steps to get listed on one of them. All tools are read-only: it never submits a form, posts or pays. The client opens a browser sign-in (OAuth) on first use. A free account opens 13 sample sites with their instructions; the whole list is for members ($99, one payment). Docs: https://backlinks-list.com/connect",
+      "type": "http",
+      "url": "https://backlinks-list.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "backlinks-list": [
+      {
+        "name": "search_sites",
+        "title": "Search sites",
+        "description": "Filter the list by category, subject, price, difficulty, dofollow and Domain Rating, and sort it by link value or rating.",
+        "readOnly": true
+      },
+      {
+        "name": "get_site",
+        "title": "Get one site",
+        "description": "Read how to get a link from one site: where to submit, the steps, the price and the type of link.",
+        "readOnly": true
+      },
+      {
+        "name": "my_access",
+        "title": "My access",
+        "description": "Say if the account opens the free samples or the whole list, and how many sites are left to open today.",
+        "readOnly": true
+      }
+    ]
+  }
+}
