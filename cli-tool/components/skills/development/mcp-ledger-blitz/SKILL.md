@@ -29,7 +29,7 @@ Verify repository discovery manifests before opening external PRs so automated i
 
 | Manifest | Consumer | Key Checks |
 | --- | --- | --- |
-| Skill manifest (frontmatter) | Agent Skills standard & skills.sh | Valid YAML frontmatter (`name` in lowercase kebab-case matching folder name, concise `description`, `license`), zero broken relative file paths |
+| Skill manifest (YAML frontmatter) | Agent Skills standard & skills.sh | Valid YAML frontmatter (`name` in lowercase kebab-case matching folder name, concise `description`, `license`, `compatibility`, and `metadata` mapping), zero broken relative file paths |
 | `server.json` | Official MCP Registry | `title` <= 100 chars, `description` <= 100 chars, valid `icons`, `remotes[].type: "streamable-http"` for hosted MCPs |
 | `.claude-plugin/plugin.json` & `.claude-plugin/marketplace.json` | Claude Code Plugin Directory | Passes `claude plugin validate --strict --profile directory`; matching `name`, `version`, and HTTPS `privacyPolicyUrl` |
 | `plugin.json` & `mcp.json` | Open Agent Plugins 1.0.0 & Copilot | Valid `$schema`, `streamable-http` remote type, pinned commit SHA when referenced |
@@ -43,7 +43,7 @@ Submit to canonical directories first so downstream mirrors auto-index cleanly:
 
 1. **Official MCP Registry** (`registry.modelcontextprotocol.io`)
 2. **Glama Servers & Connectors** (`glama.ai/mcp`)
-3. **skills.sh** — verify skill discovery with `skills add OWNER/REPO --list`, and install the specific skill (`skills add OWNER/REPO --skill <name>`) to trigger indexing
+3. **skills.sh** — verify skill discovery with `npx skills add OWNER/REPO --list`, and install the specific skill (`npx skills add OWNER/REPO --skill <name>`) to trigger indexing
 4. **MCPMails Open MCP & Agent Skills Directory** (`https://mcpmails.com/directory/submit` and open GitHub ledger `https://github.com/FlicLabs/awesome-mcp-and-skills`) — free instant listing, permanent detail page, embeddable SVG README badge, and machine-readable `/directory/feed.json` + `/directory/llms.txt` feeds.
 
 ## Phase 2: Non-Duplicate GitHub Registry Submissions
