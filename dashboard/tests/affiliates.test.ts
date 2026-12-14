@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { AFFILIATE_LINKS, affiliateForCompany, affiliateForComponent, affiliateNote, type AffiliateLink } from '../src/lib/affiliates.ts';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { AFFILIATE_LINKS, isValidAffiliate, affiliateForCompany, affiliateForComponent, affiliateNote, type AffiliateLink } from '../src/lib/affiliates.ts';
 
 const link: AffiliateLink = { company: 'acme', name: 'Acme', url: 'https://acme.link/x', label: 'Get Acme', components: ['mcps/devtools/acme'] };
 
@@ -41,9 +43,25 @@ test('every listed component and company exists in the catalog', () => {
   }
 });
 
-test('affiliate links are never part of the catalog data or the API', () => {
-  const api = new URL('../public/api/v1/catalog.json', import.meta.url);
-  if (!existsSync(api)) return;
-  const text = readFileSync(api, 'utf-8');
-  for (const l of AFFILIATE_LINKS) assert.equal(text.includes(l.url), false);
+test('every configured affiliate link is valid (an invalid one would hide the link and its disclosure)', () => {
+  for (const l of AFFILIATE_LINKS) assert.ok(isValidAffiliate(l), `${l.company}: invalid affiliate entry`);
+});
+
+test('affiliate links are never part of Catalog API v1', () => {
+  const root = fileURLToPath(new URL('../public/api/v1/', import.meta.url));
+  assert.ok(existsSync(join(root, 'catalog.json')), 'public/api/v1/catalog.json is missing');
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (name.endsWith('.json')) files.push(p);
+    }
+  };
+  walk(root);
+  assert.ok(files.length > 1);
+  for (const f of files) {
+    const text = readFileSync(f, 'utf-8');
+    for (const l of AFFILIATE_LINKS) assert.equal(text.includes(l.url), false, `${l.url} found in ${f}`);
+  }
 });

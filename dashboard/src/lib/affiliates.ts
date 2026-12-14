@@ -44,8 +44,13 @@ function isHttps(url: string): boolean {
   }
 }
 
+export function isValidAffiliate(l: AffiliateLink): boolean {
+  return isHttps(l.url) && l.label.trim() !== '' && l.name.trim() !== '';
+}
+
+// tests/affiliates.test.ts fails CI if an entry of AFFILIATE_LINKS is invalid, so this filter never hides a configured link.
 function valid(links: AffiliateLink[]): AffiliateLink[] {
-  return links.filter((l) => isHttps(l.url) && l.label.trim() !== '' && l.name.trim() !== '');
+  return links.filter(isValidAffiliate);
 }
 
 export function affiliateForCompany(slug: string, links: AffiliateLink[] = AFFILIATE_LINKS): AffiliateLink | null {
