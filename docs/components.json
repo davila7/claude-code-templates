@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.1.9",
+        "version": "2.2.3",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,12 +30746,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "e213be8",
+        "version": "2460966",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31451,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31655,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32001,7 +32001,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32113,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32284,7 +32284,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32330,7 +32330,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32376,7 +32376,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-14T03:20:13Z",
+        "checkedAt": "2026-12-14T21:29:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33157,7 +33157,7 @@
       "path": "web/tinyfish.json",
       "category": "web",
       "type": "mcp",
-      "description": "TinyFish Web Agent - Web browsing and data extraction via MCP with real-time progress streaming, async tasks, and stealth browser profiles. Requires a TinyFish account (tinyfish.ai) with active subscription. Uses OAuth 2.1 authentication.",
+      "description": "TinyFish MCP Server - Web search (web, news and research papers, with country, language, domain and date filters), page fetch (up to 10 URLs per call as Markdown, HTML or JSON, including JavaScript-rendered pages and PDFs) and a hosted browser agent that works through a site from a goal and a URL. Remote server hosted by TinyFish. Requires a TinyFish account (tinyfish.ai). Uses OAuth 2.1 authentication; an API key in the X-API-Key or Authorization: Bearer header is also supported.",
       "author": "",
       "repo": "",
       "version": "",
@@ -33180,9 +33180,9 @@
         "analysis": "complete",
         "findings": [],
         "categories": {},
-        "hash": "334f0d98c3ac6fa5",
+        "hash": "a729bb7a63f923dc",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-14T21:29:54Z"
       }
     },
     {
