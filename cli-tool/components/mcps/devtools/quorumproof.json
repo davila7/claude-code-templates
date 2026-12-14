@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quorumproof": {
+      "description": "Official QuorumProof remote MCP server (Streamable HTTP, read-only, no auth required). Provides deterministic zero-LLM verification tools for live domain DNS/DMARC/SPF/CAA/DNSSEC security posture audits, C# vs SQL Server banker's rounding drift checks, and AWS RDS/SQL Extended Support calculators. Official MCP Registry: com.quorumproof/quorumproof-mcp. Docs: https://quorumproof.com/docs/",
+      "type": "http",
+      "url": "https://quorumproof.com/mcp"
+    }
+  }
+}
