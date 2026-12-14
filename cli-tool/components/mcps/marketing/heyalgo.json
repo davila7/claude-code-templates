@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "heyalgo": {
+      "description": "Official HeyAlgo remote MCP server (Streamable HTTP, browser OAuth 2.1 + PKCE with Dynamic Client Registration, zero static API keys). Find in-market B2B buyers with dated buying signals, enrich verified emails and phones, draft approval-gated Email, LinkedIn, Telnyx SMS, and AI Voice sequences, and triage Master Inbox replies. Free Solo plan available; self-serve plans at https://heyalgo.ai/pricing. Supports lean ?profile=core option. Docs: https://heyalgo.ai/mcp",
+      "type": "http",
+      "url": "https://app.heyalgo.ai/api/mcp"
+    }
+  }
+}
