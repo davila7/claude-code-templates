@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "memory-ward": {
+      "description": "MemoryWard audits your agent's long-term memory (Mem0, Zep, Claude Code memory folders, JSON/JSONL) for poisoned instruction-like entries, leaked secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination, with a health score and a human-approved quarantine plan. Never auto-deletes. Local stdio server, runs offline, no API key needed. Install first: pip install git+https://github.com/mohedwa1234-rgb/memory-ward.git — also available as a Claude Code plugin: /plugin marketplace add mohedwa1234-rgb/memory-ward. Docs: https://mohedwa1234-rgb.github.io/memory-ward/",
+      "command": "memory-ward",
+      "args": ["mcp"]
+    }
+  },
+  "mcpTools": {
+    "memory-ward": [
+      {
+        "name": "scan_memory",
+        "title": "Scan Agent Memory",
+        "description": "Audit memory entries (inline array or a local JSON/JSONL/Markdown memory store) for poison, secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination. Returns findings, health score, and quarantine plan. Local and offline.",
+        "readOnly": true
+      },
+      {
+        "name": "pool_status",
+        "title": "Hosted Free-Pool Status",
+        "description": "Check today's shared free hosted trial pool (500 scans/day for all users combined, renews daily UTC).",
+        "readOnly": true
+      }
+    ]
+  }
+}
