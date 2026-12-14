@@ -1,0 +1,6 @@
+{
+  "description": "console-viewer: /console opens a Pane listing what the Claude Console holds, read with `ant ... list` (no shell, read-only)",
+  "modules": [
+    "./console-viewer.tsx"
+  ]
+}
