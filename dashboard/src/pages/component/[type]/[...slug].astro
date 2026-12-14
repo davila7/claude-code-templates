@@ -24,6 +24,7 @@ import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
 import { jsonForScript } from '../../../lib/sanitize-html';
 import { componentPath, pluralType } from '../../../lib/component-url';
+import { affiliateForComponent, affiliateNote, AFFILIATE_REL } from '../../../lib/affiliates';
 
 export const prerender = false;
 
@@ -246,6 +247,8 @@ if (typePlural === 'loops' && frontmatter.components) {
 
 // External skills and catalog plugins (source.json): code in the author's repo at a pinned commit.
 const isPlugin = typePlural === 'plugins';
+// Labeled affiliate link (lib/affiliates.ts): display only, never ranking or install commands.
+const affiliate = component ? affiliateForComponent(typePlural ?? '', component.path ?? '') : null;
 const externalSource = typePlural === 'skills' || isPlugin ? component?.source ?? null : null;
 // Mods and plugins show their README.md, skills their SKILL.md.
 const mainFileName = typePlural === 'mods' || isPlugin ? 'README.md' : 'SKILL.md';
@@ -515,6 +518,16 @@ const componentSchema = component
                 </div>
               )}
             </section>
+
+            {affiliate && (
+              <section aria-label={`${affiliate.name} affiliate link`} class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3.5 py-3 text-[13px] text-[var(--color-text-secondary)]">
+                <div class="flex items-center justify-between gap-2">
+                  <a href={affiliate.url} data-outbound="affiliate" target="_blank" rel={AFFILIATE_REL} class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4">{affiliate.label} ↗</a>
+                  <span class="shrink-0 font-ui-mono text-[11px] text-[var(--color-text-tertiary)] border border-[var(--color-border-strong)] rounded-full px-2 py-0.5">Affiliate link</span>
+                </div>
+                <p class="mt-1.5 text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{affiliateNote(affiliate.name)}</p>
+              </section>
+            )}
 
             {cmaCommands.length > 0 && (
               <section aria-labelledby="cma-h" class="border-t border-[var(--color-border)] pt-5">
@@ -1130,6 +1143,10 @@ const componentSchema = component
     copyBtn.addEventListener('click', () => track('copy_install_command', { ...ref, source: 'component_page' }));
     document.querySelectorAll<HTMLAnchorElement>('a[data-outbound]').forEach((a) => {
       const link = a.dataset.outbound;
+      if (link === 'affiliate') {
+        a.addEventListener('click', () => track('outbound_affiliate', { ...ref, link }));
+        return;
+      }
       if (link !== 'source' && link !== 'commit' && link !== 'pull_request') return;
       a.addEventListener('click', () => track('outbound_github', { ...ref, link }));
     });

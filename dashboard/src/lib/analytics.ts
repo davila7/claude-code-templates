@@ -41,6 +41,8 @@ export interface EventParams {
   sign_in_open: { origin: SignInOrigin };
   sign_in_complete: { origin: SignInOrigin };
   outbound_github: ComponentRef & { link: 'source' | 'commit' | 'pull_request' };
+  // Labeled affiliate link on a component page (lib/affiliates.ts).
+  outbound_affiliate: ComponentRef & { link: 'affiliate' };
   related_click: ComponentRef & { block: RelatedBlock; target_type: string; target_path: string };
   search: { results_count: number; scope: 'modal' | 'grid'; component_type?: string };
 }
