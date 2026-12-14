@@ -3,7 +3,93 @@
     "mostra": {
       "description": "Mostra gives Claude Code a frontend. The agent writes an ordinary React page (a few questions, a choice between options, a plan to approve, a dashboard with buttons that do real things), checks it headlessly, and shares a link that people open in any browser with no account. Their answers come back to the agent as typed data, and it can wait until everyone has answered. This local server (stdio) builds, verifies and serves pages on your machine; sharing a link beyond it uses Mostra Cloud's hosted links (free plan) or your own server. Open source, Apache-2.0. Docs: https://docs.mostradev.com",
       "command": "npx",
-      "args": ["-y", "@mostra/cli@1.0.3", "mcp"]
+      "args": [
+        "-y",
+        "@mostra/cli@1.0.3",
+        "mcp"
+      ]
     }
+  },
+  "mcpTools": {
+    "mostra": [
+      {
+        "name": "artifact_create",
+        "title": "Create an artifact",
+        "description": "Creates a new page project (an artifact) with its source folder.",
+        "readOnly": false
+      },
+      {
+        "name": "artifact_write",
+        "title": "Write artifact files",
+        "description": "Writes or deletes a page's source files, all or nothing.",
+        "readOnly": false
+      },
+      {
+        "name": "artifact_patch",
+        "title": "Patch an artifact file",
+        "description": "Changes a page's source files with exact replacements or a unified diff, all or nothing.",
+        "readOnly": false
+      },
+      {
+        "name": "artifact_verify",
+        "title": "Verify an artifact",
+        "description": "Type-checks, builds, renders and clicks through a page headlessly, checks accessibility and returns screenshots and diagnostics.",
+        "readOnly": true
+      },
+      {
+        "name": "artifact_publish",
+        "title": "Publish an artifact",
+        "description": "Publishes a verified page as a new immutable version people can open.",
+        "readOnly": false
+      },
+      {
+        "name": "artifact_open",
+        "title": "Get an artifact's link",
+        "description": "Returns a link to a published page, optionally for a named person.",
+        "readOnly": false
+      },
+      {
+        "name": "artifact_wait",
+        "title": "Wait for an answer",
+        "description": "Waits until a person submits, every expected respondent has, or a person raises a signal on a page.",
+        "readOnly": true
+      },
+      {
+        "name": "artifact_results",
+        "title": "Read the results",
+        "description": "Reads a submission: the person's answers, choices, comments, actions and signals.",
+        "readOnly": true
+      },
+      {
+        "name": "artifact_list",
+        "title": "List artifacts",
+        "description": "Lists the pages published in this Mostra home with their IDs, titles and latest versions.",
+        "readOnly": true
+      },
+      {
+        "name": "live_push",
+        "title": "Push a live value",
+        "description": "Pushes a value to a page's live data source; open pages show it at once.",
+        "readOnly": false
+      },
+      {
+        "name": "state_get",
+        "title": "Read shared state",
+        "description": "Reads a page's shared state, the fields every viewer sees, with its revision.",
+        "readOnly": true
+      },
+      {
+        "name": "state_patch",
+        "title": "Change shared state",
+        "description": "Sets or deletes fields of a page's shared state, as a viewer's edit would.",
+        "readOnly": false
+      },
+      {
+        "name": "docs_search",
+        "title": "Search Mostra's reference",
+        "description": "Searches Mostra's reference: the page-writing guide, the CLI and every diagnostic code.",
+        "readOnly": true
+      }
+    ]
   }
 }
