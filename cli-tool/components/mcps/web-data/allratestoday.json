@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "allratestoday": {
-      "description": "Remote MCP server for currency exchange rates: latest rates for 160+ currencies and the official rate tables of central banks and tax authorities (ECB, RBI, Bank of England, SAMA and others), with each table's publication date. Hosted at https://allratestoday.com/api/mcp (Streamable HTTP, nothing runs locally). Pricing: the latest official tables work without a key; current market rates need an API key from the free tier; historical rates are on paid plans. The key is sent as a Bearer token.",
+      "description": "Remote MCP server for currency exchange rates: latest rates for 160+ currencies and the official rate tables of central banks and tax authorities (ECB, RBI, Bank of England, SAMA and others), with each table's publication date. Hosted at https://allratestoday.com/api/mcp (Streamable HTTP, nothing runs locally). Pricing: the latest official tables work without a key (pages that show those rates publicly need a visible credit link to AllRatesToday); current market rates need an API key from the free tier; historical rates are on paid plans. The key is sent as a Bearer token.",
       "type": "http",
       "url": "https://allratestoday.com/api/mcp"
     }
