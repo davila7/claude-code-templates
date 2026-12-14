@@ -77,7 +77,7 @@ const host = (url: string | null) => (url ? url.replace(/^https:\/\/(www\.)?/, '
             {company.website && <a href={company.website} rel="noopener" class="company-link">{host(company.website)}</a>}
             {company.github && <a href={`https://github.com/${company.github}`} rel="noopener" class="company-link">github.com/{company.github}</a>}
             {affiliate && (
-              <a href={affiliate.url} data-outbound="affiliate" target="_blank" rel={AFFILIATE_REL} class="company-link gap-2">
+              <a href={affiliate.url} data-outbound="affiliate" data-company={affiliate.company} target="_blank" rel={AFFILIATE_REL} class="company-link gap-2">
                 {affiliate.label} ↗
                 <span class="font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border-strong)] rounded-full px-1.5 py-px">Affiliate link</span>
               </a>
@@ -184,6 +184,13 @@ const host = (url: string | null) => (url ? url.replace(/^https:\/\/(www\.)?/, '
   <SearchModal client:idle />
   <CartSidebar client:idle />
 </DashboardLayout>
+
+<script>
+  import { track } from '../../lib/analytics';
+  document.querySelectorAll<HTMLAnchorElement>('a[data-outbound="affiliate"]').forEach((a) => {
+    a.addEventListener('click', () => track('outbound_affiliate', { company: a.dataset.company ?? '', source: 'company_page' }));
+  });
+</script>
 
 <style>
   .company-banner {

@@ -522,7 +522,7 @@ const componentSchema = component
             {affiliate && (
               <section aria-label={`${affiliate.name} affiliate link`} class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3.5 py-3 text-[13px] text-[var(--color-text-secondary)]">
                 <div class="flex items-center justify-between gap-2">
-                  <a href={affiliate.url} data-outbound="affiliate" target="_blank" rel={AFFILIATE_REL} class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4">{affiliate.label} ↗</a>
+                  <a href={affiliate.url} data-outbound="affiliate" data-company={affiliate.company} target="_blank" rel={AFFILIATE_REL} class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4">{affiliate.label} ↗</a>
                   <span class="shrink-0 font-ui-mono text-[11px] text-[var(--color-text-tertiary)] border border-[var(--color-border-strong)] rounded-full px-2 py-0.5">Affiliate link</span>
                 </div>
                 <p class="mt-1.5 text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{affiliateNote(affiliate.name)}</p>
@@ -1144,7 +1144,7 @@ const componentSchema = component
     document.querySelectorAll<HTMLAnchorElement>('a[data-outbound]').forEach((a) => {
       const link = a.dataset.outbound;
       if (link === 'affiliate') {
-        a.addEventListener('click', () => track('outbound_affiliate', { ...ref, link }));
+        a.addEventListener('click', () => track('outbound_affiliate', { ...ref, company: a.dataset.company ?? '', source: 'component_page' }));
         return;
       }
       if (link !== 'source' && link !== 'commit' && link !== 'pull_request') return;
