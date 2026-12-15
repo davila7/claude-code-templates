@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "agentroute": {
-      "description": "Zero-API-key 59-chain non-custodial DeFi swap and bridge router MCP server (Relay.link, CoW Swap MEV-protected intents, KyberSwap EVM, Solana Jupiter Ultra). Exposes 7 free read-only quoting, chain discovery, and unsigned transaction builder tools. Public endpoint, no API key required.",
+      "description": "Non-custodial 59-chain cross-chain bridge (Relay.link + deBridge DLN compare), 7-chain DEX swap, and CoW Swap MEV-protected intent MCP returning unsigned calldata. Zero API key.",
       "type": "http",
       "url": "https://route.monis.dpdns.org/mcp"
     }
