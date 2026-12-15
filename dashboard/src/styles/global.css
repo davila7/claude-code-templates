@@ -93,6 +93,8 @@ html.light {
   /* Accent color */
   /* Darker than the dark theme's #d57455, which is 3.25:1 on white. 5.7:1 on white, 5.0:1 on surface-3. */
   --color-accent: #a04f34;
+  --color-accent-400: #a04f34;
+  --color-accent-500: #a04f34;
   --color-accent-hover: #8c472f;
   --color-accent-light: rgba(213, 116, 85, 0.08);
 
@@ -105,6 +107,7 @@ html.light {
   --color-amber-400: #973c00;
   --color-yellow-400: #894b00;
   --color-green-400: #016630;
+  --color-green-600: #016630;
   --color-emerald-400: #006045;
   --color-cyan-400: #005f78;
   --color-blue-400: #1447e6;
@@ -117,7 +120,7 @@ html.light {
   --color-blue-300: #193cb8;
   --color-purple-300: #6e11b0;
   --color-pink-300: #861043;
-  --color-accent-300: #8c472f;
+  --color-accent-300: #663320;
 
   /* Card backgrounds */
   --color-card-bg: #ffffff;
