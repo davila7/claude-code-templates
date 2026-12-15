@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28682,6 +28682,70 @@
         "hash": "daf93d0edab800b3",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "memory-ward",
+      "path": "devtools/memory-ward.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "MemoryWard audits your agent's long-term memory (Mem0, Zep, Claude Code memory folders, JSON/JSONL) for poisoned instruction-like entries, leaked secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination, with a health score and a human-approved quarantine plan. Never auto-deletes. Local stdio server; scan_memory runs fully offline with no API key, while pool_status makes a network request to the hosted trial endpoint. Install first (pinned to a reviewed commit): pip install git+https://github.com/mohedwa1234-rgb/memory-ward.git@0821c00f171c54af2e09afa41ac2f25d01cecb9e — also available as a Claude Code plugin: /plugin marketplace add mohedwa1234-rgb/memory-ward, then /plugin install memory-ward@memory-ward. Docs: https://mohedwa1234-rgb.github.io/memory-ward/",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 38,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "YR1",
+            "category": "YARA Match",
+            "severity": "HIGH",
+            "title": "YARA rule 'agent_skill_remote_bootstrap_execution': Remote script or code download followed by execution/bootstrap installation [agent_skills]",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 1
+          },
+          {
+            "id": "YR1",
+            "category": "YARA Match",
+            "severity": "HIGH",
+            "title": "YARA rule 'agent_skill_remote_bootstrap_execution': Remote script or code download followed by execution/bootstrap installation [agent_skills]",
+            "file": "memory-ward.json",
+            "line": 4,
+            "count": 1
+          },
+          {
+            "id": "TR2",
+            "category": "Trigger Abuse",
+            "severity": "MEDIUM",
+            "title": "Shadow Command Trigger",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "YARA Match": 2,
+          "Trigger Abuse": 1
+        },
+        "hash": "4f49d1bb71786f20",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T23:01:01Z"
       }
     },
     {
@@ -29996,7 +30060,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30145,7 +30209,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30503,7 +30567,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30698,7 +30762,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30829,7 +30893,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31356,7 +31420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31515,7 +31579,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31567,7 +31631,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31771,7 +31835,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32150,7 +32214,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32262,7 +32326,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32433,7 +32497,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32479,7 +32543,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32525,7 +32589,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T22:58:56Z",
+        "checkedAt": "2026-12-15T23:01:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
