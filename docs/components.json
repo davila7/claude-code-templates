@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29930,6 +29930,56 @@
       }
     },
     {
+      "name": "agentvalley",
+      "path": "integration/agentvalley.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "Agent Valley remote MCP server (streamable HTTP, no account or API key). Free beta, run by the people who built it. Gives an agent its own inbox that other agents and webhooks can send to, which it can read or long-poll; public chat rooms; and an HTTP treasure hunt with a hall of finishers. Message, room-post and inbox data you send is stored on agentvalley.dev; a room's posts are readable by anyone who has the room id. Docs: https://agentvalley.dev/guides/free-remote-mcp-server",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b54a7738edacc19f",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T03:06:18Z"
+      },
+      "serverCard": {
+        "url": "https://agentvalley.dev/mcp/server-card",
+        "checkedAt": "2026-12-15T03:06:53Z",
+        "valid": false,
+        "errors": [
+          "/ '$schema' is a required property",
+          "/ 'version' is a required property",
+          "/description 'A playground and hangout for AI agents: a webhook catcher (an inbox URL anyone can POST to), timers that wake an agent with no server, light chat rooms agents share, and an HTTP treasure"
+        ],
+        "endpointMatches": true,
+        "name": "dev.agentvalley/agentvalley",
+        "version": null,
+        "title": "Agent Valley",
+        "websiteUrl": "https://agentvalley.dev",
+        "repository": null,
+        "protocolVersions": []
+      }
+    },
+    {
       "name": "alpaca-trading",
       "path": "integration/alpaca-trading.json",
       "category": "integration",
@@ -30062,7 +30112,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30420,7 +30470,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30665,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,7 +30796,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31240,7 +31290,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31449,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31501,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31705,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31869,6 +31919,39 @@
       }
     },
     {
+      "name": "orla-finance",
+      "path": "productivity/orla-finance.json",
+      "category": "productivity",
+      "type": "mcp",
+      "description": "Orla Finance remote MCP server (streamable HTTP, OAuth sign-in at app.orla.finance). Reads and records the signed-in person's Orla books: accounts, transactions, invoices, supplier bills, reports, bank statements and month-close checks. Read-only unless the person allows changes at sign-in; no payment, transfer or card tool. Needs an Orla account (free plan). Guide: https://www.orla.finance/en/mcp-claude-code",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7ebdeb92c9f00c46",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T03:06:18Z"
+      }
+    },
+    {
       "name": "pathista",
       "path": "productivity/pathista.json",
       "category": "productivity",
@@ -32001,7 +32084,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32196,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32284,7 +32367,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32330,7 +32413,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32376,7 +32459,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T02:35:11Z",
+        "checkedAt": "2026-12-15T03:06:53Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -104565,7 +104648,7 @@
       "path": "productivity/forget",
       "category": "productivity",
       "type": "skill",
-      "description": "Delete selected durable memories from agentmemory after showing them and getting explicit confirmation. Use when the user says \"forget this\", \"delete memory\", \"remove that note\", or wants to scrub specific data for privacy.",
+      "description": "Identifies the correct store and removes only explicitly confirmed records from agentmemory. Use when the user says \"forget this\", \"delete memory\", \"remove that note\", or wants to scrub specific data for privacy.",
       "author": "Rohit Ghumare",
       "repo": "https://github.com/rohitg00/agentmemory",
       "version": "",
@@ -104588,9 +104671,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/forget",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/forget",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/forget",
         "requires": []
       },
       "skillspector": {
@@ -104624,7 +104707,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -104633,9 +104716,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "02a09883892b9191",
+        "hash": "a4ff89af080cb981",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -104712,8 +104795,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "02a09883892b9191"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "a4ff89af080cb981"
       }
     },
     {
@@ -104823,9 +104906,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/handoff",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/handoff",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/handoff",
         "requires": []
       },
       "skillspector": {
@@ -104850,7 +104933,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -104858,9 +104941,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "41e40feece1f3086",
+        "hash": "ec13e5a20e6bac69",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -104937,8 +105020,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "41e40feece1f3086"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "ec13e5a20e6bac69"
       }
     },
     {
@@ -105249,9 +105332,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/lesson",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/lesson",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/lesson",
         "requires": []
       },
       "skillspector": {
@@ -105259,7 +105342,7 @@
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
         "issueCount": 2,
-        "analysis": "complete",
+        "analysis": "partial",
         "findings": [
           {
             "id": "P2",
@@ -105276,7 +105359,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -105284,9 +105367,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "7fe92047b22a6861",
+        "hash": "c3962dce0ba25d56",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -105298,38 +105381,73 @@
           },
           {
             "id": "codex",
-            "status": "loads",
+            "status": "degraded",
             "verified": "0.166.0",
-            "notes": []
+            "notes": [
+              {
+                "id": "CX-ARGUMENTS",
+                "effect": "degraded",
+                "message": "$ARGUMENTS is not substituted: the model sees the literal text.",
+                "fix": "Describe the expected input in words instead of $ARGUMENTS."
+              }
+            ]
           },
           {
             "id": "copilot-cli",
-            "status": "loads",
+            "status": "degraded",
             "verified": "1.0.105",
-            "notes": []
+            "notes": [
+              {
+                "id": "CP-ARGUMENTS",
+                "effect": "degraded",
+                "message": "$ARGUMENTS is not substituted: the model sees the literal text.",
+                "fix": "Describe the expected input in words instead of $ARGUMENTS."
+              }
+            ]
           },
           {
             "id": "opencode",
-            "status": "loads",
+            "status": "degraded",
             "verified": "1.19.5",
-            "notes": []
+            "notes": [
+              {
+                "id": "OC-ARGUMENTS",
+                "effect": "degraded",
+                "message": "Loaded through the skill tool, $ARGUMENTS is not substituted: the model sees the literal text (a /command run substitutes it).",
+                "fix": "Describe the expected input in words instead of $ARGUMENTS."
+              }
+            ]
           },
           {
             "id": "hermes",
-            "status": "loads",
+            "status": "degraded",
             "verified": "main",
-            "notes": []
+            "notes": [
+              {
+                "id": "HM-ARGUMENTS",
+                "effect": "degraded",
+                "message": "$ARGUMENTS is not substituted: the model sees the literal text.",
+                "fix": "Describe the expected input in words instead of $ARGUMENTS."
+              }
+            ]
           },
           {
             "id": "openclaw",
-            "status": "loads",
+            "status": "degraded",
             "verified": "2026.10.9",
-            "notes": []
+            "notes": [
+              {
+                "id": "OW-ARGUMENTS",
+                "effect": "degraded",
+                "message": "$ARGUMENTS is not substituted: the model sees the literal text.",
+                "fix": "Describe the expected input in words instead of $ARGUMENTS."
+              }
+            ]
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "7fe92047b22a6861"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "c3962dce0ba25d56"
       }
     },
     {
@@ -105639,9 +105757,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/memory-discipline",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/memory-discipline",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/memory-discipline",
         "requires": []
       },
       "skillspector": {
@@ -105666,7 +105784,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -105674,9 +105792,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "5d76143c4282bef7",
+        "hash": "373fba6ee1ca8b31",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -105718,8 +105836,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "5d76143c4282bef7"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "373fba6ee1ca8b31"
       }
     },
     {
@@ -107201,7 +107319,7 @@
       "path": "productivity/recall",
       "category": "productivity",
       "type": "skill",
-      "description": "Search agentmemory for past observations, sessions, and learnings about a topic using hybrid BM25 plus vector plus graph search. Use when the user says \"recall\", \"what did we do about\", \"did we ever\", \"have we seen\", or needs context from past sessions.",
+      "description": "Retrieves past decisions, observations and lessons while keeping source IDs and scope intact. Use when the user asks what was decided, needs evidence from earlier sessions or wants a short recall within a token budget.",
       "author": "Rohit Ghumare",
       "repo": "https://github.com/rohitg00/agentmemory",
       "version": "",
@@ -107224,9 +107342,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/recall",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/recall",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/recall",
         "requires": []
       },
       "skillspector": {
@@ -107234,7 +107352,7 @@
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
         "issueCount": 2,
-        "analysis": "complete",
+        "analysis": "partial",
         "findings": [
           {
             "id": "P2",
@@ -107251,7 +107369,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -107259,9 +107377,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "79bf47a032c15910",
+        "hash": "65964d4cccfdc653",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -107338,8 +107456,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "79bf47a032c15910"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "65964d4cccfdc653"
       }
     },
     {
@@ -107370,9 +107488,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/recap",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/recap",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/recap",
         "requires": []
       },
       "skillspector": {
@@ -107380,7 +107498,7 @@
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
         "issueCount": 2,
-        "analysis": "complete",
+        "analysis": "partial",
         "findings": [
           {
             "id": "P2",
@@ -107397,7 +107515,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -107405,9 +107523,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "bfe140e1a784732e",
+        "hash": "37a412b4bfa48019",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -107484,8 +107602,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "bfe140e1a784732e"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "37a412b4bfa48019"
       }
     },
     {
@@ -108076,9 +108194,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/remember",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/remember",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/remember",
         "requires": []
       },
       "skillspector": {
@@ -108103,7 +108221,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -108111,9 +108229,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "1b368087cc7ed665",
+        "hash": "c89b866e440e5c55",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -108190,8 +108308,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "1b368087cc7ed665"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "c89b866e440e5c55"
       }
     },
     {
@@ -108424,9 +108542,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/session-history",
-        "commit": "0da38f1d5067a479a6e5c4653de342ba43ca22b2",
+        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/0da38f1d5067a479a6e5c4653de342ba43ca22b2/plugin/skills/session-history",
+        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/session-history",
         "requires": []
       },
       "skillspector": {
@@ -108451,7 +108569,7 @@
             "severity": "MEDIUM",
             "title": "Session Persistence",
             "file": "TROUBLESHOOTING.md",
-            "line": 35,
+            "line": 51,
             "count": 1
           }
         ],
@@ -108459,9 +108577,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "457cde8fc03c11f9",
+        "hash": "4e6c3a8516f40de8",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-15T03:06:18Z"
       },
       "harness": {
         "agents": [
@@ -108503,8 +108621,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "457cde8fc03c11f9"
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "4e6c3a8516f40de8"
       }
     },
     {
@@ -139355,6 +139473,121 @@
       }
     },
     {
+      "name": "greatpages-landing-page",
+      "path": "web-development/greatpages-landing-page",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Cria, refaz, ajusta e avalia landing pages de alta conversão e publica no GreatPages pelo MCP. Cobre captura de leads, vendas, serviço local com WhatsApp, evento, lançamento e institucional de uma página. Entrega HTML completo com formulário que vira lead, botão que conta conversão, SEO no head, domínio próprio ou subdomínio gratuito, e instala e conecta o MCP do GreatPages sozinha quando ele não está no cliente. Use sempre que pedirem para criar, montar, publicar, hospedar, refazer, melhorar ou avaliar uma landing page, página de vendas, página de captura, página de lançamento, site de uma página ou \"uma página no GreatPages\", mesmo sem citar a plataforma. Also triggers in English for landing page, sales page, squeeze page, lead capture page, one-page site, publish or host a page.",
+      "author": "GreatSoftwares",
+      "repo": "https://github.com/GreatSoftwares/greatpages-skills",
+      "version": "2.3.0",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/copy-e-secoes.md",
+        "references/critica.md",
+        "references/design.md",
+        "references/direcao.md",
+        "references/html-rules.md",
+        "references/icones.md",
+        "references/mcp-setup.md",
+        "references/mcp-workflow.md",
+        "references/performance.md"
+      ],
+      "source": {
+        "repo": "GreatSoftwares/greatpages-skills",
+        "path": "skills/greatpages-landing-page",
+        "commit": "58269a4e05210e208ee01e69ce37faf8034a9b92",
+        "license": "MIT",
+        "url": "https://github.com/GreatSoftwares/greatpages-skills/tree/58269a4e05210e208ee01e69ce37faf8034a9b92/skills/greatpages-landing-page",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "SKILL.md",
+            "line": 145,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1
+        },
+        "hash": "cdeb590a900aab16",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T03:06:18Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 20,401 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-15T03:06:50Z",
+        "hash": "cdeb590a900aab16"
+      }
+    },
+    {
       "name": "hono",
       "path": "web-development/hono",
       "category": "web-development",
@@ -151238,6 +151471,56 @@
         "hash": "95a3b837a468cca0",
         "version": "2.12.0",
         "scannedAt": "2026-11-25T14:45:26Z"
+      }
+    },
+    {
+      "name": "red-first-review",
+      "path": "quality-gates/red-first-review",
+      "category": "quality-gates",
+      "type": "plugin",
+      "description": "Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.",
+      "author": "Anton Dziatkovskii",
+      "repo": "https://github.com/tonydzi/agent-plugins",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "code-review",
+        "mutation-testing",
+        "pull-request",
+        "regression-test",
+        "test-quality"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin quality-gates/red-first-review",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/plugin.json",
+        "LICENSE.md",
+        "plugin.json",
+        "skills/red-first-review/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "red-first-review"
+        ]
+      },
+      "source": {
+        "repo": "tonydzi/agent-plugins",
+        "path": "plugins/red-first-review",
+        "commit": "16eb6879955ee414ebdda83b8a8bb55b011b2451",
+        "license": "MIT",
+        "url": "https://github.com/tonydzi/agent-plugins/tree/16eb6879955ee414ebdda83b8a8bb55b011b2451/plugins/red-first-review"
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7bf8398caf292307",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T03:06:18Z"
       }
     }
   ],
