@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "liliphant": {
+      "description": "Liliphant joins your meetings and remembers the work across all of them. Ask what was decided, who promised what, what changed or what's still blocked, and every answer comes with the exact quote, the speaker and the meeting it came from. Tools: list_meetings, ask_a_question, get_me, search_liliphant_docs, get_liliphant_api_docs, call_any_read_api_of_liliphant, call_any_api_of_liliphant, send_feedback_to_liliphant and quickstart-liliphant. Uses OAuth: sign in when your client prompts. It has write access: call_any_api_of_liliphant can make API calls on your Liliphant account. Pricing: free.",
+      "type": "http",
+      "url": "https://mcp.liliphant.com/mcp"
+    }
+  }
+}
