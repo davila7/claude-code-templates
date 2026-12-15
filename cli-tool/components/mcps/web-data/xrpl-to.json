@@ -5,7 +5,7 @@
       "type": "http",
       "url": "https://api.xrpl.to/v1/mcp",
       "headers": {
-        "X-Api-Key": "<YOUR_XRPL_TO_API_KEY>"
+        "X-Api-Key": "${XRPL_TO_API_KEY}"
       }
     }
   }
