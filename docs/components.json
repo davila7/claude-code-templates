@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27974,7 +27974,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28123,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30062,7 +30062,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30070,7 +30070,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.2.3",
+        "version": "2.3.1",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30420,7 +30420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30615,7 +30615,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30746,7 +30746,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31240,7 +31240,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31399,7 +31399,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31451,7 +31451,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31655,7 +31655,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32001,7 +32001,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32113,7 +32113,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32284,7 +32284,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32330,7 +32330,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32376,7 +32376,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-14T21:29:58Z",
+        "checkedAt": "2026-12-15T02:35:11Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -100656,6 +100656,115 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "6b861ed6d4bc0790"
+      }
+    },
+    {
+      "name": "ai-overview-visibility",
+      "path": "marketing/ai-overview-visibility",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Check whether Google's AI Overview (the AI answer at the top of Google) cites a website when buyers search the questions that come before a purchase. Finds which pages are cited instead, compares them with the site's own pages, and writes a gap report with ranked page fixes and rewrite instructions. Every citation is backed by its exact URL and a quote from the page. Use for AI Overview visibility, AI answer citations, AEO, GEO, answer engine optimization, AI search visibility, or questions like 'does Google's AI answer mention my site?' and 'who gets cited instead of me?'",
+      "author": "The SEO Agent",
+      "repo": "https://github.com/jeremy665/AI-SEO-Agent",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "examples/fictional-gap-report.md"
+      ],
+      "source": {
+        "repo": "jeremy665/AI-SEO-Agent",
+        "path": "skills/ai-overview-visibility",
+        "commit": "f567116bcdc6c10560a5842e9a83582880833e9e",
+        "license": "MIT",
+        "url": "https://github.com/jeremy665/AI-SEO-Agent/tree/f567116bcdc6c10560a5842e9a83582880833e9e/skills/ai-overview-visibility",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "99278e71602469d3",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T02:35:03Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "degraded",
+            "verified": "2.1.316",
+            "notes": [
+              {
+                "id": "CC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "1 price-like $N tokens (lines 357) are argument placeholders: invoked with five or more arguments, $4.00 becomes <5th argument>.00 (an unmatched $N is kept verbatim).",
+                "fix": "Reword amounts (e.g. USD 4.00); \\$4.00 escapes it here, but other harnesses then show the backslash."
+              }
+            ]
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "degraded",
+            "verified": "1.19.5",
+            "notes": [
+              {
+                "id": "OC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "Run as a /command, every $N is replaced and left blank without that argument: 1 price-like tokens (lines 357) lose their numbers. The skill tool path is unaffected.",
+                "fix": "Reword amounts (e.g. USD 4.00) instead of $4.00."
+              }
+            ]
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 20,429 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-15T02:35:11Z",
+        "hash": "99278e71602469d3"
       }
     },
     {
