@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "deny-sensitive-files-setting",
+      "title": "Deny Sensitive Files Setting for Claude Code: Keep .env and Secrets Out of Reach",
+      "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.",
+      "url": "deny-sensitive-files-setting/",
+      "image": "assets/deny-sensitive-files-setting-cover.png",
+      "category": "Settings",
+      "publishDate": "2026-12-15",
+      "readTime": "5 min read",
+      "tags": [
+        "Claude Code",
+        "Settings",
+        "Permissions",
+        "Security",
+        "Secrets"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 33
+    },
+    {
       "id": "sentry-issue-to-green-pr-workflow",
       "title": "From Sentry Issue to Green PR in Claude Code: MCP and Two Skills",
       "description": "Combine the Sentry MCP server with the Find Bugs and Iterate PR skills so Claude Code reads the real production error, audits its own fix, and keeps pushing until CI is green.",
@@ -649,10 +669,10 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-08",
-    "totalArticles": 34,
+    "lastUpdated": "2026-12-15",
+    "totalArticles": 35,
     "difficultyLevels": {
-      "basic": 15,
+      "basic": 16,
       "intermediate": 14,
       "advanced": 5
     }
