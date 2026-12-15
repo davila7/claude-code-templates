@@ -1,0 +1,12 @@
+{
+  "repo": "phnx-labs/browser-cli",
+  "path": "skills/browser",
+  "commit": "b7d082a4dd12feaa2210bc0df1e72fac7b60a92f",
+  "license": "Apache-2.0",
+  "author": "Phoenix Labs",
+  "include": [
+    "SKILL.md",
+    "references",
+    "scripts"
+  ]
+}
