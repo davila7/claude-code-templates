@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "tinyfish": {
-      "description": "TinyFish Web Agent - Web browsing and data extraction via MCP with real-time progress streaming, async tasks, and stealth browser profiles. Requires a TinyFish account (tinyfish.ai) with active subscription. Uses OAuth 2.1 authentication.",
+      "description": "TinyFish MCP Server - Web search (web, news and research papers, with country, language, domain and date filters), page fetch (up to 10 URLs per call as Markdown, HTML or JSON, including JavaScript-rendered pages and PDFs) and a hosted browser agent that works through a site from a goal and a URL. Remote server hosted by TinyFish. Requires a TinyFish account (tinyfish.ai). Uses OAuth 2.1 authentication; an API key in the X-API-Key or Authorization: Bearer header is also supported.",
       "type": "http",
       "url": "https://agent.tinyfish.ai/mcp"
     }
