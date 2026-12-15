@@ -147,6 +147,7 @@ const schemaData = JSON.stringify({
     </script>
     <a
       href="#main-content"
+      onclick="document.getElementById('main-content').scrollTop = 0"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-[var(--color-text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-surface-0)]"
     >Skip to main content</a>
     <!-- `relative` makes this box the containing block of absolutely positioned
@@ -356,8 +357,8 @@ const schemaData = JSON.stringify({
         sidebar.dataset.mobileOpen = 'true';
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        syncSidebarInert();
         drawerOpener = document.activeElement as HTMLElement | null;
+        syncSidebarInert();
         document.getElementById('mobile-sidebar-close')?.focus();
       }
 
@@ -399,8 +400,12 @@ const schemaData = JSON.stringify({
 
         // Close if resizing up to desktop width while open
         window.addEventListener('resize', () => {
-          if (window.innerWidth >= 768) closeMobileSidebar();
-          else syncSidebarInert();
+          if (window.innerWidth >= 768) {
+            drawerOpener = null; // the menu button is hidden at this width
+            closeMobileSidebar();
+          } else {
+            syncSidebarInert();
+          }
         });
       }
 
