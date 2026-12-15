@@ -337,10 +337,15 @@ const schemaData = JSON.stringify({
       // and slides in as an overlay instead of shrinking to icons).
       let drawerOpener: HTMLElement | null = null;
 
-      // Closed, the drawer is only moved off screen: `inert` keeps Tab out of it.
+      // Closed, the drawer is only moved off screen; open, it covers the page.
+      // `inert` keeps Tab out of whichever one is not in use.
       function syncSidebarInert() {
         const sidebar = document.getElementById('sidebar');
-        if (sidebar) sidebar.inert = window.innerWidth < 768 && sidebar.dataset.mobileOpen !== 'true';
+        const main = document.getElementById('main-content');
+        if (!sidebar || !main) return;
+        const open = sidebar.dataset.mobileOpen === 'true';
+        sidebar.inert = window.innerWidth < 768 && !open;
+        main.inert = open;
       }
 
       function openMobileSidebar() {
