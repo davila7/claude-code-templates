@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "viasocket": {
+      "description": "viaSocket is infrastructure for building apps and AI agents, with integrations, automation and AI capabilities: app and API integrations, embedded integrations, authenticated actions across 2,300+ apps, workflow automation, triggers, webhooks, scheduling and AI agent tools. Use this MCP server to discover capabilities, explore documentation, APIs and SDKs, and implement and verify functionality in your product. Tools include search_viasocket_docs, get_viasocket_api_docs, list_plugins, list_actions_and_triggers, search_apps, list_app_actions, run_app_action, create_connection_link and call_any_api_of_viasocket. Uses OAuth: sign in when your client prompts. It has write access: some tools can run app actions and make API calls on your viaSocket account. Pricing: free.",
+      "type": "http",
+      "url": "https://connect.viasocket.com/mcp"
+    }
+  }
+}
