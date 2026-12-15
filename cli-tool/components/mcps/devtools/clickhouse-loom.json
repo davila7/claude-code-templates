@@ -1,0 +1,157 @@
+{
+  "mcpServers": {
+    "loom": {
+      "description": "ClickHouse Loom is a self-hosted memory server for a team's coding agents: lessons are linked to the functions and files they name, follow refactors, and are flagged when that code changes. The same server holds a code index (definitions, callers, change impact), document search, decision records and run history, stored in ClickHouse. Start it first with the Docker installer from the Loom README, which serves it at http://localhost:7777; a single-user local server needs no token. For a team server, change the URL and add an Authorization: Bearer header. Open source (Apache-2.0).",
+      "type": "http",
+      "url": "http://localhost:7777/mcp?toolset=coding"
+    }
+  },
+  "mcpTools": {
+    "loom": [
+      {
+        "name": "loom_search",
+        "title": "Search everything",
+        "description": "Searches memory, the profile, knowledge documents and past conversations in one call and returns a section for each.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_activate",
+        "title": "Load the session primer",
+        "description": "Returns the session primer: profile, preferences and default workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_op",
+        "title": "Run any Loom operation",
+        "description": "Runs a Loom operation that is not listed as its own tool, by its dotted name, or lists matching operations and their arguments.",
+        "readOnly": false
+      },
+      {
+        "name": "loom_memory_set",
+        "title": "Save a memory",
+        "description": "Saves a durable fact, decision or preference that the team's agents share.",
+        "readOnly": false
+      },
+      {
+        "name": "loom_memory_update",
+        "title": "Update a memory",
+        "description": "Revises a saved memory by key when the fact changed or became more specific.",
+        "readOnly": false
+      },
+      {
+        "name": "loom_memory_get",
+        "title": "Get a memory by key",
+        "description": "Fetches one memory by its exact key.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_memory_delete",
+        "title": "Delete a memory",
+        "description": "Tombstones a memory by key; it can be recovered from the dashboard for 14 days.",
+        "readOnly": false
+      },
+      {
+        "name": "loom_context_pack",
+        "title": "Load task context",
+        "description": "Returns the memories, decisions, procedures, working memory and profile that relate to a task.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_working_memory_set",
+        "title": "Write working memory",
+        "description": "Overwrites one working-memory block, the scratchpad that holds a task's plan, assumptions and notes for the next agent.",
+        "readOnly": false
+      },
+      {
+        "name": "loom_code_search",
+        "title": "Search code",
+        "description": "Finds implementations by question, behavior or identifier in the indexed repositories.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_ask",
+        "title": "Ask about the codebase",
+        "description": "Answers a question about the codebase with file and line citations; answers are cached across agents and go stale when the cited code changes.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_symbol",
+        "title": "Inspect a definition",
+        "description": "Shows a definition by name, path:symbol or path:line, with its callers, tests and source.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_edit_context",
+        "title": "Context before an edit",
+        "description": "Reads the source, tests and notes for the definitions you are about to edit.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_callers",
+        "title": "Find callers",
+        "description": "Finds the callers of a definition, up to three hops.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_impact",
+        "title": "Change impact",
+        "description": "Lists the callers, linked tests and co-changing files affected by a symbol or a diff.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_bisect_candidates",
+        "title": "What introduced this",
+        "description": "Ranks the merged pull requests between a good and a bad version by how well they match a crash or wrong result.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_grep",
+        "title": "Grep the index",
+        "description": "Searches indexed code and tests for exact literals or RE2 patterns, scoped by path.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_read",
+        "title": "Read indexed lines",
+        "description": "Reads line ranges from indexed files, or a whole directory within a token budget.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_enclosing",
+        "title": "Resolve enclosing definitions",
+        "description": "Resolves path:line locations to the functions, types, document sections or config blocks that contain them.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_outline",
+        "title": "Outline a file",
+        "description": "Lists every declaration in a file in source order, with its line span and signature, from the index.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_context_pack",
+        "title": "Task briefing from the code",
+        "description": "Briefs a task from the code: where it lives, the files such a change also touches, merged pull requests that made one, and related tests.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_pr_check",
+        "title": "Check for a duplicate pull request",
+        "description": "Checks whether an open or merged pull request already covers a draft change.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_code_rename_plan",
+        "title": "Plan a rename",
+        "description": "Builds a git-apply diff for renaming a symbol across every reference the index binds, and lists what it could not bind.",
+        "readOnly": true
+      },
+      {
+        "name": "loom_tracker_duplicate_check",
+        "title": "Check for a duplicate issue",
+        "description": "Checks whether a draft issue already exists in the indexed tracker records.",
+        "readOnly": true
+      }
+    ]
+  }
+}
