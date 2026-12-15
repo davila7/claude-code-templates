@@ -1,7 +1,8 @@
 ---
 // /companies/{slug}/: every catalog component published by a company or built
 // for its product. Data from public/companies/{slug}.json (scripts/companies.py).
-// Editorial: no sponsored slot, no affiliate links, order = official first, then installs.
+// Editorial: no sponsored slot, order = official first, then installs. The only commercial
+// element is a labeled affiliate link (lib/affiliates.ts), which never changes membership or order.
 import fs from 'node:fs';
 import path from 'node:path';
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
@@ -9,6 +10,7 @@ import TopBar from '../../components/TopBar.astro';
 import SearchModal from '../../components/SearchModal.tsx';
 import CartSidebar from '../../components/CartSidebar.tsx';
 import CompanyMark from '../../components/CompanyMark.astro';
+import { affiliateForCompany, affiliateNote, AFFILIATE_REL } from '../../lib/affiliates';
 import { ICONS, TYPE_CONFIG } from '../../lib/icons';
 import {
   parseCompanies, membersByType, officialSet, signalLabel, memberHref, companyMeta, companyJsonLd,
@@ -41,6 +43,7 @@ const set = officialSet(company.members);
 const fmt = (n: number) => n.toLocaleString('en-US');
 const added = shortDate(company.lastAdded);
 const relationship = company.relationship ? RELATIONSHIP_NOTE[company.relationship]?.(company.name) : null;
+const affiliate = affiliateForCompany(company.slug);
 const site = Astro.site?.href ?? 'https://www.aitmpl.com';
 const icon = (type: string) => (ICONS[type] ?? '').replace('width="16"', 'width="13"').replace('height="16"', 'height="13"');
 const VISIBLE = 12;
@@ -73,6 +76,12 @@ const host = (url: string | null) => (url ? url.replace(/^https:\/\/(www\.)?/, '
           <div class="flex flex-wrap gap-2">
             {company.website && <a href={company.website} rel="noopener" class="company-link">{host(company.website)}</a>}
             {company.github && <a href={`https://github.com/${company.github}`} rel="noopener" class="company-link">github.com/{company.github}</a>}
+            {affiliate && (
+              <a href={affiliate.url} data-outbound="affiliate" data-company={affiliate.company} target="_blank" rel={AFFILIATE_REL} class="company-link gap-2">
+                {affiliate.label} ↗
+                <span class="font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border-strong)] rounded-full px-1.5 py-px">Affiliate link</span>
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -166,14 +175,22 @@ const host = (url: string | null) => (url ? url.replace(/^https:\/\/(www\.)?/, '
     )}
 
     <footer class="mt-10 pt-4 border-t border-[var(--color-border)] text-[12px] leading-relaxed text-[var(--color-text-tertiary)] max-w-[90ch] flex flex-col gap-1.5">
-      <p>Company pages are editorial: which components appear and their order come from the catalog (where each component comes from, and its installs), never from payment.{!relationship && ` ${company.name} is not affiliated with Claude Code Templates.`}</p>
+      <p>Company pages are editorial: which components appear and their order come from the catalog (where each component comes from, and its installs), never from payment.{!relationship && !affiliate && ` ${company.name} is not affiliated with Claude Code Templates.`}</p>
       {relationship && <p>{relationship}</p>}
+      {affiliate && <p>The "{affiliate.label}" link is an affiliate link: {affiliateNote(affiliate.name)}</p>}
       <p>Installs count every CLI install since the catalog started tracking. Something missing or wrong? <a class="text-[var(--color-accent)] hover:underline" href="https://github.com/davila7/claude-code-templates/issues/new" rel="noopener">Open an issue</a>.</p>
     </footer>
   </div>
   <SearchModal client:idle />
   <CartSidebar client:idle />
 </DashboardLayout>
+
+<script>
+  import { track } from '../../lib/analytics';
+  document.querySelectorAll<HTMLAnchorElement>('a[data-outbound="affiliate"]').forEach((a) => {
+    a.addEventListener('click', () => track('outbound_affiliate', { company: a.dataset.company ?? '', source: 'company_page' }));
+  });
+</script>
 
 <style>
   .company-banner {
