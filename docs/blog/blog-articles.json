@@ -3,7 +3,7 @@
     {
       "id": "deny-sensitive-files-setting",
       "title": "Deny Sensitive Files Setting for Claude Code: Keep .env and Secrets Out of Reach",
-      "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.",
+      "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.",
       "url": "deny-sensitive-files-setting/",
       "image": "assets/deny-sensitive-files-setting-cover.png",
       "category": "Settings",

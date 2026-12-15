@@ -23,13 +23,13 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../../static/favicon/android-chrome-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="../../static/favicon/android-chrome-512x512.png">
 
-    <meta name="description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.">
+    <meta name="description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.aitmpl.com/blog/deny-sensitive-files-setting/">
     <meta property="og:title" content="Deny Sensitive Files for Claude Code: Keep .env and Secrets Out of Reach">
-    <meta property="og:description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.">
+    <meta property="og:description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.">
     <meta property="og:image" content="https://www.aitmpl.com/blog/assets/deny-sensitive-files-setting-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -44,7 +44,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.aitmpl.com/blog/deny-sensitive-files-setting/">
     <meta name="twitter:title" content="Deny Sensitive Files for Claude Code: Keep .env and Secrets Out of Reach">
-    <meta name="twitter:description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.">
+    <meta name="twitter:description" content="Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.">
     <meta name="twitter:image" content="https://www.aitmpl.com/blog/assets/deny-sensitive-files-setting-cover.png">
 
     <!-- Additional SEO -->
@@ -64,7 +64,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Deny Sensitive Files Setting for Claude Code: Keep .env and Secrets Out of Reach",
-        "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude cannot open them while it works on your project.",
+        "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.",
         "image": "https://www.aitmpl.com/blog/assets/deny-sensitive-files-setting-cover.png",
         "author": {
             "@type": "Organization",
@@ -224,7 +224,7 @@ graph LR
 
                 <pre><code class="language-bash">npx claude-code-templates@latest --setting permissions/deny-sensitive-files</code></pre>
 
-                <p>The CLI asks where to install it. Pick one or more:</p>
+                <p>The CLI asks where to install it. Pick one or more of these (it also offers enterprise managed settings, which need admin rights and are not covered here):</p>
 
                 <ul>
                     <li><strong>User</strong> (<code>~/.claude/settings.json</code>): applies to every project on your machine</li>
@@ -255,7 +255,7 @@ graph LR
                     <li><code>//path</code>: an absolute path</li>
                 </ul>
 
-                <p>All four rules in this setting use the <code>./</code> form, so they protect the files at the root of the folder you start Claude Code in.</p>
+                <p>All four rules in this setting use the <code>./</code> form, so they are written for the files at the root of the folder you start Claude Code in. The docs do not say whether a <code>./</code> pattern also matches a file of the same name in a subfolder, so do not count on it: Step 4 shows the patterns that are documented to match at any depth.</p>
 
                 <h2>Step-by-Step Workflow</h2>
 
@@ -287,7 +287,7 @@ echo "DUMMY_VALUE=not-a-real-secret" &gt; secrets/deny-test.txt</code></pre>
                 <p>Claude Code refuses the read, and Claude reports that it is not allowed to open the file. If the dummy value shows up instead, the rules are not loaded: go back to Step 2. Delete the test file when you are done. The rest of the project stays readable.</p>
 
                 <h3>Step 4: Add the paths your project uses</h3>
-                <p>The four defaults are a starting point. Open the settings file and add your own. In a monorepo, <code>.env</code> files live inside each app, and the <code>./</code> rules only cover the root, so add patterns that match at any depth:</p>
+                <p>The four defaults are a starting point. Open the settings file and add your own. In a monorepo, <code>.env</code> files live inside each app, and the <code>./</code> rules are only documented to cover the current directory, so add <code>**/</code> patterns, which match at any depth:</p>
 
                 <pre><code class="language-json">{
   "permissions": {
