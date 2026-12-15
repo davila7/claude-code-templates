@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27497,6 +27497,39 @@
         "hash": "2cbb197502ad8c1c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "clickhouse-loom",
+      "path": "devtools/clickhouse-loom.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "ClickHouse Loom is a self-hosted memory server for a team's coding agents: lessons are linked to the functions and files they name, follow refactors, and are flagged when that code changes. The same server holds a code index (definitions, callers, change impact), document search, decision records and run history, stored in ClickHouse. Start it first with the Docker installer from the Loom README, which serves it at http://localhost:7777; a single-user local server needs no token. For a team server, change the URL and add an Authorization: Bearer header. Open source (Apache-2.0).",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "6c26434439006c9a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T19:35:45Z"
       }
     },
     {
@@ -27974,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28123,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29963,7 +29996,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30112,7 +30145,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30120,7 +30153,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.4.0",
+        "version": "2.4.2",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30470,7 +30503,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30665,12 +30698,12 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "io.github.azeemkafridi/bulkpublish",
-        "version": "1.66.0",
+        "version": "1.67.0",
         "title": "BulkPublish",
         "websiteUrl": "https://www.bulkpublish.com",
         "repository": "https://github.com/azeemkafridi/bulkpublish-api",
@@ -30796,12 +30829,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "2460966",
+        "version": "32b7c27",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31290,7 +31323,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31449,7 +31482,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31501,7 +31534,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31705,7 +31738,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32084,7 +32117,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32196,7 +32229,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32367,7 +32400,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32413,7 +32446,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32459,7 +32492,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T03:15:35Z",
+        "checkedAt": "2026-12-15T19:35:49Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
