@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "memory-ward": {
-      "description": "MemoryWard audits your agent's long-term memory (Mem0, Zep, Claude Code memory folders, JSON/JSONL) for poisoned instruction-like entries, leaked secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination, with a health score and a human-approved quarantine plan. Never auto-deletes. Local stdio server, runs offline, no API key needed. Install first: pip install git+https://github.com/mohedwa1234-rgb/memory-ward.git — also available as a Claude Code plugin: /plugin marketplace add mohedwa1234-rgb/memory-ward. Docs: https://mohedwa1234-rgb.github.io/memory-ward/",
+      "description": "MemoryWard audits your agent's long-term memory (Mem0, Zep, Claude Code memory folders, JSON/JSONL) for poisoned instruction-like entries, leaked secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination, with a health score and a human-approved quarantine plan. Never auto-deletes. Local stdio server; scan_memory runs fully offline with no API key, while pool_status makes a network request to the hosted trial endpoint. Install first (pinned to a reviewed commit): pip install git+https://github.com/mohedwa1234-rgb/memory-ward.git@0821c00f171c54af2e09afa41ac2f25d01cecb9e — also available as a Claude Code plugin: /plugin marketplace add mohedwa1234-rgb/memory-ward, then /plugin install memory-ward@memory-ward. Docs: https://mohedwa1234-rgb.github.io/memory-ward/",
       "command": "memory-ward",
       "args": ["mcp"]
     }
@@ -11,13 +11,13 @@
       {
         "name": "scan_memory",
         "title": "Scan Agent Memory",
-        "description": "Audit memory entries (inline array or a local JSON/JSONL/Markdown memory store) for poison, secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination. Returns findings, health score, and quarantine plan. Local and offline.",
+        "description": "Audit memory entries (inline array or a local JSON/JSONL/Markdown memory store) for poison, secrets/PII, contradictions, stale facts, duplicates/junk, and self-contamination. Returns findings, health score, and quarantine plan. Local and offline; no network access.",
         "readOnly": true
       },
       {
         "name": "pool_status",
         "title": "Hosted Free-Pool Status",
-        "description": "Check today's shared free hosted trial pool (500 scans/day for all users combined, renews daily UTC).",
+        "description": "Check today's shared free hosted trial pool (500 scans/day for all users combined, renews daily UTC). This tool makes a network request to the hosted MemoryWard endpoint; it sends no memory data.",
         "readOnly": true
       }
     ]
