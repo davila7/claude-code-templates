@@ -72,7 +72,7 @@
 <p align="center">
   <b>Proxy-Seller 荣幸赞助本项目。</b><br />
   面向各类工作流的可靠代理基础设施：独享住宅代理、移动代理（4G/5G/LTE）、ISP 及数据中心 IPv4/IPv6 代理，全面支持 HTTP(S) 与 SOCKS5。<br />
-  住宅 IP 覆盖 220+ 国家与地区，支持按国家、城市或 ISP 精准定位，提供 24/7 全天候技术支持。<br /><br />
+  住宅 IP 覆盖 220 多个地点，支持按国家、城市或 ISP 精准定位，提供 24/7 全天候技术支持。<br /><br />
   <a href="https://proxy-seller.com/?partner=DKN86HR5VI69P"><img src="https://img.shields.io/badge/Get%2015%25%20off-code%20CCT15-22c55e?style=for-the-badge" alt="Get 15% off with code CCT15" /></a>
 </p>
 
