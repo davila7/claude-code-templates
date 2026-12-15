@@ -1,0 +1,10 @@
+{
+  "repo": "stephanet88/rds-pg14-audit",
+  "path": "",
+  "commit": "11c23da1f72493f845497b52240f88863148a3e3",
+  "license": "MIT",
+  "author": "stephanet88",
+  "include": [
+    "SKILL.md"
+  ]
+}
