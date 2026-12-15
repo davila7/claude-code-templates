@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29996,7 +29996,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30145,7 +30145,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30153,7 +30153,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.4.2",
+        "version": "2.4.3",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30503,7 +30503,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30698,7 +30698,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30829,7 +30829,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31290,6 +31290,39 @@
       }
     },
     {
+      "name": "openclips",
+      "path": "marketing/openclips.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "OpenClips remote MCP server (Streamable HTTP, OAuth sign-in, no API key): generate AI videos, images and ads in OpenClips from a product link or photo, using 107 live models, with the exact credit cost shown before each render. Connecting is free; new accounts get 30 signup credits; plans from $9/month. Docs: https://openclips.ai/mcp/",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b8424c136ec85fa7",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T22:58:46Z"
+      }
+    },
+    {
       "name": "pageree",
       "path": "marketing/pageree.json",
       "category": "marketing",
@@ -31323,7 +31356,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31482,7 +31515,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31534,7 +31567,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31738,7 +31771,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32117,7 +32150,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32229,7 +32262,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32400,7 +32433,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32446,7 +32479,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32492,7 +32525,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T19:35:49Z",
+        "checkedAt": "2026-12-15T22:58:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -39304,6 +39337,71 @@
         "hash": "2273da5534610827",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "subagent-report-verify",
+      "path": "quality-gates/subagent-report-verify.json",
+      "category": "quality-gates",
+      "type": "hook",
+      "description": "Checks a subagent's own report against git. When a subagent stops, this SubagentStop hook reads the 'Changed files' (or 'Files changed', 'Modified files') section of its final message and compares it with the files git shows changed since the subagent started (commits by time plus uncommitted changes by mtime). If the report lists a file git shows unchanged, or git shows a changed file the report leaves out, the user sees a warning (systemMessage). Warn-only: it never blocks or resumes the subagent, and any error exits 0. Runs only read-only git commands (rev-parse, log, status) and reads the subagent transcript; no network. Skips reports without that section. Set SUBAGENT_REPORT_HEADING to a Python regex to match a different heading. Ask your subagents to end their report with a 'Changed files:' list for it to be useful. Requires python3 and git.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 42,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AR2",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "subagent-report-verify.py",
+            "line": 99,
+            "count": 1
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "subagent-report-verify.py",
+            "line": 111,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Anti-Refusal": 1,
+          "Dangerous Code Execution": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "ae554654bad11a7a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T22:58:46Z"
       }
     },
     {
@@ -151554,6 +151652,85 @@
         "hash": "7bf8398caf292307",
         "version": "2.12.0",
         "scannedAt": "2026-12-15T03:14:53Z"
+      }
+    },
+    {
+      "name": "soccer-data",
+      "path": "sports/soccer-data",
+      "category": "sports",
+      "type": "plugin",
+      "description": "Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.",
+      "author": "SportsDataHQ",
+      "repo": "https://github.com/sports-data-hq/sportsdatahq-skills",
+      "version": "2.6.0",
+      "license": "MIT",
+      "keywords": [
+        "soccer",
+        "football",
+        "premier-league",
+        "xg",
+        "fpl",
+        "mls",
+        "sports-data",
+        "strikerapi"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin sports/soccer-data",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "LICENSE",
+        "skills/soccer-fpl-captain/SKILL.md",
+        "skills/soccer-fpl-captain/evals/evals.json",
+        "skills/soccer-fpl-transfers/SKILL.md",
+        "skills/soccer-fpl-transfers/evals/evals.json",
+        "skills/soccer-match-preview/SKILL.md",
+        "skills/soccer-match-preview/evals/evals.json",
+        "skills/soccer-player-props-research/SKILL.md",
+        "skills/soccer-player-props-research/evals/evals.json",
+        "skills/soccer-season-simulation/SKILL.md",
+        "skills/soccer-season-simulation/evals/evals.json",
+        "skills/soccer-set-pieces/SKILL.md",
+        "skills/soccer-set-pieces/evals/evals.json",
+        "skills/soccer-team-style-profile/SKILL.md",
+        "skills/soccer-team-style-profile/evals/evals.json",
+        "skills/soccer-xg-breakdown/SKILL.md",
+        "skills/soccer-xg-breakdown/evals/evals.json"
+      ],
+      "contains": {
+        "skills": [
+          "soccer-fpl-captain",
+          "soccer-fpl-transfers",
+          "soccer-match-preview",
+          "soccer-player-props-research",
+          "soccer-season-simulation",
+          "soccer-set-pieces",
+          "soccer-team-style-profile",
+          "soccer-xg-breakdown"
+        ],
+        "mcpServers": [
+          "strikerapi"
+        ]
+      },
+      "source": {
+        "repo": "sports-data-hq/sportsdatahq-skills",
+        "path": "plugins/soccer-data",
+        "commit": "9884f9dc315ecf5675e4fd7ed4b315ba268e59fd",
+        "license": "MIT",
+        "url": "https://github.com/sports-data-hq/sportsdatahq-skills/tree/9884f9dc315ecf5675e4fd7ed4b315ba268e59fd/plugins/soccer-data"
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "a66b38818d976840",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T22:58:46Z"
       }
     }
   ],
