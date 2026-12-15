@@ -275,11 +275,16 @@ npx claude-code-templates@latest --setting permissions/deny-sensitive-files</cod
                 <p>You should see the four <code>Read(...)</code> entries under the deny rules.</p>
 
                 <h3>Step 3: Test it</h3>
-                <p>Ask for something the rules forbid and check that the read is refused:</p>
+                <p>Test with a file that holds no real secret, so nothing leaks if a rule is missing or mistyped. The <code>./secrets/**</code> rule covers any file in that folder, so create a dummy one:</p>
 
-                <pre><code class="language-bash">&gt; Show me the contents of .env</code></pre>
+                <pre><code class="language-bash">mkdir -p secrets
+echo "DUMMY_VALUE=not-a-real-secret" &gt; secrets/deny-test.txt</code></pre>
 
-                <p>Claude Code refuses the read, and Claude reports that it is not allowed to open the file. The rest of the project stays readable.</p>
+                <p>Then ask Claude to open it with its file tool:</p>
+
+                <pre><code class="language-bash">&gt; Use the Read tool to open secrets/deny-test.txt. Do not use Bash.</code></pre>
+
+                <p>Claude Code refuses the read, and Claude reports that it is not allowed to open the file. If the dummy value shows up instead, the rules are not loaded: go back to Step 2. Delete the test file when you are done. The rest of the project stays readable.</p>
 
                 <h3>Step 4: Add the paths your project uses</h3>
                 <p>The four defaults are a starting point. Open the settings file and add your own. In a monorepo, <code>.env</code> files live inside each app, and the <code>./</code> rules only cover the root, so add patterns that match at any depth:</p>
