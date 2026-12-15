@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28211,6 +28211,39 @@
         "hash": "d58e62be1c154e79",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "infracircle",
+      "path": "devtools/infracircle.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "A hosted MCP server that finds the best bare metal servers: prices, specs, locations and provider ratings of dedicated servers. Free and open, with no key.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "0faaa1dc1f9e9dd1",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T23:05:03Z"
       }
     },
     {
@@ -30060,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30209,7 +30242,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30567,7 +30600,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30762,7 +30795,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30893,7 +30926,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30910,51 +30943,6 @@
           "2024-11-05",
           "2024-10-07"
         ]
-      }
-    },
-    {
-      "name": "datacircle",
-      "path": "marketing/datacircle.json",
-      "category": "marketing",
-      "type": "mcp",
-      "description": "A hosted MCP server that finds the best GTM APIs: list every API, see who is best for each, search every plan. Free and open, with no key.",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 26,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 5,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 1,
-        "analysis": "complete",
-        "findings": [
-          {
-            "id": "E1",
-            "category": "Data Exfiltration",
-            "severity": "MEDIUM",
-            "title": "External Transmission",
-            "file": "datacircle.json",
-            "line": 6,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Data Exfiltration": 1
-        },
-        "hash": "6f2e46f9ce2befe2",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
       }
     },
     {
@@ -31420,7 +31408,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31579,7 +31567,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31631,7 +31619,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31835,7 +31823,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32214,7 +32202,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32326,7 +32314,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32497,7 +32485,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32543,7 +32531,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32589,7 +32577,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T23:03:16Z",
+        "checkedAt": "2026-12-15T23:05:06Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
