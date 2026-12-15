@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30060,7 +30060,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30209,7 +30209,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30567,7 +30567,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30762,7 +30762,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30893,7 +30893,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31420,7 +31420,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31579,7 +31579,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31631,7 +31631,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31835,7 +31835,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32214,7 +32214,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32326,7 +32326,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32497,7 +32497,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32543,7 +32543,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32589,7 +32589,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-15T23:01:06Z",
+        "checkedAt": "2026-12-15T23:03:16Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32604,6 +32604,39 @@
           "2025-06-18",
           "2025-03-26"
         ]
+      }
+    },
+    {
+      "name": "allratestoday",
+      "path": "web-data/allratestoday.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "Remote MCP server for currency exchange rates: latest rates for 160+ currencies and the official rate tables of central banks and tax authorities (ECB, RBI, Bank of England, SAMA and others), with each table's publication date. Hosted at https://allratestoday.com/api/mcp (Streamable HTTP, nothing runs locally). Pricing: the latest official tables work without a key (pages that show those rates publicly need a visible credit link to AllRatesToday); current market rates need an API key from the free tier; historical rates are on paid plans. The key is sent as a Bearer token.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "19a5fa0bf729f868",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-15T23:03:12Z"
       }
     },
     {
