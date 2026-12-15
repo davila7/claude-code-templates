@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "agentroute": {
-      "description": "Non-custodial 59-chain cross-chain bridge (Relay.link + deBridge DLN compare), 7-chain DEX swap, and CoW Swap MEV-protected intent MCP returning unsigned calldata. Zero API key.",
+      "description": "Non-custodial 59-chain cross-chain bridge (comparing Relay.link and deBridge DLN quotes), 7-chain DEX swap, and CoW Swap MEV-protected intent MCP returning unsigned calldata. Zero API key.",
       "type": "http",
       "url": "https://route.monis.dpdns.org/mcp"
     }
