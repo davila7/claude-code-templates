@@ -1,0 +1,10 @@
+{
+  "repo": "stephanet88/shopify-jan1-audit",
+  "path": "",
+  "commit": "e8123dfe993af1ca650f165ab8450b837e977976",
+  "license": "MIT",
+  "author": "stephanet88",
+  "include": [
+    "SKILL.md"
+  ]
+}
