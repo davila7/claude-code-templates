@@ -375,6 +375,7 @@ export default function ComponentGrid({ initialType }: Props) {
             <input
               type="text"
               placeholder="Search components..."
+              aria-label="Search components"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] pl-10 pr-9 py-2.5 outline-none focus:bg-[var(--color-surface-3)] focus:border-[var(--color-primary-500)] focus:ring-2 focus:ring-[var(--color-primary-500)]/20 transition-all hover:border-[var(--color-border-hover)]"
@@ -397,6 +398,7 @@ export default function ComponentGrid({ initialType }: Props) {
               unwraps this grouping div so it doesn't affect desktop layout) */}
           <div className="flex items-center gap-2.5 sm:contents">
             <select
+              aria-label="Category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="flex-1 sm:flex-none min-w-0 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[16px] sm:text-[13px] text-[var(--color-text-secondary)] font-medium px-3.5 py-2 sm:py-2.5 pr-9 outline-none focus:bg-[var(--color-surface-3)] focus:border-[var(--color-primary-500)] focus:ring-2 focus:ring-[var(--color-primary-500)]/20 cursor-pointer transition-all appearance-none hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%23737373%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.5rem_center] bg-no-repeat"
@@ -437,6 +439,7 @@ export default function ComponentGrid({ initialType }: Props) {
                   : 'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]'
               }`}
               title="Grid view"
+              aria-pressed={viewMode === 'grid'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -450,6 +453,7 @@ export default function ComponentGrid({ initialType }: Props) {
                   : 'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]'
               }`}
               title="List view"
+              aria-pressed={viewMode === 'list'}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -459,8 +463,9 @@ export default function ComponentGrid({ initialType }: Props) {
 
           {/* Sort */}
           <div className="hidden sm:flex items-center gap-2 sm:ml-auto">
-            <span className="text-[11px] text-[var(--color-text-tertiary)] font-medium hidden sm:inline">Sort by</span>
+            <span className="text-[0.75rem] text-[var(--color-text-tertiary)] font-medium hidden sm:inline">Sort by</span>
             <select
+              aria-label="Sort by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'downloads' | 'name')}
               className="font-mono bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded text-[13px] text-[var(--color-text-secondary)] font-medium px-3 py-2 pr-9 outline-none focus:border-[var(--color-accent)] cursor-pointer transition-all appearance-none hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)] bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%237d8590%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.5rem_center] bg-no-repeat"
@@ -477,7 +482,7 @@ export default function ComponentGrid({ initialType }: Props) {
             <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
               {/* Sort: on phones it lives here instead of in the bar */}
               <div className="sm:hidden">
-                <label className="text-[11px] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
+                <label className="text-[0.75rem] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
                   Sort by
                 </label>
                 <div className="flex gap-2">
@@ -485,7 +490,7 @@ export default function ComponentGrid({ initialType }: Props) {
                     <button
                       key={value}
                       onClick={() => setSortBy(value)}
-                      className={`px-3 py-1 text-[11px] font-mono font-semibold rounded border transition-all ${
+                      className={`px-3 py-1 text-[0.75rem] font-mono font-semibold rounded border transition-all ${
                         sortBy === value
                           ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
                           : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]'
@@ -499,7 +504,7 @@ export default function ComponentGrid({ initialType }: Props) {
 
               {/* Multi-category filter */}
               <div className="flex-1">
-                <label className="text-[11px] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
+                <label className="text-[0.75rem] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
                   Categories
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -507,7 +512,7 @@ export default function ComponentGrid({ initialType }: Props) {
                     <button
                       key={cat}
                       onClick={() => toggleCategoryFilter(cat)}
-                      className={`px-3 py-1 text-[11px] font-mono font-semibold rounded border transition-all ${
+                      className={`px-3 py-1 text-[0.75rem] font-mono font-semibold rounded border transition-all ${
                         selectedCategories.includes(cat)
                           ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
                           : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]'
@@ -521,11 +526,12 @@ export default function ComponentGrid({ initialType }: Props) {
 
               {/* Downloads filter */}
               <div className="w-full sm:w-64">
-                <label className="text-[11px] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
+                <label className="text-[0.75rem] font-bold text-[var(--color-text-tertiary)] uppercase tracking-wider mb-3 block">
                   Min Downloads: {minDownloads}+
                 </label>
                 <input
                   type="range"
+                  aria-label="Minimum downloads"
                   min="0"
                   max="1000"
                   step="50"
@@ -533,7 +539,7 @@ export default function ComponentGrid({ initialType }: Props) {
                   onChange={(e) => setMinDownloads(Number(e.target.value))}
                   className="w-full h-2 bg-[var(--color-surface-3)] rounded-lg appearance-none cursor-pointer accent-[var(--color-primary-500)]"
                 />
-                <div className="flex justify-between text-[10px] text-[var(--color-text-tertiary)] mt-1">
+                <div className="flex justify-between text-[0.75rem] text-[var(--color-text-tertiary)] mt-1">
                   <span>0</span>
                   <span>500</span>
                   <span>1000+</span>
@@ -567,7 +573,7 @@ export default function ComponentGrid({ initialType }: Props) {
               </span>
             )}
             {category !== 'all' && (
-              <span className="text-[11px] px-2 py-0.5 rounded-md bg-[var(--color-surface-3)] text-[var(--color-text-tertiary)] border border-[var(--color-border)]">
+              <span className="text-[0.75rem] px-2 py-0.5 rounded-md bg-[var(--color-surface-3)] text-[var(--color-text-tertiary)] border border-[var(--color-border)]">
                 {category}
               </span>
             )}
@@ -578,7 +584,7 @@ export default function ComponentGrid({ initialType }: Props) {
             <div className="hidden sm:flex items-center gap-2 ml-4">
               <button
                 onClick={() => setManyInCart(paged, !pageInStack)}
-                className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-3)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] transition-all active:scale-95"
+                className="text-[0.75rem] font-semibold px-3 py-1.5 rounded-lg bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-3)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] transition-all active:scale-95"
                 title={pageInStack ? 'Remove the components on this page from your stack' : 'Add all visible components to stack'}
                 aria-pressed={pageInStack}
               >
@@ -589,7 +595,7 @@ export default function ComponentGrid({ initialType }: Props) {
         </div>
         
         {/* Keyboard shortcuts hint */}
-        <div className="hidden lg:flex items-center gap-2 text-[11px] text-[var(--color-text-tertiary)]">
+        <div className="hidden lg:flex items-center gap-2 text-[0.75rem] text-[var(--color-text-tertiary)]">
           <kbd className="px-2 py-1 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-mono">⌘K</kbd>
           <span>to search</span>
         </div>
@@ -649,17 +655,17 @@ export default function ComponentGrid({ initialType }: Props) {
                 {/* Badges */}
                 <div className="flex items-center gap-2 shrink-0">
                   {component.sponsored && (
-                    <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)]">
+                    <span className="font-mono text-[0.75rem] font-semibold px-2 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)]">
                       Sponsored
                     </span>
                   )}
                   {component.category && (
-                    <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)]">
+                    <span className="font-mono text-[0.75rem] font-semibold px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)]">
                       {component.category}
                     </span>
                   )}
                   {(component.downloads ?? 0) > 0 && (
-                    <span className="badge-download text-[10px]">
+                    <span className="badge-download text-[0.75rem]">
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                       </svg>
@@ -742,17 +748,17 @@ export default function ComponentGrid({ initialType }: Props) {
                 </p>
                 <div className="flex flex-wrap items-center gap-2 mt-3">
                   {component.sponsored && (
-                    <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)]">
+                    <span className="font-mono text-[0.75rem] font-semibold px-2 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)]">
                       Sponsored
                     </span>
                   )}
                   {component.category && (
-                    <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)]">
+                    <span className="font-mono text-[0.75rem] font-semibold px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)]">
                       {component.category}
                     </span>
                   )}
                   {(component.downloads ?? 0) > 0 && (
-                    <span className="badge-download text-[10px]">
+                    <span className="badge-download text-[0.75rem]">
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                       </svg>

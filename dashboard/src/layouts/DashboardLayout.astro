@@ -145,6 +145,10 @@ const schemaData = JSON.stringify({
         html.classList.add(theme);
       })();
     </script>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-[var(--color-text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-surface-0)]"
+    >Skip to main content</a>
     <!-- `relative` makes this box the containing block of absolutely positioned
          descendants that have no positioned ancestor (every `sr-only` label).
          Without it they resolve against the viewport, escape main's scroll box
@@ -168,7 +172,7 @@ const schemaData = JSON.stringify({
       </aside>
 
       <!-- Main content -->
-      <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
+      <main id="main-content" tabindex="-1" class="focus-visible:outline-none! flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
         <slot />
         <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
@@ -331,6 +335,14 @@ const schemaData = JSON.stringify({
       // Mobile sidebar drawer (separate from the desktop collapse above —
       // on mobile the sidebar is hidden off-screen via -translate-x-full
       // and slides in as an overlay instead of shrinking to icons).
+      let drawerOpener: HTMLElement | null = null;
+
+      // Closed, the drawer is only moved off screen: `inert` keeps Tab out of it.
+      function syncSidebarInert() {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.inert = window.innerWidth < 768 && sidebar.dataset.mobileOpen !== 'true';
+      }
+
       function openMobileSidebar() {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('sidebar-overlay');
@@ -339,6 +351,9 @@ const schemaData = JSON.stringify({
         sidebar.dataset.mobileOpen = 'true';
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        syncSidebarInert();
+        drawerOpener = document.activeElement as HTMLElement | null;
+        document.getElementById('mobile-sidebar-close')?.focus();
       }
 
       function closeMobileSidebar() {
@@ -349,6 +364,9 @@ const schemaData = JSON.stringify({
         sidebar.dataset.mobileOpen = 'false';
         overlay.classList.add('hidden');
         document.body.style.overflow = '';
+        syncSidebarInert();
+        drawerOpener?.focus();
+        drawerOpener = null;
       }
 
       // @ts-ignore — called from the inline onclick in TopBar.astro
@@ -377,10 +395,12 @@ const schemaData = JSON.stringify({
         // Close if resizing up to desktop width while open
         window.addEventListener('resize', () => {
           if (window.innerWidth >= 768) closeMobileSidebar();
+          else syncSidebarInert();
         });
       }
 
       initMobileSidebar();
+      syncSidebarInert();
     </script>
 
     <!-- Single Clerk island for auth — idle so it doesn't block first paint -->
