@@ -88,12 +88,36 @@ html.light {
   /* Text colors */
   --color-text-primary: #0f0f0f;
   --color-text-secondary: #525252;
-  --color-text-tertiary: #737373; /* 4.7:1 on white (#8a8a8a failed AA at 3.4:1) */
+  --color-text-tertiary: #636363; /* 6.0:1 on white, 5.2:1 on surface-3 (#737373 failed AA there at 4.1:1) */
 
   /* Accent color */
-  --color-accent: #d57455;
-  --color-accent-hover: #c5654a;
+  /* Darker than the dark theme's #d57455, which is 3.25:1 on white. 5.7:1 on white, 5.0:1 on surface-3. */
+  --color-accent: #a04f34;
+  --color-accent-hover: #8c472f;
   --color-accent-light: rgba(213, 116, 85, 0.08);
+
+  --color-success: #116329;
+
+  /* Badge text (text-*-400 on a bg-*-500/15 tint). Tailwind's 400 shades are made for dark
+     backgrounds and drop to 1.6:1 here. These keep at least 4.5:1 on the tint. */
+  --color-red-400: #c10007;
+  --color-orange-400: #9f2d00;
+  --color-amber-400: #973c00;
+  --color-yellow-400: #894b00;
+  --color-green-400: #016630;
+  --color-emerald-400: #006045;
+  --color-cyan-400: #005f78;
+  --color-blue-400: #1447e6;
+  --color-purple-400: #8200db;
+  --color-pink-400: #a3004c;
+  /* The same for hover states (hover:text-*-300) and search matches (accent-300). */
+  --color-red-300: #82181a;
+  --color-orange-300: #7e2a0c;
+  --color-emerald-300: #004f3b;
+  --color-blue-300: #193cb8;
+  --color-purple-300: #6e11b0;
+  --color-pink-300: #861043;
+  --color-accent-300: #8c472f;
 
   /* Card backgrounds */
   --color-card-bg: #ffffff;
@@ -331,7 +355,7 @@ body {
 
 /* Terminal focus ring — orange accent */
 *:focus-visible {
-  outline: 1px solid var(--color-accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

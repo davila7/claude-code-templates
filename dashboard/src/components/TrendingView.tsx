@@ -292,7 +292,7 @@ export default function TrendingView() {
                   onClick={() => setActiveType(type)}
                   className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-all duration-200 ${
                     activeType === type
-                      ? 'bg-[var(--color-accent)] text-white shadow-md shadow-[var(--color-accent)]/20'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] shadow-md shadow-[var(--color-accent)]/20'
                       : 'bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-3)] border border-[var(--color-border)]'
                   }`}
                 >

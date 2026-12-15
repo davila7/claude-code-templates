@@ -358,7 +358,7 @@ export default function ComponentGrid({ initialType }: Props) {
               ref={type === activeType ? (el) => { if (el?.parentElement) el.parentElement.scrollLeft = el.offsetLeft - 16; } : undefined}
               className={`shrink-0 px-3 py-1.5 rounded-full border text-[12px] font-ui-mono font-semibold transition-colors ${
                 type === activeType
-                  ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
+                  ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border-[var(--color-accent)]'
                   : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:text-[var(--color-text-primary)]'
               }`}
             >
@@ -412,7 +412,7 @@ export default function ComponentGrid({ initialType }: Props) {
               onClick={() => setShowFilters(!showFilters)}
               className={`shrink-0 flex items-center gap-2 px-3 py-2 text-[13px] font-mono font-semibold rounded border transition-all ${
                 showFilters || hasActiveFilters
-                  ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
+                  ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border-[var(--color-accent)]'
                   : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]'
               }`}
             >
@@ -487,7 +487,7 @@ export default function ComponentGrid({ initialType }: Props) {
                       onClick={() => setSortBy(value)}
                       className={`px-3 py-1 text-[11px] font-mono font-semibold rounded border transition-all ${
                         sortBy === value
-                          ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
+                          ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border-[var(--color-accent)]'
                           : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
@@ -509,7 +509,7 @@ export default function ComponentGrid({ initialType }: Props) {
                       onClick={() => toggleCategoryFilter(cat)}
                       className={`px-3 py-1 text-[11px] font-mono font-semibold rounded border transition-all ${
                         selectedCategories.includes(cat)
-                          ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
+                          ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border-[var(--color-accent)]'
                           : 'bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
@@ -681,8 +681,8 @@ export default function ComponentGrid({ initialType }: Props) {
                     onClick={(e) => { e.stopPropagation(); addOrRemove(component); }}
                     className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-150 ${
                       inCart
-                        ? 'bg-[var(--color-accent)] text-white border border-[var(--color-accent)]'
-                        : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]'
+                        ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border border-[var(--color-accent)]'
+                        : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]'
                     }`}
                     title={inCart ? 'Remove from stack' : 'Add to stack'}
                   >
@@ -775,8 +775,8 @@ export default function ComponentGrid({ initialType }: Props) {
                   onClick={(e) => { e.stopPropagation(); addOrRemove(component); }}
                   className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-150 ${
                     inCart
-                      ? 'bg-[var(--color-accent)] text-white border border-[var(--color-accent)]'
-                      : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] border border-[var(--color-accent)]'
+                      : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]'
                   }`}
                   title={inCart ? 'Remove from stack' : 'Add to stack'}
                   aria-label={inCart ? 'Remove from stack' : 'Add to stack'}
