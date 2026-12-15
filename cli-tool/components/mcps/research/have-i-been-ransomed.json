@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "have-i-been-ransomed": {
+      "description": "Have I Been Ransomed? remote MCP server (streamable HTTP, OAuth sign-in at haveibeenransom.com with automatic client registration). Read-only exposure checks against ransomware and breach data: search_exposure looks up one email or domain and returns match counts with up to 10 related sources; get_limits returns the account's plan and remaining quota. It does not return passwords, cookies, raw files or dataset exports. Needs a paid plan (Professional or above). Searches start with the account's verified email; other emails or domains need verified access. Lookups send the email or domain you ask about to haveibeenransom.com. Docs: https://haveibeenransom.com/howmcp",
+      "type": "http",
+      "url": "https://haveibeenransom.com/mcp"
+    }
+  }
+}
