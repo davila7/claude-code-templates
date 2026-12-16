@@ -183,6 +183,35 @@
       "category": "quality-gates"
     },
     {
+      "name": "soccer-data",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sports-data-hq/sportsdatahq-skills.git",
+        "path": "plugins/soccer-data",
+        "sha": "9884f9dc315ecf5675e4fd7ed4b315ba268e59fd"
+      },
+      "displayName": "StrikerAPI: soccer skills",
+      "description": "Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.",
+      "author": {
+        "name": "SportsDataHQ",
+        "url": "https://sportsdatahq.com"
+      },
+      "homepage": "https://strikerapi.com/skills",
+      "repository": "https://github.com/sports-data-hq/sportsdatahq-skills",
+      "keywords": [
+        "soccer",
+        "football",
+        "premier-league",
+        "xg",
+        "fpl",
+        "mls",
+        "sports-data",
+        "strikerapi"
+      ],
+      "license": "MIT",
+      "category": "sports"
+    },
+    {
       "name": "stitch-build",
       "source": {
         "source": "git-subdir",

@@ -1,0 +1,22 @@
+{
+  "description": "Checks a subagent's own report against git. When a subagent stops, this SubagentStop hook reads the 'Changed files' (or 'Files changed', 'Modified files') section of its final message and compares it with the files git shows changed since the subagent started (commits by time plus uncommitted changes by mtime). If the report lists a file git shows unchanged, or git shows a changed file the report leaves out, the user sees a warning (systemMessage). Warn-only: it never blocks or resumes the subagent, and any error exits 0. Runs only read-only git commands (rev-parse, log, status) and reads the subagent transcript; no network. Skips reports without that section. Set SUBAGENT_REPORT_HEADING to a Python regex to match a different heading. Ask your subagents to end their report with a 'Changed files:' list for it to be useful. Requires python3 and git.",
+  "supportingFiles": [
+    {
+      "source": "subagent-report-verify.py",
+      "destination": ".claude/hooks/subagent-report-verify.py",
+      "executable": true
+    }
+  ],
+  "hooks": {
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/subagent-report-verify.py"
+          }
+        ]
+      }
+    ]
+  }
+}
