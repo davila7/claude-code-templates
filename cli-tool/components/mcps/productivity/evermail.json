@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "evermail": {
+      "description": "Search uploaded Outlook PST and OST, MBOX, EML and Google Takeout archives with Evermail. Claude can read matching messages, save searches and prepare exports. No tool edits or deletes mail. The hosted server uses Streamable HTTP and OAuth sign-in. Requires Evermail Starter or higher. https://www.evermail.ai/integrations/mcp",
+      "type": "http",
+      "url": "https://mcp.evermail.ai/mcp"
+    }
+  }
+}
