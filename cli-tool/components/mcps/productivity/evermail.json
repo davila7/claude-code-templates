@@ -5,5 +5,63 @@
       "type": "http",
       "url": "https://mcp.evermail.ai/mcp"
     }
+  },
+  "mcpTools": {
+    "evermail": [
+      {
+        "name": "search_emails",
+        "title": "Search emails",
+        "description": "Search archived messages by text, sender, mailbox or date.",
+        "readOnly": true
+      },
+      {
+        "name": "get_email",
+        "title": "Read email",
+        "description": "Read a message by ID.",
+        "readOnly": true
+      },
+      {
+        "name": "list_mailboxes",
+        "title": "List mailboxes",
+        "description": "List uploaded mailboxes and message counts.",
+        "readOnly": true
+      },
+      {
+        "name": "get_mailbox",
+        "title": "Get mailbox details",
+        "description": "Inspect one mailbox.",
+        "readOnly": true
+      },
+      {
+        "name": "get_archive_analytics",
+        "title": "Get archive statistics",
+        "description": "Summarize archive activity.",
+        "readOnly": true
+      },
+      {
+        "name": "list_saved_searches",
+        "title": "List saved searches",
+        "description": "List saved search filters.",
+        "readOnly": true
+      },
+      {
+        "name": "get_profile",
+        "title": "Get account profile",
+        "description": "Read the connected account profile.",
+        "readOnly": true
+      },
+      {
+        "name": "create_saved_search",
+        "title": "Create saved search",
+        "description": "Save a new search filter.",
+        "readOnly": false
+      },
+      {
+        "name": "export_emails",
+        "title": "Export emails",
+        "description": "Prepare an EML or MBOX export.",
+        "readOnly": false
+      }
+    ]
   }
 }
