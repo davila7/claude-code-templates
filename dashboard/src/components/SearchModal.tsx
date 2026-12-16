@@ -231,7 +231,7 @@ export default function SearchModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[20vh]"
       onClick={closeModal}
     >
       {/* Backdrop */}
@@ -243,7 +243,7 @@ export default function SearchModal() {
 
       {/* Modal */}
       <div
-        className={`relative w-full max-w-xl bg-[var(--color-surface-1)] border border-[var(--color-border)] rounded-xl shadow-2xl overflow-hidden transition-all duration-200 ${
+        className={`relative w-full max-w-xl bg-[var(--color-surface-1)] border border-[var(--color-border)] rounded-xl shadow-2xl overflow-hidden transition-all duration-200 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-[var(--color-accent)] ${
           isAnimating 
             ? 'opacity-100 scale-100 translate-y-0' 
             : 'opacity-0 scale-95 translate-y-4'
@@ -251,7 +251,7 @@ export default function SearchModal() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input */}
-        <div className={`flex items-center gap-3 px-4 py-3 border-b border-[var(--color-border)] transition-all duration-200 delay-[75ms] ${
+        <div className={`flex items-center gap-3 px-5 py-4 border-b border-[var(--color-border)] transition-all duration-200 delay-[75ms] ${
           isAnimating ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
         }`}>
           <svg className="w-5 h-5 text-[var(--color-text-tertiary)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -264,7 +264,7 @@ export default function SearchModal() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] outline-none"
+            className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] supports-[selector(:has(*))]:focus-visible:outline-none!"
           />
           <kbd className="px-1.5 py-0.5 text-[10px] bg-[var(--color-surface-3)] border border-[var(--color-border)] rounded text-[var(--color-text-tertiary)]">
             ESC
