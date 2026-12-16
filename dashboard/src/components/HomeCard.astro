@@ -40,7 +40,7 @@ const tone = change?.tone === 'up'
     </span>
   </span>
   <span class="home-card-desc text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{description}</span>
-  <span class="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] tabular-nums">
+  <span class="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 font-ui-mono text-[0.75rem] text-[var(--color-text-tertiary)] tabular-nums">
     <span class="whitespace-nowrap">{stat}</span>
     {change && <span class={`whitespace-nowrap ${tone}`}>{change.text}</span>}
     {extra && <span class="min-w-0 break-words">{extra}</span>}

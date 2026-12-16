@@ -129,14 +129,18 @@ function createInstallUI({ version, targetDir }) {
     }
   }
 
-  function plan(items) {
+  // showWrites: also print the WRITES column without a terminal (--dry-run).
+  function plan(items, { showWrites = false } = {}) {
     nameWidth = Math.max(9, ...items.map(i => i.name.length)) + 2;
     const noun = items.length === 1 ? 'component' : 'components';
     // A short name the catalog resolved says what it became.
     const from = item => (item.requested ? ` (from "${item.requested}")` : '');
     if (!interactive) {
       line(`Plan: ${items.length} ${noun}`);
-      for (const item of items) line(`  ${item.type.padEnd(8)} ${item.name}${from(item)}`);
+      for (const item of items) {
+        const writes = showWrites ? `  -> ${WRITES[item.type]}` : '';
+        line(`  ${item.type.padEnd(8)} ${item.name}${writes}${from(item)}`);
+      }
       return;
     }
     line(`${ORANGE_LIGHT(S_STEP_SUBMIT)}  ${chalk.bold('Plan')} ${chalk.gray(`· ${items.length} ${noun}`)}`);

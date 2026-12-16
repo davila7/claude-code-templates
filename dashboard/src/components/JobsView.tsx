@@ -266,7 +266,7 @@ export default function JobsView() {
         ].map((s) => (
           <div key={s.label} className="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-lg px-4 py-3">
             <div className="text-[18px] font-semibold text-[var(--color-text-primary)] tabular-nums">{s.value}</div>
-            <div className="text-[11px] text-[var(--color-text-tertiary)] mt-0.5">{s.label}</div>
+            <div className="text-[0.75rem] text-[var(--color-text-tertiary)] mt-0.5">{s.label}</div>
           </div>
         ))}
       </div>
@@ -320,6 +320,7 @@ export default function JobsView() {
           {/* Source filter dropdown */}
           <div className="relative">
             <select
+              aria-label="Source"
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
               className="appearance-none bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[12px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] px-3 py-1.5 pr-8 outline-none cursor-pointer transition-colors"
@@ -350,7 +351,7 @@ export default function JobsView() {
               ) : (
                 <>
                   <div className="w-4 h-4 rounded bg-[var(--color-surface-3)] border border-[var(--color-border)] flex items-center justify-center shrink-0 overflow-hidden">
-                    <CompanyLogo company={companyFilter} icon={companyIcon(companyFilter)} imgClassName="w-3 h-3 object-contain" initialClassName="text-[8px] font-bold text-[var(--color-text-tertiary)]" />
+                    <CompanyLogo company={companyFilter} icon={companyIcon(companyFilter)} imgClassName="w-3 h-3 object-contain" initialClassName="text-[0.75rem] font-bold text-[var(--color-text-tertiary)]" />
                   </div>
                   <span className="truncate">{companyFilter}</span>
                 </>
@@ -394,7 +395,7 @@ export default function JobsView() {
                     }`}
                   >
                     <div className="w-5 h-5 rounded bg-[var(--color-surface-3)] border border-[var(--color-border)] flex items-center justify-center shrink-0 overflow-hidden">
-                      <CompanyLogo company={company} icon={companyIcon(company)} imgClassName="w-4 h-4 object-contain" initialClassName="text-[9px] font-bold text-[var(--color-text-tertiary)]" />
+                      <CompanyLogo company={company} icon={companyIcon(company)} imgClassName="w-4 h-4 object-contain" initialClassName="text-[0.75rem] font-bold text-[var(--color-text-tertiary)]" />
                     </div>
                     <span className="truncate">{company}</span>
                   </button>
@@ -406,6 +407,7 @@ export default function JobsView() {
           {/* Sort dropdown */}
           <div className="relative">
             <select
+              aria-label="Sort by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="appearance-none bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[12px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] pl-9 pr-8 py-1.5 outline-none cursor-pointer transition-colors"
@@ -437,6 +439,7 @@ export default function JobsView() {
             <input
               type="text"
               placeholder="Search jobs..."
+              aria-label="Search jobs"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[12px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] pl-9 pr-3 py-1.5 w-56 outline-none focus:border-[var(--color-border-hover)] transition-colors"
@@ -457,11 +460,11 @@ export default function JobsView() {
         {/* Bottom row: Tags filter */}
         {allTags.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Tags:</span>
+            <span className="text-[0.75rem] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Tags:</span>
             <div className="flex items-center gap-1.5 flex-wrap">
               <button
                 onClick={() => setSelectedTag('all')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                className={`px-2.5 py-1 rounded-md text-[0.75rem] font-medium transition-all ${
                   selectedTag === 'all'
                     ? 'bg-[var(--color-surface-3)] text-[var(--color-text-primary)] border border-[var(--color-border)]'
                     : 'bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-3)]'
@@ -473,7 +476,7 @@ export default function JobsView() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                  className={`px-2.5 py-1 rounded-md text-[0.75rem] font-medium transition-all ${
                     selectedTag === tag
                       ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
                       : 'bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-3)]'
@@ -483,7 +486,7 @@ export default function JobsView() {
                 </button>
               ))}
               {allTags.length > 12 && (
-                <span className="text-[11px] text-[var(--color-text-tertiary)] px-2">
+                <span className="text-[0.75rem] text-[var(--color-text-tertiary)] px-2">
                   +{allTags.length - 12} more
                 </span>
               )}
@@ -494,34 +497,34 @@ export default function JobsView() {
         {/* Active filters indicator */}
         {(locationFilter !== 'all' || sourceFilter !== 'all' || companyFilter !== 'all' || selectedTag !== 'all' || searchQuery) && (
           <div className="flex items-center gap-2 pt-1">
-            <span className="text-[11px] text-[var(--color-text-tertiary)]">Active filters:</span>
+            <span className="text-[0.75rem] text-[var(--color-text-tertiary)]">Active filters:</span>
             <div className="flex items-center gap-1.5 flex-wrap">
               {locationFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.75rem] bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-full">
                   {locationFilter}
                   <button onClick={() => setLocationFilter('all')} className="hover:text-blue-300">×</button>
                 </span>
               )}
               {sourceFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-orange-500/15 text-orange-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.75rem] bg-orange-500/15 text-orange-400 px-2 py-0.5 rounded-full">
                   {sourceFilter}
                   <button onClick={() => setSourceFilter('all')} className="hover:text-orange-300">×</button>
                 </span>
               )}
               {companyFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.75rem] bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded-full">
                   {companyFilter}
                   <button onClick={() => setCompanyFilter('all')} className="hover:text-purple-300">×</button>
                 </span>
               )}
               {selectedTag !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.75rem] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">
                   {selectedTag}
                   <button onClick={() => setSelectedTag('all')} className="hover:text-emerald-300">×</button>
                 </span>
               )}
               {searchQuery && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-pink-500/15 text-pink-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.75rem] bg-pink-500/15 text-pink-400 px-2 py-0.5 rounded-full">
                   "{searchQuery}"
                   <button onClick={() => setSearchQuery('')} className="hover:text-pink-300">×</button>
                 </span>
@@ -534,7 +537,7 @@ export default function JobsView() {
                   setSelectedTag('all');
                   setSearchQuery('');
                 }}
-                className="text-[11px] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] underline"
+                className="text-[0.75rem] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] underline"
               >
                 Clear all
               </button>
@@ -601,7 +604,7 @@ export default function JobsView() {
                       {job.position}
                     </h3>
                     {job.salary && (
-                      <span className="flex items-center gap-1 text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 px-2 py-1 rounded border border-emerald-500/20">
+                      <span className="flex items-center gap-1 text-[0.75rem] font-semibold bg-emerald-500/15 text-emerald-400 px-2 py-1 rounded border border-emerald-500/20">
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -612,13 +615,13 @@ export default function JobsView() {
 
                   <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                     <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">{job.company}</span>
-                    <span className="text-[10px] text-[var(--color-text-tertiary)]">•</span>
+                    <span className="text-[0.75rem] text-[var(--color-text-tertiary)]">•</span>
                     <span className="text-[12px] text-[var(--color-text-tertiary)]">{job.location}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                     {job.remote && (
-                      <span className="flex items-center gap-1 text-[10px] font-semibold bg-blue-500/15 text-blue-400 px-2 py-1 rounded border border-blue-500/20">
+                      <span className="flex items-center gap-1 text-[0.75rem] font-semibold bg-blue-500/15 text-blue-400 px-2 py-1 rounded border border-blue-500/20">
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                           <circle cx="12" cy="12" r="10" />
                           <path strokeLinecap="round" strokeLinejoin="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
@@ -626,11 +629,11 @@ export default function JobsView() {
                         Remote
                       </span>
                     )}
-                    <span className={`text-[10px] font-semibold px-2 py-1 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)]'}`}>
+                    <span className={`text-[0.75rem] font-semibold px-2 py-1 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)]'}`}>
                       {job.source}
                     </span>
                     {job.postedAt && (
-                      <span className="flex items-center gap-1 text-[11px] text-[var(--color-text-tertiary)] ml-auto">
+                      <span className="flex items-center gap-1 text-[0.75rem] text-[var(--color-text-tertiary)] ml-auto">
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -648,7 +651,7 @@ export default function JobsView() {
                       {job.tags.slice(0, 6).map((tag) => (
                         <span 
                           key={tag} 
-                          className="text-[10px] text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] px-2 py-0.5 rounded border border-[var(--color-border)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
+                          className="text-[0.75rem] text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] px-2 py-0.5 rounded border border-[var(--color-border)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
@@ -659,7 +662,7 @@ export default function JobsView() {
                         </span>
                       ))}
                       {job.tags.length > 6 && (
-                        <span className="text-[10px] text-[var(--color-text-tertiary)]">
+                        <span className="text-[0.75rem] text-[var(--color-text-tertiary)]">
                           +{job.tags.length - 6}
                         </span>
                       )}
@@ -692,7 +695,7 @@ export default function JobsView() {
 
       {/* Footer */}
       <div className="px-6 pb-6 text-center">
-        <p className="text-[11px] text-[var(--color-text-tertiary)]">
+        <p className="text-[0.75rem] text-[var(--color-text-tertiary)]">
           Last updated: {new Date(data.lastUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
           {' | '}Data sourced from HackerNews "Who is Hiring", RemoteOK, and company job boards (Greenhouse, Ashby, Lever)
         </p>
