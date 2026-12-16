@@ -1,0 +1,60 @@
+{
+  "mcpServers": {
+    "seedtopic": {
+      "description": "Official MIT-licensed SeedTopic MCP server (v0.2.0, zero third-party deps, Python 3.10+ stdlib, non-root Dockerfile) for subreddit rule pre-checks, 3-tier deletion-risk advisories, and compliant Reddit posts, comments, and OP replies via /api/client/v1. Supports an offline zero-key --demo mode (0 network calls, 10 built-in 14-day subreddit survival baselines, write tools blocked with DEMO_MODE_READ_ONLY). Pre-checks and brand opportunity diagnosis cost 0 credits; paid publishing is pay-as-you-go from $18 (no monthly fee) with 48h/7d/14d/30d logged-out retention auto-refunds. Repo: https://github.com/Pocketaigc/seedtopic-mcp Docs: https://seedtopic.com/api-docs?lang=en#mcp",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Pocketaigc/seedtopic-mcp@v0.2.0",
+        "seedtopic-mcp",
+        "--demo"
+      ]
+    }
+  },
+  "mcpTools": {
+    "seedtopic": [
+      {
+        "name": "seedtopic_get_account",
+        "title": "Get account and wallet",
+        "description": "Fetch SeedTopic account profile, credit balance, order groups, and rate-limit capabilities (offline demo fixture in --demo mode).",
+        "readOnly": true
+      },
+      {
+        "name": "seedtopic_list_catalog",
+        "title": "List compliant catalog",
+        "description": "List compliant Reddit post retention tiers (48h, 7d, 14d, 30d) and comment products.",
+        "readOnly": true
+      },
+      {
+        "name": "seedtopic_list_orders",
+        "title": "List orders",
+        "description": "Query paginated SeedTopic orders filtered by status, order code, reference, or date.",
+        "readOnly": true
+      },
+      {
+        "name": "seedtopic_get_order",
+        "title": "Get order status",
+        "description": "Retrieve order details, logged-out verified permalink, retention warranty status, and 24h/48h/72h exposure stages.",
+        "readOnly": true
+      },
+      {
+        "name": "seedtopic_preview_order",
+        "title": "Preview rules and deletion risk",
+        "description": "Run a 0-credit subreddit rule and flair pre-check with 3-tier L1 deletion-risk advisory, exact quote, and version locks.",
+        "readOnly": true
+      },
+      {
+        "name": "seedtopic_create_order",
+        "title": "Create compliant order",
+        "description": "Create an idempotent compliant post, comment, or OP reply order using Idempotency-Key and preview version locks (blocked with DEMO_MODE_READ_ONLY in --demo).",
+        "readOnly": false
+      },
+      {
+        "name": "seedtopic_cancel_order",
+        "title": "Cancel scheduled order",
+        "description": "Cancel an unstarted scheduled order or delivery item before dispatch (blocked with DEMO_MODE_READ_ONLY in --demo).",
+        "readOnly": false
+      }
+    ]
+  }
+}
