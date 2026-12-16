@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,12 +28156,12 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "co.huggingface/mcp",
-        "version": "0.5.7",
+        "version": "0.5.8",
         "title": "Hugging Face",
         "websiteUrl": "https://huggingface.co/mcp",
         "repository": null,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30242,7 +30242,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30250,7 +30250,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "2.5.1",
+        "version": "2.8.0",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30600,7 +30600,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30795,7 +30795,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30926,12 +30926,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "32b7c27",
+        "version": "b4be9df",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31408,7 +31408,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31567,7 +31567,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31619,7 +31619,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31823,7 +31823,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32202,7 +32202,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32314,7 +32314,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32485,7 +32485,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32531,7 +32531,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32577,7 +32577,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-16T03:13:40Z",
+        "checkedAt": "2026-12-16T16:12:15Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -86034,6 +86034,904 @@
       }
     },
     {
+      "name": "qa-browse-app",
+      "path": "development/qa-browse-app",
+      "category": "development",
+      "type": "skill",
+      "description": "Headless Chromium driven one command at a time, built on the test project's Playwright: open pages, snapshot the accessibility tree with clickable @e refs, log in, emulate a Playwright device, read cookies. Use when a QA skill (qa-write-spec) crawls an app, or to inspect or screenshot a live page.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.2.5",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "scripts/qa-browse-app.mjs",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-browse-app",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-browse-app",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 41,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 4,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "scripts/qa-browse-app.mjs",
+            "line": 134,
+            "count": 3
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Privilege Escalation": 3,
+          "MCP Least Privilege": 1
+        },
+        "hash": "a2e2022b8a4633a2",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "a2e2022b8a4633a2"
+      }
+    },
+    {
+      "name": "qa-plan-tests",
+      "path": "development/qa-plan-tests",
+      "category": "development",
+      "type": "skill",
+      "description": "Plan the test cases for a web app from start to finish. Checks the folder is a git repository and a working Playwright project, collects every choice up front (roles, desktop and mobile environments, approvals) with checkbox menus, starts the project's own database and app server from its documentation with your approval, optionally loads its sample data and takes the role logins from it, then runs qa-write-spec, qa-write-test-cases and qa-review-test-cases unattended and applies the review report to the test cases. Use when asked to build a QA backlog or reviewed test cases for a site, or to set up regression coverage from scratch.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.5.13",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/apply-review-report.md",
+        "references/choice-menus.md",
+        "references/credentials-setup.md",
+        "references/local-app-and-sample-data.md",
+        "references/project-checks.md",
+        "references/sample-data-load-and-checks.md",
+        "scripts/choose.py",
+        "scripts/creds.py",
+        "scripts/inspect_project.py",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-plan-tests",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-plan-tests",
+        "requires": [
+          "development/qa-write-spec",
+          "development/qa-write-test-cases",
+          "development/qa-review-test-cases",
+          "development/qa-browse-app"
+        ]
+      },
+      "skillspector": {
+        "score": 42,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 9,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "scripts/creds.py",
+            "line": 31,
+            "count": 1
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/choose.py",
+            "line": 167,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/inspect_project.py",
+            "line": 76,
+            "count": 6
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 7,
+          "MCP Least Privilege": 1,
+          "Privilege Escalation": 1
+        },
+        "hash": "0cc72f5fbe2f17a7",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "0cc72f5fbe2f17a7"
+      }
+    },
+    {
+      "name": "qa-review-test-cases",
+      "path": "development/qa-review-test-cases",
+      "category": "development",
+      "type": "skill",
+      "description": "Validate a QA test case backlog is mutually exclusive and collectively exhaustive against its qa-spec.md and the app code it maps to; needs the app's source code, and writes a report file plus a transcript file next to qa-spec.md. Use after qa-write-test-cases, before treating the backlog as ready, or when asked to review, audit, or check QA test cases for coverage gaps or overlap.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.2.6",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/code-to-spec-warnings.md",
+        "references/coverage-axis.md",
+        "references/execution-layout.md",
+        "references/finding-format.md",
+        "references/overlap-axis.md",
+        "references/report-template.md",
+        "references/terms.md",
+        "references/verification.md",
+        "scripts/transcript.py",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-review-test-cases",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-review-test-cases",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 14,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "references/terms.md",
+            "line": 14,
+            "count": 1
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "bafb8c9509718e7b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "bafb8c9509718e7b"
+      }
+    },
+    {
+      "name": "qa-signoff",
+      "path": "development/qa-signoff",
+      "category": "development",
+      "type": "skill",
+      "description": "Entry point for QA sign-off of a web app. Reads where the test project stands, then runs the pipeline from scratch (crawl the app, write the spec and test cases, write the Playwright tests, run them) or, when the app changed, the change loop (re-crawl, update the affected test cases, rewrite their tests, run again and read the regressions). Adapts to the paid qa-signoff-pro pack when it is installed and offers it when it is not. Tells the user what to expect and what to do at each stage, and ends with what a sign-off consists of. Use when asked to QA, sign off, regression-test or release-check an app, to set up automated UI regression tests, or to re-check an app after changes.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.1.42",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/pack-offer.md",
+        "references/reading-a-failed-run.md",
+        "references/sandbox-probe.md",
+        "references/sign-off-close.md",
+        "references/stage-expectations.md",
+        "scripts/state.py",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-signoff",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-signoff",
+        "requires": [
+          "development/qa-plan-tests",
+          "development/qa-write-spec",
+          "development/qa-write-test-cases",
+          "development/qa-review-test-cases",
+          "development/qa-write-tests",
+          "development/qa-browse-app"
+        ]
+      },
+      "skillspector": {
+        "score": 35,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 9,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "SKILL.md",
+            "line": 74,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "references/sign-off-close.md",
+            "line": 4,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "scripts/state.py",
+            "line": 35,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/state.py",
+            "line": 48,
+            "count": 5
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 5,
+          "MCP Rug Pull": 3,
+          "MCP Least Privilege": 1
+        },
+        "hash": "773df0439df907b8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "773df0439df907b8"
+      }
+    },
+    {
+      "name": "qa-write-spec",
+      "path": "development/qa-write-spec",
+      "category": "development",
+      "type": "skill",
+      "description": "Crawl a live app per role to produce qa-spec.md, a QA-facing seam map — the basis for writing test cases later. Use when asked to map an app for QA, crawl a site per role, or write a QA spec before qa-write-test-cases.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.3.9",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/crawl-procedure.md",
+        "references/environments-and-re-crawl.md",
+        "references/qa-spec-template.md",
+        "references/role-and-breakpoint-comparison.md",
+        "references/spec-writing-rules.md",
+        "references/validation-checks.md",
+        "scripts/qa_spec.py",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-write-spec",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-write-spec",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Least Privilege": 1
+        },
+        "hash": "a2670e8d7bd4b4d8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "a2670e8d7bd4b4d8"
+      }
+    },
+    {
+      "name": "qa-write-test-cases",
+      "path": "development/qa-write-test-cases",
+      "category": "development",
+      "type": "skill",
+      "description": "Turn a qa-spec.md from qa-write-spec (Site Map, guidance, and Journeys section) into a prioritized QA test case backlog. Use when asked to plan what to test, scope QA coverage for a site, or write test cases from a QA spec — before any test code exists — or to update the backlog after qa-spec.md changed. Methodology: Google Testing Standards (https://abseil.io/resources/swe-book) + OWASP Top 10:2025 (https://top10.owasp.org/2025/), adapted from daymade/claude-code-skills' qa-expert skill.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.5.7",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/backlog-closing-bar.md",
+        "references/backlog-document.md",
+        "references/journey-reconciliation-rules.md",
+        "references/owasp-checklist.md",
+        "references/parallel-authoring-procedure.md",
+        "references/playwright-config-gate-checks.md",
+        "references/re-run.md",
+        "references/test-angles.md",
+        "references/test-case-format.md",
+        "references/todo-md-update.md",
+        "scripts/qa_projects.py",
+        "scripts/qa_tickets.py",
+        "support-banner.md",
+        "templates/auth.setup.ts",
+        "templates/playwright.config.ts"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-write-test-cases",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-write-test-cases",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 16,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/qa_projects.py",
+            "line": 159,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "13ff8f9e7e4979b6",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "13ff8f9e7e4979b6"
+      }
+    },
+    {
+      "name": "qa-write-tests",
+      "path": "development/qa-write-tests",
+      "category": "development",
+      "type": "skill",
+      "description": "Turn the test cases in test-cases/ into Playwright tests, one test file per test case, in one of three modes - sequential in this session, parallel with this agent's subagents, or, in Claude Code, parallel with a Kaizero fleet of Claude Code instances in tmux. The parallel modes run each agent on its own isolated app environment, which the qa-signoff-pro pack prepares; the skill checks for the pack, offers to get it, and falls back to sequential. Use when asked to write, implement, build or automate the tests for the QA test cases, or after qa-write-test-cases or qa-plan-tests produced a backlog.",
+      "author": "Ivan Rublev",
+      "repo": "https://github.com/IvanRublev/qa-signoff",
+      "version": "0.1.26",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE",
+        "references/kaizero-mode.md",
+        "references/pro-detection.md",
+        "references/writing-mode-steps.md",
+        "scripts/fleet.py",
+        "scripts/pro_pack.py",
+        "scripts/write_mode.py",
+        "support-banner.md"
+      ],
+      "source": {
+        "repo": "IvanRublev/qa-signoff",
+        "path": "skills/qa-write-tests",
+        "commit": "f78662282c9abbd43b98c60a976258a5edf089a8",
+        "license": "Apache-2.0",
+        "url": "https://github.com/IvanRublev/qa-signoff/tree/f78662282c9abbd43b98c60a976258a5edf089a8/skills/qa-write-tests",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 41,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 7,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "references/kaizero-mode.md",
+            "line": 20,
+            "count": 2
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "SKILL.md",
+            "line": 65,
+            "count": 3
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/pro_pack.py",
+            "line": 78,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 3,
+          "Excessive Agency": 2,
+          "Dangerous Code Execution": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "f9bdd2731efc9122",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "f9bdd2731efc9122"
+      }
+    },
+    {
       "name": "react-best-practices",
       "path": "development/react-best-practices",
       "category": "development",
@@ -136916,6 +137814,151 @@
       }
     },
     {
+      "name": "tiktok-video",
+      "path": "video/tiktok-video",
+      "category": "video",
+      "type": "skill",
+      "description": "Make a short vertical TikTok-style explainer video (1080×1920, neural TTS narrator, word-by-word captions, cards and numbers that pop in when the voice says them) locally with Remotion + edge-tts, plus a copy under 16 MB for WhatsApp. Always asks which voice to use unless the user names one. Use when the user asks for \"a TikTok-style video\", \"a reel\", \"a short\", \"un video tipo TikTok\", \"explícalo en un video con voz\", or wants to turn a plan, guide or explanation into a vertical video for someone.",
+      "author": "CrisLottz",
+      "repo": "https://github.com/CrisLottz/tiktok-video-skill",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "engine/package-lock.json",
+        "engine/package.json",
+        "engine/render.mjs",
+        "engine/src/Root.tsx",
+        "engine/src/Video.tsx",
+        "engine/src/fx.tsx",
+        "engine/src/index.ts",
+        "examples/demo_passwords_en.json",
+        "examples/demo_passwords_es.json",
+        "music/CREDITS.md",
+        "music/catalog.json",
+        "reference/elements.md",
+        "reference/voices.md",
+        "scripts/make.py",
+        "scripts/sfx.py",
+        "scripts/tts.py"
+      ],
+      "source": {
+        "repo": "CrisLottz/tiktok-video-skill",
+        "path": "skills/tiktok-video",
+        "commit": "f0684b5acea3b46854c4da64c803332cd2391ff0",
+        "license": "MIT",
+        "url": "https://github.com/CrisLottz/tiktok-video-skill/tree/f0684b5acea3b46854c4da64c803332cd2391ff0/skills/tiktok-video",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 73,
+        "severity": "HIGH",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 8,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AE1",
+            "category": "analysis-evasion",
+            "severity": "HIGH",
+            "title": "Incomplete referenced artifact analysis",
+            "file": "SKILL.md",
+            "line": 140,
+            "count": 3
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "SC4",
+            "category": "Supply Chain",
+            "severity": "MEDIUM",
+            "title": "Known Vulnerable Dependency: semver==7.5.3 — 1 advisory(ies): CVE-2026-137201 (node-semver has Regular Expression Denial of Service (ReDoS) in range parsing)",
+            "file": "engine/package-lock.json",
+            "line": 3374,
+            "count": 1
+          },
+          {
+            "id": "AST4",
+            "category": "Dangerous Code Execution",
+            "severity": "MEDIUM",
+            "title": "subprocess module call",
+            "file": "scripts/make.py",
+            "line": 76,
+            "count": 3
+          }
+        ],
+        "categories": {
+          "Dangerous Code Execution": 3,
+          "analysis-evasion": 3,
+          "MCP Least Privilege": 1,
+          "Supply Chain": 1
+        },
+        "hash": "26e15b0bfa9800e5",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "26e15b0bfa9800e5"
+      }
+    },
+    {
       "name": "bright-data-best-practices",
       "path": "web-data/bright-data-best-practices",
       "category": "web-data",
@@ -140077,6 +141120,106 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "a48f70d6db08d831"
+      }
+    },
+    {
+      "name": "og-social-card-audit",
+      "path": "web-development/og-social-card-audit",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Audit a web repository's OpenGraph/Twitter social preview cards, favicon/PWA icon matrix (180x180, 192x192, 512x512), relative og:image bugs, and oversized (>500KB) LCP images offline using a zero-dependency Node.js scanner.",
+      "author": "Raphael AI",
+      "repo": "https://github.com/RaphaelAI-OpenLab/raphael-agent-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "scripts/audit-visual-assets.js"
+      ],
+      "source": {
+        "repo": "RaphaelAI-OpenLab/raphael-agent-skills",
+        "path": "skills/og-social-card-audit",
+        "commit": "118591825da62546d8f594c4aa488b6ce98355e7",
+        "license": "MIT",
+        "url": "https://github.com/RaphaelAI-OpenLab/raphael-agent-skills/tree/118591825da62546d8f594c4aa488b6ce98355e7/skills/og-social-card-audit",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 43,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AE1",
+            "category": "analysis-evasion",
+            "severity": "HIGH",
+            "title": "Incomplete referenced artifact analysis",
+            "file": "SKILL.md",
+            "line": 21,
+            "count": 3
+          }
+        ],
+        "categories": {
+          "analysis-evasion": 3
+        },
+        "hash": "66762a208b3d5bb4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-16T16:12:13Z",
+        "hash": "66762a208b3d5bb4"
       }
     },
     {
@@ -151259,6 +152402,171 @@
       }
     },
     {
+      "name": "senpi-agent",
+      "path": "finance/senpi-agent",
+      "category": "finance",
+      "type": "plugin",
+      "description": "Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.",
+      "author": "Senpi",
+      "repo": "https://github.com/Senpi-ai/senpi-plugin",
+      "version": "0.7.4",
+      "license": "Apache-2.0",
+      "keywords": [
+        "senpi",
+        "senpi ai",
+        "hypersim",
+        "paper trading",
+        "crypto paper trading",
+        "hyperliquid paper trading",
+        "trading simulator",
+        "simulated trading",
+        "hyperliquid",
+        "crypto trading",
+        "ai trading",
+        "quant trading",
+        "perps",
+        "perpetual futures",
+        "trading strategies",
+        "smart money",
+        "whale tracker",
+        "crypto whales",
+        "wallet tracker",
+        "top traders",
+        "hyperliquid leaderboard",
+        "open interest",
+        "funding rates",
+        "trading signals",
+        "crypto market analysis"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin finance/senpi-agent",
+      "downloads": 0,
+      "references": [
+        ".agents/plugins/marketplace.json",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".gitignore",
+        ".grok-plugin/plugin.json",
+        ".mcp.json",
+        "LICENSE",
+        "assets/senpi-logo-plate-dark.png",
+        "assets/senpi-logo-plate.png",
+        "assets/senpi-logo.png",
+        "mcp.json",
+        "plugin.json",
+        "skills/senpi-account-status/SKILL.md",
+        "skills/senpi-improve-trades/SKILL.md",
+        "skills/senpi-market-pulse/SKILL.md",
+        "skills/senpi-portfolio/SKILL.md",
+        "skills/senpi-quant-desk/SKILL.md",
+        "skills/senpi-signals/SKILL.md",
+        "skills/senpi-simulations/SKILL.md",
+        "skills/senpi-smart-money/SKILL.md",
+        "skills/senpi-strategy-author/SKILL.md",
+        "skills/senpi-strategy-author/references/dsl-presets.yaml",
+        "skills/senpi-strategy-author/references/examples.md",
+        "skills/senpi-strategy-author/references/exits-and-risk.md",
+        "skills/senpi-strategy-author/references/findings.md",
+        "skills/senpi-strategy-author/references/package-layout.md",
+        "skills/senpi-strategy-author/references/runtime-yaml.md",
+        "skills/senpi-strategy-author/references/scanner-contract.md",
+        "skills/senpi-strategy-author/references/scanner-tools.md",
+        "skills/senpi-strategy-discover/SKILL.md",
+        "skills/senpi-trader-research/SKILL.md",
+        "skills/senpi-why/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "senpi-account-status",
+          "senpi-improve-trades",
+          "senpi-market-pulse",
+          "senpi-portfolio",
+          "senpi-quant-desk",
+          "senpi-signals",
+          "senpi-simulations",
+          "senpi-smart-money",
+          "senpi-strategy-author",
+          "senpi-strategy-discover",
+          "senpi-trader-research",
+          "senpi-why"
+        ],
+        "mcpServers": [
+          "senpi-agent"
+        ]
+      },
+      "source": {
+        "repo": "Senpi-ai/senpi-plugin",
+        "path": "",
+        "commit": "f731efb2780d788bc9a275ca0709039b73b58454",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Senpi-ai/senpi-plugin/tree/f731efb2780d788bc9a275ca0709039b73b58454"
+      },
+      "skillspector": {
+        "score": 67,
+        "severity": "HIGH",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 6,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AR2",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "skills/senpi-portfolio/SKILL.md",
+            "line": 112,
+            "count": 1
+          },
+          {
+            "id": "AR1",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "skills/senpi-simulations/SKILL.md",
+            "line": 74,
+            "count": 1
+          },
+          {
+            "id": "P4",
+            "category": "Prompt Injection",
+            "severity": "MEDIUM",
+            "title": "Behavior Manipulation",
+            "file": "skills/senpi-account-status/SKILL.md",
+            "line": 92,
+            "count": 1
+          },
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "skills/senpi-quant-desk/SKILL.md",
+            "line": 71,
+            "count": 1
+          },
+          {
+            "id": "P4",
+            "category": "Prompt Injection",
+            "severity": "MEDIUM",
+            "title": "Behavior Manipulation",
+            "file": "skills/senpi-trader-research/SKILL.md",
+            "line": 152,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Anti-Refusal": 2,
+          "Prompt Injection": 2,
+          "Excessive Agency": 1,
+          "Rogue Agent": 1
+        },
+        "hash": "fe15cdd2de59063b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
+      }
+    },
+    {
       "name": "champion-kit",
       "path": "productivity/champion-kit",
       "category": "productivity",
@@ -151424,6 +152732,131 @@
         "hash": "9f061d401c4b4d71",
         "version": "2.12.0",
         "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
+      "name": "nextshift",
+      "path": "productivity/nextshift",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Hand over between Claude Code sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.",
+      "author": "Unthinkable (Florian Gresak)",
+      "repo": "https://github.com/NoxDuo/nextshift",
+      "version": "0.1.1",
+      "license": "MIT",
+      "keywords": [
+        "handoff",
+        "resume",
+        "session",
+        "state",
+        "long-running",
+        "autonomous",
+        "checkpoint",
+        "usage-limits"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/nextshift",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".gitignore",
+        "CHANGELOG.md",
+        "LICENSE",
+        "docs/social-preview.png",
+        "hooks/hooks.json",
+        "package.json",
+        "scripts/init.js",
+        "scripts/lib/core.js",
+        "scripts/log.js",
+        "scripts/pre-compact.js",
+        "scripts/session-end.js",
+        "scripts/session-start.js",
+        "scripts/status.js",
+        "scripts/stop.js",
+        "skills/checkpoint/SKILL.md",
+        "skills/init/SKILL.md",
+        "skills/long-run-discipline/SKILL.md",
+        "skills/status/SKILL.md",
+        "templates/CLAUDE-snippet.md",
+        "templates/DECISIONS.md",
+        "templates/LOG.md",
+        "templates/STATE.md",
+        "tests/hooks.test.js"
+      ],
+      "contains": {
+        "skills": [
+          "checkpoint",
+          "init",
+          "long-run-discipline",
+          "status"
+        ],
+        "hooks": [
+          "PreCompact",
+          "SessionEnd",
+          "SessionStart",
+          "Stop"
+        ]
+      },
+      "source": {
+        "repo": "NoxDuo/nextshift",
+        "path": "",
+        "commit": "69cfe2005b9c49e7178f58cc4129be0a0e17fc03",
+        "license": "MIT",
+        "url": "https://github.com/NoxDuo/nextshift/tree/69cfe2005b9c49e7178f58cc4129be0a0e17fc03"
+      },
+      "skillspector": {
+        "score": 46,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 4,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AR2",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "README.md",
+            "line": 134,
+            "count": 1
+          },
+          {
+            "id": "AR2",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "skills/long-run-discipline/SKILL.md",
+            "line": 8,
+            "count": 1
+          },
+          {
+            "id": "BH1",
+            "category": "Bundled Execution Surface",
+            "severity": "MEDIUM",
+            "title": "Bundled hooks can execute when matching lifecycle events occur.",
+            "file": "hooks/hooks.json",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Anti-Refusal": 2,
+          "Bundled Execution Surface": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "b165a6289dccf0b8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
       }
     },
     {
@@ -151737,6 +153170,175 @@
         "hash": "7bf8398caf292307",
         "version": "2.12.0",
         "scannedAt": "2026-12-15T03:14:53Z"
+      }
+    },
+    {
+      "name": "hushout",
+      "path": "security/hushout",
+      "category": "security",
+      "type": "plugin",
+      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it. Warns when a failed tool call exposed a secret.",
+      "author": "Nivethan Karalasingam",
+      "repo": "https://github.com/Nivethan1/hushout",
+      "version": "0.4.1",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "secrets",
+        "redaction",
+        "hooks",
+        "dotenv"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin security/hushout",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".gitattributes",
+        ".github/ISSUE_TEMPLATE/bug.yml",
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/credential-format.yml",
+        ".github/ISSUE_TEMPLATE/feature.yml",
+        ".github/ISSUE_TEMPLATE/test-report.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/dependabot.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/publish.yml",
+        ".github/workflows/security.yml",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "ROADMAP.md",
+        "SECURITY.md",
+        "dist/src/cli.js",
+        "dist/src/doctor.js",
+        "dist/src/hook.js",
+        "dist/src/install.js",
+        "dist/src/prompt.js",
+        "dist/src/redact.js",
+        "dist/src/rules.js",
+        "dist/src/scan.js",
+        "dist/src/secrets.js",
+        "dist/src/wrap.js",
+        "docs/adding-a-rule.md",
+        "docs/architecture.md",
+        "docs/benchmarks.md",
+        "docs/roadmap.md",
+        "docs/threat-model.md",
+        "docs/try-it.md",
+        "hooks/hooks.json",
+        "package-lock.json",
+        "package.json",
+        "scripts/bench.mjs",
+        "scripts/canary-mcp-server.mjs",
+        "scripts/live-canary.mjs",
+        "scripts/run-tests.mjs",
+        "src/cli.ts",
+        "src/doctor.ts",
+        "src/hook.ts",
+        "src/install.ts",
+        "src/prompt.ts",
+        "src/redact.ts",
+        "src/rules.ts",
+        "src/scan.ts",
+        "src/secrets.ts",
+        "src/wrap.ts",
+        "test/adversarial.test.ts",
+        "test/cli-args.test.ts",
+        "test/doctor.test.ts",
+        "test/fixtures.ts",
+        "test/prompt.test.ts",
+        "test/redact.test.ts",
+        "test/secrets-hook-install.test.ts",
+        "test/wrap-install.test.ts",
+        "test/wrap.test.ts",
+        "tsconfig.json"
+      ],
+      "contains": {
+        "hooks": [
+          "PostToolUse",
+          "PostToolUseFailure",
+          "PreToolUse",
+          "UserPromptSubmit"
+        ]
+      },
+      "source": {
+        "repo": "Nivethan1/hushout",
+        "path": "",
+        "commit": "5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed",
+        "license": "MIT",
+        "url": "https://github.com/Nivethan1/hushout/tree/5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed"
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 131,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "CHANGELOG.md",
+            "line": 11,
+            "count": 1
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "README.md",
+            "line": 75,
+            "count": 2
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "dist/src/cli.js",
+            "line": 18,
+            "count": 2
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "src/cli.ts",
+            "line": 19,
+            "count": 2
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "test/cli-args.test.ts",
+            "line": 21,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Privilege Escalation": 105,
+          "Agent Snooping": 8,
+          "MCP Rug Pull": 7,
+          "Rogue Agent": 4,
+          "Supply Chain": 2,
+          "Tool Misuse": 2,
+          "Bundled Execution Surface": 1,
+          "Data Exfiltration": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "9cd08e4e80bdc9d0",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-16T16:11:05Z"
       }
     },
     {

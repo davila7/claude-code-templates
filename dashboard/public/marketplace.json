@@ -81,6 +81,58 @@
       "category": "productivity"
     },
     {
+      "name": "hushout",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Nivethan1/hushout.git",
+        "sha": "5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed"
+      },
+      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it. Warns when a failed tool call exposed a secret.",
+      "author": {
+        "name": "Nivethan Karalasingam",
+        "url": "https://github.com/Nivethan1"
+      },
+      "homepage": "https://github.com/Nivethan1/hushout",
+      "repository": "https://github.com/Nivethan1/hushout",
+      "keywords": [
+        "security",
+        "secrets",
+        "redaction",
+        "hooks",
+        "dotenv"
+      ],
+      "license": "MIT",
+      "category": "security"
+    },
+    {
+      "name": "nextshift",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/NoxDuo/nextshift.git",
+        "sha": "69cfe2005b9c49e7178f58cc4129be0a0e17fc03"
+      },
+      "displayName": "nextshift",
+      "description": "Hand over between Claude Code sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.",
+      "author": {
+        "name": "Unthinkable (Florian Gresak)",
+        "url": "https://unthinkable-epq.pages.dev"
+      },
+      "homepage": "https://github.com/NoxDuo/nextshift",
+      "repository": "https://github.com/NoxDuo/nextshift",
+      "keywords": [
+        "handoff",
+        "resume",
+        "session",
+        "state",
+        "long-running",
+        "autonomous",
+        "checkpoint",
+        "usage-limits"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "o-plus-plus",
       "source": {
         "source": "git-subdir",
@@ -181,6 +233,51 @@
       "repository": "https://github.com/tonydzi/agent-plugins",
       "license": "MIT",
       "category": "quality-gates"
+    },
+    {
+      "name": "senpi-agent",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Senpi-ai/senpi-plugin.git",
+        "sha": "f731efb2780d788bc9a275ca0709039b73b58454"
+      },
+      "displayName": "Senpi — AI Quant",
+      "description": "Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.",
+      "author": {
+        "name": "Senpi",
+        "url": "https://senpi.ai"
+      },
+      "homepage": "https://senpi.ai/connectors",
+      "repository": "https://github.com/Senpi-ai/senpi-plugin",
+      "keywords": [
+        "senpi",
+        "senpi ai",
+        "hypersim",
+        "paper trading",
+        "crypto paper trading",
+        "hyperliquid paper trading",
+        "trading simulator",
+        "simulated trading",
+        "hyperliquid",
+        "crypto trading",
+        "ai trading",
+        "quant trading",
+        "perps",
+        "perpetual futures",
+        "trading strategies",
+        "smart money",
+        "whale tracker",
+        "crypto whales",
+        "wallet tracker",
+        "top traders",
+        "hyperliquid leaderboard",
+        "open interest",
+        "funding rates",
+        "trading signals",
+        "crypto market analysis"
+      ],
+      "license": "Apache-2.0",
+      "category": "finance"
     },
     {
       "name": "soccer-data",
