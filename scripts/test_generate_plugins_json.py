@@ -191,10 +191,20 @@ class GitHubFailureHandlingTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 generator.gh_file_content("example/plugin", "plugin.json")
 
+    def test_fatal_runtime_error_stops_generation_without_retry(self):
+        with (
+            patch.object(generator, "REPOS", [("example/broken", None)]),
+            patch.object(generator, "process_repo", side_effect=RuntimeError("fatal")) as process,
+            patch.object(generator.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, stdout="5000", stderr="")),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "fatal"):
+                generator.main()
+            process.assert_called_once_with("example/broken", None)
+
     def test_failed_generation_keeps_existing_output(self):
         def process(repo, website):
             if repo == "example/unavailable":
-                raise RuntimeError("GitHub unavailable")
+                raise generator.GitHubFetchError("GitHub unavailable")
             return {"name": repo, "stars": 2, "type": "plugin"}
 
         with tempfile.TemporaryDirectory() as directory:
@@ -218,7 +228,7 @@ class GitHubFailureHandlingTest(unittest.TestCase):
         def process(repo, website):
             attempts[repo] = attempts.get(repo, 0) + 1
             if repo == "example/recovered" and attempts[repo] == 1:
-                raise RuntimeError("GitHub unavailable")
+                raise generator.GitHubFetchError("GitHub unavailable")
             return {"name": repo, "stars": 2 if repo.endswith("available") else 1, "type": "plugin"}
 
         with tempfile.TemporaryDirectory() as directory:

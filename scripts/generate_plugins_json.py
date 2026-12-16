@@ -88,8 +88,12 @@ GH_CLI = shutil.which("gh") or "gh"
 
 _request_count = 0
 _rate_limited_events = 0
+
+
 class GitHubFetchError(RuntimeError):
     """A GitHub request failed after retries and must not look like a 404."""
+
+
 def _is_rate_limited(stderr):
     """Detect primary/secondary rate limit errors in gh CLI stderr."""
     low = (stderr or "").lower()
@@ -774,6 +778,12 @@ def main():
                 results.append(data)
             else:
                 errors.append(repo_full)
+        except GitHubFetchError as e:
+            print(f"  Failed to fetch {repo_full}: {e}")
+            errors.append(repo_full)
+        except RuntimeError as e:
+            print(f"  ❌ Fatal API error processing {repo_full}: {e}")
+            raise
         except Exception as e:
             print(f"  ❌ Error processing {repo_full}: {e}")
             errors.append(repo_full)
@@ -791,6 +801,11 @@ def main():
                     results.append(data)
                 else:
                     still_failed.append(repo_full)
+            except GitHubFetchError as e:
+                print(f"  Failed to fetch {repo_full}: {e}")
+                still_failed.append(repo_full)
+            except RuntimeError:
+                raise
             except Exception as e:
                 print(f"  ❌ Error processing {repo_full}: {e}")
                 still_failed.append(repo_full)

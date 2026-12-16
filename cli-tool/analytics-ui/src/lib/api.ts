@@ -57,6 +57,12 @@ export interface ActivityData {
   dateRange?: { start: string; end: string };
 }
 
+export interface SubscriptionPlan {
+  planType: string;
+  description: string | null;
+  plans: Array<{ id: string; name: string }>;
+}
+
 export interface ApiResponse {
   conversations: Conversation[];
   summary: Summary;
@@ -89,6 +95,22 @@ interface CacheEntry {
 class ApiClient {
   private cache: Map<string, CacheEntry> = new Map();
   private readonly DEFAULT_TTL = 30_000; // 30 seconds
+
+  async getSubscriptionPlan(signal: AbortSignal): Promise<SubscriptionPlan> {
+    const res = await fetch('/api/session/plan', { signal });
+    if (!res.ok) throw new Error('Could not load the subscription plan.');
+    return res.json();
+  }
+
+  async setSubscriptionPlan(planType: string): Promise<SubscriptionPlan> {
+    const res = await fetch('/api/session/plan', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ planType }),
+    });
+    if (!res.ok) throw new Error('Could not save the subscription plan.');
+    return res.json();
+  }
 
   private async request<T>(url: string, ttl = this.DEFAULT_TTL): Promise<T> {
     const now = performance.now();

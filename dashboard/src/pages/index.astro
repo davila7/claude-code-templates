@@ -185,7 +185,7 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
                   <CompanyMark company={c} size={36} />
                   <span class="flex flex-col gap-0.5 min-w-0">
                     <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate">{c.name}</span>
-                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
+                    <span class="font-ui-mono text-[0.75rem] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
                   </span>
                 </a>
               ))}
@@ -271,7 +271,7 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
             <div class="flex items-baseline justify-between gap-3 mb-3">
               <div>
                 <h2 id="home-collections" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Collections</h2>
-                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="font-ui-mono uppercase tracking-wider text-[10.5px]">Picked by the maintainers</span> · one command installs the whole set</p>
+                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="font-ui-mono uppercase tracking-wider text-[0.75rem]">Picked by the maintainers</span> · one command installs the whole set</p>
               </div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
@@ -281,18 +281,18 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
                   <p class="text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{c.blurb}</p>
                   <ul class="flex flex-wrap gap-1.5">
                     {c.items.map((it) => (
-                      <li><a href={it.href} class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[11px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"><span class="inline-flex" set:html={typeIcon(it.type).replace('width="16"', 'width="11"').replace('height="16"', 'height="11"')} aria-hidden="true" />{it.name}</a></li>
+                      <li><a href={it.href} class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"><span class="inline-flex" set:html={typeIcon(it.type).replace('width="16"', 'width="11"').replace('height="16"', 'height="11"')} aria-hidden="true" />{it.name}</a></li>
                     ))}
                   </ul>
                   <button
                     type="button"
-                    class="home-copy group mt-auto flex items-center gap-2 min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-2.5 py-2 font-ui-mono text-[11px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left"
+                    class="home-copy group mt-auto flex items-center gap-2 min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-2.5 py-2 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left"
                     data-copy={c.command}
                     aria-label={`Copy the install command for ${c.title}`}
                   >
                     <span class="text-[var(--color-accent)]">$</span>
                     <span class="truncate min-w-0">{c.command}</span>
-                    <span class="home-copy-label ml-auto shrink-0 text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
+                    <span class="home-copy-label ml-auto shrink-0 text-[0.75rem] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
                   </button>
                 </div>
               ))}

@@ -31,6 +31,8 @@ export default function SearchModal() {
   const [isAnimating, setIsAnimating] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const closeTimeoutRef = useRef<number | null>(null);
 
   // Load the lightweight search index lazily on first open
@@ -62,6 +64,7 @@ export default function SearchModal() {
         }
       }
       if (e.key === 'Escape' && open) closeModal();
+      if (e.key === 'Tab' && open) keepFocusInside(e);
     }
     
     const handleTriggerClick = (e: Event) => {
@@ -110,7 +113,27 @@ export default function SearchModal() {
     };
   }, [open]);
 
+  // Tab and Shift+Tab wrap inside the dialog instead of reaching the page behind it
+  function keepFocusInside(e: KeyboardEvent) {
+    const items = dialogRef.current?.querySelectorAll<HTMLElement>('input, button');
+    if (!items?.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    const outside = !dialogRef.current?.contains(active);
+    if (outside || active === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  }
+
   function openModal() {
+    if (!open) {
+      const active = document.activeElement;
+      openerRef.current = active instanceof HTMLElement && active !== document.body
+        ? active
+        : document.getElementById('searchTrigger');
+    }
     // Clear any pending close timeout to prevent race conditions
     if (closeTimeoutRef.current !== null) {
       clearTimeout(closeTimeoutRef.current);
@@ -129,6 +152,7 @@ export default function SearchModal() {
     closeTimeoutRef.current = window.setTimeout(() => {
       setOpen(false);
       closeTimeoutRef.current = null;
+      openerRef.current?.focus();
     }, 200); // Match animation duration
   }
 
@@ -243,6 +267,10 @@ export default function SearchModal() {
 
       {/* Modal */}
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search components"
         className={`relative w-full max-w-xl bg-[var(--color-surface-1)] border border-[var(--color-border)] rounded-xl shadow-2xl overflow-hidden transition-all duration-200 ${
           isAnimating 
             ? 'opacity-100 scale-100 translate-y-0' 
@@ -261,12 +289,13 @@ export default function SearchModal() {
             ref={inputRef}
             type="text"
             placeholder="Search all components..."
+            aria-label="Search all components"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             className="flex-1 bg-transparent text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] outline-none"
           />
-          <kbd className="px-1.5 py-0.5 text-[10px] bg-[var(--color-surface-3)] border border-[var(--color-border)] rounded text-[var(--color-text-tertiary)]">
+          <kbd className="px-1.5 py-0.5 text-[0.75rem] bg-[var(--color-surface-3)] border border-[var(--color-border)] rounded text-[var(--color-text-tertiary)]">
             ESC
           </kbd>
         </div>
@@ -315,12 +344,12 @@ export default function SearchModal() {
                   <span className="text-xs text-[var(--color-text-tertiary)] ml-2">{config?.label ?? component.type}</span>
                 </div>
                 {component.sponsored && (
-                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)] shrink-0">
+                  <span className="text-[0.75rem] font-semibold px-1.5 py-0.5 rounded border border-[var(--color-primary-500)]/40 bg-[var(--color-primary-500)]/10 text-[var(--color-primary-500)] shrink-0">
                     Sponsored
                   </span>
                 )}
                 {component.category && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-surface-3)] text-[var(--color-text-tertiary)] shrink-0">
+                  <span className="text-[0.75rem] px-1.5 py-0.5 rounded bg-[var(--color-surface-3)] text-[var(--color-text-tertiary)] shrink-0">
                     {component.category}
                   </span>
                 )}
@@ -331,7 +360,7 @@ export default function SearchModal() {
 
         {/* Footer */}
         {query.trim() && results.length > 0 && (
-          <div className={`flex items-center gap-4 px-4 py-2 border-t border-[var(--color-border)] text-[10px] text-[var(--color-text-tertiary)] transition-all duration-200 delay-[150ms] ${
+          <div className={`flex items-center gap-4 px-4 py-2 border-t border-[var(--color-border)] text-[0.75rem] text-[var(--color-text-tertiary)] transition-all duration-200 delay-[150ms] ${
             isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
           }`}>
             <span>↑↓ navigate</span>

@@ -95,19 +95,19 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
         <div className="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface-0)] sticky top-0 z-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] font-bold text-[var(--color-text-primary)] uppercase tracking-wider">Jobs</span>
-              <span className="font-mono text-[9px] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded border border-orange-500/20">
+              <span className="font-mono text-[0.75rem] font-bold text-[var(--color-text-primary)] uppercase tracking-wider">Jobs</span>
+              <span className="font-mono text-[0.75rem] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded border border-orange-500/20">
                 {data.totalJobs}
               </span>
             </div>
             <a
               href="/jobs"
-              className="font-mono text-[10px] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors"
+              className="font-mono text-[0.75rem] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors"
             >
               view all →
             </a>
           </div>
-          <p className="font-mono text-[9px] text-[var(--color-text-tertiary)] mt-0.5">Using Claude Code</p>
+          <p className="font-mono text-[0.75rem] text-[var(--color-text-tertiary)] mt-0.5">Using Claude Code</p>
         </div>
 
         {/* Vertical job list */}
@@ -123,7 +123,7 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
             >
               {showAuthGate && (
                 <div className="absolute inset-0 bg-[var(--color-surface-0)]/80 backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="font-mono text-[9px] font-medium text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] px-2 py-1 rounded border border-[var(--color-border)]">
+                  <span className="font-mono text-[0.75rem] font-medium text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] px-2 py-1 rounded border border-[var(--color-border)]">
                     Sign in to view
                   </span>
                 </div>
@@ -131,23 +131,23 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
 
               {/* Logo */}
               <div className="w-6 h-6 rounded shrink-0 bg-[var(--color-surface-2)] border border-[var(--color-border)] flex items-center justify-center overflow-hidden mt-0.5">
-                <CompanyLogo company={job.company} icon={job.companyIcon} imgClassName="w-3.5 h-3.5 object-contain" initialClassName="text-[9px] font-bold text-[var(--color-text-tertiary)]" />
+                <CompanyLogo company={job.company} icon={job.companyIcon} imgClassName="w-3.5 h-3.5 object-contain" initialClassName="text-[0.75rem] font-bold text-[var(--color-text-tertiary)]" />
               </div>
 
               {/* Info */}
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[10px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors line-clamp-2 leading-tight mb-1">
+                <p className="font-mono text-[0.75rem] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors line-clamp-3 leading-tight mb-1">
                   {job.position}
                 </p>
-                <p className="font-mono text-[9px] text-[var(--color-text-tertiary)] truncate mb-1.5">{job.company}</p>
+                <p className="font-mono text-[0.75rem] text-[var(--color-text-tertiary)] truncate mb-1.5">{job.company}</p>
                 <div className="flex items-center gap-1 flex-wrap">
                   {job.remote && (
-                    <span className="text-[8px] font-medium bg-blue-500/15 text-blue-400 px-1 py-0.5 rounded border border-blue-500/20">Remote</span>
+                    <span className="text-[0.75rem] font-medium bg-blue-500/15 text-blue-400 px-1 py-0.5 rounded border border-blue-500/20">Remote</span>
                   )}
                   {job.salary && (
-                    <span className="text-[8px] font-medium bg-emerald-500/15 text-emerald-400 px-1 py-0.5 rounded border border-emerald-500/20">{job.salary}</span>
+                    <span className="text-[0.75rem] font-medium bg-emerald-500/15 text-emerald-400 px-1 py-0.5 rounded border border-emerald-500/20">{job.salary}</span>
                   )}
-                  <span className={`text-[8px] font-medium px-1 py-0.5 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)] border-[var(--color-border)]'}`}>
+                  <span className={`text-[0.75rem] font-medium px-1 py-0.5 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)] border-[var(--color-border)]'}`}>
                     {job.source}
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Jobs Using Claude Code</h2>
-          <span className="text-[10px] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded">
+          <span className="text-[0.75rem] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded">
             {data.totalJobs} jobs
           </span>
         </div>
@@ -188,7 +188,7 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
           >
             {showAuthGate && (
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface-0)]/80 to-transparent backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-primary)] bg-[var(--color-surface-2)] px-3 py-1.5 rounded-full border border-[var(--color-border)]">
+                <div className="flex items-center gap-1.5 text-[0.75rem] font-medium text-[var(--color-text-primary)] bg-[var(--color-surface-2)] px-3 py-1.5 rounded-full border border-[var(--color-border)]">
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0110 0v4" />
@@ -200,9 +200,9 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
 
             <div className="flex items-center gap-2 mb-2.5">
               <div className="w-7 h-7 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] flex items-center justify-center shrink-0 overflow-hidden">
-                <CompanyLogo company={job.company} icon={job.companyIcon} imgClassName="w-4 h-4 object-contain" initialClassName="text-[10px] font-bold text-[var(--color-text-tertiary)]" />
+                <CompanyLogo company={job.company} icon={job.companyIcon} imgClassName="w-4 h-4 object-contain" initialClassName="text-[0.75rem] font-bold text-[var(--color-text-tertiary)]" />
               </div>
-              <span className="text-[11px] font-medium text-[var(--color-text-tertiary)] truncate">{job.company}</span>
+              <span className="text-[0.75rem] font-medium text-[var(--color-text-tertiary)] truncate">{job.company}</span>
             </div>
 
             <h3 className="text-[12px] font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-text-primary)] transition-colors line-clamp-2 leading-tight mb-2.5 min-h-[2.5rem]">
@@ -211,16 +211,16 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
 
             <div className="flex items-center gap-1.5 flex-wrap">
               {job.remote && (
-                <span className="text-[9px] font-medium bg-blue-500/15 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/20">
+                <span className="text-[0.75rem] font-medium bg-blue-500/15 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/20">
                   Remote
                 </span>
               )}
               {job.salary && (
-                <span className="text-[9px] font-medium bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[0.75rem] font-medium bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/20">
                   {job.salary}
                 </span>
               )}
-              <span className={`text-[9px] font-medium px-1.5 py-0.5 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)] border-[var(--color-border)]'}`}>
+              <span className={`text-[0.75rem] font-medium px-1.5 py-0.5 rounded border ${SOURCE_COLORS[job.source] || 'bg-[var(--color-surface-3)] text-[var(--color-text-secondary)] border-[var(--color-border)]'}`}>
                 {job.source}
               </span>
             </div>

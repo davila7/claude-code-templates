@@ -79,11 +79,11 @@ export default function HomeSponsored() {
         className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-card-bg)] px-4 py-3 hover:border-[var(--color-accent)] hover:bg-[var(--color-card-hover)] transition-colors duration-150"
       >
         <span className="flex items-center gap-2 shrink-0">
-          <span className="font-ui-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 py-0.5">
+          <span className="font-ui-mono text-[0.75rem] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 py-0.5">
             Sponsored
           </span>
           <span className="text-[13.5px] font-semibold text-[var(--color-text-primary)]">{card.name}</span>
-          <span className="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+          <span className="font-ui-mono text-[0.75rem] text-[var(--color-text-tertiary)]">
             {SINGULAR[card.type] ?? TYPE_LABELS[card.type] ?? card.type}
           </span>
         </span>
