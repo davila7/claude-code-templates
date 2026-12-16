@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "openclips": {
+      "description": "OpenClips remote MCP server (Streamable HTTP, OAuth sign-in, no API key): generate AI videos, images and ads in OpenClips from a product link or photo, using 107 live models, with the exact credit cost shown before each render. Connecting is free; new accounts get 30 signup credits; plans from $9/month. Docs: https://openclips.ai/mcp/",
+      "type": "http",
+      "url": "https://mcp.openclips.ai"
+    }
+  }
+}
