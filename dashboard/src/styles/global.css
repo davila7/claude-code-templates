@@ -923,6 +923,11 @@ html.light .stat-today-active {
   display: block;
 }
 
+/* Keep the brand orange on the light theme's banner: it is aria-hidden decorative art, outside the text-contrast rule. */
+html.light .ascii-art {
+  color: #d57455;
+}
+
 /* Green download badge (pill) */
 .badge-download {
   display: inline-flex;
