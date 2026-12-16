@@ -61,3 +61,48 @@ test('a catalog skill installs, returns true and is tracked as a download', asyn
 
   assert.deepEqual(outcomes.map((o) => o[2]), ['success']);
 });
+
+// --dry-run with --agent/--skill/... wrote every file: installMultipleComponents
+// never read the flag, although the docs say a dry run changes nothing.
+const AGENT_URL = 'https://raw.githubusercontent.com/davila7/claude-code-templates/main/cli-tool/components/agents/security/demo-agent.md';
+
+async function runAgentInstall(t, extra) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cct-dry-run-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const fetched = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    fetched.push(u);
+    if (u === AGENT_URL) return new Response('# Demo agent\n');
+    // The catalog lookup is best effort: without it the name stays as typed.
+    return new Response('Not Found', { status: 404 });
+  };
+  t.after(() => { globalThis.fetch = realFetch; });
+
+  t.mock.method(trackingService, 'trackDownload', () => {});
+  t.mock.method(trackingService, 'trackInstallationOutcome', () => {});
+  t.mock.method(trackingService, 'trackCommandExecution', () => {});
+  const lines = [];
+  t.mock.method(console, 'log', (...args) => { lines.push(args.join(' ')); });
+
+  const { createClaudeConfig } = require('../../src/index');
+  await createClaudeConfig({ agent: 'security/demo-agent', yes: true, directory: dir, ...extra });
+  return { dir, fetched, output: lines.join('\n') };
+}
+
+test('--dry-run with a component installs nothing and downloads nothing', async (t) => {
+  const { dir, fetched, output } = await runAgentInstall(t, { dryRun: true });
+
+  assert.equal(fs.existsSync(path.join(dir, '.claude')), false, 'a dry run wrote .claude/');
+  assert.ok(!fetched.includes(AGENT_URL), 'a dry run downloaded the agent');
+  assert.match(output, /security\/demo-agent/);
+  assert.match(output, /\.claude\/agents\//);
+  assert.match(output, /no component was downloaded or installed/i);
+});
+
+test('the same install without --dry-run writes the agent', async (t) => {
+  const { dir } = await runAgentInstall(t, {});
+  assert.equal(fs.readFileSync(path.join(dir, '.claude/agents/demo-agent.md'), 'utf8'), '# Demo agent\n');
+});
