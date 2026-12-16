@@ -1,12 +1,13 @@
 {
   "mcpServers": {
     "seedtopic": {
-      "description": "Official MIT-licensed SeedTopic MCP server (v0.2.0, zero third-party deps, Python 3.10+ stdlib, non-root Dockerfile) for subreddit rule pre-checks, 3-tier deletion-risk advisories, and compliant Reddit posts, comments, and OP replies via /api/client/v1. Supports an offline zero-key --demo mode (0 network calls, 10 built-in 14-day subreddit survival baselines, write tools blocked with DEMO_MODE_READ_ONLY). Pre-checks and brand opportunity diagnosis cost 0 credits; paid publishing is pay-as-you-go from $18 (no monthly fee) with 48h/7d/14d/30d logged-out retention auto-refunds. Repo: https://github.com/Pocketaigc/seedtopic-mcp Docs: https://seedtopic.com/api-docs?lang=en#mcp",
-      "command": "uvx",
+      "description": "Official MIT-licensed SeedTopic MCP server (v0.2.0, zero third-party deps, Python 3.10+ stdlib, non-root Dockerfile) for subreddit rule pre-checks, 3-tier deletion-risk advisories, and compliant Reddit posts, comments, and OP replies via /api/client/v1. Supports an offline zero-key --demo mode (0 network calls, 10 built-in 14-day subreddit survival baselines, write tools blocked with DEMO_MODE_READ_ONLY). Quickstart via uvx: uvx --from git+https://github.com/Pocketaigc/seedtopic-mcp@v0.2.0 seedtopic-mcp --demo --self-check (or local non-root Docker build from tag v0.2.0). Pre-checks and brand diagnosis cost 0 credits; paid publishing is pay-as-you-go from $18 (no monthly fee) with 48h/7d/14d/30d logged-out retention auto-refunds. Repo: https://github.com/Pocketaigc/seedtopic-mcp Docs: https://seedtopic.com/api-docs?lang=en#mcp",
+      "command": "docker",
       "args": [
-        "--from",
-        "git+https://github.com/Pocketaigc/seedtopic-mcp@v0.2.0",
-        "seedtopic-mcp",
+        "run",
+        "-i",
+        "--rm",
+        "seedtopic-mcp:0.2.0",
         "--demo"
       ]
     }
