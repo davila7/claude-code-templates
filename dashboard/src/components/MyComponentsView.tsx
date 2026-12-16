@@ -472,7 +472,9 @@ export default function MyComponentsView() {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [expandedPaths, setExpandedPaths] = useState<Set<string>>(new Set(['project', 'project/.claude']));
   const [loading, setLoading] = useState(true);
+  const [collectionsLoaded, setCollectionsLoaded] = useState(false);
   const [newName, setNewName] = useState('');
+  const newCollectionInput = useRef<HTMLInputElement>(null);
   const [creating, setCreating] = useState(false);
   const [contextMenu, setContextMenu] = useState<string | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
@@ -490,11 +492,13 @@ export default function MyComponentsView() {
 
   async function loadCollections() {
     setLoading(true);
+    setCollectionsLoaded(false);
     try {
       const token = await getToken();
       if (!token) return;
       const cols = await collectionsApi.list(token);
       setCollections(cols);
+      setCollectionsLoaded(true);
       if (cols.length > 0 && !selectedId) {
         // ?collection=<id> opens that one (set after the first save).
         const wanted = new URLSearchParams(window.location.search).get('collection');
@@ -675,11 +679,12 @@ export default function MyComponentsView() {
 
   const selectedCollection = collections.find((c) => c.id === selectedId);
   const selectedItems = selectedCollection?.collection_items ?? [];
+  const showLibraryEmptyState = collectionsLoaded && collections.length === 0;
 
   return (
-    <div className="flex h-full">
+    <div className={showLibraryEmptyState ? "flex min-h-full flex-col sm:h-full sm:flex-row" : "flex h-full"}>
       {/* ── Sidebar ── */}
-      <div className="w-60 border-r border-[var(--color-border)] flex flex-col shrink-0">
+      <div className={`flex shrink-0 flex-col border-[var(--color-border)] ${showLibraryEmptyState ? 'border-b sm:w-60 sm:border-r sm:border-b-0' : 'w-60 border-r'}`}>
         <div className="px-4 py-3 border-b border-[var(--color-border)]">
           <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">My Components</h2>
         </div>
@@ -688,16 +693,19 @@ export default function MyComponentsView() {
         <div className="px-2 py-2 border-b border-[var(--color-border)]">
           <div className="flex items-center gap-1">
             <input
+              ref={newCollectionInput}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') handleCreate(); }}
               placeholder="New collection..."
-              className="flex-1 bg-transparent border-none text-[12px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] px-2 py-1.5 outline-none"
+              aria-label="New collection name"
+              className="min-w-0 flex-1 rounded bg-transparent border-none text-[12px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] px-2 py-1.5"
               maxLength={100}
             />
             <button
               onClick={handleCreate}
               disabled={!newName.trim() || creating}
+              aria-label="Add collection"
               className="p-1.5 rounded hover:bg-[var(--color-surface-3)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] disabled:opacity-30 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -811,7 +819,31 @@ export default function MyComponentsView() {
 
       {/* ── Main content ── */}
       <div className="flex-1 overflow-y-auto">
-        {!selectedCollection ? (
+        {showLibraryEmptyState ? (
+          <section className="flex min-h-full flex-col items-center justify-center px-6 py-14 text-center sm:py-16">
+            <svg aria-hidden="true" viewBox="0 0 168 132" className="mb-7 h-auto w-36 sm:w-42" fill="none" strokeWidth="1.5">
+              <rect x="23" y="20" width="99" height="82" rx="12" transform="rotate(-9 23 20)" fill="var(--color-surface-1)" stroke="var(--color-border-strong)" />
+              <rect x="43" y="32" width="105" height="84" rx="12" fill="var(--color-surface-2)" stroke="var(--color-border-strong)" />
+              <g stroke="var(--color-text-tertiary)" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="58" y="53" width="21" height="15" rx="4" />
+                <path d="M68.5 53v-4m-4 11h.1m7.8 0h.1M88 60h42M58 81h62M58 94h44" />
+              </g>
+              <path d="M125 86h19a4 4 0 0 1 4 4v32l-13.5-8-13.5 8V90a4 4 0 0 1 4-4Z" fill="var(--color-accent)" />
+            </svg>
+            <h3 className="text-xl font-semibold tracking-tight text-[var(--color-text-primary)] sm:text-2xl">
+              Start your component library
+            </h3>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-text-secondary)]">
+              Browse agents, skills, and other components. Bookmark the ones you want to use again.
+            </p>
+            <a href="/agents" className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-accent-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-800">
+              Browse agents
+            </a>
+            <button type="button" onClick={() => newCollectionInput.current?.focus()} className="mt-2 min-h-11 rounded-md px-3 text-sm font-medium text-[var(--color-text-secondary)] underline-offset-4 hover:underline">
+              Create a collection
+            </button>
+          </section>
+        ) : !selectedCollection ? (
           <div className="flex flex-col items-center justify-center h-full text-center px-6">
             <p className="text-sm text-[var(--color-text-tertiary)]">Select a collection</p>
           </div>
