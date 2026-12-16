@@ -4,6 +4,22 @@
  */
 const chalk = require('chalk');
 
+/**
+ * Convert a conversation's tokenUsage (camelCase totals from ConversationAnalyzer)
+ * into the message-level usage shape the session builders sum (snake_case).
+ * Already snake_case objects are passed through.
+ */
+function toMessageUsage(tokenUsage) {
+  if (!tokenUsage) return null;
+  if ('input_tokens' in tokenUsage) return tokenUsage;
+  return {
+    input_tokens: tokenUsage.inputTokens || 0,
+    output_tokens: tokenUsage.outputTokens || 0,
+    cache_creation_input_tokens: tokenUsage.cacheCreationTokens || 0,
+    cache_read_input_tokens: tokenUsage.cacheReadTokens || 0
+  };
+}
+
 class SessionAnalyzer {
   constructor() {
     // CORRECTED: Sessions don't have fixed duration - they reset at scheduled times
@@ -158,7 +174,9 @@ class SessionAnalyzer {
       messages.push({
         timestamp: timestamp,
         role: role,
-        usage: conversation.tokenUsage || null
+        // tokenUsage is the conversation's total, so count it once. The first
+        // message is a user message, which always starts or joins a session window.
+        usage: i === 0 ? toMessageUsage(conversation.tokenUsage) : null
       });
     }
     
@@ -392,7 +410,8 @@ class SessionAnalyzer {
             timestamp: messageTime,
             role: role,
             conversationId: conversation.id,
-            usage: conversation.tokenUsage || null
+            // tokenUsage is the conversation's total, so count it once (on the first message)
+            usage: i === 0 ? toMessageUsage(conversation.tokenUsage) : null
           });
         }
       });
