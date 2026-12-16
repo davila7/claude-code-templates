@@ -903,7 +903,7 @@ html.light .stat-today-active {
   gap: 4px;
   padding: 3px 8px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
   font-family: var(--font-mono);
   background: var(--color-success-bg);
@@ -994,7 +994,7 @@ html.light .stat-today-active {
 
 .hs-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1055,7 +1055,6 @@ html.light .stat-today-active {
   }
 
   .hs-label {
-    font-size: 9px;
     letter-spacing: 0.05em;
   }
 }
