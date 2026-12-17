@@ -45,7 +45,7 @@ Create `agents/[identifier].md`:
 name: [identifier from JSON]
 description: [whenToUse from JSON]
 model: inherit
-color: [choose: blue/cyan/green/yellow/magenta/red]
+# color: blue  # optional: red, blue, green, yellow, purple, orange, pink or cyan
 tools: ["Read", "Write", "Grep"]  # Optional: restrict tools
 ---
 
