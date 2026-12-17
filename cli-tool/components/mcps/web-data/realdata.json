@@ -1,11 +1,11 @@
 {
   "mcpServers": {
     "realdata": {
-      "description": "Real Data remote MCP server for website technology data: what any domain is built with (CMS, ecommerce platform, analytics, advertising, payments, CRM, chat, CDN, hosting) with the evidence found and first and last seen dates, plus its email provider, MX, SPF and DMARC; lists of the domains that use a technology; and sites that recently added or dropped a tool. Tools: tech_stack_lookup, companies_using, stack_changes, key_balance, buy_lookups. Requests go to realdatahq.com; nothing runs locally. Paid prepaid lookup packs, no subscription. Get a key at https://realdatahq.com/tech-stack-api?utm_source=aitmpl&utm_campaign=links1217_aitmpl and set it as the REALDATA_API_KEY environment variable before connecting. Without a key, buy_lookups returns a checkout link for a person to pay. Official MCP Registry: com.realdatahq/tech-stack.",
+      "description": "Real Data remote MCP server for website technology data: what any domain is built with (CMS, ecommerce platform, analytics, advertising, payments, CRM, chat, CDN, hosting) with the evidence found and first and last seen dates, plus its email provider, MX, SPF and DMARC; lists of the domains that use a technology; and sites that recently added or dropped a tool. Tools: tech_stack_lookup, companies_using, stack_changes, key_balance, buy_lookups. Requests go to realdatahq.com; nothing runs locally. Paid prepaid lookup packs, no subscription. Get a key at https://realdatahq.com/tech-stack-api?utm_source=aitmpl&utm_campaign=links1217_aitmpl and set it as the REALDATA_API_KEY environment variable before connecting. If the variable is unset the header is sent empty, and buy_lookups still works and returns a checkout link for a person to pay; the key shows right after payment. Official MCP Registry: com.realdatahq/tech-stack.",
       "type": "http",
       "url": "https://realdatahq.com/mcp",
       "headers": {
-        "x-api-key": "${REALDATA_API_KEY}"
+        "x-api-key": "${REALDATA_API_KEY:-}"
       }
     }
   },
