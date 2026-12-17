@@ -12,7 +12,7 @@ done
 here="$(cd -P "$(dirname "$src")" && pwd)"
 swift_src="$here/simreceipt.swift"
 
-hash="$(shasum -a 256 "$swift_src" | cut -c1-16)"
+hash="$( { shasum -a 256 "$swift_src" | cut -d' ' -f1; uname -m; xcrun swiftc --version 2>&1; } | shasum -a 256 | cut -c1-16)"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/simreceipt"
 bin="$cache/simreceipt-$hash"
 
@@ -26,7 +26,7 @@ if [ ! -x "$bin" ]; then
     exec xcrun swift "$swift_src" "$@"
   fi
   mv -f "$tmp" "$bin"
-  find "$cache" -name 'simreceipt-*' ! -name "simreceipt-$hash" -delete 2>/dev/null || true
+  find "$cache" -name 'simreceipt-*' ! -name '*.tmp.*' ! -name "simreceipt-$hash" -delete 2>/dev/null || true
 fi
 
 exec "$bin" "$@"

@@ -12,8 +12,8 @@ a visual fix that never reached the screen.
 
 ## The CLI
 
-Use `simreceipt` if it is on PATH. Otherwise run the script that ships next to this file:
-`<this skill's directory>/scripts/simreceipt`. The first run compiles a small Swift binary (a few
+Use `simreceipt` if it is on PATH. Otherwise run the script that ships next to this file through bash (installers do not keep the executable bit):
+`bash <this skill's directory>/scripts/simreceipt`. The first run compiles a small Swift binary (a few
 seconds, needs Xcode). Nothing else to install.
 
 ## Workflow (follow it every time you change UI)
@@ -23,17 +23,18 @@ seconds, needs Xcode). Nothing else to install.
 2. Make the change. Build, **install and relaunch** the app on the same simulator, and navigate back to the same screen
    (same scroll position, same data). A build alone is not enough: the old binary keeps running until you reinstall and relaunch.
 3. `simreceipt snap after <screen>` (use `--delay 1` if the screen animates in).
-4. `simreceipt compare --expect-change`
+4. `simreceipt compare <screen>... --expect-change` (pass the same screen names you captured in this workflow; with no names it compares every saved `after`, including old ones)
 5. **Read the output and check it**:
-   - `NO VISIBLE CHANGE` / exit code 3 → the fix is not on screen. Do not report success. Check install, relaunch, screen, then snap `after` again.
+   - `NO VISIBLE CHANGE` / exit code 3 → the pixels are identical, so the fix is not on screen. Do not report success. Check install, relaunch, screen, then snap `after` again.
+   - `changes below diff threshold` → pixels differ only by a few color steps (e.g. a very subtle tint); not a failure, but look at the image and describe it as subtle.
    - The `Where` region should match the area you meant to change. A change in an unexpected region is a regression: look at the image.
-   - Open `.simreceipt/receipt/<screen>.png` and look at it yourself before you describe the result.
+   - Open the image whose path `compare` prints (default `.simreceipt/receipt/<screen>.png`; `SIMRECEIPT_DIR` moves it) and look at it yourself before you describe the result.
 6. Report to the person with the path of the image and the one-line summary per screen. For a PR, paste
-   `.simreceipt/receipt/receipt.md` and attach the PNG/GIF (GitHub needs the images uploaded; drag them into the PR).
+   the `receipt.md` that `compare` prints and attach the PNG/GIF. The markdown links the images by relative filename, which does not resolve in a PR: upload each image to GitHub and replace each relative link with its uploaded URL.
 
 ## Notes
 
-- Several booted simulators: pass `--device <udid or name>` or set `SIMRECEIPT_DEVICE`. Never guess; `simreceipt devices` lists them.
+- Several booted iOS simulators: pass `--device <udid or name>` or set `SIMRECEIPT_DEVICE`. Never guess; `simreceipt devices` lists them.
 - Files live in `./.simreceipt/` (auto git-ignored). `simreceipt reset` clears them. `snap before` overwrites the old pair for that screen.
 - The top 6.5% (status bar: clock, battery) is ignored in the diff; `--include-status-bar` turns that off.
 - Only the iOS Simulator is supported. For a real iPhone, say so instead of improvising.

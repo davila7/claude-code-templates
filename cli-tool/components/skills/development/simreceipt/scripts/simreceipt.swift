@@ -8,7 +8,6 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let version = "0.1.0"
-let footer = "Want to annotate on your real iPhone and get the fix reinstalled? → QUARE (getquare.com, 3-minute demo)"
 
 // MARK: - Small helpers
 
@@ -49,7 +48,7 @@ func ensureDirs() throws {
     try fm.createDirectory(at: outDir, withIntermediateDirectories: true)
     let ignore = root.appendingPathComponent(".gitignore")
     if !fm.fileExists(atPath: ignore.path) {
-        try "# created by simreceipt: keep screenshots out of git\n*\n".write(to: ignore, atomically: true, encoding: .utf8)
+        try "# created by simreceipt: keep screenshots out of git\nshots/\nreceipt/\n".write(to: ignore, atomically: true, encoding: .utf8)
     }
 }
 
@@ -74,7 +73,7 @@ func bootedDevices() throws -> [Device] {
     struct List: Codable { let devices: [String: [Device]] }
     let list = try JSONDecoder().decode(List.self, from: Data(r.out.utf8))
     var result: [Device] = []
-    for (runtime, devs) in list.devices {
+    for (runtime, devs) in list.devices where runtime.hasPrefix("com.apple.CoreSimulator.SimRuntime.iOS-") {
         let parts = runtime.replacingOccurrences(of: "com.apple.CoreSimulator.SimRuntime.", with: "").split(separator: "-")
         let nums = parts.dropFirst().prefix { Int($0) != nil }
         let pretty = ([String(parts.first ?? "")] + (nums.isEmpty ? [] : [nums.joined(separator: ".")])).joined(separator: " ")
@@ -165,14 +164,14 @@ func rgba(_ img: CGImage) -> [UInt8] {
     return buf // row 0 = top of image
 }
 
-struct DiffResult { let changed: Int; let total: Int; let bbox: CGRect?; let mask: [Bool] }
+struct DiffResult { let changed: Int; let faint: Int; let total: Int; let bbox: CGRect?; let mask: [Bool] }
 
 func diff(_ a: CGImage, _ b: CGImage, ignoreTop: Double, threshold: Int = 24) -> DiffResult {
     let w = a.width, h = a.height
     let pa = rgba(a), pb = rgba(b)
     let skip = Int(Double(h) * ignoreTop)
     var mask = [Bool](repeating: false, count: w * h)
-    var changed = 0, minX = w, minY = h, maxX = -1, maxY = -1
+    var changed = 0, faint = 0, minX = w, minY = h, maxX = -1, maxY = -1
     for y in skip..<h {
         for x in 0..<w {
             let i = (y * w + x) * 4
@@ -180,11 +179,13 @@ func diff(_ a: CGImage, _ b: CGImage, ignoreTop: Double, threshold: Int = 24) ->
             if d > threshold {
                 mask[y * w + x] = true; changed += 1
                 minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+            } else if d > 0 {
+                faint += 1
             }
         }
     }
     let bbox = changed > 0 ? CGRect(x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1) : nil
-    return DiffResult(changed: changed, total: w * (h - skip), bbox: bbox, mask: mask)
+    return DiffResult(changed: changed, faint: faint, total: w * (h - skip), bbox: bbox, mask: mask)
 }
 
 func changesImage(after: CGImage, mask: [Bool]) -> CGImage {
@@ -294,12 +295,15 @@ func writeGIF(_ frames: [CGImage], _ url: URL, delay: Double) throws {
 
 // MARK: - Compare
 
-struct ScreenResult { let screen: String; let png: URL; let gif: URL; let percent: Double?; let bbox: CGRect?; let size: (Int, Int); let before: ShotMeta?; let after: ShotMeta? }
+struct ScreenResult { let screen: String; let png: URL; let gif: URL; let percent: Double?; let faint: Int; let bbox: CGRect?; let size: (Int, Int); let before: ShotMeta?; let after: ShotMeta? }
 
 func compareScreen(_ screen: String, ignoreTop: Double) throws -> ScreenResult {
     let bURL = shotURL(screen, "before"), aURL = shotURL(screen, "after")
     guard fm.fileExists(atPath: bURL.path) else { throw fail("No `before` for \"\(screen)\". Run `simreceipt snap before \(screen)` first.") }
     guard fm.fileExists(atPath: aURL.path) else { throw fail("No `after` for \"\(screen)\". Run `simreceipt snap after \(screen)` first.") }
+    if let bm = readMeta(screen, "before"), let am = readMeta(screen, "after"), bm.udid != am.udid {
+        throw fail("\"\(screen)\": before was taken on \(bm.device) (\(bm.udid)) and after on \(am.device) (\(am.udid)). Snap both on the same simulator (use --device) and compare again.")
+    }
     let before = try loadImage(bURL), after = try loadImage(aURL)
     let same = before.width == after.width && before.height == after.height
     let d: DiffResult? = same ? diff(before, after, ignoreTop: ignoreTop) : nil
@@ -323,7 +327,7 @@ func compareScreen(_ screen: String, ignoreTop: Double) throws -> ScreenResult {
     var caption = screen
     if let d {
         let pct = Double(d.changed) / Double(max(1, d.total)) * 100
-        caption += String(format: " · %.2f%% of pixels changed", pct)
+        caption += d.changed == 0 && d.faint > 0 ? " · changes below diff threshold" : String(format: " · %.2f%% of pixels changed", pct)
         if ignoreTop > 0 { caption += " · status bar ignored" }
     } else {
         caption += " · sizes differ (\(before.width)×\(before.height) vs \(after.width)×\(after.height)), no pixel diff"
@@ -338,7 +342,7 @@ func compareScreen(_ screen: String, ignoreTop: Double) throws -> ScreenResult {
                   labelled(scaled(after, width: gw), "After", accent: 0xd92d4f)], gif, delay: 1.1)
 
     let pct = d.map { Double($0.changed) / Double(max(1, $0.total)) * 100 }
-    return ScreenResult(screen: screen, png: png, gif: gif, percent: pct, bbox: d?.bbox, size: (after.width, after.height),
+    return ScreenResult(screen: screen, png: png, gif: gif, percent: pct, faint: d?.faint ?? 0, bbox: d?.bbox, size: (after.width, after.height),
                         before: readMeta(screen, "before"), after: readMeta(screen, "after"))
 }
 
@@ -366,7 +370,7 @@ func compare(screens wanted: [String], ignoreTop: Double, expectChange: Bool, op
     md += "| Screen | Changed | Where |\n|---|---|---|\n"
     for r in results {
         let pct = r.percent.map { String(format: "%.2f%%", $0) } ?? "n/a (size changed)"
-        let where_ = r.bbox.map { describeRegion($0, r.size) } ?? (r.percent == nil ? "–" : "no visible change")
+        let where_ = r.bbox.map { describeRegion($0, r.size) } ?? (r.percent == nil ? "–" : (r.faint > 0 ? "changes below diff threshold" : "no visible change"))
         md += "| \(r.screen) | \(pct) | \(where_) |\n"
     }
     md += "\n"
@@ -381,20 +385,22 @@ func compare(screens wanted: [String], ignoreTop: Double, expectChange: Bool, op
     let mdURL = outDir.appendingPathComponent("receipt.md")
     try md.write(to: mdURL, atomically: true, encoding: .utf8)
 
-    var unchanged: [String] = []
+    var unchanged: [String] = [], faintOnly: [String] = []
     for r in results {
         let pct = r.percent.map { String(format: "%.2f%%", $0) } ?? "size changed"
         print("\(r.screen): \(pct) changed" + (r.bbox.map { " · " + describeRegion($0, r.size) } ?? ""))
         print("  image: \(relPath(r.png))")
         print("  gif:   \(relPath(r.gif))")
-        if r.percent == 0 { unchanged.append(r.screen) }
+        if r.percent == 0 { if r.faint > 0 { faintOnly.append(r.screen) } else { unchanged.append(r.screen) } }
     }
     print("  markdown: \(relPath(mdURL))")
     if !unchanged.isEmpty {
         eprint("\nNO VISIBLE CHANGE on: \(unchanged.joined(separator: ", ")).")
         eprint("If you expected one: was the new build installed AND relaunched, and is the same screen showing?")
     }
-    print("\n\(footer)")
+    if !faintOnly.isEmpty {
+        eprint("\nChanges below the diff threshold on: \(faintOnly.joined(separator: ", ")) (pixels differ by a few color steps, too faint to highlight). Look at the image to confirm it is the change you meant.")
+    }
     if open { _ = try? run(["open", outDir.path], allowFailure: true) }
     if expectChange && !unchanged.isEmpty { throw Failure(message: "", code: 3) }
 }
@@ -418,7 +424,7 @@ FLOW
 
 Files go to ./.simreceipt (git-ignored automatically; override with SIMRECEIPT_DIR).
 compare writes <screen>.png (before | after | changes), <screen>.gif and receipt.md.
---expect-change exits with 3 when a screen shows no visible change.
+--expect-change exits with 3 when a screen has identical pixels (faint, sub-threshold changes are reported but do not fail).
 With several booted simulators pass --device or set SIMRECEIPT_DEVICE.
 """
 
@@ -445,7 +451,11 @@ func main() throws {
     case "compare":
         let include = flag("--include-status-bar")
         let expect = flag("--expect-change"), open = flag("--open")
-        let top = option("--ignore-top").flatMap(Double.init) ?? (include ? 0 : 0.065)
+        var top = include ? 0 : 0.065
+        if let raw = option("--ignore-top") {
+            guard let v = Double(raw), v.isFinite, v >= 0, v < 1 else { throw fail("--ignore-top must be a number in [0, 1), got \"\(raw)\".") }
+            top = v
+        }
         try compare(screens: args, ignoreTop: top, expectChange: expect, open: open)
     case "list":
         let files = ((try? fm.contentsOfDirectory(atPath: shotsDir.path)) ?? []).filter { $0.hasSuffix(".png") }.sorted()
