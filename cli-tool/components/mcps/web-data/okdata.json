@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "okdata": {
+      "description": "okdata remote MCP server for public social and content data: posts, comments, profiles, search results and trending lists from TikTok, YouTube, X, Instagram, Reddit, RedNote (Xiaohongshu), Douyin, WeChat Official Accounts and Channels, Weibo, Bilibili and more (583 endpoints on 77 platforms). Tools: find, describe, call, collect_items, read_more, account. Requests go to api.okdata.online; nothing runs locally. find and describe work without a key. Paid per call from $0.00033; a new key comes with $0.20 of trial credit. Create a key at https://okdata.online/console/?src=gh-list-cctemplates and set it as the OKDATA_API_KEY environment variable before connecting.",
+      "type": "http",
+      "url": "https://api.okdata.online/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OKDATA_API_KEY}"
+      }
+    }
+  }
+}
