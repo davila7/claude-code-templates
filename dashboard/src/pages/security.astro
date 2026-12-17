@@ -92,7 +92,8 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
         </li>
         <li>
           <strong>Release smoke test.</strong> Before every npm publish, the package is packed exactly as npm will ship it and
-          that tarball installs one component of every type into a temporary folder. A failure stops the publish.
+          that tarball installs an agent, a command, an MCP server, a hook, a setting, a skill and a mod into a temporary folder.
+          A failure stops the publish.
           <a href={`${repo}/blob/main/scripts/prepublish-check.mjs`}>prepublish-check.mjs</a>
         </li>
         <li>
@@ -107,12 +108,14 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
         </li>
         <li>
           <strong>Anthropic OSS Scanner.</strong> The repository is enrolled in Anthropic's open-source security scanner. A
-          job builds its container whenever its Dockerfile or a dependency file changes, so a broken build never skips a scan.
+          job builds its container whenever its Dockerfile or a dependency lockfile changes, so a break from those files shows up
+          in the pull request instead of as a skipped scan.
           <a href={wf('oss-scanner-build.yml')}>oss-scanner-build.yml</a>
         </li>
         <li>
-          <strong>Merged by hand.</strong> Pull requests that change workflows, CLI code, scripts, API routes, deploy
-          configuration or any dependency file never merge themselves, even when every check is green.
+          <strong>Merged by hand.</strong> Pull requests that change the workflows, the CLI's <code>src/</code> and
+          <code>bin/</code>, the root <code>scripts/</code>, the site's API routes and middleware, deploy configuration or any
+          <code>package.json</code> or lockfile never merge themselves, even when every check is green.
           <a href={wf('pr-automerge.yml')}>pr-automerge.yml</a>
         </li>
       </ul>
