@@ -10,10 +10,9 @@ if [ $# -eq 0 ]; then
   echo ""
   echo "Validates agent file for:"
   echo "  - YAML frontmatter structure"
-  echo "  - Required fields (name, description, model, color)"
+  echo "  - Required fields (name, description) and known values for model and color"
   echo "  - Field formats and constraints"
   echo "  - System prompt presence and length"
-  echo "  - Example blocks in description"
   exit 1
 fi
 
@@ -56,115 +55,103 @@ error_count=0
 warning_count=0
 
 # Check name field
-NAME=$(echo "$FRONTMATTER" | grep '^name:' | sed 's/name: *//' | sed 's/^"\(.*\)"$/\1/')
+NAME=$(echo "$FRONTMATTER" | grep '^name:' | sed 's/name: *//' | sed 's/^"\(.*\)"$/\1/' || true)
 
 if [ -z "$NAME" ]; then
   echo "❌ Missing required field: name"
-  ((error_count++))
+  error_count=$((error_count + 1))
 else
   echo "✅ name: $NAME"
 
   # Validate name format
-  if ! [[ "$NAME" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]$ ]]; then
-    echo "❌ name must start/end with alphanumeric and contain only letters, numbers, hyphens"
-    ((error_count++))
+  if ! [[ "$NAME" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]]; then
+    echo "❌ name should be lowercase letters, digits and hyphens, starting and ending with a letter or digit"
+    error_count=$((error_count + 1))
   fi
 
   # Validate name length
   name_length=${#NAME}
-  if [ $name_length -lt 3 ]; then
-    echo "❌ name too short (minimum 3 characters)"
-    ((error_count++))
-  elif [ $name_length -gt 50 ]; then
-    echo "❌ name too long (maximum 50 characters)"
-    ((error_count++))
+  if [ $name_length -gt 256 ]; then
+    echo "❌ name too long (maximum 256 characters)"
+    error_count=$((error_count + 1))
   fi
 
   # Check for generic names
   if [[ "$NAME" =~ ^(helper|assistant|agent|tool)$ ]]; then
     echo "⚠️  name is too generic: $NAME"
-    ((warning_count++))
+    warning_count=$((warning_count + 1))
   fi
 fi
 
 # Check description field
-DESCRIPTION=$(echo "$FRONTMATTER" | grep '^description:' | sed 's/description: *//')
+DESCRIPTION=$(echo "$FRONTMATTER" | grep '^description:' | sed 's/description: *//' || true)
+# Folded or literal YAML block (description: > or |): read the indented lines that follow
+if [[ "$DESCRIPTION" =~ ^[\>\|][-+]?$ ]]; then
+  DESCRIPTION=$(echo "$FRONTMATTER" | awk '/^description:/{f=1; next} f && /^[^ \t]/{exit} f{sub(/^[ \t]+/, ""); printf "%s ", $0}')
+fi
 
 if [ -z "$DESCRIPTION" ]; then
   echo "❌ Missing required field: description"
-  ((error_count++))
+  error_count=$((error_count + 1))
 else
   desc_length=${#DESCRIPTION}
   echo "✅ description: ${desc_length} characters"
 
   if [ $desc_length -lt 10 ]; then
     echo "⚠️  description too short (minimum 10 characters recommended)"
-    ((warning_count++))
+    warning_count=$((warning_count + 1))
   elif [ $desc_length -gt 5000 ]; then
     echo "⚠️  description very long (over 5000 characters)"
-    ((warning_count++))
+    warning_count=$((warning_count + 1))
   fi
 
-  # Check for example blocks
-  if ! echo "$DESCRIPTION" | grep -q '<example>'; then
-    echo "⚠️  description should include <example> blocks for triggering"
-    ((warning_count++))
-  fi
-
-  # Check for "Use this agent when" pattern
-  if ! echo "$DESCRIPTION" | grep -qi 'use this agent when'; then
-    echo "⚠️  description should start with 'Use this agent when...'"
-    ((warning_count++))
-  fi
 fi
 
 # Check model field
-MODEL=$(echo "$FRONTMATTER" | grep '^model:' | sed 's/model: *//')
+MODEL=$(echo "$FRONTMATTER" | grep '^model:' | sed 's/model: *//' || true)
 
 if [ -z "$MODEL" ]; then
-  echo "❌ Missing required field: model"
-  ((error_count++))
+  echo "ℹ️  model not set (inherits the main session's model)"
 else
   echo "✅ model: $MODEL"
 
   case "$MODEL" in
-    inherit|sonnet|opus|haiku)
+    inherit|sonnet|opus|haiku|fable|claude-*)
       # Valid model
       ;;
     *)
-      echo "⚠️  Unknown model: $MODEL (valid: inherit, sonnet, opus, haiku)"
-      ((warning_count++))
+      echo "⚠️  Unknown model: $MODEL (valid: inherit, sonnet, opus, haiku, fable or a full model id)"
+      warning_count=$((warning_count + 1))
       ;;
   esac
 fi
 
 # Check color field
-COLOR=$(echo "$FRONTMATTER" | grep '^color:' | sed 's/color: *//')
+COLOR=$(echo "$FRONTMATTER" | grep '^color:' | sed 's/color: *//' || true)
 
 if [ -z "$COLOR" ]; then
-  echo "❌ Missing required field: color"
-  ((error_count++))
+  echo "ℹ️  color not set (optional)"
 else
   echo "✅ color: $COLOR"
 
   case "$COLOR" in
-    blue|cyan|green|yellow|magenta|red)
+    red|blue|green|yellow|purple|orange|pink|cyan)
       # Valid color
       ;;
     *)
-      echo "⚠️  Unknown color: $COLOR (valid: blue, cyan, green, yellow, magenta, red)"
-      ((warning_count++))
+      echo "⚠️  Unknown color: $COLOR (valid: red, blue, green, yellow, purple, orange, pink, cyan)"
+      warning_count=$((warning_count + 1))
       ;;
   esac
 fi
 
 # Check tools field (optional)
-TOOLS=$(echo "$FRONTMATTER" | grep '^tools:' | sed 's/tools: *//')
+TOOLS=$(echo "$FRONTMATTER" | grep '^tools:' | sed 's/tools: *//' || true)
 
 if [ -n "$TOOLS" ]; then
   echo "✅ tools: $TOOLS"
 else
-  echo "💡 tools: not specified (agent has access to all tools)"
+  echo "💡 tools: not specified (inherits the tools available to subagents)"
 fi
 
 # Check 5: System prompt
@@ -173,32 +160,32 @@ echo "Checking system prompt..."
 
 if [ -z "$SYSTEM_PROMPT" ]; then
   echo "❌ System prompt is empty"
-  ((error_count++))
+  error_count=$((error_count + 1))
 else
   prompt_length=${#SYSTEM_PROMPT}
   echo "✅ System prompt: $prompt_length characters"
 
   if [ $prompt_length -lt 20 ]; then
     echo "❌ System prompt too short (minimum 20 characters)"
-    ((error_count++))
+    error_count=$((error_count + 1))
   elif [ $prompt_length -gt 10000 ]; then
     echo "⚠️  System prompt very long (over 10,000 characters)"
-    ((warning_count++))
+    warning_count=$((warning_count + 1))
   fi
 
   # Check for second person
-  if ! echo "$SYSTEM_PROMPT" | grep -q "You are\|You will\|Your"; then
-    echo "⚠️  System prompt should use second person (You are..., You will...)"
-    ((warning_count++))
+  if ! echo "$SYSTEM_PROMPT" | grep -qE "\bYou\b|\bYour\b"; then
+    echo "⚠️  System prompt should use second person (You..., Your...)"
+    warning_count=$((warning_count + 1))
   fi
 
   # Check for structure
-  if ! echo "$SYSTEM_PROMPT" | grep -qi "responsibilities\|process\|steps"; then
+  if ! echo "$SYSTEM_PROMPT" | grep -qiE "responsibilit|process|steps|^[0-9]+\."; then
     echo "💡 Consider adding clear responsibilities or process steps"
   fi
 
-  if ! echo "$SYSTEM_PROMPT" | grep -qi "output"; then
-    echo "💡 Consider defining output format expectations"
+  if ! echo "$SYSTEM_PROMPT" | grep -qiE "output|return"; then
+    echo "💡 Say what the subagent returns and how long it may be"
   fi
 fi
 

@@ -1,6 +1,6 @@
 # Agent Creation System Prompt
 
-This is the exact system prompt used by Claude Code's agent generation feature, refined through extensive production use.
+A prompt for drafting an agent file from a one-line request, modeled on the one Claude Code uses in `/agents`. Run the decision in SKILL.md first: it may tell you to write a skill instead.
 
 ## The Prompt
 
