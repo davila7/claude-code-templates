@@ -1,12 +1,52 @@
 {
   "mcpServers": {
     "okdata": {
-      "description": "okdata remote MCP server for public social and content data: posts, comments, profiles, search results and trending lists from TikTok, YouTube, X, Instagram, Reddit, RedNote (Xiaohongshu), Douyin, WeChat Official Accounts and Channels, Weibo, Bilibili and more (583 endpoints on 77 platforms). Tools: find, describe, call, collect_items, read_more, account. Requests go to api.okdata.online; nothing runs locally. find and describe work without a key. Paid per call from $0.00033; a new key comes with $0.20 of trial credit. Create a key at https://okdata.online/console/?src=gh-list-cctemplates and set it as the OKDATA_API_KEY environment variable before connecting.",
+      "description": "okdata remote MCP server for public social and content data: posts, comments, profiles, search results and trending lists from TikTok, YouTube, X, Instagram, Reddit, RedNote (Xiaohongshu), Douyin, WeChat Official Accounts and Channels, Weibo, Bilibili and other platforms. Tools: find, describe, call, collect_items, read_more, account. Requests go to api.okdata.online; nothing runs locally. find and describe work without a key. Paid per call from $0.00033; a new key comes with $0.20 of trial credit. Create a key at https://okdata.online/console/?src=gh-list-cctemplates and set it as the OKDATA_API_KEY environment variable before connecting.",
       "type": "http",
       "url": "https://api.okdata.online/mcp",
       "headers": {
         "Authorization": "Bearer ${OKDATA_API_KEY}"
       }
     }
+  },
+  "mcpTools": {
+    "okdata": [
+      {
+        "name": "find",
+        "title": "Find a capability",
+        "description": "Finds the endpoints for a need described in plain words, English or Chinese, each with its parameters, price and a ready call. Free, no key.",
+        "readOnly": true
+      },
+      {
+        "name": "describe",
+        "title": "Describe capabilities",
+        "description": "Gives the parameters, price, paging and returned fields of up to five endpoints, with an example call. Free, no key.",
+        "readOnly": true
+      },
+      {
+        "name": "call",
+        "title": "Call a capability",
+        "description": "Fetches one page of data from one endpoint, charged per call or per item at the endpoint's price.",
+        "readOnly": false
+      },
+      {
+        "name": "collect_items",
+        "title": "Collect many pages",
+        "description": "Starts a job that pages one list endpoint up to 1,000 items or a price cap and returns CSV and JSON lines download links. Each page is charged like a call.",
+        "readOnly": false
+      },
+      {
+        "name": "read_more",
+        "title": "Read the rest of a result",
+        "description": "Returns the rest of a result that was cut to fit, or the same result in another view, for 24 hours. Free.",
+        "readOnly": true
+      },
+      {
+        "name": "account",
+        "title": "Account, receipts, usage and status",
+        "description": "Shows the balance, the key's spending limits, call receipts and usage, and which endpoints are up (status needs no key). Free.",
+        "readOnly": true
+      }
+    ]
   }
 }
