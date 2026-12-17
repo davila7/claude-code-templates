@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "realdata": {
+      "description": "Real Data remote MCP server for website technology data: what any domain is built with (CMS, ecommerce platform, analytics, advertising, payments, CRM, chat, CDN, hosting) with the evidence found and first and last seen dates, plus its email provider, MX, SPF and DMARC; lists of the domains that use a technology; and sites that recently added or dropped a tool. Tools: tech_stack_lookup, companies_using, stack_changes, key_balance, buy_lookups. Requests go to realdatahq.com; nothing runs locally. Paid prepaid lookup packs, no subscription. Get a key at https://realdatahq.com/tech-stack-api?utm_source=aitmpl&utm_campaign=links1217_aitmpl and set it as the REALDATA_API_KEY environment variable before connecting. Without a key, buy_lookups returns a checkout link for a person to pay. Official MCP Registry: com.realdatahq/tech-stack.",
+      "type": "http",
+      "url": "https://realdatahq.com/mcp",
+      "headers": {
+        "x-api-key": "${REALDATA_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "realdata": [
+      {
+        "name": "tech_stack_lookup",
+        "readOnly": true,
+        "description": "Detect the technologies a website uses, each with the evidence found and first and last seen dates, plus email provider, MX, SPF and DMARC. Uses one lookup."
+      },
+      {
+        "name": "companies_using",
+        "readOnly": true,
+        "description": "List the domains that use a technology (for example HubSpot, Shopify or Klaviyo), with each domain's rank and how the technology was detected."
+      },
+      {
+        "name": "stack_changes",
+        "readOnly": true,
+        "description": "Find sites that added or removed a technology, or every change seen on one domain, with the change date and how many checks confirm it."
+      },
+      {
+        "name": "key_balance",
+        "readOnly": true,
+        "description": "Lookups used and left on a Real Data key, and the link to its private dashboard. Never uses a lookup."
+      },
+      {
+        "name": "buy_lookups",
+        "readOnly": false,
+        "description": "Get a Stripe Checkout link for a lookup pack. A person pays; the agent never does. Works without a key."
+      }
+    ]
+  }
+}
