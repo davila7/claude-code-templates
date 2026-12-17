@@ -412,7 +412,7 @@ Choose colors that match agent purpose:
 - **Green**: Generation, creation, success-oriented
 - **Yellow**: Validation, warnings, caution
 - **Red**: Security, critical analysis, errors
-- **Magenta**: Refactoring, transformation, creative
+- **Purple**: Refactoring, transformation, creative
 
 ## Using These Templates
 
