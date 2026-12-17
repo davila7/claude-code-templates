@@ -64,9 +64,12 @@ else
   echo "✅ name: $NAME"
 
   # Validate name format
-  if ! [[ "$NAME" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]]; then
-    echo "❌ name should be lowercase letters, digits and hyphens, starting and ending with a letter or digit"
+  if [[ "$NAME" == -* || "$NAME" == *:* ]]; then
+    echo "❌ name must not start with '-' or contain ':'"
     error_count=$((error_count + 1))
+  elif ! [[ "$NAME" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]]; then
+    echo "⚠️  name: lowercase letters, digits and hyphens are the safe choice"
+    warning_count=$((warning_count + 1))
   fi
 
   # Validate name length
@@ -84,11 +87,13 @@ else
 fi
 
 # Check description field
-DESCRIPTION=$(echo "$FRONTMATTER" | grep '^description:' | sed 's/description: *//' || true)
-# Folded or literal YAML block (description: > or |): read the indented lines that follow
-if [[ "$DESCRIPTION" =~ ^[\>\|][-+]?$ ]]; then
-  DESCRIPTION=$(echo "$FRONTMATTER" | awk '/^description:/{f=1; next} f && /^[^ \t]/{exit} f{sub(/^[ \t]+/, ""); printf "%s ", $0}')
-fi
+# Description: the value on its own line, a block (> or |), or a plain value
+# continued on indented lines. Joined into one line; blank lines are skipped.
+DESCRIPTION=$(echo "$FRONTMATTER" | awk '
+  /^description:/ { f=1; v=$0; sub(/^description:[ \t]*/, "", v); if (v !~ /^[>|][-+]?$/ && v != "") printf "%s ", v; next }
+  f && /^[^ \t]/ { exit }
+  f { sub(/^[ \t]+/, ""); if ($0 != "") printf "%s ", $0 }
+' | sed 's/ *$//' || true)
 
 if [ -z "$DESCRIPTION" ]; then
   echo "❌ Missing required field: description"

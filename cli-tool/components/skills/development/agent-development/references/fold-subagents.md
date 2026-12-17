@@ -1,6 +1,6 @@
 # Folding subagents into the main loop
 
-Based on Anthropic's "Building agents: When to fold subagents into your main agent loop" (Diane Sarkis, 2026-10-22, claude.com/blog). The article is written for agents built on the Claude Platform; the same reasoning applies to a Claude Code project with a pile of `.claude/agents/` files.
+Based on Anthropic's "Building agents: When to fold subagents into your main agent loop" (Diane Sarkis, 2026-10-22): https://claude.com/blog/building-agents-when-to-fold-subagents-into-your-main-agent-loop. The figures below (about 2x faster, more than 80% shorter system prompt, 30-50 tools, 10 golden examples, the delivery-date example) are the article's. The article is written for agents built on the Claude Platform; the same reasoning applies to a Claude Code project with a pile of `.claude/agents/` files.
 
 ## Why fewer subagents now
 

@@ -1,6 +1,6 @@
 ---
 name: agent-development
-description: Use when someone asks to create, add or write a Claude Code agent or subagent (.claude/agents/, ~/.claude/agents/ or a plugin's agents/), to split work into specialist agents, or to review or trim an existing set of agents. Invoke it before writing any agent file - it first decides whether the job should be a skill, a tool or a subagent, and only then writes the file.
+description: Use when someone asks to create, add or write a Claude Code agent or subagent (.claude/agents/, ~/.claude/agents/ or a plugin's agents/), to split work into specialist agents, to review or trim an existing set of agents, or asks how agent files work (frontmatter, tools, model, color, system prompt, description, triggering). Invoke it before writing any agent file - it first decides whether the job should be a skill, a tool or a subagent, and only then writes the file.
 metadata:
   version: 0.2.0
 ---
@@ -15,13 +15,15 @@ So this skill works in two steps: **decide**, then **write**. Never skip the dec
 
 Answer these in order. Stop at the first yes.
 
-1. **Is it know-how, a procedure or a checklist?** ("review like our team does", "follow our API conventions", "an expert in X") → **skill**. A persona with the same tools as the main session is a skill with extra latency.
-2. **Is it an action or a data read?** (call an API, query a DB, validate an order) → **tool** (an MCP server or a script the skill calls), not an agent.
-3. **Does it need a subagent?** Only if at least one of these is true and you can say which:
+1. **Does it need a subagent?** Only if at least one of these is true and you can say which:
    - **Context bloat**: the work reads far more than it returns (sweeping a large codebase, long logs, many web pages) and only the conclusion matters to the main conversation.
    - **Parallel work**: several independent tasks can run at once, each with a fresh context that is thrown away afterwards.
    - **Different limits**: it must run with different tools, permissions, model or effort than the main session (a read-only reviewer, a cheap model for bulk triage, `isolation: worktree`), or its instructions would conflict with the main system prompt.
    - **Its own session**: it is meant to run as the whole session with `claude --agent <name>`.
+
+   → **subagent**. If it also carries a procedure or checklist, put that in a skill and preload it with `skills:` so the main session can use it too.
+2. **Is it know-how, a procedure or a checklist?** ("review like our team does", "follow our API conventions", "an expert in X") → **skill**. A persona with the same tools as the main session is a skill with extra latency.
+3. **Is it an action or a data read?** (call an API, query a DB, validate an order) → **tool** (an MCP server or a script the skill calls), not an agent.
 4. **None of the above** → skill. If the user insists on a subagent, write it, and say in one line what it costs them for nothing: no memory of the conversation, a summary instead of full context, an extra round trip.
 
 Then tell the user the decision and the reason in one sentence before writing anything, for example: "This is a skill, not a subagent: it is a review procedure, and the main session already has the tools it needs."
@@ -40,7 +42,7 @@ Then tell the user the decision and the reason in one sentence before writing an
 | Skill | Procedure, conventions, domain knowledge; runs in the main conversation with full context | `.claude/skills/<name>/SKILL.md` |
 | Skill with `context: fork` | A concrete, self-contained task you want isolated, run by an existing agent type (`Explore`, `Plan`, `general-purpose`) | Same, plus `context: fork` and `agent:` in its frontmatter |
 | Tool (MCP or script) | Actions, live data, validation, approval gates; group tools by user intent, not one per API endpoint | `.mcp.json` or `scripts/` inside a skill |
-| Subagent | One of the four reasons in step 1 | `.claude/agents/<name>.md` |
+| Subagent | One of the four reasons in step 1, question 1 | `.claude/agents/<name>.md` |
 | Subagent with `skills:` | A restricted or isolated agent that should start with some skills preloaded | Same, with a `skills:` list |
 
 To write a skill, use the `skill-creator` skill if it is installed; otherwise keep the SKILL.md under 500 lines, put the trigger ("Use when... Invoke it before...") first in the description, and move long reference material into files the SKILL.md links to.
@@ -82,7 +84,7 @@ The subagent sees only this prompt, its CLAUDE.md files and the delegation messa
 3. **What to return**: the exact shape and a size limit. The main conversation pays for every token it hands back, and the summary is all the main loop sees.
 4. **When to stop** and what to do when it cannot finish (return what it has and say what is missing).
 
-Keep it short. Newer models check their own work and narrate progress without being told; drop "be thorough", "think step by step" and long lists of generic quality rules. More patterns: `references/system-prompt-design.md`. Example descriptions: `references/triggering-examples.md`.
+Keep it short. Newer models check their own work and narrate progress without being told; drop "be thorough", "think step by step" and long lists of generic quality rules. More patterns: `references/system-prompt-design.md` (its persona lines and long templates are optional; these four parts come first). Example descriptions: `references/triggering-examples.md`.
 
 ## Step 3: Test it, and compare against no subagent
 
