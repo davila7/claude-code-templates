@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "proxyhat": {
+      "description": "ProxyHat remote MCP server (Streamable HTTP, OAuth sign-in, no API key): residential (195+ countries) and mobile proxies from your agent. Ask in plain English and the agent finds the country or city, returns a ready proxy URL with rotating or sticky sessions, tests the exit IP and country, manages proxy logins and checks traffic usage. The agent cannot pay: it only hands the user a checkout link. Pay-as-you-go traffic from $1.99/GB. Docs: https://docs.proxyhat.com/mcp",
+      "type": "http",
+      "url": "https://api.proxyhat.com/mcp"
+    }
+  }
+}
