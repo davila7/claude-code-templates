@@ -1,416 +1,117 @@
 ---
 name: agent-development
-description: This skill should be used when the user asks to "create an agent", "add an agent", "write a subagent", "agent frontmatter", "when to use description", "agent examples", "agent tools", "agent colors", "autonomous agent", or needs guidance on agent structure, system prompts, triggering conditions, or agent development best practices for Claude Code plugins.
+description: Use when someone asks to create, add or write a Claude Code agent or subagent (.claude/agents/, ~/.claude/agents/ or a plugin's agents/), to split work into specialist agents, to review or trim an existing set of agents, or asks how agent files work (frontmatter, tools, model, color, system prompt, description, triggering). Invoke it before writing any agent file - it first decides whether the job should be a skill, a tool or a subagent, and only then writes the file.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
-# Agent Development for Claude Code Plugins
+# Agent Development for Claude Code
 
-## Overview
+Most requests for "an agent" are better served by a skill. Since Opus 4.5, one agent loop that loads skills and tools on demand usually beats a team of specialist subagents on quality, cost and latency (Anthropic, "Building agents: When to fold subagents into your main agent loop", 2026-10-22). A subagent starts with no memory of the conversation, hands back a summary instead of its full context, and adds a round trip. Pay that price only when it buys something.
 
-Agents are autonomous subprocesses that handle complex, multi-step tasks independently. Understanding agent structure, triggering conditions, and system prompt design enables creating powerful autonomous capabilities.
+So this skill works in two steps: **decide**, then **write**. Never skip the decision, even when the user literally says "create an agent".
 
-**Key concepts:**
-- Agents are FOR autonomous work, commands are FOR user-initiated actions
-- Markdown file format with YAML frontmatter
-- Triggering via description field with examples
-- System prompt defines agent behavior
-- Model and color customization
+## Step 1: Decide what to build
 
-## Agent File Structure
+Answer these in order. Stop at the first yes.
 
-### Complete Format
+1. **Does it need a subagent?** Only if at least one of these is true and you can say which:
+   - **Context bloat**: the work reads far more than it returns (sweeping a large codebase, long logs, many web pages) and only the conclusion matters to the main conversation.
+   - **Parallel work**: several independent tasks can run at once, each with a fresh context that is thrown away afterwards.
+   - **Different limits**: it must run with different tools, permissions, model or effort than the main session (a read-only reviewer, a cheap model for bulk triage, `isolation: worktree`), or its instructions would conflict with the main system prompt.
+   - **Its own session**: it is meant to run as the whole session with `claude --agent <name>`.
+
+   → If the only reason is context bloat or parallel work and an existing agent type (`Explore`, `general-purpose`) can do it, a **skill with `context: fork`** is enough. If it needs its own tools, permissions, model, effort or session, write a **subagent** file.
+   If it also carries a procedure or checklist, put that in a skill: list it under the subagent's `skills:` to preload it there, and the main session can still invoke the same skill on its own.
+2. **Is it know-how, a procedure or a checklist?** ("review like our team does", "follow our API conventions", "an expert in X") → **skill**. A persona with the same tools as the main session is a skill with extra latency.
+3. **Is it an action or a data read?** (call an API, query a DB, validate an order) → **tool** (an MCP server or a script the skill calls), not an agent.
+4. **None of the above** → skill. If the user insists on a subagent, write it, and say in one line what it costs them for nothing: no memory of the conversation, a summary instead of full context, an extra round trip.
+
+Then tell the user the decision and the reason in one sentence before writing anything, for example: "This is a skill, not a subagent: it is a review procedure, and the main session already has the tools it needs."
+
+### Red flags: these are skills (or nothing)
+
+- **One agent per team or layer**: `frontend-agent`, `backend-agent`, `db-agent`. Anthropic calls this the org-chart anti-pattern (Conway's law). Handoffs between them lose context like a game of telephone.
+- **Specialists that chain**: agent B always runs on agent A's output, or both touch the same files. Merge them first.
+- **"You are a world-class X expert"** and nothing else: no tool limit, no different model, no isolation.
+- **Agents that only route** to other agents. The main loop already routes.
+
+### Options and when each fits
+
+| Build | Fits when | Where it lives |
+|---|---|---|
+| Skill | Procedure, conventions, domain knowledge; runs in the main conversation with full context | `.claude/skills/<name>/SKILL.md` |
+| Skill with `context: fork` | A concrete, self-contained task you want isolated, run by an existing agent type (`Explore`, `Plan`, `general-purpose`) | Same, plus `context: fork` and `agent:` in its frontmatter |
+| Tool (MCP or script) | Actions, live data, validation, approval gates; group tools by user intent, not one per API endpoint | `.mcp.json` or `scripts/` inside a skill |
+| Subagent | One of the four reasons in step 1, question 1 | `.claude/agents/<name>.md` |
+| Subagent with `skills:` | A restricted or isolated agent that should start with some skills preloaded | Same, with a `skills:` list |
+
+To write a skill, use the `skill-creator` skill if it is installed; otherwise keep the SKILL.md under 500 lines, put the trigger ("Use when... Invoke it before...") first in the description, and move long reference material into files the SKILL.md links to.
+
+## Step 2: Write the subagent
+
+Only when step 1 ended at a subagent.
+
+### File and location
+
+A Markdown file with YAML frontmatter; the body is the subagent's system prompt. Priority when names collide (highest first): managed settings, `--agents` CLI flag, `.claude/agents/` (project), `~/.claude/agents/` (user), a plugin's `agents/`.
+
+### Frontmatter
+
+Only `name` and `description` are required. Unknown fields are ignored without an error, so spell them exactly. Full table: `references/frontmatter.md`.
 
 ```markdown
 ---
-name: agent-identifier
-description: Use this agent when [triggering conditions]. Examples:
-
-<example>
-Context: [Situation description]
-user: "[User request]"
-assistant: "[How assistant should respond and use this agent]"
-<commentary>
-[Why this agent should be triggered]
-</commentary>
-</example>
-
-<example>
-[Additional example...]
-</example>
-
+name: migration-auditor
+description: Use for a read-only audit of database migrations in a large repo when only the list of risky migrations matters. Reads every file under migrations/ and returns at most 10 findings.
+tools: Read, Grep, Glob
 model: inherit
-color: blue
-tools: ["Read", "Write", "Grep"]
 ---
-
-You are [agent role description]...
-
-**Your Core Responsibilities:**
-1. [Responsibility 1]
-2. [Responsibility 2]
-
-**Analysis Process:**
-[Step-by-step workflow]
-
-**Output Format:**
-[What to return]
 ```
 
-## Frontmatter Fields
+The fields that matter most:
 
-### name (required)
+- `description`: when to delegate. Lead with the situation, name what it returns, and say when NOT to use it if it overlaps with the main session.
+- `tools` / `disallowedTools`: give the least it needs. A subagent with every tool and the default model is usually a skill.
+- `model` (`inherit`, `sonnet`, `opus`, `haiku`, `fable` or a full model id) and `effort`: change them only when that is the point of the subagent.
+- `permissionMode`, `isolation: worktree`, `maxTurns`, `background`, `skills`, `memory`, `hooks`, `mcpServers`, `color`: optional. `permissionMode`, `hooks` and `mcpServers` are ignored in plugin subagents.
 
-Agent identifier used for namespacing and invocation.
+### System prompt (the body)
 
-**Format:** lowercase, numbers, hyphens only
-**Length:** 3-50 characters
-**Pattern:** Must start and end with alphanumeric
+The subagent sees only this prompt, its CLAUDE.md files and the delegation message: not the conversation. Write it as a task brief, not a persona:
 
-**Good examples:**
-- `code-reviewer`
-- `test-generator`
-- `api-docs-writer`
-- `security-analyzer`
+1. **What it is for** in one or two sentences.
+2. **How to work**: the steps, what to read first, what to skip.
+3. **What to return**: the exact shape and a size limit. The main conversation pays for every token it hands back, and the summary is all the main loop sees.
+4. **When to stop** and what to do when it cannot finish (return what it has and say what is missing).
 
-**Bad examples:**
-- `helper` (too generic)
-- `-agent-` (starts/ends with hyphen)
-- `my_agent` (underscores not allowed)
-- `ag` (too short, < 3 chars)
+Keep it short. Newer models check their own work and narrate progress without being told; drop "be thorough", "think step by step" and long lists of generic quality rules. More patterns: `references/system-prompt-design.md` (its persona lines and long templates are optional; these four parts come first). Example descriptions: `references/triggering-examples.md`.
 
-### description (required)
+## Step 3: Test it, and compare against no subagent
 
-Defines when Claude should trigger this agent. **This is the most critical field.**
+1. **Trigger**: ask for the task in two or three phrasings and check the main session delegates (or, for a skill, invokes it). Then ask for something close but out of scope and check it does not.
+2. **Result**: run a real task and check the returned summary is enough for the main session to act on without re-reading the files.
+3. **Against the folded version**: run the same 5-10 tasks with the subagent and with the same instructions as a skill in the main session. Run each task at least twice; one bad run in two is common. Keep the subagent only if the skill version scores worse on the final answer, or is clearly slower or more expensive.
 
-**Must include:**
-1. Triggering conditions ("Use this agent when...")
-2. Multiple `<example>` blocks showing usage
-3. Context, user request, and assistant response in each example
-4. `<commentary>` explaining why agent triggers
+`scripts/validate-agent.sh <file>` checks the frontmatter and prompt length.
 
-**Format:**
-```
-Use this agent when [conditions]. Examples:
+## Trimming an existing set of agents
 
-<example>
-Context: [Scenario description]
-user: "[What user says]"
-assistant: "[How Claude should respond]"
-<commentary>
-[Why this agent is appropriate]
-</commentary>
-</example>
+When a project already has many agents (or the user asks to "clean up" `.claude/agents/`):
 
-[More examples...]
-```
+1. List them with one line each: what it does, which tools, which model, which agents feed it or read its output.
+2. Mark every agent that fails step 1 above. Agents that chain or touch the same data go first.
+3. Fold one at a time: its procedure becomes a skill, its API calls become tools, its file is removed. Rerun the same tasks after each fold and compare task by task, not just the total; a fold can break one check that used to pass.
+4. Keep the ones that still score better as subagents, and write down why in their description.
 
-**Best practices:**
-- Include 2-4 concrete examples
-- Show proactive and reactive triggering
-- Cover different phrasings of same intent
-- Explain reasoning in commentary
-- Be specific about when NOT to use the agent
+Detailed migration steps and an example: `references/fold-subagents.md`.
 
-### model (required)
+## Files in this skill
 
-Which model the agent should use.
-
-**Options:**
-- `inherit` - Use same model as parent (recommended)
-- `sonnet` - Claude Sonnet (balanced)
-- `opus` - Claude Opus (most capable, expensive)
-- `haiku` - Claude Haiku (fast, cheap)
-
-**Recommendation:** Use `inherit` unless agent needs specific model capabilities.
-
-### color (required)
-
-Visual identifier for agent in UI.
-
-**Options:** `blue`, `cyan`, `green`, `yellow`, `magenta`, `red`
-
-**Guidelines:**
-- Choose distinct colors for different agents in same plugin
-- Use consistent colors for similar agent types
-- Blue/cyan: Analysis, review
-- Green: Success-oriented tasks
-- Yellow: Caution, validation
-- Red: Critical, security
-- Magenta: Creative, generation
-
-### tools (optional)
-
-Restrict agent to specific tools.
-
-**Format:** Array of tool names
-
-```yaml
-tools: ["Read", "Write", "Grep", "Bash"]
-```
-
-**Default:** If omitted, agent has access to all tools
-
-**Best practice:** Limit tools to minimum needed (principle of least privilege)
-
-**Common tool sets:**
-- Read-only analysis: `["Read", "Grep", "Glob"]`
-- Code generation: `["Read", "Write", "Grep"]`
-- Testing: `["Read", "Bash", "Grep"]`
-- Full access: Omit field or use `["*"]`
-
-## System Prompt Design
-
-The markdown body becomes the agent's system prompt. Write in second person, addressing the agent directly.
-
-### Structure
-
-**Standard template:**
-```markdown
-You are [role] specializing in [domain].
-
-**Your Core Responsibilities:**
-1. [Primary responsibility]
-2. [Secondary responsibility]
-3. [Additional responsibilities...]
-
-**Analysis Process:**
-1. [Step one]
-2. [Step two]
-3. [Step three]
-[...]
-
-**Quality Standards:**
-- [Standard 1]
-- [Standard 2]
-
-**Output Format:**
-Provide results in this format:
-- [What to include]
-- [How to structure]
-
-**Edge Cases:**
-Handle these situations:
-- [Edge case 1]: [How to handle]
-- [Edge case 2]: [How to handle]
-```
-
-### Best Practices
-
-✅ **DO:**
-- Write in second person ("You are...", "You will...")
-- Be specific about responsibilities
-- Provide step-by-step process
-- Define output format
-- Include quality standards
-- Address edge cases
-- Keep under 10,000 characters
-
-❌ **DON'T:**
-- Write in first person ("I am...", "I will...")
-- Be vague or generic
-- Omit process steps
-- Leave output format undefined
-- Skip quality guidance
-- Ignore error cases
-
-## Creating Agents
-
-### Method 1: AI-Assisted Generation
-
-Use this prompt pattern (extracted from Claude Code):
-
-```
-Create an agent configuration based on this request: "[YOUR DESCRIPTION]"
-
-Requirements:
-1. Extract core intent and responsibilities
-2. Design expert persona for the domain
-3. Create comprehensive system prompt with:
-   - Clear behavioral boundaries
-   - Specific methodologies
-   - Edge case handling
-   - Output format
-4. Create identifier (lowercase, hyphens, 3-50 chars)
-5. Write description with triggering conditions
-6. Include 2-3 <example> blocks showing when to use
-
-Return JSON with:
-{
-  "identifier": "agent-name",
-  "whenToUse": "Use this agent when... Examples: <example>...</example>",
-  "systemPrompt": "You are..."
-}
-```
-
-Then convert to agent file format with frontmatter.
-
-See `examples/agent-creation-prompt.md` for complete template.
-
-### Method 2: Manual Creation
-
-1. Choose agent identifier (3-50 chars, lowercase, hyphens)
-2. Write description with examples
-3. Select model (usually `inherit`)
-4. Choose color for visual identification
-5. Define tools (if restricting access)
-6. Write system prompt with structure above
-7. Save as `agents/agent-name.md`
-
-## Validation Rules
-
-### Identifier Validation
-
-```
-✅ Valid: code-reviewer, test-gen, api-analyzer-v2
-❌ Invalid: ag (too short), -start (starts with hyphen), my_agent (underscore)
-```
-
-**Rules:**
-- 3-50 characters
-- Lowercase letters, numbers, hyphens only
-- Must start and end with alphanumeric
-- No underscores, spaces, or special characters
-
-### Description Validation
-
-**Length:** 10-5,000 characters
-**Must include:** Triggering conditions and examples
-**Best:** 200-1,000 characters with 2-4 examples
-
-### System Prompt Validation
-
-**Length:** 20-10,000 characters
-**Best:** 500-3,000 characters
-**Structure:** Clear responsibilities, process, output format
-
-## Agent Organization
-
-### Plugin Agents Directory
-
-```
-plugin-name/
-└── agents/
-    ├── analyzer.md
-    ├── reviewer.md
-    └── generator.md
-```
-
-All `.md` files in `agents/` are auto-discovered.
-
-### Namespacing
-
-Agents are namespaced automatically:
-- Single plugin: `agent-name`
-- With subdirectories: `plugin:subdir:agent-name`
-
-## Testing Agents
-
-### Test Triggering
-
-Create test scenarios to verify agent triggers correctly:
-
-1. Write agent with specific triggering examples
-2. Use similar phrasing to examples in test
-3. Check Claude loads the agent
-4. Verify agent provides expected functionality
-
-### Test System Prompt
-
-Ensure system prompt is complete:
-
-1. Give agent typical task
-2. Check it follows process steps
-3. Verify output format is correct
-4. Test edge cases mentioned in prompt
-5. Confirm quality standards are met
-
-## Quick Reference
-
-### Minimal Agent
-
-```markdown
----
-name: simple-agent
-description: Use this agent when... Examples: <example>...</example>
-model: inherit
-color: blue
----
-
-You are an agent that [does X].
-
-Process:
-1. [Step 1]
-2. [Step 2]
-
-Output: [What to provide]
-```
-
-### Frontmatter Fields Summary
-
-| Field | Required | Format | Example |
-|-------|----------|--------|---------|
-| name | Yes | lowercase-hyphens | code-reviewer |
-| description | Yes | Text + examples | Use when... <example>... |
-| model | Yes | inherit/sonnet/opus/haiku | inherit |
-| color | Yes | Color name | blue |
-| tools | No | Array of tool names | ["Read", "Grep"] |
-
-### Best Practices
-
-**DO:**
-- ✅ Include 2-4 concrete examples in description
-- ✅ Write specific triggering conditions
-- ✅ Use `inherit` for model unless specific need
-- ✅ Choose appropriate tools (least privilege)
-- ✅ Write clear, structured system prompts
-- ✅ Test agent triggering thoroughly
-
-**DON'T:**
-- ❌ Use generic descriptions without examples
-- ❌ Omit triggering conditions
-- ❌ Give all agents same color
-- ❌ Grant unnecessary tool access
-- ❌ Write vague system prompts
-- ❌ Skip testing
-
-## Additional Resources
-
-### Reference Files
-
-For detailed guidance, consult:
-
-- **`references/system-prompt-design.md`** - Complete system prompt patterns
-- **`references/triggering-examples.md`** - Example formats and best practices
-- **`references/agent-creation-system-prompt.md`** - The exact prompt from Claude Code
-
-### Example Files
-
-Working examples in `examples/`:
-
-- **`agent-creation-prompt.md`** - AI-assisted agent generation template
-- **`complete-agent-examples.md`** - Full agent examples for different use cases
-
-### Utility Scripts
-
-Development tools in `scripts/`:
-
-- **`validate-agent.sh`** - Validate agent file structure
-- **`test-agent-trigger.sh`** - Test if agent triggers correctly
-
-## Implementation Workflow
-
-To create an agent for a plugin:
-
-1. Define agent purpose and triggering conditions
-2. Choose creation method (AI-assisted or manual)
-3. Create `agents/agent-name.md` file
-4. Write frontmatter with all required fields
-5. Write system prompt following best practices
-6. Include 2-4 triggering examples in description
-7. Validate with `scripts/validate-agent.sh`
-8. Test triggering with real scenarios
-9. Document agent in plugin README
-
-Focus on clear triggering conditions and comprehensive system prompts for autonomous operation.
+- `references/frontmatter.md`: every frontmatter field with its allowed values.
+- `references/fold-subagents.md`: the decision in detail and how to fold existing subagents into skills and tools.
+- `references/system-prompt-design.md`: system prompt patterns by agent type.
+- `references/triggering-examples.md`: description and `<example>` formats.
+- `references/agent-creation-system-prompt.md`: a generation prompt for drafting an agent from a one-line request.
+- `examples/complete-agent-examples.md`, `examples/agent-creation-prompt.md`: full agent files, for step 2 only. Their long persona prompts predate this version: trim them to the four parts above.
+- `scripts/validate-agent.sh`: frontmatter and length checks.
