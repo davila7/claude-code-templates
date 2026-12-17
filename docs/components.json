@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30242,7 +30242,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30600,7 +30600,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30795,7 +30795,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30926,7 +30926,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31408,7 +31408,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31567,7 +31567,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31619,7 +31619,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31823,7 +31823,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32202,7 +32202,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32314,7 +32314,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32485,7 +32485,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32531,7 +32531,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32577,7 +32577,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-17T03:15:02Z",
+        "checkedAt": "2026-12-17T04:30:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -70167,10 +70167,10 @@
       "path": "development/agent-development",
       "category": "development",
       "type": "skill",
-      "description": "This skill should be used when the user asks to \"create an agent\", \"add an agent\", \"write a subagent\", \"agent frontmatter\", \"when to use description\", \"agent examples\", \"agent tools\", \"agent colors\", \"autonomous agent\", or needs guidance on agent structure, system prompts, triggering conditions, or agent development best practices for Claude Code plugins.",
+      "description": "Use when someone asks to create, add or write a Claude Code agent or subagent (.claude/agents/, ~/.claude/agents/ or a plugin's agents/), to split work into specialist agents, to review or trim an existing set of agents, or asks how agent files work (frontmatter, tools, model, color, system prompt, description, triggering). Invoke it before writing any agent file - it first decides whether the job should be a skill, a tool or a subagent, and only then writes the file.",
       "author": "",
       "repo": "",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "",
       "keywords": [],
       "downloads": 2794,
@@ -70186,15 +70186,17 @@
         "examples/agent-creation-prompt.md",
         "examples/complete-agent-examples.md",
         "references/agent-creation-system-prompt.md",
+        "references/fold-subagents.md",
+        "references/frontmatter.md",
         "references/system-prompt-design.md",
         "references/triggering-examples.md",
         "scripts/validate-agent.sh"
       ],
       "skillspector": {
-        "score": 31,
+        "score": 40,
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
-        "issueCount": 2,
+        "issueCount": 4,
         "analysis": "partial",
         "findings": [
           {
@@ -70212,17 +70214,27 @@
             "severity": "MEDIUM",
             "title": "Unrestricted Tool Access",
             "file": "scripts/validate-agent.sh",
-            "line": 162,
+            "line": 154,
             "count": 1
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 2
           }
         ],
         "categories": {
+          "Rogue Agent": 2,
           "Excessive Agency": 1,
           "Memory Poisoning": 1
         },
-        "hash": "5b1dd0930f4c0b77",
+        "hash": "25e969cfceaf24d0",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-17T04:30:46Z"
       },
       "harness": {
         "agents": [
@@ -70264,8 +70276,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "5b1dd0930f4c0b77"
+        "checkedAt": "2026-12-17T04:30:57Z",
+        "hash": "25e969cfceaf24d0"
       }
     },
     {
