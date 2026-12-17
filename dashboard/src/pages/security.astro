@@ -12,7 +12,7 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
 
 <DashboardLayout
   title="How skills are reviewed and scanned | aitmpl.com"
-  description="Every skill and plugin in the aitmpl.com catalog goes through Claude Code's validator, NVIDIA SkillSpector, an agent compatibility check, a security audit and code review before it merges, and is rescanned on every catalog build. The CLI and the site have their own CodeQL, test and smoke-test gates."
+  description="Every skill and plugin in the aitmpl.com catalog goes through Claude Code's validator, NVIDIA SkillSpector, a security audit and code review before it merges, every skill also gets an agent compatibility check, and all of them are rescanned on every catalog build. The CLI and the site have their own CodeQL, test and smoke-test gates."
 >
   <TopBar />
   <section class="max-w-6xl px-4 sm:px-6 py-10">
@@ -36,13 +36,13 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
         <li>
           <strong>NVIDIA SkillSpector.</strong> A static analyzer with 64 vulnerability patterns, run without an LLM. On a pull
           request it scans the changed skills and plugins and blocks one that scores above 50 (high or critical) and higher than it
-          does on main, so a new skill counts from 0 and an edit cannot raise an old score past the line. After merge it scans
+          does on main, so a new skill counts from 0 and an edit that pushes a score past the line is blocked. After merge it scans
           every component in the catalog, and the result is shown on each component page.
           <a href={wf('skill-security-scan.yml')}>skill-security-scan.yml</a>
         </li>
         <li>
-          <strong>Agent compatibility.</strong> NVIDIA SkillEvaluator's Harness Check reads each changed skill and comments on
-          the pull request whether Claude Code, Codex, Copilot CLI, OpenCode, Hermes and OpenClaw load it as written, rewrite part
+          <strong>Agent compatibility.</strong> NVIDIA SkillEvaluator's Harness Check reads each changed skill and reports in
+          the pull request (a comment, or the job summary for a fork) whether Claude Code, Codex, Copilot CLI, OpenCode, Hermes and OpenClaw load it as written, rewrite part
           of it or drop it. It runs without an API key or an agent, never blocks, and its result is the Compatibility tab of the
           skill's page.
           <a href={wf('skill-security-scan.yml')}>skill-security-scan.yml</a>
@@ -86,7 +86,8 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
           <a href={wf('codeql.yml')}>codeql.yml</a>
         </li>
         <li>
-          <strong>CLI tests.</strong> Every pull request that touches the CLI installs its dependencies, runs the install-path
+          <strong>CLI tests.</strong> Every pull request that changes the CLI's source, its tests or the root package files
+          installs its dependencies, runs the install-path
           and analytics regression tests and lints it for undefined identifiers.
           <a href={wf('cli-ci.yml')}>cli-ci.yml</a>
         </li>
