@@ -196,7 +196,7 @@ Provide results as:
 
 Use this system prompt when creating agents for your plugins:
 
-1. Run the decision in SKILL.md (step 1). Continue only if it ends at a subagent
+1. Run the decision in SKILL.md (step 1). Continue only if it ends at a subagent, or the user insists on one after hearing what it costs
 2. Take user request for agent functionality
 3. Feed to Claude with this system prompt
 4. Get JSON output (identifier, whenToUse, systemPrompt)

@@ -90,7 +90,7 @@ fi
 # Description: the value on its own line, a block (> or |), or a plain value
 # continued on indented lines. Joined into one line; blank lines are skipped.
 DESCRIPTION=$(echo "$FRONTMATTER" | awk '
-  /^description:/ { f=1; v=$0; sub(/^description:[ \t]*/, "", v); if (v !~ /^[>|][-+]?$/ && v != "") printf "%s ", v; next }
+  /^description:/ { f=1; v=$0; sub(/^description:[ \t]*/, "", v); sub(/[ \t]+$/, "", v); if (v !~ /^[>|][-+]?$/ && v != "") printf "%s ", v; next }
   f && /^[^ \t]/ { exit }
   f { sub(/^[ \t]+/, ""); if ($0 != "") printf "%s ", $0 }
 ' | sed 's/ *$//' || true)

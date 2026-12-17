@@ -340,8 +340,8 @@ Provide a report.
 Shorter is better: the subagent reads every word on every run, and newer models check their own work without being told.
 
 - **Typical**: 100-600 words. Purpose, steps, return format with a size limit, stop condition.
-- **Longer**: only when the procedure itself is long. Then put the procedure in a skill and preload it with `skills:`, so the main session can use it too.
-- **Avoid > 3,000 words**: if it needs that much, it is probably several jobs or a skill.
+- **Longer**: only when the procedure itself is long. Then put the procedure in a skill. Preload it with `skills:` only if every run needs all of it; otherwise leave it for the subagent to load when needed.
+- **Avoid more than about 1,500 words** (`validate-agent.sh` warns above 10,000 characters): if it needs that much, it is probably several jobs or a skill.
 
 ## Testing System Prompts
 

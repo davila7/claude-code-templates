@@ -21,7 +21,8 @@ Answer these in order. Stop at the first yes.
    - **Different limits**: it must run with different tools, permissions, model or effort than the main session (a read-only reviewer, a cheap model for bulk triage, `isolation: worktree`), or its instructions would conflict with the main system prompt.
    - **Its own session**: it is meant to run as the whole session with `claude --agent <name>`.
 
-   → **subagent**. If it also carries a procedure or checklist, put that in a skill and preload it with `skills:` so the main session can use it too.
+   → If the only reason is context bloat or parallel work and an existing agent type (`Explore`, `general-purpose`) can do it, a **skill with `context: fork`** is enough. If it needs its own tools, permissions, model, effort or session, write a **subagent** file.
+   If it also carries a procedure or checklist, put that in a skill: list it under the subagent's `skills:` to preload it there, and the main session can still invoke the same skill on its own.
 2. **Is it know-how, a procedure or a checklist?** ("review like our team does", "follow our API conventions", "an expert in X") → **skill**. A persona with the same tools as the main session is a skill with extra latency.
 3. **Is it an action or a data read?** (call an API, query a DB, validate an order) → **tool** (an MCP server or a script the skill calls), not an agent.
 4. **None of the above** → skill. If the user insists on a subagent, write it, and say in one line what it costs them for nothing: no memory of the conversation, a summary instead of full context, an extra round trip.
