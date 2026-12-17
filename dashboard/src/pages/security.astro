@@ -12,7 +12,7 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
 
 <DashboardLayout
   title="How skills are reviewed and scanned | aitmpl.com"
-  description="Every skill and plugin in the aitmpl.com catalog goes through Claude Code's validator, NVIDIA SkillSpector, a security audit and code review before it merges, and is rescanned on every catalog build."
+  description="Every skill and plugin in the aitmpl.com catalog goes through Claude Code's validator, NVIDIA SkillSpector, an agent compatibility check, a security audit and code review before it merges, and is rescanned on every catalog build. The CLI and the site have their own CodeQL, test and smoke-test gates."
 >
   <TopBar />
   <section class="max-w-6xl px-4 sm:px-6 py-10">
@@ -35,8 +35,16 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
         </li>
         <li>
           <strong>NVIDIA SkillSpector.</strong> A static analyzer with 64 vulnerability patterns, run without an LLM. On a pull
-          request it scans the changed skills and plugins and blocks any that score above 50 (high or critical). After merge it
-          scans every component in the catalog, and the result is shown on each component page.
+          request it scans the changed skills and plugins and blocks one that scores above 50 (high or critical) and higher than it
+          does on main, so a new skill counts from 0 and an edit cannot raise an old score past the line. After merge it scans
+          every component in the catalog, and the result is shown on each component page.
+          <a href={wf('skill-security-scan.yml')}>skill-security-scan.yml</a>
+        </li>
+        <li>
+          <strong>Agent compatibility.</strong> NVIDIA SkillEvaluator's Harness Check reads each changed skill and comments on
+          the pull request whether Claude Code, Codex, Copilot CLI, OpenCode, Hermes and OpenClaw load it as written, rewrite part
+          of it or drop it. It runs without an API key or an agent, never blocks, and its result is the Compatibility tab of the
+          skill's page.
           <a href={wf('skill-security-scan.yml')}>skill-security-scan.yml</a>
         </li>
         <li>
@@ -61,8 +69,53 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
       <p>
         Agents, commands, hooks, MCP servers, settings and mods go through the same validator and code review, and SkillSpector
         comments on them in the pull request. An MCP server's package must be pinned to an exact version, never
-        <code>@latest</code>, because it starts on every Claude Code launch.
+        <code>@latest</code>, because it starts on every Claude Code launch; a weekly job lists the pins that fell behind
+        their registry, and a maintainer moves them in a pull request after reading the changelog
+        (<a href={wf('mcp-versions-outdated.yml')}>mcp-versions-outdated.yml</a>). A remote MCP server that publishes a
+        Server Card gets it checked on every catalog build: the page says "Server Card verified" only when the card is valid
+        and names the same endpoint. Every mod is typechecked against Claude Code's hook declarations, so a mod that calls an
+        API the engine does not have fails in the pull request, not after install
+        (<a href={wf('mods-typecheck.yml')}>mods-typecheck.yml</a>).
       </p>
+
+      <h2>The code behind the site and the CLI</h2>
+      <ul>
+        <li>
+          <strong>CodeQL.</strong> Scans the CLI, the dashboard, the scripts, the workers and the workflows on every pull
+          request and every week. The catalog components are left to the checks above.
+          <a href={wf('codeql.yml')}>codeql.yml</a>
+        </li>
+        <li>
+          <strong>CLI tests.</strong> Every pull request that touches the CLI installs its dependencies, runs the install-path
+          and analytics regression tests and lints it for undefined identifiers.
+          <a href={wf('cli-ci.yml')}>cli-ci.yml</a>
+        </li>
+        <li>
+          <strong>Release smoke test.</strong> Before every npm publish, the package is packed exactly as npm will ship it and
+          that tarball installs one component of every type into a temporary folder. A failure stops the publish.
+          <a href={`${repo}/blob/main/scripts/prepublish-check.mjs`}>prepublish-check.mjs</a>
+        </li>
+        <li>
+          <strong>Production smoke test.</strong> After every deploy and once a day, read-only checks of the pages, the API
+          routes, the security headers and the published CLI.
+          <a href={wf('prod-smoke-test.yml')}>prod-smoke-test.yml</a>
+        </li>
+        <li>
+          <strong>Dashboard tests and build.</strong> Unit tests, the catalog generators' tests and a full build run on every
+          pull request that touches the site.
+          <a href={wf('dashboard-ci.yml')}>dashboard-ci.yml</a>
+        </li>
+        <li>
+          <strong>Anthropic OSS Scanner.</strong> The repository is enrolled in Anthropic's open-source security scanner. A
+          job builds its container whenever its Dockerfile or a dependency file changes, so a broken build never skips a scan.
+          <a href={wf('oss-scanner-build.yml')}>oss-scanner-build.yml</a>
+        </li>
+        <li>
+          <strong>Merged by hand.</strong> Pull requests that change workflows, CLI code, scripts, API routes, deploy
+          configuration or any dependency file never merge themselves, even when every check is green.
+          <a href={wf('pr-automerge.yml')}>pr-automerge.yml</a>
+        </li>
+      </ul>
 
       <h2>What this does not promise</h2>
       <p>
