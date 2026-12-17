@@ -82,7 +82,7 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
       <ul>
         <li>
           <strong>CodeQL.</strong> Scans the CLI, the dashboard, the scripts, the workers and the workflows on every pull
-          request and every week. The catalog components are left to the checks above.
+          request to main and every week. The catalog components are left to the checks above.
           <a href={wf('codeql.yml')}>codeql.yml</a>
         </li>
         <li>
@@ -92,9 +92,10 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
           <a href={wf('cli-ci.yml')}>cli-ci.yml</a>
         </li>
         <li>
-          <strong>Release smoke test.</strong> Before every npm publish, the package is packed exactly as npm will ship it and
+          <strong>Release smoke test.</strong> The npm publish hook packs the package exactly as npm will ship it and
           that tarball installs an agent, a command, an MCP server, a hook, a setting, a skill and a mod into a temporary folder.
-          A failure stops the publish.
+          A failure stops the publish; skipping it takes an explicit
+          environment variable.
           <a href={`${repo}/blob/main/scripts/prepublish-check.mjs`}>prepublish-check.mjs</a>
         </li>
         <li>
@@ -109,7 +110,7 @@ const wf = (name: string) => `${repo}/blob/main/.github/workflows/${name}`;
         </li>
         <li>
           <strong>Anthropic OSS Scanner.</strong> The repository is enrolled in Anthropic's open-source security scanner. A
-          job builds its container whenever its Dockerfile or a dependency lockfile changes, so a break from those files shows up
+          job builds its container whenever its Dockerfile or the CLI's or the site's package files change, so a break from those files shows up
           in the pull request instead of as a skipped scan.
           <a href={wf('oss-scanner-build.yml')}>oss-scanner-build.yml</a>
         </li>
