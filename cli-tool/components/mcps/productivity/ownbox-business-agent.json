@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ownbox-business-agent": {
+      "description": "Ownbox Business Agent - hosted Streamable HTTP MCP server, read-only, no sign-up and no API key. Ask anything about Ownbox, the Business OS where anyone can turn skills, ideas and workflows into AI Machines they own. Three tools: search_knowledge, read_knowledge and list_knowledge, answering only from the documents Ownbox has published. It cannot change anything. Registry name: io.github.bmacbuilds/ownbox-business-agent. Website: https://www.ownbox.io/business-agent",
+      "type": "http",
+      "url": "https://ownbox.ownbox.app/agent/mcp"
+    }
+  }
+}
