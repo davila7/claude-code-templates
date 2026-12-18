@@ -12,7 +12,7 @@ export const prerender = true;
   description="What data aitmpl.com and the claude-code-templates CLI collect, why, who processes it, and how to opt out."
 >
   <TopBar />
-  <ProsePage heading="Privacy Policy" updated="December 14, 2026">
+  <ProsePage heading="Privacy Policy" updated="December 18, 2026">
     <p>
       This page explains what data Claude Code Templates collects through the website at aitmpl.com and the
       <code>claude-code-templates</code> command-line tool, why, and how to opt out. The project does not sell personal data
@@ -99,6 +99,32 @@ export const prerender = true;
       deleted when it runs, when you close the tab, or on the first page you open after 30 minutes; after 30 minutes it
       is never run.
     </p>
+    <p>
+      You can sign in with your email address, Google, GitHub or Claude. Whichever you use, the provider tells Clerk who you are
+      and Clerk keeps that sign-in method linked to your account, so you can use any method with the same email address to reach
+      the same account. Our <a href="/terms">Terms of Service</a> apply to every account.
+    </p>
+
+    <h2 id="sign-in-with-claude">Signing in with Claude</h2>
+    <p>
+      If you choose "Continue with Claude", Anthropic asks you to approve sharing your sign-in data with aitmpl.com. When you
+      approve, Anthropic sends Clerk, on our behalf: an identifier for your Claude account that is unique to aitmpl.com, your name,
+      your email address and whether Anthropic has verified that address. We do not receive your Claude password, conversations,
+      files, plan or billing details, and Anthropic does not learn what you do on aitmpl.com.
+    </p>
+    <p>
+      We use this data only to sign you in, to create your account and keep it working (including linking it to an existing
+      account that has the same verified email address), and to answer you when you contact us about your account. We never use
+      it for marketing emails, advertising or analytics, and we never sell or share it except with Clerk, which stores it for us.
+      Before an account is created this way, you are shown these terms and this policy and asked to accept them.
+    </p>
+    <p>
+      We keep this data while your account is open. We delete it within 30 days after you close your account or ask us to
+      delete it (write to <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>), unless the law requires us to keep it. If you
+      stop using Claude, you can still reach your account with another sign-in method that uses the same email address. Anthropic
+      handles your Claude account and its record of the approval under its own
+      <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.
+    </p>
 
     <h2>Sending components to a GitHub repository</h2>
     <p>
@@ -126,7 +152,7 @@ export const prerender = true;
     <p>
       From July to September 2026 we sent emails about new and trending components to people with an aitmpl.com
       account. The addresses came from the sign-in accounts held by Clerk; there was no separate sign-up form. Sending has been
-      paused since September 20, 2026.
+      paused since September 20, 2026. Email addresses received through "Continue with Claude" are never used for these emails.
     </p>
     <p>
       We still keep each of those addresses, with its account identifier and unsubscribe status, in our database and with our
@@ -158,8 +184,8 @@ export const prerender = true;
     <ul>
       <li>Cloudflare: hosting, content delivery and the MCP server.</li>
       <li>Supabase and Neon: databases for usage statistics, collections, email records and placements.</li>
-      <li>Clerk: sign-in.</li>
-      <li>Anthropic: Claude, for "Build my stack with Claude", billed to your linked organization.</li>
+      <li>Clerk: sign-in and accounts, including the data received when you sign in with Google, GitHub or Claude.</li>
+      <li>Anthropic: "Continue with Claude" sign-in, and Claude for "Build my stack with Claude", billed to your linked organization.</li>
       <li>GitHub: OAuth for "Send to repo", the public source repository, and the files the CLI downloads.</li>
       <li>Resend: email delivery (paused since September 2026).</li>
       <li>Stripe: payments for sponsored placements.</li>
@@ -170,7 +196,8 @@ export const prerender = true;
     <h2>Your choices</h2>
     <p>
       You can delete your account and collections, ask what data we hold about you, or ask us to delete it, by emailing
-      <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. We will answer within 30 days.
+      <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. We will answer within 30 days, and deleting your account also
+      deletes the sign-in data your provider shared with us within 30 days.
     </p>
 
     <h2>Changes</h2>
