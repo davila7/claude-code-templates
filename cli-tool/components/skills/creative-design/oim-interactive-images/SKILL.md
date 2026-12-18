@@ -36,4 +36,4 @@ Documentation: https://oim.media/docs/ · Open-source spec & players: https://gi
 1. **Responsive containers:** Give the player container an explicit `aspect-ratio` (matching the `.oim.png` canvas) with `width: 100%; height: auto;` rather than forcing both `width: 100%` and `height: 100%` inside flex layouts.
 2. **Instant language switching:** Update the `lang` attribute/prop (e.g. `en` → `es` → `ja`) directly — never re-fetch the file.
 3. **Dark/light palettes:** Pass `palette="dark"` or `palette="light"` (or omit it to follow `prefers-color-scheme` when the file defines both).
-4. **Creating `.oim.png` files from Claude Code:** Connect the official remote OIM MCP server (`https://mcp.oim.media/mcp`, available as `--mcp=integration/oim`) to design, localize, preview, and export signed `.oim.png` files directly from chat.
+4. **Creating `.oim.png` files from Claude Code:** Configure the OIM endpoint (`https://mcp.oim.media/mcp`) as an HTTP MCP server, complete its OAuth sign-in, and keep an up-to-date `studio.oim.media` tab open while exporting signed `.oim.png` files.
