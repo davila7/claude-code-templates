@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "scrokroad": {
-      "description": "Official Scrokroad remote MCP server (Streamable HTTP; nothing runs locally). Scrokroad is an OpenAI- and Anthropic-compatible API for open-weight models, including uncensored variants, for security teams, red teamers, researchers and builders, billed from prepaid USD credits. Lets Claude Code list the model catalog, read per-model prices, check the account balance and usage, and run a model call through the account (run_inference is billed at the model's listed price). Authenticates with a Scrokroad API key sent as Authorization: Bearer, read from the SCROKROAD_API_KEY environment variable. Official MCP Registry: com.scrokroad/mcp. Docs: https://scrokroad.com/docs/mcp",
+      "description": "Official Scrokroad remote MCP server (Streamable HTTP; nothing runs locally). Scrokroad is an OpenAI- and Anthropic-compatible API for open-weight models, including uncensored variants, for security teams, red teamers, researchers and builders, billed from prepaid USD credits. Lets Claude Code list the model catalog, read per-model prices, check the account balance and usage, and run a model call through the account (run_inference is billed at the model's listed price). Authenticates with a Scrokroad API key sent as Authorization: Bearer, read from the SCROKROAD_API_KEY environment variable. Any key can use the read tools; run_inference needs a key created with the Read + paid inference preset and a spend limit (Console → MCP). Official MCP Registry: com.scrokroad/mcp. Docs: https://scrokroad.com/docs/mcp",
       "type": "http",
       "url": "https://api.scrokroad.com/mcp",
       "headers": {
@@ -33,7 +33,7 @@
       },
       {
         "name": "run_inference",
-        "description": "Run one chat request on a chosen model through the account. Paid: billed at the model's listed price from the prepaid balance.",
+        "description": "Run one chat request on a chosen model through the account. Paid: billed at the model's listed price from the prepaid balance. Needs a key with the Read + paid inference preset and a spend limit.",
         "readOnly": false
       }
     ]
