@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "hermes-evidence-review": {
+      "description": "Read-only HTTPS tools for checking AI agent failure reports and evaluation coverage, with a public synthetic support-agent release exercise. The tools are free to use without signing in and take only counts, flags, and categories.",
+      "type": "http",
+      "url": "https://hermes-labs.ai/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "hermes-evidence-review": [
+      {
+        "name": "get_evidence_review",
+        "description": "Returns a public synthetic support-agent release exercise, the review scope, and a written brief link.",
+        "readOnly": true
+      },
+      {
+        "name": "check_evidence_review_brief",
+        "description": "Reports missing brief details from readiness flags and an evidence category.",
+        "readOnly": true
+      },
+      {
+        "name": "suggest_evidence_review_scope",
+        "description": "Suggests a published review scope from the requested work and readiness flags.",
+        "readOnly": true
+      },
+      {
+        "name": "assess_evidence_coverage",
+        "description": "Reports coverage, missing cases, and evidence gaps from supplied counts and flags. It does not measure accuracy or verify the evidence.",
+        "readOnly": true
+      }
+    ]
+  }
+}
