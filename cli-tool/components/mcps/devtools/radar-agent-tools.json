@@ -1,0 +1,153 @@
+{
+  "mcpServers": {
+    "radar-agent-tools": {
+      "description": "RadarBG Agent Tools remote MCP server (Streamable HTTP, nothing runs locally). One hosted endpoint at https://radarbg.com/mcp exposes 1,100+ deterministic B2B, compliance, crypto and data tools; this keyless pack at https://radarbg.com/mcp serves 28 tools with no API key or sign-in: EU VAT/KYB/OFAC sanctions, IBAN/SEPA, XRechnung e-invoice and invoice parsing, web-to-Markdown, DNS/email auth, OSV CVEs, live SERP search, AI chat/translation/extraction, Polymarket/Kalshi odds, Base/Solana DEX safety, Deribit options IV, gas and stablecoin monitors. Free 100-call trial key (POST https://radarbg.com/api/trial-key) or x402 USDC pay-per-call. Registry: com.radarbg/radar-mcp-x402. Source: https://github.com/Radarbg/radar-agent-tools-plugin",
+      "type": "http",
+      "url": "https://radarbg.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "radar-agent-tools": [
+      {
+        "name": "b2b_lead_enrich_pack",
+        "readOnly": true,
+        "description": "All-in-one B2B lead enrichment dossier in 1 call: extracts primary/role business emails, phones, 15 socials, EU/CH VAT IDs, verifies MX/SPF/DMARC deliverability, checks RDAP age & TLS certificate, and computes a 0-100 lead_readiness_score. Built for Clay/n8n/sales agents. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.05/call via x402 Base USDC at https://radarbg.com/x402/b2b-lead-enrich-pack."
+      },
+      {
+        "name": "ai_chat_completions",
+        "readOnly": true,
+        "description": "Pay-per-call OpenAI-compatible LLM chat completions (deepseek-v4.1-flash-1214, gpt-oss-20b, gpt-oss-120b, qwen3.8-27b) in <300ms."
+      },
+      {
+        "name": "ai_structured_extract",
+        "readOnly": true,
+        "description": "Fetch any public URL or pass raw text and extract strict, validated JSON matching your fields or schema in 1 fast call ($0.004)."
+      },
+      {
+        "name": "serp_live_search",
+        "readOnly": true,
+        "description": "Real-time web search returning clean ranked titles, URLs, domains, snippets, and optional AI-grounded answer with inline citations ($0.003/call)."
+      },
+      {
+        "name": "ai_audio_transcribe",
+        "readOnly": true,
+        "description": "Transcribe any audio URL or base64 audio (mp3, wav, ogg, m4a, webm) in <1s with Whisper Large v3 Turbo + optional AI bullet summary ($0.005/call)."
+      },
+      {
+        "name": "ai_translate_rewrite",
+        "readOnly": true,
+        "description": "Translate, proofread, or rewrite text/Markdown/HTML into any language in <300ms while preserving tags and tone ($0.002/call)."
+      },
+      {
+        "name": "ai_invoice_receipt_parse",
+        "readOnly": true,
+        "description": "Parse any invoice or receipt text/URL into strict accounting JSON (vendor, VAT ID, IBAN, dates, line items, GL category) with automatic subtotal+tax=total verification ($0.005/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.005/call via x402 Base USDC at https://radarbg.com/x402/ai-invoice-receipt-parse."
+      },
+      {
+        "name": "ai_contract_risk_audit",
+        "readOnly": true,
+        "description": "Scan any NDA, MSA, freelance contract, or SaaS Terms for trap clauses (auto-renewal, unlimited liability, IP grab, Net-90) and get a 0-100 risk score + copy-paste redlines ($0.01/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.01/call via x402 Base USDC at https://radarbg.com/x402/ai-contract-risk-audit."
+      },
+      {
+        "name": "web_read",
+        "readOnly": true,
+        "description": "Fetch any public web page and return its main content as clean Markdown (or plain text) with title, author, date and language."
+      },
+      {
+        "name": "email_auth",
+        "readOnly": true,
+        "description": "Email deliverability and spoofing check for a domain in one call: MX + mail provider, SPF (all qualifier, DNS lookup count vs the limit of 10), DMARC policy/pct/reporting, DKIM keys on 20+ common selectors (or yours), MTA-STS, TLS-RPT and BIMI, with a 0-100 score, grade, plain-English issues and, for every lost point, the exact DNS record to publish (name + TXT value, MTA-STS policy file). Live DNS, ~1 s. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.0015/call via x402 Base USDC at https://radarbg.com/x402/email-auth."
+      },
+      {
+        "name": "domain_intel",
+        "readOnly": true,
+        "description": "One call for a domain: RDAP registration (registrar, created, expires, status, nameservers, DNSSEC) from the official IANA RDAP servers, live DNS (A, AAAA, MX, NS, TXT, CAA, SPF, DMARC) and the TLS certificate (issuer, expiry, days left, SANs). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.004/call via x402 Base USDC at https://radarbg.com/x402/domain-intel."
+      },
+      {
+        "name": "osv_vulns",
+        "readOnly": true,
+        "description": "Known vulnerabilities for an open-source package version from OSV.dev (GitHub advisories, PyPI, npm, Go, Maven, crates.io...): id, CVE aliases, summary, severity, fixed versions, references. Plus what plain OSV lacks: CISA KEV 'exploited in the wild' flag + date, FIRST EPSS exploit probability, exploited/most-likely first, and one verified upgrade version that fixes every listed vuln. ~1 s. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.002/call via x402 Base USDC at https://radarbg.com/x402/osv-vulns."
+      },
+      {
+        "name": "agent_wallet_trust_score_kya",
+        "readOnly": true,
+        "description": "Know Your Agent (KYA) counterparty screening across 5 EVM chains (Base, Ethereum, Arbitrum, Optimism, Polygon): live RPC nonce, ETH & USDC balances, EOA vs contract check, GoPlus sanctions/phishing/mixer scan, and a 0-100 trustScore + APPROVE/CAUTION/BLOCK verdict (up to 10 wallets). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.003/call via x402 Base USDC at https://radarbg.com/x402/agent-wallet-trust-score-kya."
+      },
+      {
+        "name": "x402_endpoint_payability_audit",
+        "readOnly": true,
+        "description": "Pre-payment verification for any x402 API URL (up to 5 URLs/call): live HTTP 402 probe, v1 accepts[] and v2 PAYMENT-REQUIRED header decoding, USDC price/network/payTo validation, CORS & latency check, and a 0-100 conformanceScore + READY_TO_PAY verdict. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.003/call via x402 Base USDC at https://radarbg.com/x402/x402-endpoint-payability-audit."
+      },
+      {
+        "name": "ai_llm_model_pricing_router",
+        "readOnly": true,
+        "description": "Query 300+ live AI/LLM models (OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral) with exact input/output USD per 1M tokens, context lengths, estimated per-call cost for your token budget, and cheapest/longest-context picks. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.002/call via x402 Base USDC at https://radarbg.com/x402/ai-llm-model-pricing-router."
+      },
+      {
+        "name": "crypto_options_iv_putcall_deribit",
+        "readOnly": true,
+        "description": "Real-time Deribit BTC and ETH options surface analytics: OI-weighted implied volatility (IV%), put/call open-interest and 24h volume ratios, top call/put wall strikes, and hedging/squeeze sentiment verdict. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.006/call via x402 Base USDC at https://radarbg.com/x402/crypto-options-iv-putcall-deribit."
+      },
+      {
+        "name": "crypto_kimchi_premium_arb",
+        "readOnly": true,
+        "description": "Real-time Korea Kimchi Premium & cross-exchange spread across Upbit KRW, Bithumb KRW, Binance USDT, and live USD/KRW FX for up to 15 coins per call with exact premium %, bps spread, and best buy/sell venue. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.0015/call via x402 Base USDC at https://radarbg.com/x402/crypto-kimchi-premium-arb."
+      },
+      {
+        "name": "evm_dex_swap_quote_aggregator",
+        "readOnly": true,
+        "description": "Live multi-DEX swap route quotes across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche: exact amountOut, USD values, gas cost in USD, price impact %, route splits, and execution verdict. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.0025/call via x402 Base USDC at https://radarbg.com/x402/evm-dex-swap-quote-aggregator."
+      },
+      {
+        "name": "polymarket_whale_tracker",
+        "readOnly": true,
+        "description": "Live Polymarket high-velocity market tracker returning top 24h volume surges, whale liquidity depth, 24h volume share and implied YES probability."
+      },
+      {
+        "name": "polymarket_kalshi_arb_scanner",
+        "readOnly": true,
+        "description": "Live cross-venue prediction market scanner comparing Polymarket and Kalshi implied probabilities, spreads, combined Yes/No arbitrage costs, and top liquid markets in 1 call. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.003/call via x402 Base USDC at https://radarbg.com/x402/polymarket-kalshi-arb-scanner."
+      },
+      {
+        "name": "perp_funding_rate_arb_scanner",
+        "readOnly": true,
+        "description": "Live cross-venue perpetual futures funding-rate arbitrage scanner across Binance, Hyperliquid and Bybit returning delta-neutral long/short pairs ranked by annualized APY. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.003/call via x402 Base USDC at https://radarbg.com/x402/perp-funding-rate-arb-scanner."
+      },
+      {
+        "name": "base_new_pools_safe_feed",
+        "readOnly": true,
+        "description": "Real-time feed of newest boosted/trending Base DEX tokens pre-audited in parallel with GoPlus honeypot detection and DexScreener liquidity filters."
+      },
+      {
+        "name": "pre_trade_token_bundle",
+        "readOnly": true,
+        "description": "All-in-one pre-trade safety bundle: runs GoPlus honeypot/tax security audit, DexScreener live liquidity/spread scanner and Sourcify/EIP-1967 proxy verification in parallel and returns a single SAFE_TO_TRADE / CAUTION / DO_NOT_TRADE verdict. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.005/call via x402 Base USDC at https://radarbg.com/x402/pre-trade-token-bundle."
+      },
+      {
+        "name": "stablecoin_depeg_yield_monitor",
+        "readOnly": true,
+        "description": "Real-time USD stablecoin peg deviation monitor (USDC, USDT, DAI, USDe, USDS, FDUSD, PYUSD, FRAX, crvUSD, RLUSD) with depeg alerts plus top high-TVL single-exposure DeFiLlama stablecoin yields. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.002/call via x402 Base USDC at https://radarbg.com/x402/stablecoin-depeg-yield-monitor."
+      },
+      {
+        "name": "evm_smart_money_tracker",
+        "readOnly": true,
+        "description": "One-call 5-chain EVM wallet intelligence across Base, Ethereum, Arbitrum, Optimism, and Polygon: native USDC balances, gas balances, tx counts, contract detection, and WHALE / ACTIVE_TRADER classification. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.003/call via x402 Base USDC at https://radarbg.com/x402/evm-smart-money-tracker."
+      },
+      {
+        "name": "multichain_gas_tracker",
+        "readOnly": true,
+        "description": "Live gas price in Gwei and estimated USD cost for native transfers and DEX swaps across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC and Avalanche in one parallel RPC call. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.001/call via x402 Base USDC at https://radarbg.com/x402/multichain-gas-tracker."
+      },
+      {
+        "name": "bulk_agent_wallet_trust_kya",
+        "readOnly": true,
+        "description": "High-throughput 1-call batch KYA counterparty risk screening for up to 25 EVM wallets across Base, Ethereum, Arbitrum & Polygon: parallel RPC activity/USDC balances + GoPlus sanctions/phishing/mixer audit + aggregate batch verdict. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.035/call via x402 Base USDC at https://radarbg.com/x402/bulk-agent-wallet-trust-kya."
+      },
+      {
+        "name": "bulk_crypto_desk_macro_pulse",
+        "readOnly": true,
+        "description": "1-call institutional crypto desk brief fusing 4 live market feeds: BTC/ETH/SOL 200D macro risk gate, Deribit options IV & put/call ratio, Korea Upbit/Bithumb Kimchi Premium, and live whale buy/sell flow. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X-API-Key), €4.99 one-time Radar Pass (https://radarbg.com/pass), €9/mo Basic 5,000 calls (https://radarbg.com/pricing#basic), or $0.055/call via x402 Base USDC at https://radarbg.com/x402/bulk-crypto-desk-macro-pulse."
+      }
+    ]
+  }
+}
