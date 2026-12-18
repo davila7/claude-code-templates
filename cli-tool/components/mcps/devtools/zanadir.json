@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "zanadir": {
+      "description": "zanadir (MIT) grades a repository's CI/CD security: which checks are missing (dependency, secrets and code scanning, SBOMs, workflow hardening and more) and which are wired so they can never fail the build, such as a scanner behind continue-on-error or || true. It reads GitHub Actions, GitLab CI, CircleCI, Bitbucket Pipelines, Azure Pipelines and Jenkins. Three read-only tools: scan (a JSON report with each control graded enforcing, partial, advisory or unknown, and the change that fixes each weakened one), fix (CI configuration for the gaps; writes nothing) and skills (problems in the repository's agent skills). The project is mounted read-only; given a repo argument, it reads a public GitHub repository anonymously instead. No account, API key or telemetry. Runs from the Docker image pinned by digest; with zanadir installed, use command zanadir and args [\"mcp\"] instead. Docs: https://github.com/MustacheCase/zanadir#as-an-mcp-server",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--mount",
+        "type=bind,src=${CLAUDE_PROJECT_DIR:-.},dst=/workspace,readonly",
+        "--workdir",
+        "/workspace",
+        "mustachecase/zanadir:0.34.0@sha256:d76e250df8d3d67a3cc513688bf8d8e3a784d46f4e1c4c8eb63f12acb551fd34",
+        "mcp"
+      ]
+    }
+  }
+}
