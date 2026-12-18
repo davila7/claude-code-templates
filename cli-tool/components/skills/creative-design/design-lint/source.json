@@ -1,0 +1,12 @@
+{
+  "repo": "monchogey/design-lint",
+  "path": "",
+  "commit": "e5a157575e702740cc6de641947c8510e76bc6a2",
+  "license": "MIT",
+  "author": "Desenlace",
+  "include": [
+    "SKILL.md",
+    "scripts",
+    "examples"
+  ]
+}
