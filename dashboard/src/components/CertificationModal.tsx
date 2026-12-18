@@ -40,7 +40,7 @@ function GatedLink({ href, signedIn, loaded, primary, title, children }: GatedLi
   const base =
     'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12px] font-medium transition-colors';
   const look = primary
-    ? 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]'
+    ? 'bg-[var(--color-accent)] text-[var(--color-surface-0)] hover:bg-[var(--color-accent-hover)]'
     : 'border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]';
   return (
     <a

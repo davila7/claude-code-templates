@@ -64,7 +64,7 @@ const asOf = data?.installers?.asOf;
     </dl>
 
     <div class="mt-6 flex flex-wrap items-center gap-2">
-      <a href={componentPath(entry.type, entry.path)} class="inline-flex items-center rounded-lg bg-[var(--color-accent)] px-4 py-2 text-[13px] font-medium text-white">View and install</a>
+      <a href={componentPath(entry.type, entry.path)} class="inline-flex items-center rounded-lg bg-[var(--color-accent)] px-4 py-2 text-[13px] font-medium text-[var(--color-surface-0)]">View and install</a>
       <a href="/trending" class="inline-flex items-center rounded-lg border border-[var(--color-border)] px-4 py-2 text-[13px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">See everything trending</a>
       <TrendingShareMenu client:idle source="share_page" url={url} text={shareText(entry)} component={{ type: entry.type, path: entry.path }} />
     </div>
