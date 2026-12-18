@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "throng": {
+      "description": "Run verified repository checks and coordinate coding agents over local stdio. Requires mise on PATH. The first launch installs Throng 0.5.20 via Aqua. Use trusted repositories and approve each tool call. Swarms use your configured model provider.",
+      "command": "mise",
+      "args": [
+        "x",
+        "aqua:Mattbusel/throng@0.5.20",
+        "--",
+        "throng",
+        "mcp"
+      ]
+    }
+  }
+}
