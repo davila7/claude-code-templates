@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30176,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,7 +30255,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30263,7 +30263,7 @@
         ],
         "endpointMatches": true,
         "name": "io.github.FeraTerra/mcp-server-feraterra",
-        "version": "3.5.1",
+        "version": "3.8.0",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Arbitrage Radar & Execution Auditor",
         "websiteUrl": "https://feraterra.app",
         "repository": null,
@@ -30613,7 +30613,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30808,7 +30808,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30939,12 +30939,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "7193d87",
+        "version": "d22afc4",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31421,7 +31421,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31580,7 +31580,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31632,7 +31632,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31836,7 +31836,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32215,7 +32215,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32327,7 +32327,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32465,6 +32465,39 @@
       }
     },
     {
+      "name": "dextrading",
+      "path": "research/dextrading.json",
+      "category": "research",
+      "type": "mcp",
+      "description": "DexTrading remote MCP server (streamable HTTP, read-only, no account or API key). Free. On-chain copy-trading research: traders worth copying on Solana, BNB Chain, Base and Robinhood Chain ranked by profit that holds up, wallet report cards with red flags and a verdict, side-by-side comparisons, copy squads of proven wallets that buy a coin only when several agree, and what smart money is buying now (report cards and smart-money buys also on Ethereum, Arbitrum and Optimism). It never trades: copy links open DexTrading's form, and nothing happens until the user confirms there. General information, not personal investment advice.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "d393518916f6a2ec",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-18T15:35:07Z"
+      }
+    },
+    {
       "name": "worldmonitor",
       "path": "research/worldmonitor.json",
       "category": "research",
@@ -32498,7 +32531,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32544,7 +32577,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32590,7 +32623,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-18T03:18:07Z",
+        "checkedAt": "2026-12-18T15:35:44Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33121,6 +33154,51 @@
         "hash": "3bf056d39742a266",
         "version": "2.12.0",
         "scannedAt": "2026-11-24T16:08:46Z"
+      }
+    },
+    {
+      "name": "okdata",
+      "path": "web-data/okdata.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "okdata remote MCP server for public social and content data: posts, comments, profiles, search results and trending lists from TikTok, YouTube, X, Instagram, Reddit, RedNote (Xiaohongshu), Douyin, WeChat Official Accounts and Channels, Weibo, Bilibili and other platforms. Tools: find, describe, call, collect_items, read_more, account. Requests go to api.okdata.online; nothing runs locally. find and describe work without a key. Paid per call from $0.00033; a new key comes with $0.20 of trial credit. Create a key at https://okdata.online/console/?src=gh-list-cctemplates and set it as the OKDATA_API_KEY environment variable before connecting.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 5,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "okdata.json",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1
+        },
+        "hash": "6b148b6bda6099d4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-18T15:35:07Z"
       }
     },
     {
@@ -153754,6 +153832,128 @@
   ],
   "plugins": [
     {
+      "name": "openclips",
+      "path": "design/openclips",
+      "category": "design",
+      "type": "plugin",
+      "description": "Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.",
+      "author": "OpenClips",
+      "repo": "https://github.com/openclips/skills",
+      "version": "0.5.7",
+      "license": "MIT",
+      "keywords": [
+        "openclips",
+        "video",
+        "reels",
+        "social-posts",
+        "carousels",
+        "thumbnails",
+        "mcp"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin design/openclips",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "LICENSE",
+        "mcp.json",
+        "mcp_config.json",
+        "plugin.json",
+        "scripts/run-mcp.sh",
+        "skills/openclips-setup/SKILL.md",
+        "skills/openclips-verdict/SKILL.md",
+        "skills/openclips-video-review/SKILL.md",
+        "skills/openclips/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "openclips",
+          "openclips-setup",
+          "openclips-verdict",
+          "openclips-video-review"
+        ],
+        "mcpServers": [
+          "oc-mcp"
+        ]
+      },
+      "source": {
+        "repo": "openclips/skills",
+        "path": "plugins/openclips",
+        "commit": "22e95c254d68a6f1705e5a21285405be0f42bc59",
+        "license": "MIT",
+        "url": "https://github.com/openclips/skills/tree/22e95c254d68a6f1705e5a21285405be0f42bc59/plugins/openclips"
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 19,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS2",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "MCP Config Access",
+            "file": "README.md",
+            "line": 62,
+            "count": 3
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "README.md",
+            "line": 90,
+            "count": 1
+          },
+          {
+            "id": "SC2",
+            "category": "Supply Chain",
+            "severity": "HIGH",
+            "title": "External Script Fetching",
+            "file": "skills/openclips/SKILL.md",
+            "line": 28,
+            "count": 1
+          },
+          {
+            "id": "AR2",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "skills/openclips-video-review/SKILL.md",
+            "line": 62,
+            "count": 1
+          },
+          {
+            "id": "TM2",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Chaining Abuse",
+            "file": "README.md",
+            "line": 46,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 4,
+          "Excessive Agency": 4,
+          "Supply Chain": 4,
+          "MCP Rug Pull": 2,
+          "Anti-Refusal": 1,
+          "MCP Least Privilege": 1,
+          "Privilege Escalation": 1,
+          "Rogue Agent": 1,
+          "Tool Misuse": 1
+        },
+        "hash": "c930674033105029",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-18T15:35:07Z"
+      }
+    },
+    {
       "name": "stitch-build",
       "path": "design/stitch-build",
       "category": "design",
@@ -155196,10 +155396,10 @@
       "path": "security/hushout",
       "category": "security",
       "type": "plugin",
-      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it. Warns when a failed tool call exposed a secret.",
+      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.",
       "author": "Nivethan Karalasingam",
       "repo": "https://github.com/Nivethan1/hushout",
-      "version": "0.4.1",
+      "version": "0.5.2",
       "license": "MIT",
       "keywords": [
         "security",
@@ -155223,6 +155423,7 @@
         ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/dependabot.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/live-agents.yml",
         ".github/workflows/publish.yml",
         ".github/workflows/security.yml",
         ".gitignore",
@@ -155232,48 +155433,92 @@
         "LICENSE",
         "ROADMAP.md",
         "SECURITY.md",
+        "dist/src/agents/adapter.js",
+        "dist/src/agents/codex.js",
+        "dist/src/agents/copilot.js",
+        "dist/src/agents/identify.js",
+        "dist/src/agents/opencode.js",
+        "dist/src/agents/registry.js",
+        "dist/src/agents/run.js",
+        "dist/src/agents/setup.js",
         "dist/src/cli.js",
+        "dist/src/codex-scan.js",
         "dist/src/doctor.js",
+        "dist/src/exec.js",
         "dist/src/hook.js",
         "dist/src/install.js",
+        "dist/src/markers.js",
+        "dist/src/mcp.js",
         "dist/src/prompt.js",
         "dist/src/redact.js",
         "dist/src/rules.js",
         "dist/src/scan.js",
         "dist/src/secrets.js",
-        "dist/src/wrap.js",
+        "dist/src/stream.js",
         "docs/adding-a-rule.md",
+        "docs/agent-adapters.md",
         "docs/architecture.md",
+        "docs/assets/demo.svg",
+        "docs/assets/hushout-terminal-demo.gif",
+        "docs/assets/hushout-terminal-demo.png",
         "docs/benchmarks.md",
+        "docs/codex.md",
+        "docs/compatibility.md",
         "docs/roadmap.md",
         "docs/threat-model.md",
         "docs/try-it.md",
+        "docs/try-other-agents.md",
         "hooks/hooks.json",
         "package-lock.json",
         "package.json",
         "scripts/bench.mjs",
         "scripts/canary-mcp-server.mjs",
+        "scripts/codex-boundaries.mjs",
+        "scripts/codex-loopback.mjs",
+        "scripts/codex-trusted.mjs",
+        "scripts/live-agents.mjs",
         "scripts/live-canary.mjs",
         "scripts/run-tests.mjs",
+        "src/agents/adapter.ts",
+        "src/agents/codex.ts",
+        "src/agents/copilot.ts",
+        "src/agents/identify.ts",
+        "src/agents/opencode.ts",
+        "src/agents/registry.ts",
+        "src/agents/run.ts",
+        "src/agents/setup.ts",
         "src/cli.ts",
+        "src/codex-scan.ts",
         "src/doctor.ts",
+        "src/exec.ts",
         "src/hook.ts",
         "src/install.ts",
+        "src/markers.ts",
+        "src/mcp.ts",
         "src/prompt.ts",
         "src/redact.ts",
         "src/rules.ts",
         "src/scan.ts",
         "src/secrets.ts",
-        "src/wrap.ts",
+        "src/stream.ts",
         "test/adversarial.test.ts",
+        "test/agent-payloads.ts",
+        "test/agent-setup.test.ts",
         "test/cli-args.test.ts",
+        "test/codex-boundaries.test.ts",
+        "test/codex.test.ts",
+        "test/copilot.test.ts",
         "test/doctor.test.ts",
+        "test/exec.test.ts",
         "test/fixtures.ts",
+        "test/foreign-agents.test.ts",
+        "test/hardening.test.ts",
+        "test/live-agents.test.ts",
+        "test/opencode.test.ts",
         "test/prompt.test.ts",
         "test/redact.test.ts",
         "test/secrets-hook-install.test.ts",
         "test/wrap-install.test.ts",
-        "test/wrap.test.ts",
         "tsconfig.json"
       ],
       "contains": {
@@ -155287,15 +155532,15 @@
       "source": {
         "repo": "Nivethan1/hushout",
         "path": "",
-        "commit": "5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed",
+        "commit": "a86c038e2804c12fddb32678a3af0bcfd0f54656",
         "license": "MIT",
-        "url": "https://github.com/Nivethan1/hushout/tree/5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed"
+        "url": "https://github.com/Nivethan1/hushout/tree/a86c038e2804c12fddb32678a3af0bcfd0f54656"
       },
       "skillspector": {
         "score": 100,
         "severity": "CRITICAL",
         "recommendation": "DO_NOT_INSTALL",
-        "issueCount": 131,
+        "issueCount": 145,
         "analysis": "partial",
         "findings": [
           {
@@ -155304,7 +155549,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "CHANGELOG.md",
-            "line": 11,
+            "line": 97,
             "count": 1
           },
           {
@@ -155313,7 +155558,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "README.md",
-            "line": 75,
+            "line": 53,
             "count": 2
           },
           {
@@ -155322,7 +155567,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "dist/src/cli.js",
-            "line": 18,
+            "line": 23,
             "count": 2
           },
           {
@@ -155331,7 +155576,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "src/cli.ts",
-            "line": 19,
+            "line": 25,
             "count": 2
           },
           {
@@ -155345,19 +155590,19 @@
           }
         ],
         "categories": {
-          "Privilege Escalation": 105,
+          "Privilege Escalation": 115,
+          "MCP Rug Pull": 10,
           "Agent Snooping": 8,
-          "MCP Rug Pull": 7,
-          "Rogue Agent": 4,
+          "Tool Misuse": 6,
           "Supply Chain": 2,
-          "Tool Misuse": 2,
           "Bundled Execution Surface": 1,
-          "Data Exfiltration": 1,
-          "MCP Least Privilege": 1
+          "Excessive Agency": 1,
+          "MCP Least Privilege": 1,
+          "Rogue Agent": 1
         },
-        "hash": "9cd08e4e80bdc9d0",
+        "hash": "bf347eef1f1ca778",
         "version": "2.12.0",
-        "scannedAt": "2026-12-16T16:11:05Z"
+        "scannedAt": "2026-12-18T15:35:07Z"
       }
     },
     {

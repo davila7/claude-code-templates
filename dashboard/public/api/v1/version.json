@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.2.0",
-  "generatedAt": "2026-12-18T03:18:18Z",
-  "sha256": "acdcba2a1b8a9177b177a99f34fb485c8382fb8a395ead9b534baeed2eea834d",
-  "count": 2172,
+  "generatedAt": "2026-12-18T15:35:50Z",
+  "sha256": "77d6ff74156b30442228de4af4bff557a4875db8cfe15d697971c457d9fd7838",
+  "count": 2174,
   "counts": {
     "agents": 424,
     "commands": 288,
-    "mcps": 198,
+    "mcps": 200,
     "settings": 90,
     "hooks": 66,
     "skills": 1034,
