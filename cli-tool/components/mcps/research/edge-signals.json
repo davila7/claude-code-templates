@@ -1,0 +1,97 @@
+{
+  "mcpServers": {
+    "edge-signals": {
+      "description": "Edge Signals remote MCP server (Streamable HTTP) for AI agents: live gas fees, token risk and graded token verdicts, wallet balances, token prices, crypto news brief, Polymarket odds and DeFi funding signals. No API key or account: connecting and listing tools is free; tool calls are paid per call with x402 USDC on Base, from $0.001 (the client needs an x402-capable wallet). Read-only on-chain and market data. Docs: https://signals.edge.report/install.md",
+      "type": "http",
+      "url": "https://signals.edge.report/mcp"
+    }
+  },
+  "mcpTools": {
+    "edge-signals": [
+      {
+        "name": "token_verdict_before_buy",
+        "title": "Token verdict before buy",
+        "description": "Use when one ERC20 needs graded due-diligence ($0.01: A–F, SAFE|CAUTION|AVOID, score 0–100) before buy, bridge, or treasury. Instead of token_risk_before_buy (raw flags only) or token_verdict_batch (2–20 tokens flat fee).",
+        "readOnly": true
+      },
+      {
+        "name": "token_verdict_batch",
+        "title": "Token verdict batch",
+        "description": "Use when comparing 2–20 ERC20s in one paid call (flat $0.16, not per-token). Instead of repeated token_verdict_before_buy or token_risk_before_buy. Single token: token_verdict_before_buy @ $0.01.",
+        "readOnly": true
+      },
+      {
+        "name": "live_gas_before_submit",
+        "title": "Live gas before submit",
+        "description": "Use when you are about to broadcast an EVM transaction and need live maxFeePerGas / maxPriorityFeePerGas in gwei (Base; Ethereum when configured). Instead of wallet_full_bundle (balances + gas) or token_risk_before_buy (honeypot scan).",
+        "readOnly": true
+      },
+      {
+        "name": "token_risk_before_buy",
+        "title": "Token risk before buy",
+        "description": "Use when you need a fast honeypot / GoPlus token-risk scan before buy or approve (verdict avoid|caution|ok plus flags). Instead of token_verdict_before_buy (graded A–F due diligence) or token_verdict_batch (multi-token portfolio pass).",
+        "readOnly": true
+      },
+      {
+        "name": "crypto_brief",
+        "title": "Crypto news brief",
+        "description": "Crypto news brief: latest headlines from CoinTelegraph and Bitcoin Magazine, newest first, with source URLs and heuristic sentiment. Topics: crypto, base, defi.",
+        "readOnly": true
+      },
+      {
+        "name": "erc20_balance",
+        "title": "ERC-20 balance",
+        "description": "ERC20 balanceOf for a wallet and token contract on Base or Ethereum.",
+        "readOnly": true
+      },
+      {
+        "name": "wallet_nonce",
+        "title": "Wallet nonce",
+        "description": "Use when you only need the pending transaction nonce for a wallet on Base or Ethereum. Instead of wallet_balances or wallet_full_bundle (those include balances).",
+        "readOnly": true
+      },
+      {
+        "name": "wallet_balances",
+        "title": "Wallet balances",
+        "description": "Use when you need ETH + USDC balances and nonce for one wallet on Base (optional Ethereum). Instead of wallet_full_bundle (adds live gas) or erc20_balance (single token balanceOf).",
+        "readOnly": true
+      },
+      {
+        "name": "wallet_full_bundle",
+        "title": "Wallet full bundle",
+        "description": "Use when one wallet needs balances, nonce, and live gas in a single paid call before submit. Instead of wallet_balances (no gas) or live_gas_before_submit (fees only).",
+        "readOnly": true
+      },
+      {
+        "name": "polymarket_odds",
+        "title": "Polymarket odds",
+        "description": "Polymarket prediction-market search: questions and outcome prices.",
+        "readOnly": true
+      },
+      {
+        "name": "token_price",
+        "title": "Token price",
+        "description": "Spot token price, market cap, and volume by CoinGecko id or Base ERC20 address.",
+        "readOnly": true
+      },
+      {
+        "name": "signals_bundle",
+        "title": "Signals bundle",
+        "description": "Use when you want funding, spreads, DEX arb, and Aave liquidation snapshots in one call. Instead of signals_funding_extremes or signals_funding_spreads alone.",
+        "readOnly": true
+      },
+      {
+        "name": "signals_funding_extremes",
+        "title": "Funding extremes",
+        "description": "Use when you need Hyperliquid funding APR outliers only. Instead of signals_funding_spreads (HL vs Bitget) or signals_bundle (full research pack).",
+        "readOnly": true
+      },
+      {
+        "name": "signals_funding_spreads",
+        "title": "Funding spreads",
+        "description": "Use when you need Hyperliquid vs Bitget funding spread scan only. Instead of signals_funding_extremes (HL-only) or signals_bundle.",
+        "readOnly": true
+      }
+    ]
+  }
+}
