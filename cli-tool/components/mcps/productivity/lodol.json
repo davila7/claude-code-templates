@@ -1,0 +1,373 @@
+{
+  "mcpServers": {
+    "lodol": {
+      "description": "Official Lodol MCP server: build, run and fix workflows that keep running across your apps. Search Lodol's apps and actions, build and validate a workflow, run it and follow each run, retry a failed run, answer approval requests, and bring workflows over from Zapier, Make and n8n. Hosted Streamable HTTP endpoint with OAuth sign-in (no API key to copy); works on Lodol's Free plan. Docs: https://docs.lodol.com/docs/build-with-ai",
+      "type": "http",
+      "url": "https://mcp.lodol.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "lodol": [
+      {
+        "name": "list_workspaces",
+        "title": "List workspaces",
+        "description": "List the Lodol workspaces this connection can work in.",
+        "readOnly": true
+      },
+      {
+        "name": "list_workflows",
+        "title": "List workflows",
+        "description": "List the workspace's workflows, most recently updated first, with what starts each one and whether it is on.",
+        "readOnly": true
+      },
+      {
+        "name": "get_workflow",
+        "title": "Get a workflow",
+        "description": "Read one workflow in full: what starts it, its steps and its settings.",
+        "readOnly": true
+      },
+      {
+        "name": "list_versions",
+        "title": "List versions",
+        "description": "List the saved versions of a workflow, document or website, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "list_folders",
+        "title": "List folders",
+        "description": "List the workspace's folders.",
+        "readOnly": true
+      },
+      {
+        "name": "get_folder",
+        "title": "Get a folder",
+        "description": "Show what a folder holds: its subfolders, workflows, documents and websites.",
+        "readOnly": true
+      },
+      {
+        "name": "list_trash",
+        "title": "List the Trash",
+        "description": "List deleted items that can still be restored, with when each will be deleted for good.",
+        "readOnly": true
+      },
+      {
+        "name": "list_documents",
+        "title": "List documents",
+        "description": "List the workspace's documents, most recently changed first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_document",
+        "title": "Get a document",
+        "description": "Read one document's text as Markdown.",
+        "readOnly": true
+      },
+      {
+        "name": "list_websites",
+        "title": "List websites",
+        "description": "List the workspace's websites, most recently changed first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_website",
+        "title": "Get a website",
+        "description": "Read one website in full: its page and the Values and workflows it uses.",
+        "readOnly": true
+      },
+      {
+        "name": "view_website",
+        "title": "Look at a website",
+        "description": "See a picture of a website's saved page on a desktop or a phone screen.",
+        "readOnly": true
+      },
+      {
+        "name": "list_comments",
+        "title": "List comments",
+        "description": "List the comment threads on a workflow or a document.",
+        "readOnly": true
+      },
+      {
+        "name": "list_values",
+        "title": "List Values",
+        "description": "List the workspace's Values: settings, lists and tables that workflows read and save.",
+        "readOnly": true
+      },
+      {
+        "name": "get_value",
+        "title": "Get a Value",
+        "description": "Read one Value in full, a table a page of rows at a time.",
+        "readOnly": true
+      },
+      {
+        "name": "run_workflow",
+        "title": "Run a workflow",
+        "description": "Run a workflow once, now, with values for its inputs.",
+        "readOnly": false
+      },
+      {
+        "name": "turn_on_workflow",
+        "title": "Turn a workflow on",
+        "description": "Turn on a scheduled or event-started workflow so it runs on its own again.",
+        "readOnly": false
+      },
+      {
+        "name": "turn_off_workflow",
+        "title": "Turn a workflow off",
+        "description": "Turn off a scheduled or event-started workflow so it stops running on its own.",
+        "readOnly": false
+      },
+      {
+        "name": "list_runs",
+        "title": "List runs",
+        "description": "List recent runs in the workspace or of one workflow, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_activity",
+        "title": "Get the workspace's activity",
+        "description": "Count what the workspace's workflows have done lately: runs, successes and failures.",
+        "readOnly": true
+      },
+      {
+        "name": "get_run",
+        "title": "Get a run",
+        "description": "Read a run's status, its error if it failed, and each step's result.",
+        "readOnly": true
+      },
+      {
+        "name": "stop_run",
+        "title": "Stop a run",
+        "description": "Stop a run that is queued, running or waiting.",
+        "readOnly": false
+      },
+      {
+        "name": "retry_run",
+        "title": "Retry a failed run",
+        "description": "Retry a failed run with the data it started with, as a new run.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_run",
+        "title": "Delete a run",
+        "description": "Permanently delete a finished run from the run history.",
+        "readOnly": false
+      },
+      {
+        "name": "list_approvals",
+        "title": "List approval requests",
+        "description": "List the approval requests workflows are waiting on a person for.",
+        "readOnly": true
+      },
+      {
+        "name": "decide_approval",
+        "title": "Answer an approval request",
+        "description": "Answer an approval request as the person the connection acts for, so the run carries on.",
+        "readOnly": false
+      },
+      {
+        "name": "get_usage",
+        "title": "Get the workspace's usage",
+        "description": "Show how many of its plan's runs the workspace has used this month and how many are left.",
+        "readOnly": true
+      },
+      {
+        "name": "execute_read_only_action",
+        "title": "Read from a connected app",
+        "description": "Run an action that only reads from a connected app, without creating a workflow.",
+        "readOnly": true
+      },
+      {
+        "name": "get_guide",
+        "title": "Building guides",
+        "description": "Read Lodol's guides to building workflows and websites, a section at a time.",
+        "readOnly": true
+      },
+      {
+        "name": "search_apps",
+        "title": "Search apps",
+        "description": "Find the apps Lodol can connect to, by name, capability or category.",
+        "readOnly": true
+      },
+      {
+        "name": "search_actions",
+        "title": "Search actions",
+        "description": "Find app actions by what they do, best match first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_action_schema",
+        "title": "Get action and trigger schemas",
+        "description": "Read an action's or trigger's exact inputs and outputs.",
+        "readOnly": true
+      },
+      {
+        "name": "list_knowledge_bases",
+        "title": "List knowledge bases",
+        "description": "List the workspace's knowledge bases, the shared files an AI agent step can search.",
+        "readOnly": true
+      },
+      {
+        "name": "validate_workflow",
+        "title": "Validate a workflow",
+        "description": "Check a workflow's program for errors without saving it.",
+        "readOnly": true
+      },
+      {
+        "name": "create_workflow",
+        "title": "Create a workflow",
+        "description": "Validate and save a new workflow.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_workflow",
+        "title": "Edit a workflow",
+        "description": "Change an existing workflow's steps, name or description.",
+        "readOnly": false
+      },
+      {
+        "name": "duplicate_item",
+        "title": "Duplicate a workflow, document or website",
+        "description": "Copy a workflow, document or website into a new one beside it.",
+        "readOnly": false
+      },
+      {
+        "name": "restore_version",
+        "title": "Restore a version",
+        "description": "Put a past version of a workflow, document or website back as the current one.",
+        "readOnly": false
+      },
+      {
+        "name": "update_workflow_settings",
+        "title": "Change a workflow's settings",
+        "description": "Change who is told when a workflow fails, and when it turns itself off after repeated failures.",
+        "readOnly": false
+      },
+      {
+        "name": "move_to_trash",
+        "title": "Move an item to the Trash",
+        "description": "Delete a workflow, document, website or folder to the Trash, where it can be restored for 30 days.",
+        "readOnly": false
+      },
+      {
+        "name": "restore_from_trash",
+        "title": "Restore an item from the Trash",
+        "description": "Bring a deleted item back from the Trash.",
+        "readOnly": false
+      },
+      {
+        "name": "list_imports",
+        "title": "List imports",
+        "description": "List the workflows brought in from n8n, Zapier or Make.",
+        "readOnly": true
+      },
+      {
+        "name": "get_imported_workflow",
+        "title": "Get an imported workflow",
+        "description": "Read one imported workflow as a brief for building it in Lodol.",
+        "readOnly": true
+      },
+      {
+        "name": "link_to_import",
+        "title": "Link a workflow to its import",
+        "description": "Mark a Lodol workflow as the one built from an imported workflow.",
+        "readOnly": false
+      },
+      {
+        "name": "bring_over",
+        "title": "Bring workflows over",
+        "description": "Have Lodol build workflows from an import of n8n, Zapier or Make workflows.",
+        "readOnly": false
+      },
+      {
+        "name": "create_document",
+        "title": "Create a document",
+        "description": "Write a new document from Markdown.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_document",
+        "title": "Edit a document",
+        "description": "Change a document block by block.",
+        "readOnly": false
+      },
+      {
+        "name": "list_website_connections",
+        "title": "List what a website can connect to",
+        "description": "List the Values and workflows a website could connect to.",
+        "readOnly": true
+      },
+      {
+        "name": "create_website",
+        "title": "Create a website",
+        "description": "Save a new website: its page and the Values and workflows it may use.",
+        "readOnly": false
+      },
+      {
+        "name": "update_website",
+        "title": "Change a website",
+        "description": "Change a website's page, its connections or its name.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_website_images",
+        "title": "Add or remove a website's images",
+        "description": "Add images to a website or remove them.",
+        "readOnly": false
+      },
+      {
+        "name": "create_value",
+        "title": "Create a Value",
+        "description": "Make a Value for workflows to read and save: text, a number, a list, a record or a table.",
+        "readOnly": false
+      },
+      {
+        "name": "update_value",
+        "title": "Change a Value",
+        "description": "Replace what a Value holds, or change which workflows can use it.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_value",
+        "title": "Delete a Value",
+        "description": "Delete a Value for good.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_table",
+        "title": "Edit a table",
+        "description": "Change a table Value a row or a column at a time.",
+        "readOnly": false
+      },
+      {
+        "name": "create_folder",
+        "title": "Create a folder",
+        "description": "Make a folder.",
+        "readOnly": false
+      },
+      {
+        "name": "rename_folder",
+        "title": "Rename a folder",
+        "description": "Rename a folder.",
+        "readOnly": false
+      },
+      {
+        "name": "move_to_folder",
+        "title": "Move into a folder",
+        "description": "Move workflows, documents, websites or folders into a folder, or out to the top level.",
+        "readOnly": false
+      },
+      {
+        "name": "add_comment",
+        "title": "Add a comment",
+        "description": "Post a comment or a reply on a workflow or a document.",
+        "readOnly": false
+      },
+      {
+        "name": "resolve_comment",
+        "title": "Resolve a comment thread",
+        "description": "Resolve a comment thread, or reopen it.",
+        "readOnly": false
+      }
+    ]
+  }
+}
