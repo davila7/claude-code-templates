@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "excellent-mcp-safety": {
+      "description": "Check any MCP server before you connect it: what its tools can read, write and delete, how it signs in, its documented risks, and ready-to-paste Claude Code permission rules that deny or ask before the risky tools. Paste an .mcp.json to review a whole config. Free, read-only, no account. Research covers hundreds of servers, read from their own repositories and vendor docs.",
+      "type": "http",
+      "url": "https://www.excellent.so/api/mcp"
+    }
+  }
+}
