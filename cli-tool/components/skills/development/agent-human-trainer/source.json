@@ -1,0 +1,10 @@
+{
+  "repo": "khoap1220-hue/agent-human-trainer",
+  "path": "skills/agent-human-trainer",
+  "commit": "733316988f0d993a006ec170af9ee78470418fc6",
+  "license": "MIT",
+  "author": "Khoa Phan",
+  "include": [
+    "SKILL.md"
+  ]
+}
