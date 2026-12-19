@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "transcriptfetch": {
+      "description": "Remote MCP server for video transcripts: YouTube, TikTok and Instagram videos and direct media file URLs, with timestamps. Captions come first; when a video has none, its audio is transcribed. Also searches YouTube, TikTok and Instagram and lists a YouTube channel's or playlist's videos. Sign in with OAuth in the browser or send an Authorization: Bearer header with an API key; 50 free credits at sign-up, failed requests are free.",
+      "type": "http",
+      "url": "https://transcriptfetch.com/mcp"
+    }
+  }
+}
