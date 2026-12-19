@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "neocore": {
+      "description": "NeoCore: one local long-term memory shared by Claude Code, Codex, Cursor, Gemini CLI and other agents. Tools search past chats and settled facts and return dated, verbatim excerpts that cite their source message. Recall makes zero model calls (BM25 + a local bge-small embedder) and nothing leaves your machine. Runs the local `neocore` command, which reads ~/.neocore/. Requires `pipx install \"neocore-memory[embed]\"` then `neocore setup`. Free, Apache-2.0.",
+      "command": "neocore",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
