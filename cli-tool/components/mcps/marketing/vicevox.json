@@ -1,0 +1,703 @@
+{
+  "mcpServers": {
+    "vicevox": {
+      "description": "Social media management for AI agents. Your agent posts, replies to comments and DMs, likes and follows, and remembers each person, from your own accounts, in your voice, on 43 platforms. Hosted remote server; sign in with your ViceVox account through the MCP client's OAuth flow, no key to paste. Add ?tools=read to the URL for a read-only session. Paid (7-day trial). Docs: https://vicevox.com/docs/mcp",
+      "type": "http",
+      "url": "https://mcp.vicevox.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "vicevox": [
+      {
+        "name": "list_accounts",
+        "title": "List accounts",
+        "description": "List the social media accounts, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_account",
+        "title": "Get account",
+        "description": "Read one account.",
+        "readOnly": true
+      },
+      {
+        "name": "connect_account",
+        "title": "Connect account",
+        "description": "Add a social media account and sign it in, or sign an existing account in again (give account_id).",
+        "readOnly": false
+      },
+      {
+        "name": "update_account",
+        "title": "Update account",
+        "description": "Change an account's label, stored credentials or identity.",
+        "readOnly": false
+      },
+      {
+        "name": "get_sign_in_link",
+        "title": "Get sign-in link",
+        "description": "Make a new sign_in_url for an account.",
+        "readOnly": false
+      },
+      {
+        "name": "check_account",
+        "title": "Check account",
+        "description": "Open the account in its browser and check that it is still signed in.",
+        "readOnly": true
+      },
+      {
+        "name": "remove_account",
+        "title": "Remove account",
+        "description": "Delete an account from ViceVox with its browser profile (cookies and site data).",
+        "readOnly": false
+      },
+      {
+        "name": "list_platforms",
+        "title": "List platforms",
+        "description": "List the platforms ViceVox supports, with the sign-in methods, the actions and the alert events each one has, and what a post can carry there.",
+        "readOnly": true
+      },
+      {
+        "name": "list_workspaces",
+        "title": "List workspaces",
+        "description": "List the workspaces this key can reach (one per client or brand).",
+        "readOnly": true
+      },
+      {
+        "name": "pause_workspace",
+        "title": "Pause workspace",
+        "description": "Stop every new write of a workspace's accounts at once.",
+        "readOnly": false
+      },
+      {
+        "name": "whoami",
+        "title": "Who am I",
+        "description": "Read the user and organization associated with this ViceVox session, and its permissions.",
+        "readOnly": true
+      },
+      {
+        "name": "list_identities",
+        "title": "List identities",
+        "description": "List the identities of a workspace, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "list_locations",
+        "title": "List locations",
+        "description": "List the locations of the ViceVox network.",
+        "readOnly": true
+      },
+      {
+        "name": "create_identity",
+        "title": "Create identity",
+        "description": "Create an empty identity for one person or brand.",
+        "readOnly": false
+      },
+      {
+        "name": "update_identity",
+        "title": "Update identity",
+        "description": "Rename an identity or set relearn_weekly.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_identity",
+        "title": "Delete identity",
+        "description": "Delete an identity that has no accounts, with its browser profile.",
+        "readOnly": false
+      },
+      {
+        "name": "recall",
+        "title": "Recall memory",
+        "description": "Read what to know before you act as the brand or answer a person.",
+        "readOnly": true
+      },
+      {
+        "name": "remember",
+        "title": "Remember",
+        "description": "Keep something a later answer needs.",
+        "readOnly": false
+      },
+      {
+        "name": "list_memories",
+        "title": "List memory",
+        "description": "List an identity's memory items, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "update_memory",
+        "title": "Update memory",
+        "description": "Change the text of a memory item, pin or unpin it, or change when a brand or fact item ends.",
+        "readOnly": false
+      },
+      {
+        "name": "forget",
+        "title": "Forget",
+        "description": "Delete a memory item that is wrong or no longer true.",
+        "readOnly": false
+      },
+      {
+        "name": "list_memory_reviews",
+        "title": "List memory reviews",
+        "description": "List an identity's memory reviews, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "resolve_memory_review",
+        "title": "Resolve a memory review",
+        "description": "Resolve an open memory review.",
+        "readOnly": false
+      },
+      {
+        "name": "forget_person",
+        "title": "Forget a person",
+        "description": "Delete every person item and every episode about one person, for a person who asks the brand to forget them.",
+        "readOnly": false
+      },
+      {
+        "name": "list_people",
+        "title": "List people",
+        "description": "List the people that memory knows in a workspace, across its identities, newest activity first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_person",
+        "title": "Get person",
+        "description": "Read everything memory knows about one person in a workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "learn_brand",
+        "title": "Learn the brand",
+        "description": "Learn the brand's voice and facts, as brand and fact items.",
+        "readOnly": false
+      },
+      {
+        "name": "check_brand",
+        "title": "Check against the brand",
+        "description": "Check a text against every brand item of the identity and its workspace (topics to avoid, claims, offers, policies, tone) before you write it.",
+        "readOnly": true
+      },
+      {
+        "name": "get_brand_brief",
+        "title": "Get the brand brief",
+        "description": "Read the identity's brief.",
+        "readOnly": true
+      },
+      {
+        "name": "link_people",
+        "title": "Link people",
+        "description": "Make two people of an identity one person, such as one customer on X and on Bluesky.",
+        "readOnly": false
+      },
+      {
+        "name": "unlink_people",
+        "title": "Unlink people",
+        "description": "Undo a link or a suggestion.",
+        "readOnly": false
+      },
+      {
+        "name": "list_people_links",
+        "title": "List linked people",
+        "description": "List the suggestions (state suggested, highest score first) and the links (state linked, newest first) of an identity's people, each with its score and evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "get_memory_learn",
+        "title": "Get a learn",
+        "description": "Read a learn that learn_brand started with url or media_id.",
+        "readOnly": true
+      },
+      {
+        "name": "post",
+        "title": "Post",
+        "description": "Publish a post from the account.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_post",
+        "title": "Edit post",
+        "description": "Change a post of the account.",
+        "readOnly": false
+      },
+      {
+        "name": "pin_comment",
+        "title": "Pin comment",
+        "description": "Pin a comment on a post of the account to the top of its comments.",
+        "readOnly": false
+      },
+      {
+        "name": "unpin_comment",
+        "title": "Unpin comment",
+        "description": "Unpin a pinned comment on a post of the account.",
+        "readOnly": false
+      },
+      {
+        "name": "heart_comment",
+        "title": "Heart comment",
+        "description": "Give a comment on a post of the account the creator's heart (YouTube).",
+        "readOnly": false
+      },
+      {
+        "name": "unheart_comment",
+        "title": "Remove heart",
+        "description": "Remove the creator's heart from a comment.",
+        "readOnly": false
+      },
+      {
+        "name": "reply",
+        "title": "Reply",
+        "description": "Reply to a post or a comment.",
+        "readOnly": false
+      },
+      {
+        "name": "quote",
+        "title": "Quote",
+        "description": "Share a post with your own text above it.",
+        "readOnly": false
+      },
+      {
+        "name": "repost",
+        "title": "Repost",
+        "description": "Repost (share, retweet, restack) a post.",
+        "readOnly": false
+      },
+      {
+        "name": "unrepost",
+        "title": "Undo repost",
+        "description": "Undo a repost.",
+        "readOnly": false
+      },
+      {
+        "name": "like",
+        "title": "Like",
+        "description": "Like a post.",
+        "readOnly": false
+      },
+      {
+        "name": "unlike",
+        "title": "Unlike",
+        "description": "Remove a like from a post.",
+        "readOnly": false
+      },
+      {
+        "name": "bookmark",
+        "title": "Bookmark",
+        "description": "Save a post to the account's bookmarks.",
+        "readOnly": false
+      },
+      {
+        "name": "unbookmark",
+        "title": "Remove bookmark",
+        "description": "Remove a post from the bookmarks.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_post",
+        "title": "Delete post",
+        "description": "Delete a post, reply or comment of this account, or, where the platform lets the owner remove it, a comment of another person on a post of this account.",
+        "readOnly": false
+      },
+      {
+        "name": "follow",
+        "title": "Follow",
+        "description": "Follow a person or page.",
+        "readOnly": false
+      },
+      {
+        "name": "unfollow",
+        "title": "Unfollow",
+        "description": "Stop following a person or page.",
+        "readOnly": false
+      },
+      {
+        "name": "block",
+        "title": "Block",
+        "description": "Block a person.",
+        "readOnly": false
+      },
+      {
+        "name": "unblock",
+        "title": "Unblock",
+        "description": "Unblock a person.",
+        "readOnly": false
+      },
+      {
+        "name": "mute",
+        "title": "Mute",
+        "description": "Mute a person.",
+        "readOnly": false
+      },
+      {
+        "name": "unmute",
+        "title": "Unmute",
+        "description": "Unmute a person.",
+        "readOnly": false
+      },
+      {
+        "name": "report",
+        "title": "Report",
+        "description": "Report a person (user) or a post (target) to the platform, for one reason.",
+        "readOnly": false
+      },
+      {
+        "name": "send_message",
+        "title": "Send message",
+        "description": "Send a direct message.",
+        "readOnly": false
+      },
+      {
+        "name": "accept_request",
+        "title": "Accept message request",
+        "description": "Accept a message request.",
+        "readOnly": false
+      },
+      {
+        "name": "decline_request",
+        "title": "Decline message request",
+        "description": "Decline a message request (Mastodon, Sandbox).",
+        "readOnly": false
+      },
+      {
+        "name": "list_conversations",
+        "title": "List conversations",
+        "description": "Read the direct-message inbox.",
+        "readOnly": true
+      },
+      {
+        "name": "read_conversation",
+        "title": "Read conversation",
+        "description": "Read the messages of one conversation, oldest first.",
+        "readOnly": true
+      },
+      {
+        "name": "read_feed",
+        "title": "Read feed",
+        "description": "Read the account's home feed.",
+        "readOnly": true
+      },
+      {
+        "name": "read_notifications",
+        "title": "Read notifications",
+        "description": "Read the account's notifications.",
+        "readOnly": true
+      },
+      {
+        "name": "read_post",
+        "title": "Read post",
+        "description": "Read one post and its replies.",
+        "readOnly": true
+      },
+      {
+        "name": "read_profile",
+        "title": "Read profile",
+        "description": "Read a profile.",
+        "readOnly": true
+      },
+      {
+        "name": "read_reels",
+        "title": "Read reels",
+        "description": "Read reels.",
+        "readOnly": true
+      },
+      {
+        "name": "read_insights",
+        "title": "Read insights",
+        "description": "Read the numbers the platform shows only to the account.",
+        "readOnly": true
+      },
+      {
+        "name": "list_followers",
+        "title": "List followers",
+        "description": "List the followers of a profile.",
+        "readOnly": true
+      },
+      {
+        "name": "list_following",
+        "title": "List following",
+        "description": "List the profiles that a profile follows.",
+        "readOnly": true
+      },
+      {
+        "name": "search",
+        "title": "Search",
+        "description": "Search the platform for posts or people.",
+        "readOnly": true
+      },
+      {
+        "name": "update_profile",
+        "title": "Update profile",
+        "description": "Change the account's profile.",
+        "readOnly": false
+      },
+      {
+        "name": "browser",
+        "title": "Browser",
+        "description": "Control the account's signed-in browser step by step, for anything that has no tool.",
+        "readOnly": false
+      },
+      {
+        "name": "run_action",
+        "title": "Run action",
+        "description": "Run any action by its type, with its parameters in params.",
+        "readOnly": false
+      },
+      {
+        "name": "run_on_accounts",
+        "title": "Run on many accounts",
+        "description": "Run the same action on 1 to 100 accounts at once, for example a like from every brand account.",
+        "readOnly": false
+      },
+      {
+        "name": "get_action",
+        "title": "Get action",
+        "description": "Read an action.",
+        "readOnly": true
+      },
+      {
+        "name": "list_actions",
+        "title": "List actions",
+        "description": "List actions, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "answer_challenge",
+        "title": "Answer challenge",
+        "description": "Give the answer that an action with status needs_input asks for, for example a two-factor, email or SMS code from the user.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_action",
+        "title": "Cancel action",
+        "description": "Cancel an action that is scheduled, waits for approval, is queued or needs input.",
+        "readOnly": false
+      },
+      {
+        "name": "upload_media",
+        "title": "Upload media",
+        "description": "Put an image or video into the workspace's media library and get its media id, for the media of post, reply, quote, send_message and update_profile.",
+        "readOnly": false
+      },
+      {
+        "name": "list_media",
+        "title": "List media",
+        "description": "List the media library of a workspace, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "send_feedback",
+        "title": "Send feedback",
+        "description": "Report to the ViceVox team.",
+        "readOnly": false
+      },
+      {
+        "name": "get_usage",
+        "title": "Get usage",
+        "description": "Read how much of the plan the organization used in this billing period and when it resets.",
+        "readOnly": true
+      },
+      {
+        "name": "read_calendar",
+        "title": "Read calendar",
+        "description": "Read the planned and draft content of a workspace between two times (at most 400 days apart).",
+        "readOnly": true
+      },
+      {
+        "name": "read_content",
+        "title": "Read content",
+        "description": "Read one content item.",
+        "readOnly": true
+      },
+      {
+        "name": "create_content",
+        "title": "Create content",
+        "description": "Plan a post on the calendar, with one variant per account.",
+        "readOnly": false
+      },
+      {
+        "name": "reschedule_content",
+        "title": "Reschedule content",
+        "description": "Move a content item to a new time.",
+        "readOnly": false
+      },
+      {
+        "name": "publish_content_now",
+        "title": "Publish content now",
+        "description": "Schedule a planned content item for now, so the publishing worker posts it to every account in it at once.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_for_review",
+        "title": "Submit for review",
+        "description": "Send a content item for approval under one of the workspace's approval policies (list_approval_policies).",
+        "readOnly": false
+      },
+      {
+        "name": "list_approval_policies",
+        "title": "List approval policies",
+        "description": "List the approval policies of a workspace, with their stages.",
+        "readOnly": true
+      },
+      {
+        "name": "list_approvals",
+        "title": "List approvals",
+        "description": "Read the approval queue of a workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "decide_approval",
+        "title": "Decide approval",
+        "description": "Approve, reject or ask for changes on an open approval request.",
+        "readOnly": false
+      },
+      {
+        "name": "read_analytics",
+        "title": "Read analytics",
+        "description": "Read the analytics snapshots ViceVox has collected for a workspace's published posts, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "best_times",
+        "title": "Best times to post",
+        "description": "The weekday and hour in which the posts of an account got the most likes, replies and reposts, from the posts ViceVox published in the last 90 days, in the time zone of the account's identity.",
+        "readOnly": true
+      },
+      {
+        "name": "list_alerts",
+        "title": "List alerts",
+        "description": "List the alerts of a workspace, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "create_alert",
+        "title": "Create alert",
+        "description": "Subscribe to new likes, reposts, replies, mentions, quotes, follows, messages or timeline posts of accounts, or to new posts of a search (search).",
+        "readOnly": false
+      },
+      {
+        "name": "update_alert",
+        "title": "Update alert",
+        "description": "Change an alert.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_alert",
+        "title": "Delete alert",
+        "description": "Delete an alert and the events it found.",
+        "readOnly": false
+      },
+      {
+        "name": "list_alert_events",
+        "title": "List alert events",
+        "description": "List what the alerts of a workspace found, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "wait_for_alert_events",
+        "title": "Wait for alert events",
+        "description": "Get the next events of a workspace's alerts, or of one alert, oldest first, with last_event_id.",
+        "readOnly": true
+      },
+      {
+        "name": "list_inbox",
+        "title": "List inbox",
+        "description": "List the inbox threads of a workspace, newest activity first.",
+        "readOnly": true
+      },
+      {
+        "name": "read_inbox_thread",
+        "title": "Read inbox thread",
+        "description": "Read one inbox thread with its newest 200 messages, oldest first.",
+        "readOnly": true
+      },
+      {
+        "name": "draft_inbox_reply",
+        "title": "Draft inbox reply",
+        "description": "Draft the account's next answer in a thread, in the brand's voice.",
+        "readOnly": true
+      },
+      {
+        "name": "reply_in_inbox",
+        "title": "Reply in inbox",
+        "description": "Answer a thread from its account.",
+        "readOnly": false
+      },
+      {
+        "name": "update_inbox_thread",
+        "title": "Update inbox thread",
+        "description": "Change a thread.",
+        "readOnly": false
+      },
+      {
+        "name": "list_events",
+        "title": "List events",
+        "description": "Read what happened in the organization, as webhooks would send it.",
+        "readOnly": true
+      },
+      {
+        "name": "list_engagements",
+        "title": "List engagements",
+        "description": "List the engagements of a workspace, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "draft_engagement",
+        "title": "Draft engagement",
+        "description": "Turn the user's wish in plain words into the arguments of create_engagement for these accounts.",
+        "readOnly": true
+      },
+      {
+        "name": "create_engagement",
+        "title": "Create engagement",
+        "description": "Make accounts like, repost, bookmark, follow or reply by themselves.",
+        "readOnly": false
+      },
+      {
+        "name": "update_engagement",
+        "title": "Update engagement",
+        "description": "Change an engagement.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_engagement",
+        "title": "Delete engagement",
+        "description": "Delete an engagement and its decisions.",
+        "readOnly": false
+      },
+      {
+        "name": "preview_engagement",
+        "title": "Preview engagement",
+        "description": "Run one visit of an engagement now on one of its accounts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_engagement_decisions",
+        "title": "List engagement decisions",
+        "description": "List what the visits of an engagement decided, newest first, kept 30 days.",
+        "readOnly": true
+      },
+      {
+        "name": "mark_engagement_decision",
+        "title": "Mark engagement decision",
+        "description": "Mark a decision of an engagement wrong, with a note of what was wrong, or remove the mark with wrong false.",
+        "readOnly": false
+      },
+      {
+        "name": "suggest_engagement_change",
+        "title": "Suggest engagement change",
+        "description": "Get a new brief, rules and chance for an engagement from its decisions marked wrong (the newest 50 of the last 30 days), so that those posts are decided the other way and the rest stays as the engagement asks.",
+        "readOnly": true
+      },
+      {
+        "name": "undo_engagement",
+        "title": "Undo engagement",
+        "description": "Reverse what an engagement did.",
+        "readOnly": false
+      },
+      {
+        "name": "engagement_results",
+        "title": "Engagement results",
+        "description": "Read what the acts of an engagement achieved in the last 7 or 30 days, per account and per choice reason.",
+        "readOnly": true
+      }
+    ]
+  }
+}
