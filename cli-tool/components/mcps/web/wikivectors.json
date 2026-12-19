@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wikivectors": {
+      "description": "WikiVectors MCP Server - Search current English Wikipedia (updated within the hour, CC BY-SA 4.0) with hybrid keyword and semantic search, cited answers (or no-answer instead of guessing), batch claim checks, full pages, infobox facts, wikitables, entity resolution, similar passages, title search, and live edit feeds. Remote Streamable HTTP server hosted by wikivectors.com (free tier: 1,000 searches/month, no credit card). Uses OAuth 2.1 authentication; an API key in Authorization: Bearer or keyless free tries on /mcp is also supported. Docs: https://wikivectors.com/docs/mcp",
+      "type": "http",
+      "url": "https://wikivectors.com/mcp/connect"
+    }
+  }
+}
