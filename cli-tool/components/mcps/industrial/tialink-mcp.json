@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "tialink": {
+      "description": "Operate a Siemens TIA Portal project (V17-V21, Windows) through the TiaLink gateway: hardware and networks, FB/FC/DB/UDT blocks, SCL, compile, download to S7-PLCSIM Advanced, read back. Runs `npx tialink-mcp` on the client machine - about 400 lines of MIT JavaScript that forward MCP JSON-RPC to the gateway over Streamable HTTP (default http://127.0.0.1:8080/mcp); no telemetry, no other network calls. The gateway is a separate paid Windows app that must run on the same machine as TIA Portal, and without it every tool call fails.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tialink-mcp"
+      ],
+      "env": {
+        "TIALINK_URL": "http://127.0.0.1:8080/mcp"
+      }
+    }
+  }
+}
