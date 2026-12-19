@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sharp-radar": {
+      "description": "Polymarket whale trade ($2.5k+), multi-wallet convergence cluster, and UMA Optimistic Oracle dispute / 2-hour challenge-window scanner (OracleWatch). Exposes free get_sharp_signals and get_uma_disputes tools with deterministic 0-100 scoring. Public endpoint, no API key required for free tier.",
+      "type": "http",
+      "url": "https://sharp.monis.dpdns.org/mcp"
+    }
+  }
+}
