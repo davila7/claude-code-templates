@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "floo": {
+      "description": "Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Remote MCP server (Streamable HTTP) with 40 tools including list_orgs, list_apps, create_app, plan_deploy, list_deploys, get_logs and set_env_var. Authenticate with OAuth or an Authorization: Bearer header using your Floo API key (FLOO_KEY). Docs: https://getfloo.com/docs/guides/mcp",
+      "type": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
+      }
+    }
+  }
+}
