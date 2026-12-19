@@ -1,0 +1,10 @@
+{
+  "repo": "inhotel-io/govisit-toolkit",
+  "path": "skills/govisit-get-policies",
+  "commit": "b32a16693ec6beb70ac7066eb45fab3f817096eb",
+  "license": "MIT",
+  "author": "inHotel Sàrl",
+  "include": [
+    "SKILL.md"
+  ]
+}
