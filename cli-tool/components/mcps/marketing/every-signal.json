@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "every-signal": {
+      "description": "Hosted MCP server from Every Signal: marketing evidence for copy, landing pages, onboarding, pricing, email and ads. Sector briefs, task playbooks, published company teardowns and measured funnel benchmarks, each fact tagged verified, estimate, inferred or rumour. Read-only, no sign-in or API key; it receives only the tool arguments. Site: https://everysignal.com",
+      "type": "http",
+      "url": "https://everysignal.com/mcp/directory?ref=claude-code-templates"
+    }
+  }
+}
