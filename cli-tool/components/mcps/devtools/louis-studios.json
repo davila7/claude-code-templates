@@ -1,0 +1,184 @@
+{
+  "mcpServers": {
+    "louis-studios": {
+      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 28 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. It also shoots the app or site on iPhone and MacBook as studio-lit photos and videos, rendered on the user's own machine. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
+      "type": "http",
+      "url": "https://louisstudios.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LOUIS_STUDIOS_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "louis-studios": [
+      {
+        "name": "create_direction",
+        "title": "Design a direction",
+        "description": "Designs a direction for the app from a brief: palette, type, shape and motion (the first version of the designer).",
+        "readOnly": false
+      },
+      {
+        "name": "update_direction",
+        "title": "Adjust the direction",
+        "description": "Changes a direction when the user wants it different.",
+        "readOnly": false
+      },
+      {
+        "name": "compose_section",
+        "title": "Compose a section",
+        "description": "Designs one finished section of the app (hero, nav, features, stats, cta or loading) around Louis Studios components tailored to the direction: colours, copy, speed and layout set for this user.",
+        "readOnly": true
+      },
+      {
+        "name": "recommend_components",
+        "title": "Recommend components",
+        "description": "Picks Louis Studios components for each part of an app (hero, buttons and controls, navigation, data and cards, loading, AI and voice).",
+        "readOnly": true
+      },
+      {
+        "name": "tailor_component",
+        "title": "Tailor a component",
+        "description": "Configures one component for the direction: its colours from the palette, its text from the user's copy, its pace from the motion.",
+        "readOnly": true
+      },
+      {
+        "name": "search_components",
+        "title": "Search the library",
+        "description": "Search Louis Studios components by words, category and colour.",
+        "readOnly": true
+      },
+      {
+        "name": "get_component",
+        "title": "Read a component",
+        "description": "Everything about one component: what it does, every prop with its type, default and meaning, which props the designer can tailor, and the file name.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_component",
+        "title": "Look at a component",
+        "description": "A still image of the component as it looks on the site, with links to its page and video.",
+        "readOnly": true
+      },
+      {
+        "name": "install_component",
+        "title": "Install a component",
+        "description": "Delivers a component licensed to the account.",
+        "readOnly": false
+      },
+      {
+        "name": "account_status",
+        "title": "Account",
+        "description": "The account behind the key, its plan, the coins it has left and the components it has unlocked (each stays open 30 days).",
+        "readOnly": true
+      },
+      {
+        "name": "design_options",
+        "title": "Show three directions",
+        "description": "Call this first, before any page or component work on a new site, once you know what the site is (ask for the brand, what it does, who it is for, the mood and any brand colours if you cannot read...",
+        "readOnly": true
+      },
+      {
+        "name": "set_direction",
+        "title": "Save the direction",
+        "description": "Call this once the user has picked one of the design_options (pass the same brief plus option 1, 2 or 3), or straight away when the user already knows the look (pass world, blend and knobs, or a...",
+        "readOnly": false
+      },
+      {
+        "name": "adjust_direction",
+        "title": "Adjust the direction",
+        "description": "Call this whenever the user wants the look changed after a direction exists, before composing or fitting anything again.",
+        "readOnly": false
+      },
+      {
+        "name": "fit_component",
+        "title": "Install a component, fitted to the site",
+        "description": "Installs a component licensed to the account, fully fitted to the direction: its colours and type become the product's, and its motion speed and intensity, corners, stroke and border weight,...",
+        "readOnly": false
+      },
+      {
+        "name": "fit_preview",
+        "title": "What fitting a component changes",
+        "description": "Lists, in plain words, what fit_component will change in one component for a direction (colours, motion, corners, stroke, density, light or dark build, copy) and what stays as made and why, plus...",
+        "readOnly": true
+      },
+      {
+        "name": "browse_rooms",
+        "title": "Browse the rooms",
+        "description": "Every room of the studio: the library, the Island Room, the Sakura Collection, the Icon Room, the Dot Room and the Logo Room, with what each is for and how many items it holds.",
+        "readOnly": true
+      },
+      {
+        "name": "get_icons",
+        "title": "Get icons drawn for the site",
+        "description": "Icon Room icons drawn for the product: the stroke weight from the direction's world and borders, the size from its type scale, the accent and quiet parts from its colour tokens (the main stroke is...",
+        "readOnly": false
+      },
+      {
+        "name": "get_dots",
+        "title": "Get dots drawn for the site",
+        "description": "Dot Room dots in the product's palette.",
+        "readOnly": false
+      },
+      {
+        "name": "make_mark",
+        "title": "Make a mark for the brand",
+        "description": "Draws a mark for the brand from the Logo Room: its initials (or letters you choose) alone or in a circle, rounded or square container, drawn in the direction's colours and weight, flat or with a...",
+        "readOnly": false
+      },
+      {
+        "name": "plan_site",
+        "title": "Plan a site",
+        "description": "Maps a brief to a whole site: the pages for the site type and, for each, the ordered blocks with the variant the direction's world favours, the Louis Studios component picked for it and why.",
+        "readOnly": true
+      },
+      {
+        "name": "compose_page",
+        "title": "Compose a page",
+        "description": "Designs one page as finished TSX files: the page file, one file per block (nav, hero, sections, footer) and the site layer CSS, laid out for the direction's world, responsive from phone to...",
+        "readOnly": true
+      },
+      {
+        "name": "compose_block",
+        "title": "Compose a block",
+        "description": "Designs one block as a finished TSX file in the direction's world: nav, hero, features, stats, cta, loading, footer, pricing, faq, testimonials, logos, gallery, timeline, contact, feature-icons,...",
+        "readOnly": true
+      },
+      {
+        "name": "review_page",
+        "title": "Review a page",
+        "description": "Checks a composed page for contrast, phone width, alt text, reduced motion and stray colours before the user sees it.",
+        "readOnly": true
+      },
+      {
+        "name": "remix_preview",
+        "title": "What can be reworked in a component",
+        "description": "Shows what a component is made of and what you could reshape in its code: its props, its constants by kind (colours, content, sizes, timing), its drawing code, effects and the outline of what it...",
+        "readOnly": true
+      },
+      {
+        "name": "remix_component",
+        "title": "Install a component to rework",
+        "description": "Installs a component licensed to the account as code you are free to rework for this project: restructure its layout, move its styles into the project's styling system, swap its parts for the...",
+        "readOnly": false
+      },
+      {
+        "name": "check_remix",
+        "title": "Check a component you reworked",
+        "description": "Checks a component file after you changed its code.",
+        "readOnly": true
+      },
+      {
+        "name": "showroom_options",
+        "title": "Showroom options",
+        "description": "Everything a Showroom shoot can use: iPhone 18 Pro Max, iPhone Duo and MacBook Pro with their finishes, shots, 30 camera moves, lights, kits, aspects and sizes, plus the prices and the account's coins.",
+        "readOnly": true
+      },
+      {
+        "name": "showroom_shoot",
+        "title": "Plan a Showroom shoot",
+        "description": "Plans brand photos and videos of the user's design, app or website on iPhone or MacBook and returns one command that renders them on the user's machine, in its own Chrome without a window.",
+        "readOnly": false
+      }
+    ]
+  }
+}
