@@ -61,6 +61,18 @@ import {
 } from './policy.ts'
 import type { Decision, Effort, PolicyConfig, Provider, Tier } from './policy.ts'
 
+const supportsWorkflowModelRewrite = (version: string): boolean => {
+  const release = /^(\d+)\.(\d+)\.(\d+)(-[\da-z.-]+)?(?:\+[\da-z.-]+)?$/i.exec(version)
+  if (!release) return false
+
+  const major = Number(release[1])
+  const minor = Number(release[2])
+  const patch = Number(release[3])
+  if (major !== 2) return major > 2
+  if (minor !== 1) return minor > 1
+  return patch > 300 || (patch === 300 && !release[4])
+}
+
 export const register: Register = (on, options) => {
   const text = (key: string, fallback: string) =>
     typeof options[key] === 'string' && options[key] ? (options[key] as string) : fallback
@@ -124,6 +136,7 @@ export const register: Register = (on, options) => {
   let announced = false
   let appliedTurnId: string | undefined
   let applied: { model?: string; effort?: Effort } | null = null
+  let workflowModelRewrite: Promise<boolean> | undefined
 
   on('prompt.submit', async ($, e, next) => {
     // Before the routing guards: a module whose switches are all off has still
@@ -273,9 +286,22 @@ export const register: Register = (on, options) => {
     // A fork inherits its parent's model; `model` is ignored for it. A resumed
     // agent keeps the model it started on (2.1.299: a hook can only refuse a
     // resume), and its `prompt` is the resuming message, not the task. A
-    // workflow agent is routed like any other: its `model` rewrite applies
-    // since 2.1.300.
+    // workflow agent can change models starting with Claude Code 2.1.300.
     if (!routeSubagentModel || e.fork || e.resume) return next(e)
+
+    if (e.workflow || e.subagentType === 'workflow-subagent') {
+      workflowModelRewrite ??= (async () => {
+        const { base, version } = await $.session.version()
+        return supportsWorkflowModelRewrite(base ?? version)
+      })().catch(() => false)
+
+      if (!(await workflowModelRewrite)) {
+        if (logDecisions) {
+          $.ui.log(`[jev-model-router] ${e.subagentType}: workflow model routing requires Claude Code 2.1.300 or later`)
+        }
+        return next(e)
+      }
+    }
 
     if (!unusableReported) {
       unusableReported = true
