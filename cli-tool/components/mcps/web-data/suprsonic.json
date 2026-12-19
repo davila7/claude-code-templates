@@ -42,13 +42,13 @@
         "name": "images",
         "title": "Image Generation",
         "description": "Generate images from text prompts.",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "tts",
         "title": "Text-to-Speech",
         "description": "Convert text to speech audio.",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "stt",
@@ -60,7 +60,7 @@
         "name": "sound-generate",
         "title": "Sound Generation",
         "description": "Generate sound effects and short music tracks from text prompts (NOT speech: use tts for spoken voice).",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "sms",
@@ -108,19 +108,19 @@
         "name": "subtitle",
         "title": "Subtitles",
         "description": "Generate SRT/VTT subtitles from audio or video.",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "file-convert",
         "title": "File Conversion",
         "description": "Convert documents, web pages, spreadsheets and images between formats.",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "bg-remove",
         "title": "Background Removal",
         "description": "Remove the background from any image, at the image's own size or a smaller one you choose.",
-        "readOnly": true
+        "readOnly": false
       },
       {
         "name": "screenshot",
