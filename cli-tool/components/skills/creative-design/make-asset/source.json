@@ -1,7 +1,11 @@
 {
   "repo": "imagine-art/skills",
-  "path": "",
+  "path": "skills/make-asset",
   "commit": "315a95e165e44fb878eee12c42813ae0136746eb",
   "license": "MIT",
-  "author": "ImagineArt"
+  "author": "ImagineArt",
+  "include": [
+    "SKILL.md",
+    "references"
+  ]
 }
