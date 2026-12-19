@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "valorbrain": {
+      "description": "ValorBrain hosted remote MCP server (Streamable HTTP). Shared memory for teams of AI agents: dated keyed facts, decisions, lessons and handoffs that every agent and person on a project reads, so a new Claude Code session starts from the current state of the work. Call memory_prepare at the start of a session to get the relevant facts, open tasks and recent changes. Sign in with OAuth 2.1 (dynamic client registration) on first connect through /mcp, or send a ValorBrain token as an Authorization: Bearer vbm_... header. Runs nothing locally; what your agent stores is sent to and kept on ValorBrain's hosted service (mcpbrain.valor.digital), scoped per project. Free plan for one person and one project, no card. Docs: https://docs.valorbrain.com.br/en/docs/integrations/claude-code | MIT CLI (stdio proxy): npx -y @valorbrain/cli mcp | Official MCP Registry: io.github.ValorBrain/valorbrain",
+      "type": "http",
+      "url": "https://mcpbrain.valor.digital/mcp"
+    }
+  }
+}
