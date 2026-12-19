@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "msg91": {
+      "description": "MSG91 is a cloud communication platform with APIs for SMS, WhatsApp, email, voice calls and OTP verification. This MCP server lets AI assistants use the MSG91 API operations supported by the integration. Tools: search_msg91_docs, get_msg91_api_docs, call_any_read_api_of_msg91, call_any_api_of_msg91 and quickstart-msg91. Uses OAuth: sign in when your client prompts. It has write access: call_any_api_of_msg91 can make API calls on your MSG91 account, such as sending messages. Available capabilities depend on the permissions of the connected account. Pricing: free.",
+      "type": "http",
+      "url": "https://mcp.msg91.com/mcp"
+    }
+  }
+}
