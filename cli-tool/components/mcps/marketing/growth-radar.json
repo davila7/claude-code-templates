@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "growth-radar": {
+      "description": "Growth Radar hosted MCP server. Reads a website's audit, search performance, Core Web Vitals and AI visibility, and works through its list of improvements. Needs a Growth Radar account (OAuth sign-in): free plan for one site, paid plans add AI reports.",
+      "type": "http",
+      "url": "https://growthradar.app/api/mcp"
+    }
+  }
+}
