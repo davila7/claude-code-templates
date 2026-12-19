@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "transcribe-so": {
+      "description": "Find who said what and exactly when in YouTube videos, podcasts and recordings. Hosted Streamable HTTP server for transcribe.so with speaker-labelled transcripts, transcript search, cited answers, chapters, subtitles and clips. Sign in with OAuth in the browser, or send an Authorization Bearer API key. $3 free credit, no card required, then plans from $9 a month. Website https://transcribe.so",
+      "type": "http",
+      "url": "https://transcribe.so/mcp"
+    }
+  }
+}
