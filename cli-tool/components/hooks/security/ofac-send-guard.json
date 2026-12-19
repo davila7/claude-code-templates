@@ -1,0 +1,24 @@
+{
+  "description": "Screens the recipient before Claude signs a transaction. A PreToolUse hook on Bash that, for Foundry's cast send and cast mktx (and the s / m aliases), checks every literal EVM address in the command against the US Treasury OFAC SDN list: a listed address is denied; a recipient behind a shell variable or ENS name, a command it cannot read, or a failed lookup asks you first; otherwise it stays silent and your normal permissions apply. The lookup is the free ofac_check tool of the OnchainCheck MCP server (https://onchaincheck.dev/mcp/wallet-screen), run by a third party: no API key, wallet or payment, and only the addresses are sent, never the command, private key or RPC URL. It does not see addresses packed in raw calldata, forge scripts, other wallet CLIs or obfuscated commands, so it is a guard against mistakes, not a sandbox or a compliance program. Requires python3.",
+  "supportingFiles": [
+    {
+      "source": "ofac-send-guard.py",
+      "destination": ".claude/hooks/ofac-send-guard.py",
+      "executable": true
+    }
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/ofac-send-guard.py\"; [ -f \"$f\" ] || f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/ofac-send-guard.py\"; python3 \"$f\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
