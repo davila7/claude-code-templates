@@ -1,0 +1,6 @@
+{
+  "repo": "sattyamjjain/agent-airlock",
+  "path": "plugins/agent-airlock/skills/airlock",
+  "commit": "76370bc779794ef1adff4d8b96ae0247b1a6392d",
+  "license": "Apache-2.0"
+}
