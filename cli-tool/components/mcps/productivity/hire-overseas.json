@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hire-overseas": {
+      "description": "Hire Overseas remote MCP server (keyless Streamable HTTP, no API key required for search). Search 78,000+ vetted remote professionals across the Philippines, Latin America, and Africa, scope roles, benchmark global salaries, estimate hiring savings, review anonymized resumes, create shortlists, and request introductions. Docs: https://github.com/Hire-Overseas/hire-overseas-mcp",
+      "type": "http",
+      "url": "https://api.hireoverseas.com/mcp"
+    }
+  }
+}
