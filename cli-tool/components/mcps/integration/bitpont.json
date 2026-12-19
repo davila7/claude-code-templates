@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "bitpont": {
+      "description": "Connects Claude Code to Bitpont over HTTPS to inspect token addresses and request swap and bridge quotes. Public discovery needs no API key. Tool inputs go to Bitpont. The dispatcher can also submit transactions with the required permissions and wallet authorization. Docs: https://www.bitpont.com/developers/agent-connections/",
+      "type": "http",
+      "url": "https://www.bitpont.com/api/v1/mcp"
+    }
+  },
+  "mcpTools": {
+    "bitpont": [
+      {
+        "name": "bitpont_searchTools",
+        "description": "Finds capabilities by name, product or route.",
+        "readOnly": true
+      },
+      {
+        "name": "bitpont_getTool",
+        "description": "Returns a capability’s input schema, permissions, annotations and product scope.",
+        "readOnly": true
+      },
+      {
+        "name": "bitpont_callTool",
+        "description": "Calls a selected capability with its arguments. Depending on the capability and permissions, it can read data, change state or submit a transaction.",
+        "readOnly": false
+      }
+    ]
+  }
+}
