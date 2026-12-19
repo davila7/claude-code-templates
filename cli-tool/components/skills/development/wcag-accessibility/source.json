@@ -1,0 +1,17 @@
+{
+  "repo": "mrKanoh/wcag-accessibility-audit-skill",
+  "path": "",
+  "commit": "43dddef6fd1b6974112ea4e772c5289ce4d5ebbb",
+  "license": "MIT",
+  "author": "mrKanoh",
+  "include": [
+    "SKILL.md",
+    "RESOURCES.md",
+    "references",
+    "data",
+    "scripts",
+    "templates",
+    "prompts",
+    "examples"
+  ]
+}
