@@ -1,0 +1,8 @@
+{
+  "repo": "JardiniTsai/spider-web",
+  "path": "skills/spider-web",
+  "commit": "85af07056197751498c401c0a924a1bb2d13124f",
+  "license": "MIT",
+  "author": "JardiniTsai",
+  "include": ["SKILL.md", "agents"]
+}
