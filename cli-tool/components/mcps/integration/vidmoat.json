@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vidmoat": {
+      "description": "Official Vidmoat remote MCP server (api.vidmoat.com). Vidmoat is a hosted AI video editor: import footage, edit a real multi-track timeline (cuts, captions, titles, music, colour, reframing), preview frames and render MP4s from Claude Code. Uses OAuth: after installing, run /mcp in Claude Code to sign in with your Vidmoat account. Pricing: free Hobby plan (OAuth uses your plan's credits); paid plans from $19/mo; live API keys need the Studio plan ($49/mo), test keys are free. Docs: https://developer.vidmoat.com/developer/docs/mcp",
+      "type": "http",
+      "url": "https://api.vidmoat.com/api/mcp"
+    }
+  }
+}
