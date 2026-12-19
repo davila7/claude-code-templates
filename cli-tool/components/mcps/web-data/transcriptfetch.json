@@ -1,9 +1,85 @@
 {
   "mcpServers": {
     "transcriptfetch": {
-      "description": "Remote MCP server for video transcripts: YouTube, TikTok and Instagram videos and direct media file URLs, with timestamps. Captions come first; when a video has none, its audio is transcribed. Also searches YouTube, TikTok and Instagram and lists a YouTube channel's or playlist's videos. Sign in with OAuth in the browser or send an Authorization: Bearer header with an API key; 50 free credits at sign-up, failed requests are free.",
+      "description": "Remote MCP server for video transcripts: YouTube, TikTok and Instagram videos and direct media file URLs, with timestamps. Captions come first; for a video without captions, get_transcript with ai_fallback: true transcribes the audio (1 credit per started 5 minutes). Also searches YouTube, TikTok and Instagram and lists a YouTube channel's or playlist's videos. Sign in with OAuth in the browser when Claude Code connects; to use an API key instead, add it with claude mcp add --header \"Authorization: Bearer YOUR_KEY\". 50 free credits at sign-up, failed requests are free.",
       "type": "http",
       "url": "https://transcriptfetch.com/mcp"
     }
+  },
+  "mcpTools": {
+    "transcriptfetch": [
+      {
+        "name": "get_transcript",
+        "title": "Get video transcript",
+        "description": "Transcript of a YouTube, TikTok or Instagram video or a media file URL, with timestamps. Captions first; when there are none, a second call with ai_fallback: true transcribes the audio.",
+        "readOnly": true
+      },
+      {
+        "name": "search_videos",
+        "title": "Search videos",
+        "description": "Searches YouTube, TikTok or Instagram for videos matching a query.",
+        "readOnly": true
+      },
+      {
+        "name": "search_channels",
+        "title": "Search channels",
+        "description": "Searches YouTube for channels or playlists matching a query.",
+        "readOnly": true
+      },
+      {
+        "name": "list_channel_videos",
+        "title": "List channel videos",
+        "description": "Lists a YouTube channel's or a TikTok or Instagram profile's videos, optionally with the first transcripts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_channel_playlists",
+        "title": "List channel playlists",
+        "description": "Lists a YouTube channel's playlists or podcasts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_playlist_videos",
+        "title": "List playlist videos",
+        "description": "Lists the videos in a YouTube or TikTok playlist.",
+        "readOnly": true
+      },
+      {
+        "name": "get_credits",
+        "title": "Check credit balance",
+        "description": "Shows the account's remaining credits. Free.",
+        "readOnly": true
+      },
+      {
+        "name": "list_monitors",
+        "title": "List monitors",
+        "description": "Lists the account's monitors: what each watches and when it last checked.",
+        "readOnly": true
+      },
+      {
+        "name": "get_new_videos",
+        "title": "Get new videos from monitors",
+        "description": "Reads the new videos the account's monitors found, with transcripts where enabled.",
+        "readOnly": true
+      },
+      {
+        "name": "create_monitor",
+        "title": "Create a monitor",
+        "description": "Starts watching a YouTube channel or a TikTok or Instagram profile for new videos. Each check costs a credit.",
+        "readOnly": false
+      },
+      {
+        "name": "check_monitor_now",
+        "title": "Check a monitor now",
+        "description": "Runs a monitor's check now and returns the new videos it found.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_monitor",
+        "title": "Delete a monitor",
+        "description": "Deletes a monitor and the new videos it found.",
+        "readOnly": false
+      }
+    ]
   }
 }
