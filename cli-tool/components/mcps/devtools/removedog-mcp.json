@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "removedog": {
+      "description": "RemoveDog remote Streamable HTTP MCP server for stripping embedded EXIF, GPS, XMP, and generator metadata from JPEG, PNG, WebP, AVIF, and HEIC images (up to 30 MiB) and optionally reporting detected metadata field names (capped at 80 entries; no raw values exposed). Hosted at https://remove.dog/mcp, free, no account or API key required. Requires explicit user permission before uploading a local file via signed HTTP PUT; never fetches external URLs; outputs a metadata-stripped preview capped at 250,000 pixels with no simulated EXIF and leaves the local original untouched. Official MCP Registry: io.github.0xDrummer/removedog-mcp@0.1.0. Docs: https://remove.dog/mcp/install. Setup repo: https://github.com/0xDrummer/removedog-mcp.",
+      "type": "http",
+      "url": "https://remove.dog/mcp"
+    }
+  },
+  "mcpTools": {
+    "removedog": [
+      {
+        "name": "prepare_image_cleanup",
+        "readOnly": false,
+        "description": "Reserve a signed HTTP PUT upload for one local image (JPEG, PNG, WebP, AVIF, HEIC, or HEIF, up to 30 MiB) with user permission to create a metadata-stripped preview. Never fetches external image URLs."
+      },
+      {
+        "name": "start_image_cleanup",
+        "readOnly": false,
+        "description": "Queue the metadata cleanup job after the signed upload completes using the private jobToken returned by prepare_image_cleanup. Leaves the local source file untouched."
+      },
+      {
+        "name": "get_image_cleanup",
+        "readOnly": true,
+        "description": "Check cleanup job status and retrieve a short-lived downloadUrl for the metadata-stripped preview (capped at 250,000 pixels, no simulated EXIF). Optionally returns detected metadata field names before and after cleanup."
+      }
+    ]
+  }
+}
