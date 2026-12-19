@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "print-drop": {
+      "description": "PrintDropHQ: Preflight, print, and ship menus, flyers, posters, stickers, business cards, and booklets. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://printdrophq.com/connect",
+      "type": "http",
+      "url": "https://printdrophq.com/mcp"
+    }
+  }
+}

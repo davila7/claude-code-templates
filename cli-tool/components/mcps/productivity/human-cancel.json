@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "human-cancel": {
+      "description": "HumanCancel: Real human advocates sit on hold to cancel subscriptions and negotiate lower bills. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://humancancel.com/connect",
+      "type": "http",
+      "url": "https://humancancel.com/mcp"
+    }
+  }
+}

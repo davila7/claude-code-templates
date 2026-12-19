@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "file-it": {
+      "description": "PortalFiler: Submit legacy web forms and business or civic portals with verified confirmation proof. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://portalfiler.com/connect",
+      "type": "http",
+      "url": "https://portalfiler.com/mcp"
+    }
+  }
+}

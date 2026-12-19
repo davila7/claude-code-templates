@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "get-real-quotes": {
+      "description": "GetRealQuotes: Real human operators call local vendors and return 3 itemized quotes. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://getrealquotes.com/connect",
+      "type": "http",
+      "url": "https://getrealquotes.com/mcp"
+    }
+  }
+}
