@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "imagineart": {
-      "description": "Official ImagineArt remote MCP server (mcp.imagine.art): generate and edit images and videos, logos, thumbnails, posters, product photos and talking avatars from Claude Code. Requires an ImagineArt account and uses OAuth: after installing, run /mcp in Claude Code to sign in. Generations spend ImagineArt credits, and the paired creative-design/make-asset skill shows the plan and cost before generating. Install this server together with that skill; the skill alone cannot generate. Local Claude Code only for now: cloud /try sessions do not configure remote MCP servers, so generation cannot run there.",
+      "description": "Install together with the creative-design/make-asset skill, then run /mcp in Claude Code to sign in with your ImagineArt account (OAuth, no API key). Official ImagineArt remote MCP server (mcp.imagine.art) for generating and editing images and videos, logos, thumbnails, posters, product photos and talking avatars. Generations spend ImagineArt credits; the skill shows the plan and cost first. Local Claude Code only: cloud /try sessions do not configure remote MCP servers, so generation cannot run there.",
       "type": "http",
       "url": "https://mcp.imagine.art"
     }
