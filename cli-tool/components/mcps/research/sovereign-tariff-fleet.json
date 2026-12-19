@@ -1,0 +1,79 @@
+{
+  "mcpServers": {
+    "sovereign-tariff-fleet": {
+      "description": "Free hosted MCP server (free tier with 8 read-only statutory/research tools + 3 orderbook/intake tools, no API key or signup required; MIT-licensed self-hostable core; optional paid audit packs for commercial engagements) over Streamable HTTP for live US trade, tariff, and procurement compliance powered by Z3 SMT optimization over live USITC 2026HTSRev24 Chapter 99 U.S. Notes, US Census International Trade bilateral flows, SEC EDGAR XBRL tariff-refund disclosures, SAM.gov/USASpending TAA RFI sourcing, CBP Weekly Customs Bulletin 19 U.S.C. 1625(c) revocations, US Court of International Trade 28 U.S.C. 1581(i) opinions, and the US FTZ Board grantee directory. Official MCP Registry: io.github.pjrpjr/sovereign-tariff-fleet | Source: https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "type": "http",
+      "url": "https://tariff.fastmesh.dev/mcp"
+    }
+  },
+  "mcpTools": {
+    "sovereign-tariff-fleet": [
+      {
+        "name": "tariff_xray",
+        "title": "4-Stage USITC HTS & Z3 Tariff X-Ray",
+        "description": "Live 4-stage analysis across USITC HTS/Chapter 99 Notes, SEC EDGAR XBRL Section 301/drawback filers, SAM.gov/USASpending benchmarks, EU TED v3 tenders, and Z3 statutory solvers.",
+        "readOnly": true
+      },
+      {
+        "name": "drawback_substitution_prove",
+        "title": "19 U.S.C. 1313(j)(2) Z3 Drawback Prover",
+        "description": "Verify and optimize 19 U.S.C. 1313(j)(2) 8-digit HTS substitution drawback claims via Z3 Optimize enforcing 5-year lookback, USMCA CA/MX bar, and 99% lesser-of-two limits.",
+        "readOnly": true
+      },
+      {
+        "name": "tariff_tree_invert",
+        "title": "Z3 BOM Tariff-Tree & FTZ Inverter",
+        "description": "Joint Z3 Optimize solver over BOM origin shifts, coupled USMCA/FTA RVC x WTO Art. 8(1)(c) hardware-software decoupling, and US FTZ 19 CFR 146.65 NPF/PF elections.",
+        "readOnly": true
+      },
+      {
+        "name": "rfi_taa_capture_scan",
+        "title": "SAM.gov & EU TED TAA Procurement Scanner",
+        "description": "Live SAM.gov + USASpending + EU TED v3 scanner paired with Z3 48 CFR 25.4 Trade Agreements Act (TAA) & FAR-15 bid-cliff optimizer.",
+        "readOnly": true
+      },
+      {
+        "name": "drawback_exchange_liquidity",
+        "title": "US Census Bilateral HTS Drawback Liquidity",
+        "description": "Query live US Census International Trade API China imports vs. non-USMCA US exports fused with USITC Ch.99 drawback-eligible rates for any 6/8/10-digit HTS code.",
+        "readOnly": true
+      },
+      {
+        "name": "sec_drawback_leaderboard",
+        "title": "SEC EDGAR Tariff & Drawback Leaderboard",
+        "description": "Full-market SEC EDGAR EFTS + XBRL scanner across ranked US public issuers disclosing Section 301, IEEPA, and duty-drawback tariff refunds.",
+        "readOnly": true
+      },
+      {
+        "name": "govcon_rfi_spec_capture",
+        "title": "SAM.gov RFI SOW & SDVOSB Prime Matcher",
+        "description": "Live SAM.gov Sources Sought/Presolicitation SOW harvester + USASpending SDVOSB/HUBZone small-business prime matcher + CO-ready TAA RFI compiler.",
+        "readOnly": true
+      },
+      {
+        "name": "loper_bright_cross_cit_catalysts",
+        "title": "CBP 1625(c) & US CIT 1581(i) Catalyst Feed",
+        "description": "Post-Loper Bright live CBP Customs Bulletin 19 U.S.C. 1625(c) revocation windows + US Court of International Trade (28 U.S.C. 1581(i)) slip opinions + Federal Register notices.",
+        "readOnly": true
+      },
+      {
+        "name": "ftz_syndicate_corridor",
+        "title": "US FTZ Directory & Inverted-Tariff Discovery",
+        "description": "Official US FTZ Board grantee directory (260+ active zones), Z3 live 19 CFR 146.65 inverted-tariff discovery, and corridor reverse-auction RFP/bid inspection.",
+        "readOnly": false
+      },
+      {
+        "name": "drawback_exchange_orderbook",
+        "title": "Cross-Entity 1313(j)(2) Drawback Orderbook",
+        "description": "Inspect or submit anonymized 19 U.S.C. 1313(j)(2) import/export matching lots and verify statutory eligibility via Z3.",
+        "readOnly": false
+      },
+      {
+        "name": "clearing_intake_submit",
+        "title": "Clearinghouse Catalog & Intake",
+        "description": "Inspect verified settlement catalog or submit SHA-256 intake requests for broker, prime-teaming, or FTZ workflows.",
+        "readOnly": false
+      }
+    ]
+  }
+}
