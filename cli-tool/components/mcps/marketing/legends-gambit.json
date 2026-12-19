@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "legends-gambit": {
+      "description": "Legends Gambit MCP Server - Local SEO and market intelligence for Claude Code: Google Maps rank grids priced per point, live verified Google SERPs, keyword demand for up to 25 keywords per call and competitor teardowns. Remote server hosted by CTO Legends. Prepaid wallet, no subscription. Uses OAuth sign-in with Google or GitHub; a Bearer API key from https://gambit.cto-legends.com/wallet also works.",
+      "type": "http",
+      "url": "https://gambit.cto-legends.com/mcp"
+    }
+  }
+}
