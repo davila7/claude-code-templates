@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kleap": {
+      "description": "Kleap builds a live website or app from a plain-language description, then hosts it. This hosted MCP server lets Claude Code create and edit sites, read and change site files, publish with a check that the page is really serving, look at domains, and read form submissions and traffic. Sign in with OAuth on first use. Setup guide: https://kleap.co/mcp",
+      "type": "http",
+      "url": "https://kleap.co/api/mcp"
+    }
+  }
+}
