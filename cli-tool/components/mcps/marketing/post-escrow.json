@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "post-escrow": {
+      "description": "PostEscrow: Direct-publisher guest posts backed by 12-month live escrow Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://postescrow.com/connect",
+      "type": "http",
+      "url": "https://postescrow.com/mcp"
+    }
+  }
+}

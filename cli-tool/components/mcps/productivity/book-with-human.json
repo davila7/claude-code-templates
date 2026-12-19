@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "book-with-human": {
+      "description": "BookWithHuman: Real human assistants call venues that do not offer online booking and lock in your slot. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://bookwithhuman.com/connect",
+      "type": "http",
+      "url": "https://bookwithhuman.com/mcp"
+    }
+  }
+}

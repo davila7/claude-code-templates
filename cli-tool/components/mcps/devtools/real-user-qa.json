@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "real-user-qa": {
+      "description": "RealUserQA: Real human QA testers test your URL, signup, or checkout flow and return a 3-minute bug video. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://realuserqa.com/connect",
+      "type": "http",
+      "url": "https://realuserqa.com/mcp"
+    }
+  }
+}

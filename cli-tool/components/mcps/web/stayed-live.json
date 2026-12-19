@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "stayed-live": {
+      "description": "StayedLive: 24/7 website, competitor change, restock, and backlink takedown monitor Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://stayedlive.com/connect",
+      "type": "http",
+      "url": "https://stayedlive.com/mcp"
+    }
+  }
+}
