@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "throng": {
-      "description": "Run verified repository checks and coordinate coding agents over local stdio. Requires mise on PATH. The first launch installs Throng 0.5.20 via Aqua. Use trusted repositories and approve each tool call. Swarms use your configured model provider.",
+      "description": "Run verified repository checks and coordinate coding agents over local stdio. Requires mise on PATH and a platform supported by the Throng 0.5.20 release. The first launch installs the pinned release via Aqua with project mise configuration disabled. Throng can read local repository files and configured vault notes, execute project commands, and apply edits. Swarm and model-backed tool calls can send repository context to your configured model provider and incur usage charges. Use trusted repositories and approve each tool call.",
       "command": "mise",
       "args": [
         "--no-config",
@@ -12,5 +12,89 @@
         "mcp"
       ]
     }
+  },
+  "mcpTools": {
+    "throng": [
+      {
+        "name": "throng_swarm",
+        "description": "Start a swarm of coding agents on a repository. Each agent works in its own isolated overlay of the repo; every build/test goes through throng's shared verification engine (content-addressed cache, merged identical runs, hidden desktop so tests never open windows). Fan-out: all agents attack the same goal and the best verified change wins. Returns immediately with an id; follow with throng_status (it can block until done). The user's files are not touched until throng_apply."
+      },
+      {
+        "name": "throng_improve",
+        "description": "\"Make it better\": start a self-improving swarm on a repository. Each round a planner picks the most valuable work using what earlier rounds learned: new features, commands, tools and integrations (ambition grow), fixes for bugs, missing tests and error handling (ambition fix), or a mix (both, the default), as many agents as needed work them in parallel, only engine-verified changes are merged, and a reflection agent writes lessons into the project's knowledge base. Lessons are measured (shown to some agents, withheld from others) so only ones that raise the success rate survive. Returns an id; follow with throng_status. Nothing touches the user's files until throng_apply."
+      },
+      {
+        "name": "throng_knowledge",
+        "description": "What swarms have learned about a repository: lessons with their measured effect on agent success, how many agents have worked on it, recent attempts and why they failed, files that tend to break tests, flaky tests. Read this before working on a repo throng has seen."
+      },
+      {
+        "name": "throng_vault_search",
+        "description": "Search the user's Obsidian vault (configured in the user config [vault] or THRONG_VAULT). Returns the top 10 notes: path, title and best excerpt, redacted. Read-only."
+      },
+      {
+        "name": "throng_vault_read",
+        "description": "Read one note from the user's Obsidian vault by the path throng_vault_search returned (redacted, size-capped). Read-only."
+      },
+      {
+        "name": "throng_forge",
+        "description": "Forge a new command-line tool. Describe it and give examples (arguments, optional stdin, the exact expected stdout and exit code); the examples become acceptance tests the swarm cannot edit. throng scaffolds a Rust crate in ~/throng-tools/<name>, runs a swarm (Claude Code agents by default) until every acceptance test passes, then builds it and installs it in ~/throng-tools/bin, where later swarms and Claude Code can use it. The tool's git history records every round. Returns the swarm id; follow with throng_status, then throng_forged."
+      },
+      {
+        "name": "throng_objective_status",
+        "description": "Status table of a `throng objective` (target / current / ceiling / met / near_ceiling per metric) as JSON. Pass the id returned by throng_objective_run to also get that background run's progress."
+      },
+      {
+        "name": "throng_objective_run",
+        "description": "Start the objective loop in the background (measure the scoreboard, up to `cycles` times, stopping early when every target is met) and return an id at once. Follow it with throng_objective_status."
+      },
+      {
+        "name": "throng_decide_run",
+        "description": "Decide between the arms of a `throng decide` spec from its measured evidence (adopt, reject or experiment) and write a replayable decision record. Returns the record. This is how arms are selected: run it, follow it, and check each action with throng_gate."
+      },
+      {
+        "name": "throng_discover_next",
+        "description": "Choose the next experiment actions across a root (measure, build, drop, hold) by verified-capability value per hour and per dollar, and write a replayable record under .throng/discover/records. Authorized tags (measure:<slug>:<arm>, build:<goal>, drop:<slug>:<arm>) are checked with throng_gate using slug 'discover'. It never adopts anything."
+      },
+      {
+        "name": "throng_gate",
+        "description": "Check that a decision record authorizes an action tag: the record hashes to its id, its evidence is intact, it replays, and no later record revokes the tag. An error result means: do not take the action."
+      },
+      {
+        "name": "throng_forged",
+        "description": "Tools throng has forged: name, what it does, usage, status (building, ready, failed), acceptance tests passed, and the installed binary's path. Ready tools can be run directly from that path."
+      },
+      {
+        "name": "throng_tool_requests",
+        "description": "Open-source tools the swarm's agents asked the user to install, with why and a suggested install command, most requested first. throng never installs anything itself; relay these to the user if they would help."
+      },
+      {
+        "name": "throng_status",
+        "description": "Progress of a swarm: counts by agent state, each agent's state and last check, and recent notable events. Pass wait_seconds to block until the swarm finishes (or that many seconds pass); when finished the result is included."
+      },
+      {
+        "name": "throng_result",
+        "description": "Final result of a finished swarm: status, winner, the engine's verification of the final change, and the full patch text."
+      },
+      {
+        "name": "throng_agent",
+        "description": "One agent's transcript: its task, reasoning text, tool calls with results and diffs, and checks. Use it to see why an agent failed."
+      },
+      {
+        "name": "throng_apply",
+        "description": "Write a finished swarm's verified change into the repository's working tree. Refuses, writing nothing, if any file it touches was edited since the swarm started. Only call this when the user wants the change applied."
+      },
+      {
+        "name": "throng_stop",
+        "description": "Stop a running swarm. Agents finish their current step; the result is still recorded."
+      },
+      {
+        "name": "throng_verify",
+        "description": "Run a repository's build and tests through the verification engine and return real results (exit codes, pass/fail counts, failing test names, output tails). Results are cached by content, so re-running unchanged code is instant, and a changed file re-runs only the test units that depend on it. Rust projects are understood natively; other languages via a throng.toml [check.NAME] run=... entry. Test processes run on a hidden desktop and cannot open windows."
+      },
+      {
+        "name": "throng_env",
+        "description": "What throng can use on this machine: CPU lanes, memory, whether Ollama is running and which models it has, which hosted-provider keys are set."
+      }
+    ]
   }
 }
