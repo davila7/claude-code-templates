@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "dextrading": {
+      "description": "DexTrading remote MCP server (streamable HTTP, read-only, no account or API key). Free. On-chain copy-trading research: traders worth copying on Solana, BNB Chain, Base and Robinhood Chain ranked by profit that holds up, wallet report cards with red flags and a verdict, side-by-side comparisons, copy squads of proven wallets that buy a coin only when several agree, and what smart money is buying now (report cards and smart-money buys also on Ethereum, Arbitrum and Optimism). It never trades: copy links open DexTrading's form, and nothing happens until the user confirms there. General information, not personal investment advice.",
+      "type": "http",
+      "url": "https://dextrading.com/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "dextrading": [
+      {
+        "name": "find_traders_to_copy",
+        "title": "Find traders to copy",
+        "description": "Lists the best on-chain traders to copy right now on a chain, leaving out launchers of their own coins, impossible numbers and inactive wallets. Each comes with a report card and a copy link.",
+        "readOnly": true
+      },
+      {
+        "name": "trader_report_card",
+        "title": "Trader report card",
+        "description": "Grades one wallet: its rank, profit taken and all-in profit, win rate, hold time, best coin, red flags and a verdict (good pick, copy with care or avoid).",
+        "readOnly": true
+      },
+      {
+        "name": "compare_traders",
+        "title": "Compare traders",
+        "description": "Compares 2 to 5 wallets side by side, with the coins they bought in common and whether they would make a good copy squad.",
+        "readOnly": true
+      },
+      {
+        "name": "build_copy_squad",
+        "title": "Build a copy squad",
+        "description": "Picks a group of proven traders who buy the same coins, with the rule for how many must agree and within how long, and a link that opens the group copy form filled in.",
+        "readOnly": true
+      },
+      {
+        "name": "smart_money_buying_now",
+        "title": "What smart money is buying",
+        "description": "Shows the coins proven wallets are buying now on a chain: how many bought, dollars in and out, what they still hold and the signal.",
+        "readOnly": true
+      }
+    ]
+  }
+}

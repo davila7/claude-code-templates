@@ -85,9 +85,9 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Nivethan1/hushout.git",
-        "sha": "5d4e62cbd2fd49dc7e8259f615a835b31c0a58ed"
+        "sha": "a86c038e2804c12fddb32678a3af0bcfd0f54656"
       },
-      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it. Warns when a failed tool call exposed a secret.",
+      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.",
       "author": {
         "name": "Nivethan Karalasingam",
         "url": "https://github.com/Nivethan1"
@@ -159,6 +159,33 @@
       ],
       "license": "Apache-2.0",
       "category": "productivity"
+    },
+    {
+      "name": "openclips",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openclips/skills.git",
+        "path": "plugins/openclips",
+        "sha": "22e95c254d68a6f1705e5a21285405be0f42bc59"
+      },
+      "description": "Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.",
+      "author": {
+        "name": "OpenClips",
+        "url": "https://openclips.ai"
+      },
+      "homepage": "https://openclips.ai",
+      "repository": "https://github.com/openclips/skills",
+      "keywords": [
+        "openclips",
+        "video",
+        "reels",
+        "social-posts",
+        "carousels",
+        "thumbnails",
+        "mcp"
+      ],
+      "license": "MIT",
+      "category": "design"
     },
     {
       "name": "pdftomarkdown",

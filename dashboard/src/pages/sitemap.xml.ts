@@ -91,6 +91,7 @@ export const GET: APIRoute = () => {
   urls.push(buildUrl('/supporters/', { priority: '0.4', changefreq: 'monthly' }));
   urls.push(buildUrl('/security/', { priority: '0.5', changefreq: 'monthly' }));
   urls.push(buildUrl('/privacy/', { priority: '0.3', changefreq: 'yearly' }));
+  urls.push(buildUrl('/terms/', { priority: '0.3', changefreq: 'yearly' }));
   urls.push(buildUrl('/developers/catalog-api/', { priority: '0.4', changefreq: 'monthly' }));
 
   for (const type of ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops']) {
