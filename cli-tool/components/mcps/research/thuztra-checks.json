@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "thuztra-checks": {
+      "description": "Local MCP server (Apache-2.0, stdio) with published overfitting checks for trading-strategy backtests: Probabilistic and Deflated Sharpe Ratio, Minimum Track Record Length, PBO (CSCV), White's Reality Check and a block-bootstrap luck check. Each check is reported on its own with its source; there is no overall grade. It needs uv and no API key, and makes no network calls at run time. It reads only .csv files inside the project folder, and only when you pass a path. Docs: https://github.com/thuztra/thuztra-checks",
+      "command": "uvx",
+      "args": ["thuztra-mcp@0.4.0"]
+    }
+  },
+  "mcpTools": {
+    "thuztra-checks": [
+      { "name": "check_returns", "title": "Run the checks", "description": "Runs the six published overfitting checks on one strategy's per-period returns, given inline or as a .csv file in the project folder. Each check returns its status, value, cutoff, reason and source.", "readOnly": true },
+      { "name": "list_checks", "title": "List the checks", "description": "Describes the six checks without running them: what each computes, the input it needs, its cutoff and its published source.", "readOnly": true },
+      { "name": "check_parameter_stability", "title": "Scan a parameter grid", "description": "Scans a grid search and reports the share of the best point's neighbours whose metric is within tolerance of the best. A heuristic, not a published test.", "readOnly": true },
+      { "name": "make_splits", "title": "Make train/test splits", "description": "Computes walk-forward or purged k-fold train/test index ranges for time-ordered data, with an optional embargo gap. Runs no check.", "readOnly": true }
+    ]
+  }
+}
