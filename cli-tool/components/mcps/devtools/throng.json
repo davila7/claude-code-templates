@@ -17,11 +17,11 @@
     "throng": [
       {
         "name": "throng_swarm",
-        "description": "Start coding agents in separate repository overlays with shared build and test verification. Returns a swarm ID for checking progress and retrieving the verified change."
+        "description": "Start coding agents in separate repository overlays with shared build and test verification. Returns a swarm ID and leaves the user’s working tree untouched until throng_apply."
       },
       {
         "name": "throng_improve",
-        "description": "Start a multi-round swarm that plans improvements, verifies changes, and records measured lessons in the project knowledge base."
+        "description": "Start a multi-round swarm that plans improvements, verifies changes, and records measured lessons in the project knowledge base. The user’s working tree stays untouched until throng_apply."
       },
       {
         "name": "throng_knowledge",
