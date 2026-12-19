@@ -1,0 +1,128 @@
+{
+  "mcpServers": {
+    "the-seo-agent": {
+      "description": "Official remote Streamable HTTP MCP server for The SEO Agent (https://www.theseoagent.ai/mcp) with OAuth 2.1 (PKCE S256, Dynamic Client Registration, CIMD) and 23 split read/write tools (15 read-only, 8 write, 0 delete) for technical SEO & AEO audits, Google Search Console CTR gaps and page-2 quick wins, real monthly keyword volume, brand-aligned article briefs, workspace drafts, and confirmed CMS publishing (WordPress, Webflow, Shopify, Ghost, Wix, Framer, or webhook). Paid account required (starts at US$1 for 3-day trial, then US$99/mo). Official MCP Registry: io.github.jeremy665/theseoagent-mcp@1.2.0. Source: https://github.com/jeremy665/theseoagent-mcp.",
+      "type": "http",
+      "url": "https://www.theseoagent.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "the-seo-agent": [
+      {
+        "name": "get_workspace_status",
+        "readOnly": true,
+        "description": "Fast overview of connected site(s): latest audit score, scan findings, content plan count, recent articles, AI visibility snapshot, Search Console/GA4/CMS status, and running jobs."
+      },
+      {
+        "name": "get_site_settings",
+        "readOnly": true,
+        "description": "Read site profile and writing rules: domain, target country/language, business description, audiences, competitors, brand voice, article length preset, auto-publish setting, and custom instructions."
+      },
+      {
+        "name": "get_connections",
+        "readOnly": true,
+        "description": "Check status of Google Search Console, Google Analytics (GA4), and connected CMS publishing destinations (WordPress, Webflow, Shopify, Ghost, Wix, Framer, or Webhook), plus connect URLs."
+      },
+      {
+        "name": "research_keywords",
+        "readOnly": true,
+        "description": "Look up real monthly search volume, keyword difficulty (0-100), CPC, and search intent for up to 25 keywords in the site market, flagging terms already in the content plan."
+      },
+      {
+        "name": "get_content_plan",
+        "readOnly": true,
+        "description": "List upcoming scheduled articles in the content calendar with target keyword, monthly search volume, difficulty, search intent, article subtype, rationale, and scheduled date."
+      },
+      {
+        "name": "get_site_pages",
+        "readOnly": true,
+        "description": "List known crawled URLs and titles on the site so you pick verified internal links and avoid topic duplication."
+      },
+      {
+        "name": "get_article_brief",
+        "readOnly": true,
+        "description": "Assemble a complete SEO writing brief in one call: brand voice, target audience, standing writing instructions, keyword metrics, verified internal links from the site, and overlapping existing articles."
+      },
+      {
+        "name": "list_articles",
+        "readOnly": true,
+        "description": "List drafted, in-progress, and published articles in the workspace, newest first, with status, word count, and live published URLs."
+      },
+      {
+        "name": "get_article",
+        "readOnly": true,
+        "description": "Fetch one article with its full Markdown body, meta description, tags, published URL, and recent publish attempts."
+      },
+      {
+        "name": "get_site_audit",
+        "readOnly": true,
+        "description": "Read the latest full technical and content SEO audit: overall score, headline diagnosis, prioritized quick wins, title tag rewrites, technical checks, AI search readiness, competitor overlap, and shareable report link."
+      },
+      {
+        "name": "get_search_performance",
+        "readOnly": true,
+        "description": "Get Google Search Console clicks, impressions, CTR, average position, period-over-period change, daily trend, and GA4 organic sessions for the last 7 or 28 days."
+      },
+      {
+        "name": "get_search_breakdown",
+        "readOnly": true,
+        "description": "Break down Google Search Console clicks, impressions, CTR, and average position by search query or landing page URL with optional substring filtering."
+      },
+      {
+        "name": "get_seo_opportunities",
+        "readOnly": true,
+        "description": "Return prioritized Google Search Console opportunities: striking_distance (page-2 rankings ready to climb), ctr_gap (high impressions, weak CTR), and decay (pages losing clicks), linked to workspace article_id when editable."
+      },
+      {
+        "name": "get_ai_visibility",
+        "readOnly": true,
+        "description": "Read the latest AI answer engine visibility scan: how often the site is cited for buyer-intent prompts, which competitors appear instead, and per-prompt results."
+      },
+      {
+        "name": "get_job_status",
+        "readOnly": true,
+        "description": "Check progress of a running site audit, article generation, or keyword plan build job by job_id."
+      },
+      {
+        "name": "update_site_settings",
+        "readOnly": false,
+        "description": "Update business description, target audiences, competitors, brand voice, article style, word count preset, global writing instructions, keyword instructions, target country/language, or blog URL."
+      },
+      {
+        "name": "add_to_plan",
+        "readOnly": false,
+        "description": "Schedule a keyword on the content calendar with optional custom title, angle guide, writing instructions, and scheduled date (auto-enriches search metrics)."
+      },
+      {
+        "name": "update_plan_item",
+        "readOnly": false,
+        "description": "Edit the title, editorial guide, custom instructions, or scheduled date of an upcoming content plan item."
+      },
+      {
+        "name": "save_article",
+        "readOnly": false,
+        "description": "Save an article drafted in chat into the workspace as a draft (sanitized HTML and word count generated automatically). Does not publish live until publish_article is confirmed."
+      },
+      {
+        "name": "generate_article",
+        "readOnly": false,
+        "description": "Queue the full researched, source-checked SEO article pipeline in the background (2-4 minutes). Requires explicit keyword, plan_item_id, or next_planned: true."
+      },
+      {
+        "name": "edit_article",
+        "readOnly": false,
+        "description": "Update the title, meta description, excerpt, Markdown body, slug (drafts only), or tags of an existing workspace article."
+      },
+      {
+        "name": "publish_article",
+        "readOnly": false,
+        "description": "Preview (confirm: false) or publish (confirm: true with 10-minute confirmation_token) a workspace draft or updated article to the connected CMS (WordPress, Webflow, Shopify, Ghost, Wix, Framer, or Webhook)."
+      },
+      {
+        "name": "start_site_audit",
+        "readOnly": false,
+        "description": "Start a comprehensive technical, content, and ranking audit (1-2 minutes). Reuses a fresh audit under 24 hours old unless force: true."
+      }
+    ]
+  }
+}
