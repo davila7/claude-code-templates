@@ -71,7 +71,7 @@
       {
         "name": "whoami",
         "title": "Who am I",
-        "description": "Read the user and organization this API key acts as, and its permissions.",
+        "description": "Read the user and organization associated with this ViceVox session, and its permissions.",
         "readOnly": true
       },
       {
@@ -695,7 +695,7 @@
       {
         "name": "engagement_results",
         "title": "Engagement results",
-        "description": "Read what the acts of an engagement achieved in the last 7 or 30 days, per account and per choice (reason.",
+        "description": "Read what the acts of an engagement achieved in the last 7 or 30 days, per account and per choice reason.",
         "readOnly": true
       }
     ]
