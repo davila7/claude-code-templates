@@ -1,0 +1,9 @@
+{
+    "mcpServers": {
+          "indian-opinion": {
+                  "description": "Indian news briefs synthesised from 600+ outlets, with corroboration counts and per-outlet framing.",
+                  "type": "http",
+                  "url": "https://indianopinion.org/mcp"
+          }
+    }
+}
