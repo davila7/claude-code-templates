@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "seopen": {
+      "description": "SEOpen's hosted MCP server gives Claude Code your own sites' SEO data: daily rank tracking by country or city, site audits, Search Console with GA4 or PostHog, keyword research, backlinks, Local SEO map grids and whether ChatGPT, Perplexity, Gemini, Claude and Google's AI Overviews name the site. It can also record the fixes you make in the repo so SEOpen checks them on the live page. Nothing runs locally; the client opens a browser sign-in (OAuth) on first use, and a new connection can only read until you allow changes or paid lookups. Free plan for one site.",
+      "type": "http",
+      "url": "https://app.getseopen.com/api/mcp"
+    }
+  }
+}
