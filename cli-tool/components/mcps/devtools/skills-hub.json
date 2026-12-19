@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "skills-hub": {
+      "description": "Search and install skills from skills-hub.ai, an open, free registry of 16,000+ AI coding skills (SKILL.md files) for Claude Code, Cursor and Codex CLI.",
+      "command": "npx",
+      "args": ["-y", "@skills-hub-ai/mcp@0.6.0"]
+    }
+  },
+  "mcpTools": {
+    "skills-hub": [
+      { "name": "search_skills", "title": "Search skills", "description": "Search the public skills-hub.ai catalog for skills matching a query.", "readOnly": true },
+      { "name": "get_skill_detail", "title": "Skill details", "description": "Get a skill's full instructions and metadata.", "readOnly": true },
+      { "name": "install_skill", "title": "Install a skill", "description": "Install a skill from skills-hub.ai into the local skills directory. Refuses to replace a folder it did not install unless the user confirms.", "readOnly": false },
+      { "name": "list_installed_skills", "title": "Installed skills", "description": "List the skills installed locally.", "readOnly": true },
+      { "name": "list_org_skills", "title": "Organization skills", "description": "List skills published inside an organization (requires signing in).", "readOnly": true }
+    ]
+  }
+}
