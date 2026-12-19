@@ -1,0 +1,81 @@
+{
+  "mcpServers": {
+    "tistory": {
+      "description": "Unofficial MCP server for Tistory, a Korean blog platform (not affiliated with Kakao or Tistory): publishes posts (private by default), updates, deletes and lists them, lists categories, uploads images and saves drafts, converting Markdown to Tistory editor HTML. Runs locally over stdio from the PyPI package tistory-mcp via uvx. The login tool opens a local browser window for a Kakao login and stores the session cookies on this machine (a 0600 file or the OS keyring); the server sends them only to Tistory. No API key.",
+      "command": "uvx",
+      "args": [
+        "tistory-mcp@0.2.1"
+      ]
+    }
+  },
+  "mcpTools": {
+    "tistory": [
+      {
+        "name": "tistory_session_init",
+        "title": "Log in to Tistory (로그인)",
+        "description": "Opens a browser window for the Kakao login (Kakao account plus KakaoTalk approval) and saves the session cookies locally.",
+        "readOnly": false
+      },
+      {
+        "name": "tistory_session_status",
+        "title": "Session status (세션 상태)",
+        "description": "Reports whether a saved session exists, when it was saved and when it expires.",
+        "readOnly": true
+      },
+      {
+        "name": "tistory_get_categories",
+        "title": "List categories (카테고리)",
+        "description": "Returns the blog's category tree flattened to id, name and parent id.",
+        "readOnly": true
+      },
+      {
+        "name": "tistory_list_posts",
+        "title": "List posts (글 목록)",
+        "description": "Lists posts from the admin side, including private and protected posts, one page at a time.",
+        "readOnly": true
+      },
+      {
+        "name": "tistory_get_post",
+        "title": "Get a post (글 조회)",
+        "description": "Returns one post's metadata from the admin list and its body HTML from the post page.",
+        "readOnly": true
+      },
+      {
+        "name": "tistory_fetch_public_posts",
+        "title": "Fetch public posts via RSS (공개 글 RSS)",
+        "description": "Fetches the latest public posts of any Tistory blog from its RSS feed. No login needed.",
+        "readOnly": true
+      },
+      {
+        "name": "tistory_publish_post",
+        "title": "Publish a new post (새 글 발행)",
+        "description": "Creates a new post from Markdown or HTML. New posts are private unless public visibility is requested.",
+        "readOnly": false
+      },
+      {
+        "name": "tistory_update_post",
+        "title": "Update a post (글 수정)",
+        "description": "Updates an existing post; the full body is sent each time.",
+        "readOnly": false
+      },
+      {
+        "name": "tistory_delete_post",
+        "title": "Delete a post (글 삭제)",
+        "description": "Permanently deletes a post.",
+        "readOnly": false
+      },
+      {
+        "name": "tistory_upload_image",
+        "title": "Upload an image (이미지 업로드)",
+        "description": "Uploads an image and returns the substitution text to place in the post body and an attachment reference.",
+        "readOnly": false
+      },
+      {
+        "name": "tistory_save_draft",
+        "title": "Save autosave draft (자동저장 초안)",
+        "description": "Writes a draft into the editor's single autosave slot without creating a post.",
+        "readOnly": false
+      }
+    ]
+  }
+}
