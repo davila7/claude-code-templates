@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Self-check for the conventional-commits hook: each command goes in on stdin, as Claude Code sends it."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+hook = Path(__file__).resolve().parents[2] / 'components/hooks/git/conventional-commits.py'
+
+
+def denied(command):
+    data = json.dumps({'tool_name': 'Bash', 'tool_input': {'command': command}})
+    run = subprocess.run([sys.executable, str(hook)], input=data, capture_output=True, encoding='utf-8', env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+    assert run.returncode == 0, run
+    return bool(run.stdout) and json.loads(run.stdout)['hookSpecificOutput']['permissionDecision'] == 'deny'
+
+
+def heredoc(message, marker="'EOF'"):
+    return f'git commit -m "$(cat <<{marker}\n{message}\nEOF\n)"'
+
+
+# Quoted messages.
+assert not denied('git commit -m "feat: add login"')
+assert not denied("git commit -m 'fix(api): handle null responses'")
+assert denied('git commit -m "Added new feature"')
+assert denied('git commit -m "feat:add feature"')
+
+# Heredoc messages: the message is checked, not the $(cat <<'EOF' around it.
+assert not denied(heredoc('fix: handle empty input\n\nExplains why.'))
+assert not denied(heredoc('fix(ui): keep "quoted" words', 'EOF'))
+assert not denied('git add -A && ' + heredoc('docs: update README'))
+assert denied(heredoc('Added new feature'))
+
+# Breaking changes.
+assert not denied('git commit -m "feat!: drop Node 16"')
+assert not denied(heredoc('refactor(api)!: rename the client'))
+assert denied('git commit -m "feature!: add login"')
+
+# Nothing to check.
+assert not denied('git commit --amend --no-edit')
+assert not denied('git status')
+
+print('conventional-commits: all checks passed')
