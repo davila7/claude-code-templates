@@ -17,18 +17,16 @@ command = tool_input.get("command", "")
 if tool_name != "Bash" or "git commit" not in command:
     sys.exit(0)
 
-# Extract commit message from -m flag
-# Try the heredoc format first: -m "$(cat <<'EOF' ... EOF)"
-# Its opening quote would also match the -m "message" format below
-heredoc_match = re.search(r'git commit.*?-m\s+"?\$\(cat\s+<<["\']?EOF["\']?\s*\n(.+?)\nEOF', command, re.DOTALL)
-if heredoc_match:
-    commit_msg = heredoc_match.group(1).strip()
-else:
-    # Handle both -m "message" and -m 'message' formats
-    match = re.search(r'git commit.*?-m\s+["\']([^"\']+)["\']', command)
-    if not match:
-        sys.exit(0)  # Can't extract message, allow it
-    commit_msg = match.group(1)
+# Extract commit message from the first -m flag (later ones are body paragraphs)
+# Formats: -m "$(cat <<'EOF' ... EOF)", then -m "message" or -m 'message'
+# The heredoc goes first because its opening quote also matches the quoted format
+match = re.search(
+    r'git commit.*?-m\s+(?:"?\$\(cat\s+<<["\']?EOF["\']?\s*\n([\s\S]+?)\nEOF|["\']([^"\']+)["\'])',
+    command
+)
+if not match:
+    sys.exit(0)  # Can't extract message, allow it
+commit_msg = (match.group(1) or match.group(2)).strip()
 
 # Check if message follows Conventional Commits format
 # Format: type(scope)?!?: description (the ! marks a breaking change)

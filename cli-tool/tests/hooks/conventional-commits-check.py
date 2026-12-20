@@ -32,6 +32,12 @@ assert not denied(heredoc('fix(ui): keep "quoted" words', 'EOF'))
 assert not denied('git add -A && ' + heredoc('docs: update README'))
 assert denied(heredoc('Added new feature'))
 
+# Only the first -m is the subject: the next ones are body paragraphs, in any format.
+body = heredoc('Plain words about the change.').removeprefix('git commit')
+assert not denied('git commit -m "fix: keep the subject"' + body)
+assert denied('git commit -m "Added new feature"' + heredoc('fix: not the subject').removeprefix('git commit'))
+assert not denied(heredoc('fix: keep the subject') + ' -m "Plain words about the change."')
+
 # Breaking changes.
 assert not denied('git commit -m "feat!: drop Node 16"')
 assert not denied(heredoc('refactor(api)!: rename the client'))
