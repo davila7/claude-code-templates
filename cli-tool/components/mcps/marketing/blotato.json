@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "blotato": {
+      "description": "Blotato offers social media APIs for AI agents to schedule posts, comment-to-DM automations, unlimited whitelabeling, AI images and videos, and analytics. Hosted remote MCP server: sign in with your Blotato account through your client's OAuth flow, or use an API key from my.blotato.com (header blotato-api-key or Authorization: Bearer). Docs: https://help.blotato.com",
+      "type": "http",
+      "url": "https://mcp.blotato.com/mcp"
+    }
+  }
+}
