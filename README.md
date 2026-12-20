@@ -57,6 +57,10 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<p align="center">
+  <b>English</b> &nbsp;·&nbsp; <a href="https://github.com/davila7/claude-code-templates/blob/main/README.zh.md">简体中文</a>
+</p>
+
 <p align="center"><sub>SPONSORED BY</sub></p>
 
 <p align="center">
