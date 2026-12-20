@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "appscend": {
+      "description": "Publish your iOS app from Claude Code: fix what Apple would reject, set up App Store Connect, submit. It catches the common rejections (privacy manifest ITMS-91061, Sign in with Apple, paywall 3.1.2, 4.3 spam), sets up in-app purchases and subscriptions (Missing Metadata included), screenshots, review notes and a demo account, tests the app in the Simulator, submits, and drafts your reply when Apple rejects. For Expo, React Native, Flutter and Swift apps. Hosted Streamable HTTP server with OAuth sign-in in the browser, no API key; work runs on your own Mac and anything that publishes or spends asks you first. Docs: https://appscend.ai/mcp | Repo: https://github.com/appscend-ai/appscend-mcp",
+      "type": "http",
+      "url": "https://api.appscend.ai/mcp"
+    }
+  }
+}
