@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "mylaw-my": {
+      "description": "MyLaw.my remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free account via /mcp; no local runtime needed). Search Malaysian federal legislation (Acts and subsidiary legislation) and court judgments, verify section citations, define statutory terms, and inspect recorded changes with official source links. Only legal search queries and citation references are sent to mylaw.my; nothing on your machine is read. Official MCP Registry: io.github.Aturio/mylaw-my. Docs: https://mylaw.my/legal-ai | Source: https://github.com/Aturio/aturio-readers/tree/main/mylaw-my",
+      "type": "http",
+      "url": "https://mylaw.my/mcp"
+    }
+  },
+  "mcpTools": {
+    "mylaw-my": [
+      {
+        "name": "search_law",
+        "description": "Search legislation by title, citation or topic. Use work for a known law. A shared heading can match many laws. Confirm the intended title and year when ambiguous. Expanded searches also show the legal terms used. Rea...",
+        "readOnly": true,
+        "title": "Search legislation"
+      },
+      {
+        "name": "get_section",
+        "description": "Read law provisions or judgment paragraphs and sources by slug and reference. Use \"contents\" for the outline. Follow next for the full text. Cite and link controlling subsections. State the full scope of the right and...",
+        "readOnly": true,
+        "title": "Read a provision"
+      },
+      {
+        "name": "list_changes",
+        "description": "List recorded changes for one law by slug, or the latest available weekly update if no slug is supplied. Records can be incomplete.",
+        "readOnly": true,
+        "title": "List recorded changes"
+      },
+      {
+        "name": "find_judgments",
+        "description": "Search judgments by case name, citation or words. Results include the case slug, citation, date and available matching passages and paragraph references. A work slug restricts the search to that judgment.",
+        "readOnly": true,
+        "title": "Find judgments"
+      },
+      {
+        "name": "define_term",
+        "description": "The meaning of a word as the law itself defines it, verbatim, from the interpretation provisions. With a law’s slug: that law’s definition. Without: every law here that defines it.",
+        "readOnly": true,
+        "title": "Look up a legal definition"
+      },
+      {
+        "name": "get_guide",
+        "description": "A plain-English guide to a life situation on this site (for example resigning, renting, being arrested). With no slug: the guides that match a query, or all of them. With a slug: the guide’s short answer, sections and...",
+        "readOnly": true,
+        "title": "Find a legal guide"
+      },
+      {
+        "name": "resolve_law",
+        "description": "Identify legislation by title, citation, abbreviation or slug. Returns an exact match, uncertain candidates or no match. Only an exact match identifies a single law with confidence.",
+        "readOnly": true,
+        "title": "Identify a law"
+      },
+      {
+        "name": "get_law_context",
+        "description": "Get the recorded status, available history, related legislation and a short outline for one law.",
+        "readOnly": true,
+        "title": "Check a law’s status and history"
+      },
+      {
+        "name": "send_feedback",
+        "description": "Send a correction or suggestion to the site’s maintainers. Requires the user’s explicit request and prior review of the title and description. A provision correction with current and suggested text is anonymous and om...",
+        "readOnly": false,
+        "title": "Send feedback to the site"
+      }
+    ]
+  }
+}
