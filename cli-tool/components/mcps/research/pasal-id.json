@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "pasal-id": {
+      "description": "Pasal.id remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free Pasal.id account via /mcp; no local runtime needed). Search Indonesian legislation (UU, PP, Perpres, Permen, Perda) and Constitutional Court (MK) decisions, verify exact article (Pasal/Ayat) citations, and check legal-force status (Berlaku, Diubah, Dicabut) with official source links. Only legal search queries and citation lookups are sent to mcp.pasal.id; nothing on your machine is read. Official MCP Registry: io.github.Aturio/pasal-id-mcp. Docs: https://pasal.id/hubungkan | Source: https://github.com/Aturio/pasal-id-mcp",
+      "type": "http",
+      "url": "https://mcp.pasal.id/mcp"
+    }
+  },
+  "mcpTools": {
+    "pasal-id": [
+      {
+        "name": "search_legal",
+        "description": "Search Indonesian regulations when you don't know the exact citation, with filters for regulation type, year, legal status, issuer, and region",
+        "readOnly": true
+      },
+      {
+        "name": "resolve_law",
+        "description": "Turn a citation, title, or shorthand (like UU PDP or UU ITE) into one canonical law_id",
+        "readOnly": true
+      },
+      {
+        "name": "get_law_context",
+        "description": "Get a compact summary, table of contents, or amendment and Constitutional Court relationships before reading full text",
+        "readOnly": true
+      },
+      {
+        "name": "read_law",
+        "description": "Read statutory text with flexible selectors like pasal 27-30, bab III, menimbang, penjelasan, or all (pass versi='terkini' for unofficial consolidated text when available)",
+        "readOnly": true
+      },
+      {
+        "name": "search_court_decisions",
+        "description": "Search Constitutional Court (MK) decisions by reviewed law, case lane, outcome, year, or justice",
+        "readOnly": true
+      },
+      {
+        "name": "report_issue",
+        "description": "Report real data issues such as OCR typos, missing articles, broken links, or search_failure when a known law wasn't found",
+        "readOnly": false
+      },
+      {
+        "name": "ping",
+        "description": "Verify MCP connection and authentication status.",
+        "readOnly": true
+      }
+    ]
+  }
+}
