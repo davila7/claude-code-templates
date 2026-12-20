@@ -32,6 +32,15 @@ assert not denied(heredoc('fix(ui): keep "quoted" words', 'EOF'))
 assert not denied('git add -A && ' + heredoc('docs: update README'))
 assert denied(heredoc('Added new feature'))
 
+# Other ways to write the delimiter.
+for start, end in (('<< EOF', 'EOF'), ("<< 'EOF'", 'EOF'), ('<<-EOF', '\tEOF'), ('<<"MSG"', 'MSG')):
+    command = 'git commit -m "$(cat %s\n%s\n%s\n)"'
+    assert not denied(command % (start, 'fix: handle empty input', end)), start
+    assert denied(command % (start, 'Added new feature', end)), start
+
+# In a chained command, the first commit is the one checked, not a later one.
+assert denied('git commit -m "Added new feature" && ' + heredoc('fix: handle empty input'))
+
 # Only the first -m is the subject: the next ones are body paragraphs, in any format.
 body = heredoc('Plain words about the change.').removeprefix('git commit')
 assert not denied('git commit -m "fix: keep the subject"' + body)

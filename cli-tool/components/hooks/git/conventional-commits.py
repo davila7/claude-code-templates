@@ -18,15 +18,17 @@ if tool_name != "Bash" or "git commit" not in command:
     sys.exit(0)
 
 # Extract commit message from the first -m flag (later ones are body paragraphs)
-# Formats: -m "$(cat <<'EOF' ... EOF)", then -m "message" or -m 'message'
+# Formats: -m "$(cat <<'EOF' ... EOF)" with any delimiter, then -m "message" or -m 'message'
 # The heredoc goes first because its opening quote also matches the quoted format
 match = re.search(
-    r'git commit.*?-m\s+(?:"?\$\(cat\s+<<["\']?EOF["\']?\s*\n([\s\S]+?)\nEOF|["\']([^"\']+)["\'])',
+    r'git commit.*?-m\s+(?:'
+    r'"?\$\(cat\s*<<-?\s*(?P<quote>["\']?)(?P<end>\w+)(?P=quote)\s*\n(?P<heredoc>[\s\S]+?)\n\t*(?P=end)\b'
+    r'|["\'](?P<quoted>[^"\']+)["\'])',
     command
 )
 if not match:
     sys.exit(0)  # Can't extract message, allow it
-commit_msg = (match.group(1) or match.group(2)).strip()
+commit_msg = (match['heredoc'] or match['quoted']).strip()
 
 # Check if message follows Conventional Commits format
 # Format: type(scope)?!?: description (the ! marks a breaking change)
