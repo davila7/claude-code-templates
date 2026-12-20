@@ -19,9 +19,10 @@ if tool_name != "Bash" or "git commit" not in command:
 
 # Extract commit message from the first -m flag (later ones are body paragraphs)
 # Formats: -m "$(cat <<'EOF' ... EOF)" with any delimiter, then -m "message" or -m 'message'
+# A command can go on after a backslash at the end of a line, but the next line alone is another command
 # The heredoc goes first because its opening quote also matches the quoted format
 match = re.search(
-    r'git commit.*?-m\s+(?:'
+    r'git commit(?:\\\r?\n|.)*?-m(?:\\\r?\n|\s)+(?:'
     r'"?\$\(cat\s*<<-?\s*(?P<quote>["\']?)(?P<end>\w+)(?P=quote)\s*\n(?P<heredoc>[\s\S]+?)\n\t*(?P=end)\b'
     r'|["\'](?P<quoted>[^"\']+)["\'])',
     command

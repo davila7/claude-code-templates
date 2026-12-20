@@ -38,6 +38,14 @@ for start, end in (('<< EOF', 'EOF'), ("<< 'EOF'", 'EOF'), ('<<-EOF', '\tEOF'), 
     assert not denied(command % (start, 'fix: handle empty input', end)), start
     assert denied(command % (start, 'Added new feature', end)), start
 
+# A command split over lines with a backslash.
+for split in ('git commit \\\n  -m %s', 'git commit --no-verify \\\n  --signoff \\\n  -m %s', 'git commit -m \\\n  %s'):
+    assert denied(split % '"Added new feature"'), split
+    assert not denied(split % '"feat: add login"'), split
+    assert denied(split % heredoc('Added new feature').removeprefix('git commit -m ')), split
+# Without the backslash, the next line is another command.
+assert not denied('git commit --amend --no-edit\ngit tag v1 -m "Version 1"')
+
 # In a chained command, the first commit is the one checked, not a later one.
 assert denied('git commit -m "Added new feature" && ' + heredoc('fix: handle empty input'))
 
