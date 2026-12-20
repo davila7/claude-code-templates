@@ -3,9 +3,59 @@
     "neocore": {
       "description": "NeoCore: one local long-term memory shared by Claude Code, Codex, Cursor, Gemini CLI and other agents. Tools search past chats and settled facts and return dated, verbatim excerpts that cite their source message. Recall makes zero model calls (BM25 + a local bge-small embedder) and the memory is a SQLite file in ~/.neocore/ on your machine. Runs the local `neocore` command. Requires `pipx install \"neocore-memory[embed]\"` then `neocore setup`. Free, Apache-2.0.",
       "command": "neocore",
-      "args": [
-        "mcp"
-      ]
+      "args": ["mcp"]
     }
+  },
+  "mcpTools": {
+    "neocore": [
+      {
+        "name": "neocore_search",
+        "title": "Search memory",
+        "description": "Search past chat turns and settled facts by meaning or exact words, optionally by host, project or date range. Returns dated, verbatim excerpts that cite their source message.",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_open",
+        "title": "Open a message or chat",
+        "description": "Open the original message behind a search hit or fact, or load a whole stored chat with its summary card.",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_chats",
+        "title": "List chats",
+        "description": "List recent stored chats with their summary cards, or the map of threads (subjects followed across chats).",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_timeline",
+        "title": "Timeline",
+        "description": "Show what was said over a period, in order.",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_facts",
+        "title": "Settled facts",
+        "description": "List settled facts and lessons, newest first, or what held on a given date.",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_profile",
+        "title": "User profile",
+        "description": "Return the short briefing built from stable facts about the user.",
+        "readOnly": true
+      },
+      {
+        "name": "neocore_remember",
+        "title": "Remember",
+        "description": "Store something the user explicitly asked to remember, optionally with the dates it holds. Adds to the local store; never deletes.",
+        "readOnly": false
+      },
+      {
+        "name": "neocore_feedback",
+        "title": "Report a correction",
+        "description": "Record a correction the user made; a correction made in two different conversations becomes a rule every agent sharing the memory follows. Adds to the local store; never deletes.",
+        "readOnly": false
+      }
+    ]
   }
 }
