@@ -69,15 +69,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Large Language Models",
-          "ChatGPT"
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-foundations-dnq5w",
         "kind": "course",
         "title": "AI Foundations",
-        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions and using AI responsibly in everyday work.",
+        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
         "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
       },
       {
@@ -88,15 +87,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Workflows",
-          "ChatGPT"
+          "Applied"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-applied-ai-foundations-szsmv",
         "kind": "course",
         "title": "Applied AI Foundations",
-        "description": "Turn a recurring task into a repeatable workflow with ChatGPT.",
+        "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
         "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv"
       },
       {
@@ -107,7 +105,6 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Agents",
           "Workflows"
         ],
         "source": "openai-academy",
@@ -115,7 +112,7 @@
         "id": "openai-agents-and-workflows-y0qoc",
         "kind": "course",
         "title": "Agents and Workflows",
-        "description": "Practice directing agents through structured work and improve workflows using ChatGPT.",
+        "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
         "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc"
       },
       {
@@ -126,71 +123,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Leadership",
-          "Business Strategy"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-leadership-kaf7k",
-        "kind": "course",
-        "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities and guide initiatives from business priority to responsible adoption.",
-        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "Teaching Materials"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-educators-lc8j1",
-        "kind": "course",
-        "title": "AI for Educators",
-        "description": "Develop teaching materials with ChatGPT that align with learning objectives and student needs.",
-        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "Career Development"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-college-students-gxgmr",
-        "kind": "course",
-        "title": "AI for College Students",
-        "description": "Use ChatGPT for practical study and career tasks, planning study, preparing for applications, and improving drafts.",
-        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "Solution Planning"
+          "Solutions"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scope-ai-solutions-kjplw",
         "kind": "course",
         "title": "Scope AI Solutions",
-        "description": "Identify valuable AI opportunities and turn them into a solution plan.",
+        "description": "Identify valuable AI opportunities and turn the strongest into a solution plan.",
         "url": "https://academy.openai.com/public/courses/scope-ai-solutions-kjplw"
       },
       {
@@ -201,15 +141,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Evaluation",
-          "Quality Assurance"
+          "Evaluation"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-evaluate-ai-applications-pxds7",
         "kind": "course",
         "title": "Evaluate AI Applications",
-        "description": "Build evaluations and prevent quality regressions for AI applications.",
+        "description": "Build representative evaluations, diagnose failures, and prevent quality regressions.",
         "url": "https://academy.openai.com/public/courses/evaluate-ai-applications-pxds7"
       },
       {
@@ -220,15 +159,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Agents",
-          "Design"
+          "Agentic Systems"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-design-and-build-agentic-systems-k5uke",
         "kind": "course",
         "title": "Design and Build Agentic Systems",
-        "description": "Design reliable agents with clear roles and safe handoffs.",
+        "description": "Design reliable agents with clear roles, controlled tools, and safe handoffs.",
         "url": "https://academy.openai.com/public/courses/design-and-build-agentic-systems-k5uke"
       },
       {
@@ -239,7 +177,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Retrieval-Augmented Generation"
+          "Retrieval"
         ],
         "source": "openai-academy",
         "price": null,
@@ -257,15 +195,14 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Performance",
-          "Optimization"
+          "Performance"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-optimize-ai-application-performance-1k50h",
         "kind": "course",
         "title": "Optimize AI Application Performance",
-        "description": "Balance quality, latency, and cost in AI application performance.",
+        "description": "Balance quality, latency, reliability, throughput, and cost using production evidence.",
         "url": "https://academy.openai.com/public/courses/optimize-ai-application-performance-1k50h"
       },
       {
@@ -276,14 +213,14 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Programming"
+          "Getting Started"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-get-started-with-codex-jkhsq",
         "kind": "course",
         "title": "Get Started with Codex",
-        "description": "Scope repository tasks and verify code changes with Codex.",
+        "description": "Scope repository tasks, verify code changes, and provide clear review evidence.",
         "url": "https://academy.openai.com/public/courses/get-started-with-codex-jkhsq"
       },
       {
@@ -301,7 +238,7 @@
         "id": "openai-extend-codex-workflows-4e61p",
         "kind": "course",
         "title": "Extend Codex Workflows",
-        "description": "Turn effective Codex habits into reusable team workflows.",
+        "description": "Turn effective Codex habits into reusable, well-governed team workflows.",
         "url": "https://academy.openai.com/public/courses/extend-codex-workflows-4e61p"
       },
       {
@@ -312,15 +249,71 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "Team Collaboration"
+          "Scaling"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scale-codex-across-teams-and-systems-jr83a",
         "kind": "course",
         "title": "Scale Codex Across Governed Teams and Systems",
-        "description": "Coordinate parallel Codex workstreams and integrate outputs safely.",
+        "description": "Coordinate parallel Codex workstreams and integrate their outputs safely.",
         "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Leadership"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-leadership-kaf7k",
+        "kind": "course",
+        "title": "AI Leadership",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
+        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Education",
+          "Educators"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-educators-lc8j1",
+        "kind": "course",
+        "title": "AI for Educators",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
+        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Education",
+          "Students"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-college-students-gxgmr",
+        "kind": "course",
+        "title": "AI for College Students",
+        "description": "Learn how to use ChatGPT for practical study and career tasks, guided by your own judgment and your institution’s rules.",
+        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
     "vercel-academy": [
@@ -711,8 +704,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Infrastructure"
+          "AI Infrastructure"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -729,8 +721,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Operations"
+          "AI Operations"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -747,8 +738,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Networking"
+          "AI Networking"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -765,8 +755,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Infrastructure"
+          "AI Rack and Interconnect"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -783,8 +772,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Infrastructure",
+          "AI Infrastructure",
           "Operations"
         ],
         "source": "nvidia-certification",
@@ -802,8 +790,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Power",
+          "AI Power",
           "Cooling"
         ],
         "source": "nvidia-certification",
@@ -821,8 +808,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science",
-          "GPU"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -840,8 +826,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Data Science",
-          "GPU"
+          "Data Science"
         ],
         "source": "nvidia-certification",
         "role": "Data",
@@ -859,8 +844,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -884,7 +868,7 @@
         "id": "nvidia-agentic-ai-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Agentic AI",
-        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction, scalability, and ethical safeguards.",
+        "description": "Demonstrate the ability to build and govern advanced agentic AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional"
       },
       {
@@ -894,15 +878,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Generative AI",
-          "LLMs"
+          "Generative AI"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI LLM",
-        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
+        "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate"
       },
       {
@@ -920,7 +903,7 @@
         "id": "nvidia-generative-ai-multimodal-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate Generative AI Multimodal",
-        "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
+        "description": "Validates the foundational skills needed to design and manage AI systems that synthesize and interpret data across modalities.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate"
       },
       {
@@ -930,15 +913,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "Model Development"
+          "AI Models",
+          "Application Development"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Model and Application Development",
-        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform.",
+        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
       {
@@ -948,8 +931,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "3D Content"
+          "OpenUSD Development"
         ],
         "source": "nvidia-certification",
         "level": "Advanced",
@@ -966,15 +948,14 @@
         ],
         "eligibility": "public",
         "topics": [
-          "OpenUSD",
-          "Workflow"
+          "OpenUSD"
         ],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate OpenUSD Foundations and Workflow",
-        "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design and pipeline planning.",
+        "description": "Validates a candidate's understanding of OpenUSD concepts.",
         "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate"
       }
     ],
