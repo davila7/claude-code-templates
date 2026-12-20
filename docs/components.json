@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30176,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,7 +30255,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30613,7 +30613,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30808,7 +30808,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30939,7 +30939,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31421,7 +31421,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31580,7 +31580,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31632,7 +31632,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31836,7 +31836,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32215,7 +32215,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32327,7 +32327,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32531,7 +32531,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32577,7 +32577,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32623,7 +32623,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-20T03:14:37Z",
+        "checkedAt": "2026-12-20T04:49:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -139280,6 +139280,135 @@
       }
     },
     {
+      "name": "magic-hour-media",
+      "path": "video/magic-hour-media",
+      "category": "video",
+      "type": "skill",
+      "description": "Create, edit or retrieve media when Magic Hour is requested or configured and suitable. Animate an approved image, use a portrait plus audio for Talking Photo, match replacement audio with Lip Sync, or dub existing speech into a target language with Video Translator. Preserve an explicitly requested alternative provider and check the live interface's capabilities.",
+      "author": "Magic Hour",
+      "repo": "https://github.com/magichourhq/skills",
+      "version": "1.6.1",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE.txt",
+        "agents/openai.yaml",
+        "references/music.md",
+        "references/remix.md",
+        "references/setup.md"
+      ],
+      "source": {
+        "repo": "magichourhq/skills",
+        "path": "skills/magic-hour-media",
+        "commit": "bd8fe959ecf739c7d91e0eff0eb6d13f39bdedf4",
+        "license": "MIT",
+        "url": "https://github.com/magichourhq/skills/tree/bd8fe959ecf739c7d91e0eff0eb6d13f39bdedf4/skills/magic-hour-media",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 18,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "references/setup.md",
+            "line": 7,
+            "count": 1
+          },
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "SKILL.md",
+            "line": 79,
+            "count": 1
+          },
+          {
+            "id": "P9",
+            "category": "Prompt Injection",
+            "severity": "MEDIUM",
+            "title": "Whitespace Padding",
+            "file": "references/music.md",
+            "line": 5,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 2,
+          "Prompt Injection": 1
+        },
+        "hash": "f55bdeedd3f9634d",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-20T04:45:13Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-BUDGET",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 19,528 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-20T04:45:23Z",
+        "hash": "f55bdeedd3f9634d"
+      }
+    },
+    {
       "name": "manim",
       "path": "video/manim",
       "category": "video",
@@ -141119,6 +141248,107 @@
       }
     },
     {
+      "name": "polymarket",
+      "path": "web-data/polymarket",
+      "category": "web-data",
+      "type": "skill",
+      "description": "Answer questions about Polymarket with live data from the free Polycool API (no key), covering current odds on any topic, one market's price history, the best Polymarket traders by category, a trader's profit and win rate, smart money flows, whale trades, the PnL leaderboard, platform volume and Polymarket vs Kalshi price gaps. Use when the user asks about Polymarket, prediction market odds or what the odds are that something happens, who the top or smartest Polymarket traders are, whale or smart money activity, or wants Polymarket data in a script, sheet or report.",
+      "author": "Polycool",
+      "repo": "https://github.com/polycoolapp-mcp/polymarket-mcp",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "polycoolapp-mcp/polymarket-mcp",
+        "path": "skills/polymarket",
+        "commit": "1d25e5679414250c27d3559e92817752c22a4ac6",
+        "license": "MIT",
+        "url": "https://github.com/polycoolapp-mcp/polymarket-mcp/tree/1d25e5679414250c27d3559e92817752c22a4ac6/skills/polymarket",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "ad4f590777f5ac80",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-20T04:49:24Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "degraded",
+            "verified": "2.1.316",
+            "notes": [
+              {
+                "id": "CC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "1 price-like $N tokens (lines 53) are argument placeholders: invoked with five or more arguments, $4.00 becomes <5th argument>.00 (an unmatched $N is kept verbatim).",
+                "fix": "Reword amounts (e.g. USD 4.00); \\$4.00 escapes it here, but other harnesses then show the backslash."
+              }
+            ]
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "degraded",
+            "verified": "1.19.5",
+            "notes": [
+              {
+                "id": "OC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "Run as a /command, every $N is replaced and left blank without that argument: 1 price-like tokens (lines 53) lose their numbers. The skill tool path is unaffected.",
+                "fix": "Reword amounts (e.g. USD 4.00) instead of $4.00."
+              }
+            ]
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-20T04:49:30Z",
+        "hash": "ad4f590777f5ac80"
+      }
+    },
+    {
       "name": "pricewin-travel-search",
       "path": "web-data/pricewin-travel-search",
       "category": "web-data",
@@ -141450,9 +141680,9 @@
       "source": {
         "repo": "Explor3Universe/SearchPlus",
         "path": "skills/searchplus",
-        "commit": "a362eba21f2f803f574e43af43b8800bda981b9d",
+        "commit": "40ee0d6269e3d7e40a4d04f35c0c0bbcb55eabf9",
         "license": "Apache-2.0",
-        "url": "https://github.com/Explor3Universe/SearchPlus/tree/a362eba21f2f803f574e43af43b8800bda981b9d/skills/searchplus",
+        "url": "https://github.com/Explor3Universe/SearchPlus/tree/40ee0d6269e3d7e40a4d04f35c0c0bbcb55eabf9/skills/searchplus",
         "requires": []
       },
       "skillspector": {
@@ -141484,9 +141714,9 @@
         "categories": {
           "Excessive Agency": 4
         },
-        "hash": "d49f4cfe660de517",
+        "hash": "e35b5bc7f6801d8d",
         "version": "2.12.0",
-        "scannedAt": "2026-12-16T17:09:15Z"
+        "scannedAt": "2026-12-20T04:42:34Z"
       },
       "harness": {
         "agents": [
@@ -141504,7 +141734,7 @@
               {
                 "id": "CX-SHELL-READ",
                 "effect": "degraded",
-                "message": "SKILL.md is 40,937 bytes (~10,234 tokens); when the model opens it through the shell, Codex keeps only the start and end of output over ~10K tokens (10,000 bytes on models Codex has no bundled metadata for, e.g. custom providers). An explicit $skill mention injects the whole file (--explicit-invocation).",
+                "message": "SKILL.md is 42,531 bytes (~10,632 tokens); when the model opens it through the shell, Codex keeps only the start and end of output over ~10K tokens (10,000 bytes on models Codex has no bundled metadata for, e.g. custom providers). An explicit $skill mention injects the whole file (--explicit-invocation).",
                 "fix": "Keep SKILL.md under ~40,000 bytes (10,000 for custom providers); move detail into references/ files."
               }
             ]
@@ -141535,15 +141765,15 @@
               {
                 "id": "OW-READ-BUDGET",
                 "effect": "degraded",
-                "message": "SKILL.md reads as 40,738 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "message": "SKILL.md reads as 42,338 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
                 "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
               }
             ]
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-16T17:10:01Z",
-        "hash": "d49f4cfe660de517"
+        "checkedAt": "2026-12-20T04:42:52Z",
+        "hash": "e35b5bc7f6801d8d"
       }
     },
     {
@@ -154882,6 +155112,69 @@
         "hash": "76a58c767003402b",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "computer-use-mini",
+      "path": "productivity/computer-use-mini",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+      "author": "Joel Mayer",
+      "repo": "https://github.com/joenayer/computer-use-mini",
+      "version": "0.10.27",
+      "license": "MIT",
+      "keywords": [
+        "mcp",
+        "computer-use",
+        "chrome",
+        "browser-automation",
+        "desktop-automation",
+        "streamable-http"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/computer-use-mini",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/plugin.json",
+        "LICENSE",
+        "skills/computer-use-mini/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "computer-use-mini"
+        ]
+      },
+      "source": {
+        "repo": "joenayer/computer-use-mini",
+        "path": "plugins/claude-directory",
+        "commit": "849b4af803dff81a0e6e82f2236d5ec0875d1cb6",
+        "license": "MIT",
+        "url": "https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory"
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "skills/computer-use-mini/SKILL.md",
+            "line": 38,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1
+        },
+        "hash": "03d0744ada91d9c4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-20T04:42:34Z"
       }
     },
     {
