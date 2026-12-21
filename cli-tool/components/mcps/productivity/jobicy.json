@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jobicy": {
+      "description": "Jobicy Remote Jobs MCP - search and compare remote job listings with salary ranges via 15 read-only tools. Hosted endpoint, no API key or signup required.",
+      "type": "http",
+      "url": "https://jobicy.com/mcp"
+    }
+  }
+}
