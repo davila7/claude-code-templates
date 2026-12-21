@@ -11,55 +11,55 @@
       {
         "name": "search_law",
         "title": "Search Malaysian legislation",
-        "description": "Searches Malaysian statutory provisions and legislation by keywords, with optional scoping to a specific statute.",
+        "description": "Searches Malaysian legislation by title, citation, or topic keywords, optionally scoped to a single law by work slug, and returns matching snippets and expanded legal terms.",
         "readOnly": true
       },
       {
         "name": "get_section",
-        "title": "Read Malaysian statutory section",
-        "description": "Retrieves the full text of a named provision, section, schedule, or table of contents from a Malaysian statute.",
+        "title": "Read Malaysian law or judgment section",
+        "description": "Retrieves full text and official sources for a Malaysian statutory provision, schedule, table of contents (reference \"contents\"), or judgment paragraph by slug and reference, with pagination cursors (next) for continuing long passages.",
         "readOnly": true
       },
       {
         "name": "list_changes",
-        "title": "List Malaysian statutory amendments",
-        "description": "Returns recorded amendments, repeals, and commencement history for a Malaysian statute.",
+        "title": "List Malaysian statutory changes",
+        "description": "Lists recorded amendments, repeals, and commencement history for one Malaysian statute by slug, or returns the latest available weekly update when no slug is supplied. Recorded change histories can be incomplete.",
         "readOnly": true
       },
       {
         "name": "find_judgments",
         "title": "Search Malaysian court judgments",
-        "description": "Searches Malaysian court judgments by keyword, case name, court, or cited statute.",
+        "description": "Searches Malaysian court judgments by case name, citation, or keywords (optionally scoped to one judgment by work slug), returning case slugs, citations, dates, and matching paragraph references.",
         "readOnly": true
       },
       {
         "name": "define_term",
         "title": "Look up Malaysian statutory definitions",
-        "description": "Finds statutory definitions of a legal term across Malaysian legislation.",
+        "description": "Returns verbatim statutory definitions of a legal term from Malaysian interpretation provisions—either for one law by slug or across all indexed laws.",
         "readOnly": true
       },
       {
         "name": "get_guide",
         "title": "Get Malaysian legal guide",
-        "description": "Returns plain-language topical guides grounded in Malaysian statutes.",
+        "description": "Returns plain-English topical legal guides on Malaysian life situations—listing matching guides when no slug is supplied, or returning a guide's short answer, cited laws, and sections by slug.",
         "readOnly": true
       },
       {
         "name": "resolve_law",
         "title": "Resolve Malaysian statute citation",
-        "description": "Resolves a Malaysian Act title, chapter number, or abbreviation to its canonical work slug.",
+        "description": "Identifies Malaysian legislation by title, citation, abbreviation, or slug, returning an exact match, uncertain candidates, or no match. Only an exact match identifies a single law with confidence.",
         "readOnly": true
       },
       {
         "name": "get_law_context",
         "title": "Get Malaysian statute overview",
-        "description": "Returns the outline, legal status, recorded change history, and related legislation for a Malaysian statute.",
+        "description": "Returns the recorded legal status, available change history, related legislation, and a short outline for one Malaysian statute.",
         "readOnly": true
       },
       {
         "name": "send_feedback",
         "title": "Submit Malaysian corpus feedback",
-        "description": "Submits a user-approved data-quality correction or suggestion (such as current and suggested text) to the reader maintainers.",
+        "description": "Submits a correction or suggestion (such as current and suggested provision text) to the Malaysian reader maintainers. Requires an explicit user request and prior user review of the title and description; provision corrections are anonymous, and takedown requests return a form link without submitting a report.",
         "readOnly": false
       }
     ]
