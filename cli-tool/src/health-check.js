@@ -678,11 +678,11 @@ class HealthChecker {
               // Check required fields: remote (http/sse) servers are reached by
               // url, stdio servers by command.
               const isRemote = serverConfig.type === 'http' || serverConfig.type === 'sse' ||
-                (serverConfig.url && !serverConfig.command);
+                (!serverConfig.type && serverConfig.url && !serverConfig.command);
               if (isRemote) {
                 let validUrl = false;
                 try {
-                  const url = new URL(serverConfig.url);
+                  const url = new URL(typeof serverConfig.url === 'string' ? serverConfig.url : '');
                   validUrl = url.protocol === 'http:' || url.protocol === 'https:';
                 } catch (error) {
                   validUrl = false;
