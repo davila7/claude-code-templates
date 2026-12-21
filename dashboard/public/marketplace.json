@@ -32,6 +32,33 @@
       "category": "productivity"
     },
     {
+      "name": "computer-use-mini",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/joenayer/computer-use-mini.git",
+        "path": "plugins/claude-directory",
+        "sha": "849b4af803dff81a0e6e82f2236d5ec0875d1cb6"
+      },
+      "displayName": "Computer Use Mini",
+      "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+      "author": {
+        "name": "Joel Mayer",
+        "email": "joelnmayer@gmail.com"
+      },
+      "homepage": "https://joenayer.github.io/computer-use-mini/",
+      "repository": "https://github.com/joenayer/computer-use-mini",
+      "keywords": [
+        "mcp",
+        "computer-use",
+        "chrome",
+        "browser-automation",
+        "desktop-automation",
+        "streamable-http"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "egm",
       "source": {
         "source": "git-subdir",

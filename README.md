@@ -57,20 +57,11 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<p align="center">
+  <b>English</b> &nbsp;·&nbsp; <a href="https://github.com/davila7/claude-code-templates/blob/main/README.zh.md">简体中文</a>
+</p>
+
 <p align="center"><sub>SPONSORED BY</sub></p>
-
-<p align="center">
-  <a href="https://proxy-seller.com/?partner=DKN86HR5VI69P">
-    <img src="docs/sponsors/proxyseller.png" alt="Proxy-Seller" width="280" />
-  </a>
-</p>
-
-<p align="center">
-  <b>Proxy-Seller proudly supports this project.</b><br />
-  Reliable proxy infrastructure for any workflow: private residential, mobile (4G/5G/LTE), ISP, and datacenter IPv4/IPv6 proxies, all with HTTP(S) and SOCKS5 support.<br />
-  Residential IPs across 220+ locations, targeting by country, city, or ISP, and 24/7 support.<br /><br />
-  <a href="https://proxy-seller.com/?partner=DKN86HR5VI69P"><img src="https://img.shields.io/badge/Get%2015%25%20off-code%20CCT15-22c55e?style=for-the-badge" alt="Get 15% off with code CCT15" /></a>
-</p>
 
 <p align="center">
   <a href="https://www.rapidproxy.io/?ref=claude">
