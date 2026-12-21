@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "crawler": {
+      "description": "Code recon for AI agents. One call answers what usually takes a grep plus opening every matching file: a folder map of classes and functions with line numbers, one method with every place it is called, or an exact line range. Same answers with 9-14x less to read and 7x fewer calls ($12.51 to $1.60 per 100 lookups on Claude Opus 5.5). Strictly read-only, refuses secret paths (.ssh, .env, keychains, private keys) and does not reach the network. Native macOS binary for Apple Silicon: brew tap YKupriyanov/tap https://gitlab.com/YKupriyanov/homebrew-tap.git && brew trust YKupriyanov/tap && brew install --cask crawler. GPLv3. Source: https://gitlab.com/YKupriyanov/Crawler",
+      "command": "crawler",
+      "args": ["--mcp"]
+    }
+  },
+  "mcpTools": {
+    "crawler": [
+      {
+        "name": "crawl",
+        "title": "Crawler",
+        "description": "Map a folder of classes and functions with line numbers, read one method with all its call sites, or read an exact line range of a file.",
+        "readOnly": true
+      }
+    ]
+  }
+}
