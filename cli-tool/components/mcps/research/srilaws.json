@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "srilaws": {
-      "description": "SriLaws remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free account via /mcp; no local runtime needed). Search Sri Lanka Acts and statutory legislation, verify section citations, define statutory terms, and inspect recorded amendments with official source links. Only legal search queries and citation references are sent to srilaws.com; nothing on your machine is read. Official MCP Registry: io.github.Aturio/srilaws. Docs: https://srilaws.com/legal-ai | Source: https://github.com/Aturio/aturio-readers/tree/main/srilaws",
+      "description": "SriLaws remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free account via /mcp; no local runtime needed). Search Sri Lanka Acts and statutory legislation, verify section citations, define statutory terms, and inspect recorded amendments with official source links. Legal search queries, citation references, and any user-approved corrections or suggestions explicitly submitted via send_feedback are sent to srilaws.com; nothing on your machine is read. Official MCP Registry: io.github.Aturio/srilaws. Docs: https://srilaws.com/legal-ai | Source: https://github.com/Aturio/aturio-readers/tree/main/srilaws",
       "type": "http",
       "url": "https://srilaws.com/mcp"
     }
@@ -10,51 +10,51 @@
     "srilaws": [
       {
         "name": "search_law",
-        "description": "Search legislation by title, citation or topic. Use work for a known law. A shared heading can match many laws. Confirm the intended title and year when ambiguous. Expanded searches also show the legal terms used. Rea...",
-        "readOnly": true,
-        "title": "Search legislation"
+        "title": "Search Sri Lankan legislation",
+        "description": "Searches Sri Lankan statutory provisions and legislation by keywords, with optional scoping to a specific statute.",
+        "readOnly": true
       },
       {
         "name": "get_section",
-        "description": "Read law provisions and sources by slug and reference. Use \"contents\" for the outline. Follow next for the full text. Cite and link controlling subsections. State the full scope of the right and who holds the right, e...",
-        "readOnly": true,
-        "title": "Read a provision"
+        "title": "Read Sri Lankan statutory section",
+        "description": "Retrieves the full text of a named provision, section, schedule, or table of contents from a Sri Lankan statute.",
+        "readOnly": true
       },
       {
         "name": "list_changes",
-        "description": "List recorded changes for one law by slug, or the latest available weekly update if no slug is supplied. Records can be incomplete.",
-        "readOnly": true,
-        "title": "List recorded changes"
+        "title": "List Sri Lankan statutory amendments",
+        "description": "Returns recorded amendments, repeals, and commencement history for a Sri Lankan statute.",
+        "readOnly": true
       },
       {
         "name": "define_term",
-        "description": "The meaning of a word as the law itself defines it, verbatim, from the interpretation provisions. With a law’s slug: that law’s definition. Without: every law here that defines it.",
-        "readOnly": true,
-        "title": "Look up a legal definition"
+        "title": "Look up Sri Lankan statutory definitions",
+        "description": "Finds statutory definitions of a legal term across Sri Lankan legislation.",
+        "readOnly": true
       },
       {
         "name": "get_guide",
-        "description": "A plain-English guide to a life situation on this site (for example resigning, renting, being arrested). With no slug: the guides that match a query, or all of them. With a slug: the guide’s short answer, sections and...",
-        "readOnly": true,
-        "title": "Find a legal guide"
+        "title": "Get Sri Lankan legal guide",
+        "description": "Returns plain-language topical guides grounded in Sri Lankan statutes.",
+        "readOnly": true
       },
       {
         "name": "resolve_law",
-        "description": "Identify legislation by title, citation, abbreviation or slug. Returns an exact match, uncertain candidates or no match. Only an exact match identifies a single law with confidence.",
-        "readOnly": true,
-        "title": "Identify a law"
+        "title": "Resolve Sri Lankan statute citation",
+        "description": "Resolves a Sri Lankan Act title, chapter number, or abbreviation to its canonical work slug.",
+        "readOnly": true
       },
       {
         "name": "get_law_context",
-        "description": "Get the recorded status, available history, related legislation and a short outline for one law. Check the notice for the specific edition. An English text may be an official translation or an unofficial copy. Where a...",
-        "readOnly": true,
-        "title": "Check a law’s status and history"
+        "title": "Get Sri Lankan statute overview",
+        "description": "Returns the outline, legal status, recorded change history, and related legislation for a Sri Lankan statute.",
+        "readOnly": true
       },
       {
         "name": "send_feedback",
-        "description": "Send a correction or suggestion to the site’s maintainers. Requires the user’s explicit request and prior review of the title and description. A provision correction with current and suggested text is anonymous and om...",
-        "readOnly": false,
-        "title": "Send feedback to the site"
+        "title": "Submit Sri Lankan corpus feedback",
+        "description": "Submits a user-approved data-quality correction or suggestion (such as current and suggested text) to the reader maintainers.",
+        "readOnly": false
       }
     ]
   }
