@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "excellent-memory": {
-      "description": "Search your past Claude Code and Codex sessions on your own computer: past decisions, why something changed, what failed before and where work left off, with a citation (session and turn) for every match. Local index, no account, no AI model reads your sessions. Needs Excellent installed first (npx -y excellent-recall, Apple silicon Mac or Linux). Docs: https://www.excellent.so/docs/recall",
+      "description": "Search your past Claude Code and Codex sessions on your own computer: past decisions, why something changed, what failed before and where work left off, with a citation (session and turn) for every match. Excellent builds the index locally, with no account and no AI model, and uploads nothing; the matches it returns go to your agent like any other tool result. Needs Excellent installed first (npx -y excellent-recall, Apple silicon Mac or Linux). Docs: https://www.excellent.so/docs/recall",
       "command": "npx",
-      "args": ["-y", "excellent-recall", "mcp"]
+      "args": ["-y", "excellent-recall@0.2.0", "mcp"]
     }
   }
 }
