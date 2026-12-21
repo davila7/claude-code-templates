@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "synthfide": {
+      "description": "Synthfide MCP Transparency Score: a free, public 0-100 score for every server in the official MCP Registry, built from 12 checks of public, verifiable project information. Call check_mcp with a Registry name, install command, package or URL before installing a server, and get one plain sentence on what is missing. Remote, no account or API key. Lookup tools are read-only; a few optional tools send feedback, usage reports or ownership claims to Synthfide. It is not a security audit. Docs: https://synthfide.com/mcp/use/",
+      "type": "http",
+      "url": "https://mcp.synthfide.com/mcp"
+    }
+  }
+}
