@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-20T03:13:42.030462+00:00",
-  "totalJobs": 1396,
+  "lastUpdated": "2026-12-21T03:14:53.268110+00:00",
+  "totalJobs": 1407,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,61 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "gr-pathstream-8200448003",
+      "company": "Pathstream",
+      "position": "Staff Software Engineer ",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Staff Software Engineer ROLE / DEPARTMENT OVERVIEW Pathstream is seeking a Staff Software Engineer to lead large, cross-team technical work on our platform. This is a senior individual contributor role on one of our engineering pods. Our pods are small, fast-moving teams that own their area end to...",
+      "applyUrl": "https://job-boards.greenhouse.io/pathstream/jobs/8200448003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/pathstream/jobs/8200448003",
+      "postedAt": "2026-12-20T17:22:09-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "PostgreSQL",
+        "AWS",
+        "Docker",
+        "Ruby",
+        "Rails"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-huskeys-59e7d17d-e95f-49f7-93bd-ff45d98054ef",
+      "company": "Huskeys",
+      "position": "Software Engineer ",
+      "location": "Tel Aviv",
+      "locations": [
+        "Tel Aviv"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About Huskeys\nAI has rewired the internet. AI agents are now real users, and attackers use AI to find weaknesses faster than ever. Yet the network edge, where every customer and every attacker first reaches a business, still operates as siloed CDNs, WAFs and edge tools. Huskeys gives that edge a...",
+      "applyUrl": "https://jobs.ashbyhq.com/huskeys/59e7d17d-e95f-49f7-93bd-ff45d98054ef",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/huskeys/59e7d17d-e95f-49f7-93bd-ff45d98054ef",
+      "postedAt": "2026-12-20T10:17:25.582+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "AWS",
+        "Kubernetes",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "gr-sonyinteractiveentertainmentglobal-6208604004",
       "company": "PlayStation Global",
@@ -980,6 +1035,35 @@
         "GCP",
         "Kubernetes",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-achievers-914d46fd-8609-4b7d-aa79-b12a106f3a64",
+      "company": "Achievers",
+      "position": "Senior Software Engineer, Member Experience ⭐",
+      "location": "Toronto",
+      "locations": [
+        "Toronto"
+      ],
+      "remote": false,
+      "salary": "$117,000 - $160,000",
+      "description": "Own what you build, from first commit to production, and be accountable for it. You will work with mature CI/CD pipelines and AI tools, alongside a team that builds together, from design through delivery. Achievers is looking for a Senior Backend Engineer who works in an AI-first way and builds...",
+      "applyUrl": "https://jobs.lever.co/achievers/914d46fd-8609-4b7d-aa79-b12a106f3a64",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/achievers/914d46fd-8609-4b7d-aa79-b12a106f3a64",
+      "postedAt": "2026-12-18T13:40:34.449000+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Python",
+        "Go",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "GraphQL",
+        "MCP"
       ],
       "companyIcon": ""
     },
@@ -2182,6 +2266,26 @@
       "companyIcon": "https://notion.so/favicon.ico"
     },
     {
+      "id": "as-ria-money-transfer-ee39908b-da27-4260-b033-b0f1d0119e2f",
+      "company": "Ria Money Transfer",
+      "position": "Product Manager - Quote",
+      "location": "Chile - Las Condes (Corporate)",
+      "locations": [
+        "Chile - Las Condes (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We open ways for a better everyday life. That’s the purpose that drives everything we do at Ria.\n\n \n\nFor people around the world, sending money is about far more than a transaction. It’s about supporting family, creating opportunities, and helping the people who matter most. At Ria Money Transfer,...",
+      "applyUrl": "https://jobs.ashbyhq.com/ria-money-transfer/ee39908b-da27-4260-b033-b0f1d0119e2f",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/ria-money-transfer/ee39908b-da27-4260-b033-b0f1d0119e2f",
+      "postedAt": "2026-12-17T21:22:05.085+00:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-chime-8612037002",
       "company": "Chime Financial, Inc",
       "position": "Senior Data Scientist, Lending",
@@ -2450,26 +2554,6 @@
       "companyIcon": "https://www.facebook.com/favicon.ico"
     },
     {
-      "id": "gr-humaninterest-8357115",
-      "company": "Human Interest",
-      "position": "Product Manager - AI Augmented",
-      "location": "United States, Remote",
-      "locations": [
-        "United States, Remote"
-      ],
-      "remote": true,
-      "salary": "$135,000 - $180,000",
-      "description": "Human Interest is on a mission to ensure that people in all lines of work have access to retirement benefits. More than half of all working Americans are not saving enough for their future. Too often, it’s because they are employed by a company that doesn’t offer a retirement plan. Human Interest...",
-      "applyUrl": "https://job-boards.greenhouse.io/humaninterest/jobs/8357115",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/humaninterest/jobs/8357115",
-      "postedAt": "2026-12-17T17:11:47-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-humaninterest-7927646",
       "company": "Human Interest",
       "position": "Senior Software Engineer",
@@ -2629,6 +2713,28 @@
       "postedAt": "2026-12-17T15:57:14-05:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-gc-ai-7fafc91c-d3b3-4c1c-a2ac-9aa1b02cda86",
+      "company": "Gc Ai",
+      "position": "MTS Software Factory ",
+      "location": "Remote - United States",
+      "locations": [
+        "Remote - United States"
+      ],
+      "remote": true,
+      "salary": "$3,000/year",
+      "description": "GC AI https://gc.ai/ is the legal intelligence platform built for in-house legal teams and companies. Your decisions shape the product, your impact is immediate, and you own your work from day one.\n\nMore than 2,100 companies https://gc.ai/customers run their legal work on GC AI, including 300+...",
+      "applyUrl": "https://jobs.ashbyhq.com/gc-ai/7fafc91c-d3b3-4c1c-a2ac-9aa1b02cda86",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/gc-ai/7fafc91c-d3b3-4c1c-a2ac-9aa1b02cda86",
+      "postedAt": "2026-12-17T15:38:00.954+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor",
+        "MCP"
       ],
       "companyIcon": ""
     },
@@ -4031,6 +4137,34 @@
       "companyIcon": ""
     },
     {
+      "id": "as-xe-af81fb6c-ca9c-47c1-9309-57c72a653bae",
+      "company": "Xe",
+      "position": "Team Lead Software Engineer",
+      "location": "UK - Bracknell (Corporate)",
+      "locations": [
+        "UK - Bracknell (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/af81fb6c-ca9c-47c1-9309-57c72a653bae",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/af81fb6c-ca9c-47c1-9309-57c72a653bae",
+      "postedAt": "2026-12-16T13:48:46.417+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Vue.js"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-sapienceaicorporation-4539640009",
       "company": "Sapience AI Corporation",
       "position": "Senior Software Engineer, AI Integrations Agent Tooling",
@@ -4299,19 +4433,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-7752678",
+      "id": "gr-samsara-8109358",
       "company": "Samsara",
       "position": "Staff Software Engineer, DevEx",
-      "location": "Remote - US",
+      "location": "Remote - Canada",
       "locations": [
-        "Remote - US"
+        "Remote - Canada"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "postedAt": "2026-12-16T12:21:40-05:00",
       "tags": [
         "Claude Code",
@@ -6673,7 +6807,7 @@
       ],
       "remote": false,
       "salary": "",
-      "description": "About NewsBreak NewsBreak is a Francisco Partners-backed Series C unicorn on a mission to become the category-defining AI company for everyday local life. NewsBreak reaches 40 million monthly active users, generates hundreds of millions of dollars in revenue and is highly profitable.Powered by our...",
+      "description": "About NewsBreak NewsBreak is a Francisco Partners-backed Series C unicorn on a mission to become the category-defining AI company for everyday local life. NewsBreak reaches 40 million monthly active users, generates hundreds of millions of dollars in revenue and is highly profitable. Powered by our...",
       "applyUrl": "https://job-boards.greenhouse.io/newsbreak/jobs/4735084006",
       "source": "Greenhouse",
       "sourceUrl": "https://job-boards.greenhouse.io/newsbreak/jobs/4735084006",
@@ -6968,28 +7102,6 @@
         "Go",
         "MongoDB",
         "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-Clera-79972d70-a4f0-425e-aab2-3c2edccb716e",
-      "company": "Clera",
-      "position": "GTM Engineer",
-      "location": "Berlin",
-      "locations": [
-        "Berlin"
-      ],
-      "remote": false,
-      "salary": "€55K – €70K",
-      "description": "ABOUT THE ROLE\n\nJoin a team of GTM Engineers building AI-powered outbound systems for a B2B growth and lead generation company. You will create end-to-end campaigns that help generate qualified pipeline for the company and its clients.\n\n\nWHAT YOU'LL DO\n\n - Build outbound systems from lead sourcing...",
-      "applyUrl": "https://jobs.ashbyhq.com/Clera/79972d70-a4f0-425e-aab2-3c2edccb716e",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Clera/79972d70-a4f0-425e-aab2-3c2edccb716e",
-      "postedAt": "2026-12-14T17:19:15.307+00:00",
-      "tags": [
-        "Claude Code",
-        "JavaScript",
-        "Python"
       ],
       "companyIcon": ""
     },
@@ -7858,28 +7970,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-Clera-e1c03ea2-7675-47c3-bf44-ec5f061ef7c9",
-      "company": "Clera",
-      "position": "Working Student GTM",
-      "location": "Berlin",
-      "locations": [
-        "Berlin"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "ABOUT THE ROLE\n\nAs a Working Student GTM, you'll partner with experienced GTM Engineers on client projects, building lead lists and outbound campaigns. You'll learn practical GTM strategy, data enrichment, and workflow automation through hands-on work and mentorship.\n\n\nWHAT YOU'LL DO\n\n - Build and...",
-      "applyUrl": "https://jobs.ashbyhq.com/Clera/e1c03ea2-7675-47c3-bf44-ec5f061ef7c9",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Clera/e1c03ea2-7675-47c3-bf44-ec5f061ef7c9",
-      "postedAt": "2026-12-13T17:20:16.660+00:00",
-      "tags": [
-        "Claude Code",
-        "JavaScript",
-        "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-d-fendsolutions-5043e292-b53d-4017-af0f-577195ffb9a1",
       "company": "D Fendsolutions",
       "position": "Senior ML & AI Engineer",
@@ -8053,6 +8143,34 @@
       "postedAt": "2026-12-11T21:53:10.351+00:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-f7cf284d-479d-4ae9-8544-e7465a4a0463",
+      "company": "Xe",
+      "position": "Full Stack Engineer (Senior) ",
+      "location": "Chile - Las Condes (Corporate)",
+      "locations": [
+        "Chile - Las Condes (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/f7cf284d-479d-4ae9-8544-e7465a4a0463",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/f7cf284d-479d-4ae9-8544-e7465a4a0463",
+      "postedAt": "2026-12-11T20:22:19.489+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Vue.js"
       ],
       "companyIcon": ""
     },
@@ -13280,19 +13398,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-7778975",
+      "id": "gr-mongodb-8036348",
       "company": "MongoDB",
       "position": "Senior Administrator - Business Systems",
-      "location": "India",
+      "location": "Gurugram",
       "locations": [
-        "India"
+        "Gurugram"
       ],
       "remote": false,
       "salary": "",
-      "description": "We are looking to speak to candidates who are based in India for our hybrid working model. About MongoDB The database market is massive, and MongoDB is at the head of its disruption. The MongoDB community is transforming industries and empowering developers to build amazing applications that people...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
+      "description": "The IT SaaS Engineering Team plays a critical role in optimizing MongoDB sales processes, streamlining customer interactions, and maximizing the efficiency of our sales efforts. By leveraging Salesforce, the team ensures that business users have the tools, automation, security, and governance...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
       "postedAt": "2026-12-08T14:28:38-05:00",
       "tags": [
         "Claude Code",
@@ -13356,26 +13474,28 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-8401912",
+      "id": "gr-mongodb-8404811",
       "company": "MongoDB",
       "position": "Senior Solutions Architect - Application Modernisation",
-      "location": "Cork, Ireland · Dublin · London",
+      "location": "Brazil · Mexico · Mexico City",
       "locations": [
-        "Cork, Ireland",
-        "Dublin",
-        "London"
+        "Brazil",
+        "Mexico",
+        "Mexico City"
       ],
       "remote": false,
       "salary": "",
-      "description": "MongoDB's Application Modernization Platform (AMP) team aims to grow the adoption of MongoDB by accelerating the rate at which legacy applications built on RDBMS can be modernized to MongoDB. The AMP team uses modernization methodologies defined as agentic playbooks and skills for AI Coding...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
+      "description": "AMP Solutions Architect MongoDB’s mission is to empower innovators to create, transform, and disrupt industries by unleashing the power of software and data. We enable organizations of all sizes to easily build, scale, and run modern applications by helping them modernize legacy workloads, embrace...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "postedAt": "2026-12-08T14:28:38-05:00",
       "tags": [
         "Claude Code",
         "Python",
         "Node.js",
+        "AWS",
+        "Azure",
         "Docker",
         "Cursor",
         "Copilot",
@@ -13590,6 +13710,62 @@
       "companyIcon": ""
     },
     {
+      "id": "as-xe-44a1dd8e-2c58-4ef3-80bf-055a65704943",
+      "company": "Xe",
+      "position": "Full Stack Software Engineer",
+      "location": "New Zealand - Christchurch (Corporate)",
+      "locations": [
+        "New Zealand - Christchurch (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/44a1dd8e-2c58-4ef3-80bf-055a65704943",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/44a1dd8e-2c58-4ef3-80bf-055a65704943",
+      "postedAt": "2026-12-08T08:23:37.202+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Vue.js",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-41c636be-09e8-4c69-9953-efe0628a5a05",
+      "company": "Xe",
+      "position": "Principal Frontend Engineer",
+      "location": "New Zealand - Christchurch (Corporate)",
+      "locations": [
+        "New Zealand - Christchurch (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/41c636be-09e8-4c69-9953-efe0628a5a05",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/41c636be-09e8-4c69-9953-efe0628a5a05",
+      "postedAt": "2026-12-08T08:21:51.020+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Copilot",
+        "Vue.js",
+        "Angular",
+        "Tailwind"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "gr-similarweb-8312429",
       "company": "Similarweb",
       "position": "Senior BI Engineer",
@@ -13762,6 +13938,86 @@
       "tags": [
         "Claude Code",
         "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-f306d39f-1d57-4dad-8ac0-958ebc318863",
+      "company": "Xe",
+      "position": "Senior Software Developer - Back End",
+      "location": "UK - Bracknell (Corporate)",
+      "locations": [
+        "UK - Bracknell (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/f306d39f-1d57-4dad-8ac0-958ebc318863",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/f306d39f-1d57-4dad-8ac0-958ebc318863",
+      "postedAt": "2026-12-07T23:41:03.129+00:00",
+      "tags": [
+        "Claude Code",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-50b5c134-a1c1-461f-9e3b-0939f2098f66",
+      "company": "Xe",
+      "position": "Back-end Engineer (Senior)",
+      "location": "UK - Bracknell (Corporate)",
+      "locations": [
+        "UK - Bracknell (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/50b5c134-a1c1-461f-9e3b-0939f2098f66",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/50b5c134-a1c1-461f-9e3b-0939f2098f66",
+      "postedAt": "2026-12-07T23:32:23.368+00:00",
+      "tags": [
+        "Claude Code",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-417b3ad1-8a2d-4e90-8ab0-ad41d004b613",
+      "company": "Xe",
+      "position": "Architect (Front End, Senior)",
+      "location": "UK - Bracknell (Corporate)",
+      "locations": [
+        "UK - Bracknell (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/417b3ad1-8a2d-4e90-8ab0-ad41d004b613",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/417b3ad1-8a2d-4e90-8ab0-ad41d004b613",
+      "postedAt": "2026-12-07T22:34:49.298+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Vue.js"
       ],
       "companyIcon": ""
     },
@@ -13944,6 +14200,57 @@
       "postedAt": "2026-12-07T19:21:03.899+00:00",
       "tags": [
         "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-63047438-6089-4bd0-a727-3c79391f8df1",
+      "company": "Xe",
+      "position": "Team Lead Software Engineer (Platform)",
+      "location": "Chile - Las Condes (Corporate)",
+      "locations": [
+        "Chile - Las Condes (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/63047438-6089-4bd0-a727-3c79391f8df1",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/63047438-6089-4bd0-a727-3c79391f8df1",
+      "postedAt": "2026-12-07T19:15:33.783+00:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Vue.js"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-9e2deb54-b2bf-4a7b-abd6-b58499a97969",
+      "company": "Xe",
+      "position": "DevOps Engineer",
+      "location": "Chile - Las Condes (Corporate)",
+      "locations": [
+        "Chile - Las Condes (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/9e2deb54-b2bf-4a7b-abd6-b58499a97969",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/9e2deb54-b2bf-4a7b-abd6-b58499a97969",
+      "postedAt": "2026-12-07T19:06:32.051+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Cursor",
+        "Copilot"
       ],
       "companyIcon": ""
     },
@@ -14836,6 +15143,32 @@
         "AWS",
         "Java",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-xe-1cce734c-aa60-4cfc-8901-84e9d1682ed9",
+      "company": "Xe",
+      "position": "Sr Software Architect (Back Office, Senior)",
+      "location": "Chile - Las Condes (Corporate)",
+      "locations": [
+        "Chile - Las Condes (Corporate)"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Xe makes currency simple.\n\n \n\nFor more than 30 years, we've helped people and businesses move money across borders with confidence. We’re committed to making global money movement simple, reliable, and accessible, helping money reach the people and businesses that depend on it.\n\nAs part of a global...",
+      "applyUrl": "https://jobs.ashbyhq.com/xe/1cce734c-aa60-4cfc-8901-84e9d1682ed9",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/xe/1cce734c-aa60-4cfc-8901-84e9d1682ed9",
+      "postedAt": "2026-12-04T20:04:36.204+00:00",
+      "tags": [
+        "Claude Code",
+        "Go",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java"
       ],
       "companyIcon": ""
     },
@@ -17153,19 +17486,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-brex-8966308002",
+      "id": "gr-brex-8965883002",
       "company": "Brex",
       "position": "Staff Design Engineer, Design Infrastructure",
-      "location": "New York, New York, United States",
+      "location": "San Francisco, California, United States",
       "locations": [
-        "New York, New York, United States"
+        "San Francisco, California, United States"
       ],
       "remote": false,
       "salary": "$240,000 - $300,000",
       "description": "Why join us Brex is the intelligent finance platform that enables companies to spend smarter and move faster in more than 200 markets. By combining global corporate cards and banking with intuitive spend management, bill pay, and travel software, Brex enables founders and finance teams to...",
-      "applyUrl": "https://www.brex.com/careers/8966308002?gh_jid=8966308002",
+      "applyUrl": "https://www.brex.com/careers/8965883002?gh_jid=8965883002",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.brex.com/careers/8966308002?gh_jid=8966308002",
+      "sourceUrl": "https://www.brex.com/careers/8965883002?gh_jid=8965883002",
       "postedAt": "2026-12-01T11:18:08-05:00",
       "tags": [
         "Claude Code",
@@ -27900,32 +28233,6 @@
         "Claude Code",
         "Swift",
         "Kotlin"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-huskeys-e9525a3a-1cc8-4ad5-adeb-b400568a3d74",
-      "company": "Huskeys",
-      "position": "Software Engineer (All Levels)",
-      "location": "Tel Aviv",
-      "locations": [
-        "Tel Aviv"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About Huskeys\nAI has rewired the internet. AI agents are now real users, and attackers use AI to find weaknesses faster than ever. Yet the network edge, where every customer and every attacker first reaches a business, still operates as siloed CDNs, WAFs and edge tools. Huskeys gives that edge a...",
-      "applyUrl": "https://jobs.ashbyhq.com/huskeys/e9525a3a-1cc8-4ad5-adeb-b400568a3d74",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/huskeys/e9525a3a-1cc8-4ad5-adeb-b400568a3d74",
-      "postedAt": "2026-10-25T15:38:18.281+00:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "AWS",
-        "Kubernetes",
-        "Redis"
       ],
       "companyIcon": ""
     },
