@@ -5,5 +5,51 @@
       "type": "http",
       "url": "https://portalfiler.com/mcp"
     }
+  },
+  "mcpTools": {
+    "file-it": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your PortalFiler workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_supported_filings",
+        "title": "List Supported Portal Filings",
+        "description": "Returns all legacy web portal filing categories supported by PortalFiler's 24/7 online filing desk, including flat fees, typical turnaround, and examples.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_filing_request",
+        "title": "Submit Portal Filing Request",
+        "description": "Charges the flat filing fee in credits and queues a legacy web portal submission with our 24/7 online ops desk, including portal URL, form field answers, and public document links. Exclude sensitive identity, health, and authentication data.",
+        "readOnly": false
+      },
+      {
+        "name": "get_filing_status",
+        "title": "Get Filing Status & Proof",
+        "description": "Returns current filing status, confirmation number, screenshot proof URL, and document counts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_filings",
+        "title": "List Portal Filings",
+        "description": "Lists recent portal filing requests placed in your PortalFiler workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "add_filing_documents",
+        "title": "Add Public Filing Documents",
+        "description": "Add public document links, a case reference, or a non-sensitive scheduling note to an active filing.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_filing",
+        "title": "Cancel Portal Filing",
+        "description": "Cancels a pending portal filing request before our operator submits it and refunds the full filing fee to your credit balance.",
+        "readOnly": false
+      }
+    ]
   }
 }

@@ -5,5 +5,45 @@
       "type": "http",
       "url": "https://getrealquotes.com/mcp"
     }
+  },
+  "mcpTools": {
+    "get-real-quotes": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your GetRealQuotes workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "request_vendor_quotes",
+        "title": "Request 3 Local Vendor Quotes",
+        "description": "Dispatches GetRealQuotes Desk human researchers to phone and email vetted local vendors and compile 3 itemized, side-by-side quotes. Costs $15 in workspace credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_quote_request",
+        "title": "Get Quote Request Details",
+        "description": "Returns the current status, requirements, and structured 3-vendor itemized quote comparison for a quote request.",
+        "readOnly": true
+      },
+      {
+        "name": "list_quote_requests",
+        "title": "List Quote Requests",
+        "description": "Lists your workspace's recent local vendor quote requests.",
+        "readOnly": true
+      },
+      {
+        "name": "add_quote_requirements",
+        "title": "Add Quote Requirements",
+        "description": "Appends extra project details, clarifications, or preferred local vendors to an existing quote request.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_quote_request",
+        "title": "Cancel Quote Request",
+        "description": "Cancels a pending quote request. If researchers have not yet completed the quotes, your $15 credit is automatically refunded.",
+        "readOnly": false
+      }
+    ]
   }
 }

@@ -5,5 +5,45 @@
       "type": "http",
       "url": "https://realuserqa.com/mcp"
     }
+  },
+  "mcpTools": {
+    "real-user-qa": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your RealUserQA workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "request_qa_test",
+        "title": "Request Human QA Test",
+        "description": "Dispatches a RealUserQA Desk 24/7 QA tester to test a URL, signup, checkout, or mobile flow on a real device and deliver structured bug findings plus a 3-minute narrated screen recording. Costs $15 in workspace credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_qa_report",
+        "title": "Get QA Test Report",
+        "description": "Returns the current status, structured bug findings, severity ratings, signup coordination, and 3-minute screen-recording proof URL for a QA test.",
+        "readOnly": true
+      },
+      {
+        "name": "list_qa_tests",
+        "title": "List QA Tests",
+        "description": "Lists your workspace's recent human QA test requests.",
+        "readOnly": true
+      },
+      {
+        "name": "add_test_credentials",
+        "title": "Update Test Instructions",
+        "description": "Coordinate tester signup, a public promotional coupon, or a test focus. Use only non-secret details.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_qa_test",
+        "title": "Cancel QA Test",
+        "description": "Cancels a queued QA test before a tester starts the run and automatically refunds your $15 credit.",
+        "readOnly": false
+      }
+    ]
   }
 }

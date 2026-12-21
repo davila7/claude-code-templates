@@ -1,9 +1,49 @@
 {
   "mcpServers": {
     "submit-my-dir": {
-      "description": "SubmitMyDir: Launch your product across 50+ startup & AI directories Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://submitmydir.com/connect",
+      "description": "SubmitMyDir: Launch your product across 50+ startup & AI directories. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://submitmydir.com/connect",
       "type": "http",
       "url": "https://submitmydir.com/mcp"
     }
+  },
+  "mcpTools": {
+    "submit-my-dir": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your SubmitMyDir workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_directory_packs",
+        "title": "List Directory Launch Packs",
+        "description": "Returns all available SubmitMyDir directory submission packs including directory counts, turnaround time, pricing, and sample directories.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_product_launch",
+        "title": "Submit Product Launch",
+        "description": "Charges the selected directory pack and queues a human-verified product submission campaign with a live directory checklist.",
+        "readOnly": false
+      },
+      {
+        "name": "get_launch_status",
+        "title": "Get Launch Status",
+        "description": "Returns the current status, progress counts, and live directory submission checklist for a launch.",
+        "readOnly": true
+      },
+      {
+        "name": "list_launches",
+        "title": "List Product Launches",
+        "description": "Lists recent SubmitMyDir product launches for the current workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_launch",
+        "title": "Cancel Product Launch",
+        "description": "Cancels a queued or in-progress product launch and refunds credits to the workspace balance.",
+        "readOnly": false
+      }
+    ]
   }
 }
