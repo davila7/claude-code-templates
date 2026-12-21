@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "supaseo-mcp": {
+      "description": "Free open-source (MIT) GEO/SEO technical audit MCP server: locally checks robots.txt across 16 AI crawlers (GPTBot, PerplexityBot, ClaudeBot, OAI-SearchBot), llms.txt, XML sitemaps, and SSR meta/JSON-LD/HTML structure with zero API key, plus optional SupaSEO cloud GEO tools (SUPASEO_API_KEY).",
+      "command": "npx",
+      "args": [
+        "-y",
+        "supaseo-mcp@0.1.0"
+      ]
+    }
+  }
+}
