@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "leadsets": {
+      "description": "Leadsets' hosted remote MCP server for B2B contact data: search people and companies, enrich records, verify work emails, and scrape public company and careers pages. Endpoint https://mcp.leadsets.ai (Streamable HTTP). Sign in with OAuth, or send a Leadsets API key as a Bearer token. Free plan with 1,000 free enrichments plus 100 free search records, no card; paid plans from $29/mo.",
+      "type": "http",
+      "url": "https://mcp.leadsets.ai"
+    }
+  }
+}
