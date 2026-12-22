@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "pac-create-ticket-command",
+      "title": "PAC Create Ticket Command for Claude Code: Tickets as YAML in Your Repo",
+      "description": "Install the PAC Create Ticket command for Claude Code to create Product as Code tickets as YAML files in your repository, linked to an epic, with type, priority, acceptance criteria and an optional git branch.",
+      "url": "pac-create-ticket-command/",
+      "image": "assets/pac-create-ticket-command-cover.png",
+      "category": "Development",
+      "publishDate": "2026-12-21",
+      "readTime": "5 min read",
+      "tags": [
+        "Claude Code",
+        "Commands",
+        "Project Management",
+        "Product as Code",
+        "Git"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 34
+    },
+    {
       "id": "deny-sensitive-files-setting",
       "title": "Deny Sensitive Files Setting for Claude Code: Keep .env and Secrets Out of Reach",
       "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.",
@@ -669,10 +689,10 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-15",
-    "totalArticles": 35,
+    "lastUpdated": "2026-12-21",
+    "totalArticles": 36,
     "difficultyLevels": {
-      "basic": 16,
+      "basic": 17,
       "intermediate": 14,
       "advanced": 5
     }
