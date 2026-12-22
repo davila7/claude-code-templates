@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { listRepos, createPR, type GitHubRepo, type PRResult } from '../lib/github-api';
 import type { CollectionItem } from '../lib/types';
 import { fetchComponentContentData } from '../lib/data';
+import { pluralType } from '../lib/component-url';
 
 type Step = 'connect' | 'select-repo' | 'creating' | 'done' | 'error';
 
@@ -13,9 +14,6 @@ interface Props {
 
 const GITHUB_CLIENT_ID = import.meta.env.PUBLIC_GITHUB_CLIENT_ID ?? '';
 
-function pluralType(type: string): string {
-  return type.endsWith('s') ? type : type + 's';
-}
 
 function cleanPath(path: string): string {
   return path?.replace(/\.(md|json)$/, '') ?? '';

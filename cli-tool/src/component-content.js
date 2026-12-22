@@ -64,8 +64,16 @@ function filesFromContent(data) {
  * Download one mod's content file. Returns { files }, { notFound: true } or
  * { error } (never throws), so the caller can fall back to GitHub.
  */
-async function fetchModFiles(modName, { fetchImpl = fetch, env = process.env, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
-  const url = `${contentBaseUrl(env)}/mods/${modName}.json`;
+async function fetchModFiles(modName, opts = {}) {
+  return fetchDirectoryFiles('mods', modName, opts);
+}
+
+/**
+ * The same for any directory component (mods, ade): the content file of
+ * {type}/{category}/{name}. Returns { files }, { notFound: true } or { error }.
+ */
+async function fetchDirectoryFiles(type, name, { fetchImpl = fetch, env = process.env, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+  const url = `${contentBaseUrl(env)}/${type}/${name}.json`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -81,4 +89,4 @@ async function fetchModFiles(modName, { fetchImpl = fetch, env = process.env, ti
   }
 }
 
-module.exports = { CONTENT_URL, contentBaseUrl, isSafeRelativePath, filesFromContent, fetchModFiles };
+module.exports = { CONTENT_URL, contentBaseUrl, isSafeRelativePath, filesFromContent, fetchModFiles, fetchDirectoryFiles };

@@ -94,7 +94,7 @@ export const GET: APIRoute = () => {
   urls.push(buildUrl('/terms/', { priority: '0.3', changefreq: 'yearly' }));
   urls.push(buildUrl('/developers/catalog-api/', { priority: '0.4', changefreq: 'monthly' }));
 
-  for (const type of ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops']) {
+  for (const type of ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops', 'ade']) {
     urls.push(buildUrl(`/${type}/`, { priority: '0.9', changefreq: 'daily' }));
   }
 
@@ -119,7 +119,7 @@ export const GET: APIRoute = () => {
     }
   }
 
-  const COMPONENT_TYPES = ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops', 'plugins'];
+  const COMPONENT_TYPES = ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops', 'plugins', 'ade'];
   for (const type of COMPONENT_TYPES) {
     const items = components[type];
     if (!Array.isArray(items)) continue;

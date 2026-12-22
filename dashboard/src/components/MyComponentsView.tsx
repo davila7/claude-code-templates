@@ -4,7 +4,7 @@ import { TYPE_CONFIG } from '../lib/icons';
 import TypeIcon from './TypeIcon';
 import SendToRepoModal from './SendToRepoModal';
 import type { Collection, CollectionItem } from '../lib/types';
-import { componentPath } from '../lib/component-url';
+import { componentPath, pluralType } from '../lib/component-url';
 import { openSignIn } from '../lib/sign-in';
 
 // ── Auth hook ────────────────────────────────────────────────────────────
@@ -50,9 +50,6 @@ function formatName(name: string): string {
     .split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
 
-function pluralType(type: string): string {
-  return type.endsWith('s') ? type : type + 's';
-}
 
 // Type order for grouping
 const TYPE_ORDER = ['skills', 'agents', 'commands', 'settings', 'hooks', 'mcps'] as const;

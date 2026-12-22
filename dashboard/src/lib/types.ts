@@ -98,6 +98,8 @@ export interface ComponentsData {
   loops: Component[];
   mods: Component[];
   templates: Component[];
+  // Plugins for agentic development environments (cli-tool/components/ade/), e.g. Rex blocks.
+  ade?: Component[];
 }
 
 export type ComponentType = keyof ComponentsData;

@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30176,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,16 +30255,16 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
-          "/description '27-tool non-custodial Live Polymarket @username & Hyperliquid 0x Whale Copy-Alpha, Pre-Trade L2 Risk Firewall, $10,000 Live-L2 Paper Broker, Polymarket Endgame Bond Scanner, Cross-Venue ",
+          "/description '31-tool non-custodial Live Polymarket @username & Hyperliquid 0x Whale Copy-Alpha, Pre-Trade L2 Risk Firewall, Polymarket Resolution Fine-Print & UMA Dispute Scanner, Cross-Contract Mono",
           "/title 'Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Pre-Trade L2 Firewall, Endgame Bonds & L3 Sim MCP' is too long"
         ],
         "endpointMatches": true,
         "name": "app.feraterra/mcp-server-feraterra",
-        "version": "3.9.4",
+        "version": "3.9.8",
         "title": "Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Pre-Trade L2 Firewall, Endgame Bonds & L",
         "websiteUrl": "https://feraterra.app",
         "repository": "https://gitlab.com/feraterra/mcp-server-feraterra.git",
@@ -30614,7 +30614,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30809,7 +30809,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30940,12 +30940,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "3357710",
+        "version": "8ed3781",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31422,7 +31422,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31581,7 +31581,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31633,7 +31633,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31837,7 +31837,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32216,7 +32216,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32328,7 +32328,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32532,7 +32532,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32578,7 +32578,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32624,7 +32624,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-22T03:13:28Z",
+        "checkedAt": "2026-12-22T15:28:56Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -155976,6 +155976,154 @@
         "hash": "a66b38818d976840",
         "version": "2.12.0",
         "scannedAt": "2026-12-15T22:58:46Z"
+      }
+    }
+  ],
+  "ade": [
+    {
+      "name": "agent-board",
+      "path": "rex/agent-board",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block that lists every coding agent in the session that reports its status (Claude Code, Codex and others), blocked ones first. Jump to one, approve its permission prompt or type a reply without leaving the board.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "agents",
+        "program-status",
+        "claude-code",
+        "codex",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "agent-board",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.agent-board.board"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "a87e2eaeb8656e36",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T15:28:51Z"
+      }
+    },
+    {
+      "name": "command-center",
+      "path": "rex/command-center",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block with your pull requests (to review, yours, failing CI) and today's Todoist tasks. Enter opens Claude Code beside it with the PR or task already in the prompt.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "github",
+        "pull-requests",
+        "todoist",
+        "claude-code",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "command-center",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.command-center.board"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 29,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "init.lua",
+            "line": 16,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          },
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "init.lua",
+            "line": 137,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1,
+          "MCP Rug Pull": 1,
+          "Privilege Escalation": 1
+        },
+        "hash": "46a285234a6d8cef",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T15:28:51Z"
       }
     }
   ],
