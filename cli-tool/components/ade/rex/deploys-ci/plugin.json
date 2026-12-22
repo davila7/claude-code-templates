@@ -1,0 +1,34 @@
+{
+  "name": "deploys-ci",
+  "version": "0.1.0",
+  "description": "A Rex block with the latest GitHub Actions runs and deployments (Vercel, Cloudflare Pages and others that report GitHub deployment statuses) of your repositories. Enter on a failure opens Claude Code to fix it.",
+  "ade": "rex",
+  "module": "deploys-ci",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.deploys-ci.board"
+  ],
+  "methods": [
+    "runs",
+    "failing"
+  ],
+  "settings": {
+    "refreshSeconds": 60
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "github-actions",
+    "ci",
+    "deployments",
+    "vercel",
+    "cloudflare",
+    "lua"
+  ]
+}

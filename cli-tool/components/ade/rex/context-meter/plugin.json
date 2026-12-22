@@ -1,0 +1,35 @@
+{
+  "name": "context-meter",
+  "version": "0.1.0",
+  "description": "A Rex block with every Claude Code session active on this machine: how full its context window is, the share of the prompt served from cache, the model and the terminal that runs it. Enter jumps to that terminal.",
+  "ade": "rex",
+  "module": "context-meter",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.context-meter.meter"
+  ],
+  "methods": [
+    "usage",
+    "near_limit"
+  ],
+  "settings": {
+    "contextWindow": 200000,
+    "warnPercent": 80,
+    "refreshSeconds": 5
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "claude-code",
+    "context",
+    "tokens",
+    "prompt-cache",
+    "lua"
+  ]
+}
