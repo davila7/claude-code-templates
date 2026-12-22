@@ -3,12 +3,20 @@ import { NAV_LINKS } from '../lib/constants';
 import { TYPE_CONFIG, ICONS } from '../lib/icons';
 import AuthButton from './AuthButton';
 import MyComponentsSidebarItem from './MyComponentsSidebarItem';
+import { ADES } from '../lib/ades';
 
 const currentPath = Astro.url.pathname;
 
 function isActive(path: string): boolean {
   if (path === '/') return currentPath === '/';
   return currentPath.startsWith(path);
+}
+
+// Rex lives at /ade (the catalog type page) and owns /component/ade/rex/*.
+function isAdeActive(slug: string, href: string): boolean {
+  const path = currentPath.replace(/\/$/, '');
+  if (slug === 'rex') return path === '/ade' || currentPath.startsWith('/component/ade/rex/');
+  return path === href;
 }
 ---
 
@@ -66,9 +74,50 @@ function isActive(path: string): boolean {
     <!-- Divider -->
     <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div>
 
-    <!-- Browse section -->
+    <!-- ADE plugins: one entry per agentic development environment (lib/ades.ts) -->
     <div class="px-2 pt-1 pb-2 overflow-hidden">
-      <span class="sidebar-text font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Browse</span>
+      <span class="sidebar-text font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">ADE plugins</span>
+    </div>
+
+    {ADES.map((ade) => (
+      <a
+        href={ade.href}
+        data-nav-type={ade.slug === "rex" ? "ade" : `ade-${ade.slug}`}
+        data-tooltip={ade.name}
+        class:list={[
+          'sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono',
+          isAdeActive(ade.slug, ade.href)
+            ? 'bg-[var(--color-surface-2)] text-[var(--color-text-primary)] font-semibold border border-[var(--color-accent)]/40'
+            : 'text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]',
+        ]}
+      >
+        {isAdeActive(ade.slug, ade.href) && (
+          <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[var(--color-accent)] rounded-r-full"></span>
+        )}
+        <span
+          class:list={[
+            'sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center rounded-[4px] border text-[10px] font-bold leading-none transition-all duration-200',
+            isAdeActive(ade.slug, ade.href)
+              ? 'border-[var(--color-accent)] text-[var(--color-accent)]'
+              : 'border-[var(--color-border-strong)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]',
+          ]}
+          aria-hidden="true"
+        >{ade.name.charAt(0)}</span>
+        <span class="sidebar-text truncate transition-all duration-300">{ade.name}</span>
+        {ade.status === 'live' ? (
+          <span class="sidebar-nav-count font-ui-mono ml-auto text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="ade"></span>
+        ) : (
+          <span class="sidebar-text ml-auto font-ui-mono text-[0.7rem] text-[var(--color-text-tertiary)] transition-all duration-300">Soon</span>
+        )}
+      </a>
+    ))}
+
+    <!-- Divider -->
+    <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div>
+
+    <!-- Agent components (the catalog types) -->
+    <div class="px-2 pt-1 pb-2 overflow-hidden">
+      <span class="sidebar-text font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Agent components</span>
     </div>
 
     {Object.entries(TYPE_CONFIG).filter(([, config]) => !config.hidden).map(([type, config]) => (

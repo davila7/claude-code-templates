@@ -25,7 +25,7 @@ export const TYPE_CONFIG: Record<string, { icon: string; label: string; singular
   loops:    { icon: 'loops',    label: 'Loops',    singular: 'loop',    color: '#ec4899', flag: '--loop', hidden: true },
   mods:     { icon: 'mods',     label: 'Mods',     singular: 'mod',     color: '#a3e635', flag: '--mod' },
   // Plugins for agentic development environments (ADEs), such as Rex blocks. Not Claude Code components.
-  ade:      { icon: 'ade',      label: 'ADE',      singular: 'ADE plugin', color: '#a5b4fc', flag: '--ade' },
+  ade:      { icon: 'ade',      label: 'ADE',      singular: 'ADE plugin', color: '#a5b4fc', flag: '--ade', hidden: true },
   // Catalog plugins are listed on /plugins (with the external marketplaces), not as a grid tab.
   plugins:  { icon: 'plugins',  label: 'Plugins',  singular: 'plugin',  color: '#ffd93d', flag: '--plugin', hidden: true },
 };
