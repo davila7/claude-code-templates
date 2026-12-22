@@ -262,7 +262,7 @@ npx claude-code-templates@latest --command project-management/pac-configure,proj
 
                 <pre><code class="language-bash">/pac-configure my-app --owner maria</code></pre>
 
-                <p>Back in your shell, check what it created and commit the setup on its own, so later commits hold only epics and tickets:</p>
+                <p>If the command created a new <code>.pac/</code> folder, go back to your shell, check what it created and commit the setup on its own, so later commits hold only epics and tickets. If the folder already existed, skip this block:</p>
 
                 <pre><code class="language-bash">git status --short
 git add .pac/
