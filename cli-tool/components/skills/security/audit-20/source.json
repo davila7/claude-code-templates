@@ -1,0 +1,11 @@
+{
+  "repo": "kasparovabi/claude-audit-20",
+  "path": "",
+  "commit": "31eb0033ea35607bc54f211019917b660b0f56de",
+  "license": "MIT",
+  "author": "Ahmet",
+  "include": [
+    "SKILL.md",
+    "passes"
+  ]
+}
