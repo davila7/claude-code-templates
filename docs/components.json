@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30176,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,11 +30255,11 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
-          "/description '31-tool non-custodial Live Polymarket @username & Hyperliquid 0x Whale Copy-Alpha, Pre-Trade L2 Risk Firewall, Polymarket Resolution Fine-Print & UMA Dispute Scanner, Cross-Contract Mono",
+          "/description '32-tool non-custodial Live Polymarket @username & Hyperliquid 0x Whale Copy-Alpha, Pre-Trade L2 Risk Firewall, Polymarket Resolution Fine-Print & UMA Dispute Scanner, Cross-Contract Mono",
           "/title 'Fera Terra: Live Polymarket & Hyperliquid Whale Copy-Alpha, Pre-Trade L2 Firewall, Endgame Bonds & L3 Sim MCP' is too long"
         ],
         "endpointMatches": true,
@@ -30614,7 +30614,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30809,7 +30809,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30940,7 +30940,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31422,7 +31422,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31581,7 +31581,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31633,7 +31633,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31837,7 +31837,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32216,7 +32216,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32328,7 +32328,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32532,7 +32532,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32578,7 +32578,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32624,7 +32624,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-22T16:59:59Z",
+        "checkedAt": "2026-12-22T19:09:13Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -156038,9 +156038,9 @@
         "categories": {
           "MCP Rug Pull": 1
         },
-        "hash": "ae9a40f5e4ed5401",
+        "hash": "9f4d5d27d1c6d5f4",
         "version": "2.12.0",
-        "scannedAt": "2026-12-22T16:59:29Z"
+        "scannedAt": "2026-12-22T19:09:07Z"
       }
     },
     {
@@ -156320,9 +156320,9 @@
         "categories": {
           "MCP Rug Pull": 1
         },
-        "hash": "d9e0fda6373b9ef0",
+        "hash": "9a182c467a733410",
         "version": "2.12.0",
-        "scannedAt": "2026-12-22T16:59:29Z"
+        "scannedAt": "2026-12-22T19:09:07Z"
       }
     },
     {
@@ -156517,9 +156517,9 @@
           "MCP Rug Pull": 1,
           "Rogue Agent": 1
         },
-        "hash": "0e711a6a7d4f5f90",
+        "hash": "382f6fdff03ef228",
         "version": "2.12.0",
-        "scannedAt": "2026-12-22T16:59:29Z"
+        "scannedAt": "2026-12-22T19:09:07Z"
       }
     },
     {
