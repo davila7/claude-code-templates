@@ -74,6 +74,7 @@ const API_KEY = process.env.GOOGLE_API_KEY;
 **Templates** (14) - **Retired: do not fix, extend or link them.** Old language/framework project setups (`cli-tool/templates/`, `--template`). Nobody installs them (0 downloads) and they are out of the sitemap, the lists and Catalog API v1; the generator still lists them and their `/component/templates/*` pages still exist, but they are not maintained
 **Skills** (890+) - `SKILL.md` directories under `cli-tool/components/skills/{category}/{name}/` (`--skill`); scanned by SkillSpector (see below)
 **Plugins** (1) - Whole Claude Code plugins (skills, agents, commands, hooks, MCP/LSP servers… in one package) pinned from their authors' repos: `cli-tool/components/plugins/{category}/{name}/source.json` only. Claude Code installs them from our `aitmpl` marketplace (`--plugin`); nothing is copied into `.claude/`. See "Plugins (the aitmpl marketplace)" below
+**ADE plugins** (10) - Plugins for agentic development environments, not for Claude Code: today only [Rex](https://www.superlogical.com/rex) blocks in Lua (`cli-tool/components/ade/rex/{name}/`: `plugin.json` + `init.lua` + `README.md`), installed with `--ade rex/{name}` (`cli-tool/src/ade-install.js`, writes the folder to Rex's config dir and one guarded `rex.plugin{...}` line to `init.lua`). Needs Rex Server 1.1 (preview until it ships: no npm release of `--ade` changes before then). See "ADE plugins (Rex)" below
 **Sandbox** (11) - Launchers that run Claude Code in E2B, Cloudflare or Docker sandboxes (`cli-tool/components/sandbox/`). Reference only since CLI 1.31.0: `--sandbox` was removed (it is no longer in the npm package), and the catalog's sandbox entries are its loose files (README, package.json), not installable components. Its replacement is `--try` (`cli-tool/src/managed-agents-try.js`, docs `docs-site/guides/try-in-the-cloud.mdx`): runs an agent, skills and/or a command in a Claude Managed Agents cloud session billed to the user's Console org (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` or `ant auth login`), limited networking, `--budget` (USD 1 default), outputs downloaded to `cct-run-<id>/`, never a local fallback. Never call it "Claude Code" in its UI (Managed Agents branding rules: "Claude Agent")
 
 Current per-type counts: `dashboard/public/counts.json`.
@@ -366,6 +367,23 @@ into its own folders (decided 2026-11-07, PR #1429).
   Claude Code) and the "aitmpl marketplace" section on `/plugins`. The sidebar's
   Plugins count stays the number of collections in `plugins.json`. First plugin:
   `productivity/champion-kit` (anthropics/claude-plugins-official, 2026-11-07).
+
+#### ADE plugins (Rex)
+
+A Rex plugin is a Lua 5.1 block plugin (Rex Server 1.1+, GopherLua) that draws a panel next to the user's terminals. Layout: `cli-tool/components/ade/rex/{name}/` with `plugin.json` (`name` = `module` = folder, `version` semver, `description`, `ade: "rex"`, `minServer` >= `1.1.0`, `blockTypes` = `com.aitmpl.{name}.{flavor}`, `methods`, optional `settings` as plain data, `author`, `license` on the allowlist), `init.lua` (more `.lua` modules allowed), and a `README.md` the site shows. Docs for users and contributors: `docs-site/components/ade.mdx`, CONTRIBUTING.md "Adding ADE plugins".
+
+- **Methods are read-only.** Agents call `T.methods` through `rex block call` with no person watching, so a method only returns what the board shows. Anything that starts an agent, types into a terminal, re-runs CI or writes a file is a key a person presses. Methods get no arguments in Lua (args_schema is ignored).
+- **Third-party text is data.** PR titles, run names, branch names, notification bodies, transcript text, test output and catalog descriptions go into an agent prompt only inside a delimited block that says it is data, capped in length. Text typed into a terminal never gets an Enter the plugin did not decide on, and a path or argument from outside is validated before it reaches a shell. Shell scripts (`sh -c`) take outside values as positional arguments, never spliced in.
+- **No background processes.** `rex.exec` children die when the callback returns; long jobs run in a terminal block the plugin opens. `rex.exec` can yield, so a draw may run mid-callback: never leave state temporarily nil.
+- **Persistence:** `self.state` is saved only when a top-level key is assigned; assign fresh copies.
+- **Keys:** uppercase `G` and `shift+g` are the same key (defining both logs a warning).
+- **Never in a plugin:** `loadstring`, `load`, `loadfile`, `dofile`, `setfenv`/`getfenv`, `package.loadlib`/`path`, `debug.*`, `os.exit`, `string.dump`. `io.popen`/`os.execute` are allowed only with a reason (use `rex.exec` with an argv list).
+
+**CI (`ade-validate.yml`, blocking, both jobs):**
+1. `scripts/validate_ade_plugins.py` (tests: `scripts/test_validate_ade_plugins.py`): layout (`.lua/.json/.md/.txt`, LICENSE, no symlinks, 200 KB/file, 1 MB/plugin), plugin.json fields, Lua 5.1 syntax (`pip install lupa`), luacheck with `cli-tool/components/ade/.luacheckrc` (`E*`, `W1xx` globals and `W5xx` unreachable code fail; the rest warn), forbidden calls, methods in plugin.json = methods defined in init.lua, block types declared, README has the install command, `rex block new` and the exact line `--ade` writes. It lists for the reviewer what each plugin runs (`gh`, `curl`...) and every shell script, file write, network tool and `input{parts}`.
+2. `scripts/ade_rex_smoke.py`: loads the changed plugins in a real Rex Server (build pinned in the workflow's `REX_URL` + `REX_SHA256`; bump both from https://blob.superlogical.com/api/releases/rex/preview) with a throwaway HOME, opens every block type at 100x20, presses j/k/g, calls every method and fails on any warning or Lua error the server logs for the plugin. No secrets or token reach that job.
+
+Locally: `pip install lupa hererocks && hererocks /tmp/lua51 -l5.1 -rlatest && /tmp/lua51/bin/luarocks install luacheck`, then `PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py [folder]` and `python3 scripts/ade_rex_smoke.py --rex rex [folder]`. Even with both green, a community plugin gets a maintainer's manual review (`triage:human`): it runs code on the user's machine. Read the "For the reviewer" lines of the PR comment against the code.
 
 #### Skill Security Scanning (SkillSpector)
 

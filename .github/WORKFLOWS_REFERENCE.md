@@ -10,6 +10,11 @@
   - Astro build + `wrangler pages deploy dist`
   - Needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets
 
+### `ade-validate.yml` - **ADE PLUGIN VALIDATION**
+- **Status**: ✅ ACTIVE - blocking on PRs
+- **Purpose**: Validates Rex plugins under `cli-tool/components/ade/` (`scripts/validate_ade_plugins.py`: plugin.json, Lua 5.1 syntax, luacheck, forbidden calls, methods, README) and loads them in a pinned Rex Server (`scripts/ade_rex_smoke.py`), then comments the result on the PR
+- **Trigger**: PRs touching `cli-tool/components/ade/**`, the scripts or `cli-tool/src/ade-install.js`; weekly (all plugins); manual dispatch
+
 ### `pages-build-deployment` - **GITHUB PAGES (LEGACY)**
 - **Status**: ⚠️ LEGACY - not a file in this repository
 - **Purpose**: GitHub's built-in Pages build, configured from repository settings against the `docs/` folder on `main`. It publishes the old static site to `davila7.github.io/claude-code-templates`.

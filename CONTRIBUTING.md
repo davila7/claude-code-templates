@@ -6,13 +6,13 @@ We welcome contributions! Help us make Claude Code even better for everyone.
 
 ## 🧩 Contributing Components
 
-The easiest way to contribute is by adding individual components: agents, commands, skills, MCPs, settings, hooks, mods or loops.
+The easiest way to contribute is by adding individual components: agents, commands, skills, MCPs, settings, hooks, mods, loops or ADE plugins.
 
 ### ✅ Before you open a pull request
 
 - **Only commit your component.** Do not run `scripts/generate_components_json.py` and do not commit `docs/components.json` or anything under `dashboard/public/`. Those files are regenerated automatically after merge, and a PR that touches them fails the `generated-files-guard` check.
 - **One component (or one small set of related components) per PR.** Large PRs and PRs that mix unrelated components take much longer to review.
-- **What reviews your PR:** automated checks run Claude Code's own validator (`claude plugin validate`), [NVIDIA SkillSpector](https://github.com/NVIDIA/skillspector) security scanning and AI code review. A maintainer or the daily triage then labels it `triage:accept`, `triage:changes` (see the comment for what to fix), `triage:human` (needs a maintainer's manual review: hooks with scripts, mods, anything that runs code or sends data off the machine) or `triage:reject` (with the reason).
+- **What reviews your PR:** automated checks run Claude Code's own validator (`claude plugin validate`), [NVIDIA SkillSpector](https://github.com/NVIDIA/skillspector) security scanning and AI code review. A maintainer or the daily triage then labels it `triage:accept`, `triage:changes` (see the comment for what to fix), `triage:human` (needs a maintainer's manual review: hooks with scripts, mods, ADE plugins, anything that runs code or sends data off the machine) or `triage:reject` (with the reason).
 - **Paid placements never apply here.** Sponsoring a component on aitmpl.com does not change review, ranking or search.
 
 ### 🤖 Adding Agents
@@ -258,6 +258,54 @@ claude plugin test {category}/{name}                 # if the mod ships tests
 ```
 
 The README must state the command, the options and the minimum Claude Code version. Mods always get a maintainer's manual review because they run inside Claude Code.
+
+### 🖥️ Adding ADE plugins
+
+ADE plugins extend the program your agents run in, not Claude Code. Today that is [Rex](https://www.superlogical.com/rex): a plugin is a block written in Lua 5.1 that Rex Server 1.1+ draws next to your terminals. Read two plugins in `cli-tool/components/ade/rex/` first (`inbox` is short, `worktrees` uses most of the API), and the [ADE docs](https://docs.aitmpl.com/components/ade).
+
+```
+cli-tool/components/ade/rex/{name}/
+  plugin.json   name, version, description, ade, module, minServer, blockTypes, methods, settings, author, license
+  init.lua      the block (more .lua files are allowed)
+  README.md     the page on aitmpl.com
+```
+
+```json
+{
+  "name": "my-board",
+  "version": "0.1.0",
+  "description": "A Rex block that ... One or two plain sentences.",
+  "ade": "rex",
+  "module": "my-board",
+  "minServer": "1.1.0",
+  "blockTypes": ["com.aitmpl.my-board.board"],
+  "methods": ["items"],
+  "settings": { "refreshSeconds": 10 },
+  "author": { "name": "Your Name", "url": "https://github.com/you" },
+  "license": "MIT"
+}
+```
+
+Rules the review checks:
+
+- `name` and `module` equal the folder name (kebab-case); block types are `com.aitmpl.{name}.{flavor}`.
+- **Methods only read.** Agents call them with nobody watching. Starting an agent, typing into a terminal, re-running CI or writing files must be a key a person presses (ask for a `y` before anything that cannot be undone).
+- **Text written by others is data.** PR titles, notification bodies, test output and the like go into an agent prompt inside a fenced block that says so; never press Enter on text you did not write; validate any path or argument before it reaches a shell, and pass outside values to `sh -c` as positional arguments.
+- No `loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`; use `rex.exec` with an argv list, not `io.popen` or `os.execute`. No secrets in the code: read tokens from the environment or the user's settings.
+- The README shows the install command, `rex block new com.aitmpl.{name}.{flavor}`, keys, methods, settings, what the plugin runs (`gh`, `curl`...) and the exact `init.lua` line `--ade` writes (copy the "What it installs" section of an existing plugin and change the names).
+
+Test it in Rex before opening the PR: put the folder (or a symlink) in `~/.config/rex/{name}/`, add `if rex.plugin then rex.plugin { name = "{name}", module = "{name}" } end` to `~/.config/rex/init.lua`, run `rex config reload` and `rex block new com.aitmpl.{name}.{flavor}`. Errors show in `rex server status` and the server log.
+
+Then run the same checks as CI:
+
+```bash
+pip install lupa hererocks
+hererocks /tmp/lua51 -l5.1 -rlatest && /tmp/lua51/bin/luarocks install luacheck
+PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py cli-tool/components/ade/rex/{name}
+python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/{name}   # loads it in a throwaway Rex Server
+```
+
+On the PR, **ADE Plugin Validate** runs both and comments the result, with a list of the lines a maintainer will read closely. ADE plugins always get a maintainer's manual review because they run code on the user's machine.
 
 ### 🔁 Adding Loops
 
