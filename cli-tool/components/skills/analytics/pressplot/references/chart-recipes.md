@@ -1,16 +1,16 @@
 # PressPlot Chart Recipes (All 17 Types)
 
-Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic data. Copy any block directly into `npx pressplot render spec.json -o chart.svg --strict` or `pressplot_render`.
+Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic data. Copy any block directly into `npx pressplot@0.2.0 render spec.json -o chart.svg --strict` or `pressplot_render`.
 
 ---
 
-## Core Workhorse Charts (8)
+**Core Workhorse Charts (8)**
 
 ### 1. `bar`
 ```json
 {
   "type": "bar",
-  "title": "Service C reduced average latency most after tuning",
+  "title": "Service C has the lowest measured latency at 19 ms",
   "subtitle": "Mean p95 response time (ms)",
   "source": "Synthetic benchmark, n=120",
   "x": "service",
@@ -29,7 +29,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 ```json
 {
   "type": "line",
-  "title": "Series A stayed 12pp ahead of Series B across four quarters",
+  "title": "Series A's lead over Series B widened from 8pp to 12pp",
   "subtitle": "Success rate (%)",
   "source": "Synthetic telemetry",
   "x": "quarter",
@@ -189,7 +189,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 
 ---
 
-## Bespoke Infographics (9)
+**Bespoke Infographics (9)**
 
 ### 9. `focal-bubble`
 ```json
@@ -239,7 +239,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 ```json
 {
   "type": "sankey",
-  "title": "Two-thirds of incoming requests resolve at cache or fast path",
+  "title": "70% of incoming requests resolve at cache or fast path",
   "subtitle": "Request routing breakdown (k req/min)",
   "source": "Synthetic sample",
   "sourceField": "from",
@@ -258,7 +258,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 ```json
 {
   "type": "sunburst",
-  "title": "Compute and Storage make up 78% of resource footprint",
+  "title": "Compute and Storage make up 88% of resource footprint",
   "subtitle": "Allocation by subsystem path",
   "source": "Synthetic inventory",
   "pathField": "path",
@@ -321,7 +321,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 ```json
 {
   "type": "bump",
-  "title": "Series C surged from fourth to first place by Q3",
+  "title": "Series C surged from third to first place by Q3",
   "subtitle": "Quarterly latency ranking (lower ms ranks higher)",
   "source": "Synthetic benchmark",
   "x": "quarter",
@@ -372,7 +372,7 @@ Every recipe below is a **minimal valid ChartSpec JSON** using pure synthetic da
 ```json
 {
   "type": "upset",
-  "title": "Most flagged items trigger both Rule A and Rule B together",
+  "title": "The largest intersection triggers both Rule A and Rule B",
   "subtitle": "Multi-set intersection counts",
   "source": "Synthetic audit",
   "sets": ["RuleA", "RuleB", "RuleC"],

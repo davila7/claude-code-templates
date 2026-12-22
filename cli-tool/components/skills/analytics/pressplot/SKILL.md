@@ -18,10 +18,10 @@ For copy-paste minimal valid JSON recipes for **all 17 chart types** and bilingu
   ```
 - **Universal Agent Skill (Claude Code / Cursor / Codex):**
   ```bash
-  npx skills add tony-sha/pressplot
+  npx skills@1.12.1 add tony-sha/pressplot
   ```
-- **CLI (zero install):** `npx pressplot render spec.json -o chart.svg --theme editorial --strict`
-- **Pi Coding Agent:** `pi install npm:pressplot`
+- **CLI (zero install):** `npx pressplot@0.2.0 render spec.json -o chart.svg --theme editorial --strict`
+- **Pi Coding Agent:** `pi install npm:pressplot@0.2.0`
 
 ## 2. Chart Selection Decision Tree (17 Types)
 
@@ -70,24 +70,24 @@ See [`references/chart-recipes.md`](references/chart-recipes.md) for exact requi
 
 ```bash
 # Render spec to SVG (fail exit 2 on Anti-Slop linter error)
-npx pressplot render spec.json -o chart.svg --theme editorial --strict
+npx pressplot@0.2.0 render spec.json -o chart.svg --theme editorial --strict
 
 # Render raw CSV with auto chart selection
-npx pressplot from-csv data.csv --type auto --title "Latency fell 61% after pooling" --source "Synthetic benchmark" -o chart.svg
+npx pressplot@0.2.0 from-csv data.csv --type auto --title "Latency fell 61% after pooling" --source "Synthetic benchmark" -o chart.svg
 
 # Lint spec as JSON
-npx pressplot lint spec.json --json
+npx pressplot@0.2.0 lint spec.json --json
 
 # Generate paired light/dark SVGs for GitHub README <picture>
-npx pressplot gallery --out docs/assets --pairs
+npx pressplot@0.2.0 gallery --out docs/assets --pairs
 
-# Render a multi-chart publication HTML report (accepts up to 4 MiB stdin/file)
-npx pressplot report report.json -o report.html --theme editorial --layout tabs --theme-switch pair --strict
+# Render a multi-chart publication HTML report (requires pressplot >= 0.2.0; accepts up to 4 MiB stdin/file)
+npx pressplot@0.2.0 report report.json -o report.html --theme editorial --layout tabs --theme-switch pair --strict
 ```
 
-**MCP notes:** Exposes 7 tools including `pressplot_report`. Start with `--output-dir <dir>` to enable sandboxed `.svg`/`.html` writes (`.html` only for `pressplot_report`; `overwrite: false` default; fail-closed without `--output-dir`). Omit `includeMarkup` when writing `outputPath` so JSON responses stay well below the 20 KiB inline limit.
+**MCP notes:** Exposes 7 tools including `pressplot_report` (requires `pressplot >= 0.2.0`). Start with `--output-dir <dir>` to enable sandboxed `.svg`/`.html` writes (`.html` only for `pressplot_report`; `overwrite: false` default; fail-closed without `--output-dir`). Omit `includeMarkup` when writing `outputPath` so JSON responses stay well below the 20 KiB inline limit.
 
-**Pi notes:** Registers 5 tools including `pressplot_report`. Set `PRESSPLOT_OUTPUT_DIR` (or `outputDir` option) to enable sandboxed `.html` writes; unconfigured `outputPath` requests fail closed with `WRITE_DISABLED`.
+**Pi notes:** Registers 5 tools including `pressplot_report` (requires `pressplot >= 0.2.0`). Set `PRESSPLOT_OUTPUT_DIR` (or `outputDir` option) to enable sandboxed `.html` writes; unconfigured `outputPath` requests fail closed with `WRITE_DISABLED`.
 
 ## 6. Multi-Chart Publication Reports (`ReportSpec`)
 
