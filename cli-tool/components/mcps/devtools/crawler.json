@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "crawler": {
-      "description": "Code recon for AI agents. One call answers what usually takes a grep plus opening every matching file: a folder map of classes and functions with line numbers, one method with every place it is called, or an exact line range. Same answers with 9-14x less to read and 7x fewer calls ($12.51 to $1.60 per 100 lookups on Claude Opus 5.5). Strictly read-only, refuses secret paths (.ssh, .env, keychains, private keys) and does not reach the network. Local stdio server, a native macOS binary for Apple Silicon (macOS 11+) installed with Homebrew; the install steps are in the README. GPLv3. Source: https://gitlab.com/YKupriyanov/Crawler",
+      "description": "Code recon for AI agents. One call answers what usually takes a grep plus opening every matching file: a folder map of classes and functions with line numbers, one method with every place it is called, or an exact line range. Same answers with 9-14x less to read and 7x fewer calls ($12.51 to $1.60 per 100 lookups on Claude Opus 5.5). Strictly read-only, refuses secret paths (.ssh, .env, keychains, private keys) and does not reach the network. Local stdio server, a native macOS binary for Apple Silicon (macOS 11+), signed and notarized by Apple. Pinned install: download release v0.1.0 from https://gitlab.com/YKupriyanov/Crawler/-/releases/v0.1.0/downloads/crawler-macos-arm64.zip (sha256 add5bab3ef9e743d8c1dd2323c8a45fbaf90f855d62f17842dc4268ad79ee4b5), unzip it and put `crawler` on your PATH. GPLv3. Source: https://gitlab.com/YKupriyanov/Crawler",
       "command": "crawler",
       "args": ["--mcp"]
     }
