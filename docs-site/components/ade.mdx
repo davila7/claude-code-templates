@@ -1,0 +1,45 @@
+---
+title: "ADE plugins"
+description: "Plugins for agentic development environments: Rex blocks in Lua that show your agents, pull requests and tasks, installed with one command."
+---
+
+An ADE (agentic development environment) is the program your coding agents run in. ADE plugins extend that program, not Claude Code. Today the catalog has plugins for [Rex](https://www.superlogical.com/rex), the terminal from Superlogical: custom blocks written in Lua that sit in a Rex window next to your terminals.
+
+```bash
+npx claude-code-templates@latest --ade rex/agent-board
+rex block new com.aitmpl.agent-board.board
+```
+
+| Plugin | What it does |
+| --- | --- |
+| [rex/agent-board](https://www.aitmpl.com/component/ade/rex/agent-board) | Lists every agent in the session that reports its status, blocked ones first. Focus one, approve its permission prompt or type a reply from the board. |
+| [rex/command-center](https://www.aitmpl.com/component/ade/rex/command-center) | Your PRs to review, your own PRs, the ones failing CI and today's Todoist tasks. Enter opens Claude Code beside it with the context in the prompt. |
+
+## Requirements
+
+Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in the preview channel: select it in your package manager or Rex client. The CLI runs `rex version` first and refuses, writing nothing, when the server is older.
+
+## What the CLI does
+
+`--ade rex/<name>`:
+
+1. Downloads the plugin folder (`plugin.json`, `init.lua`, `README.md`) and writes it to Rex's config folder: `$XDG_CONFIG_HOME/rex/<name>/`, `~/.config/rex/<name>/` or `%AppData%\rex\<name>\`, or next to `REX_CONFIG` when that is set.
+2. Adds one line to `init.lua`, unless it already declares the plugin. The `if` keeps a Rex 1.0 server that reads the same file working:
+
+   ```lua
+   if rex.plugin then rex.plugin { name = "agent-board", module = "agent-board" } end
+   ```
+
+3. Runs `rex config reload`, which starts the plugin. When `rex` is not on `PATH` (on a Mac it lives inside `Rex.app`), it tries the copy in `Rex.app`, then asks you to reload on the machine that runs your Rex server.
+
+To remove a plugin, delete its line from `init.lua` and its folder.
+
+## Writing one
+
+A plugin is a folder `cli-tool/components/ade/rex/<name>/` with:
+
+- `plugin.json`: `name` (the folder name), `description`, `ade: "rex"`, `module` (the folder written under the config folder, usually the name), `minServer`, `blockTypes`, `author`, `license`, `keywords`.
+- `init.lua`: the module. It declares its blocks with `rex.block_type{ name = "com.<you>.<plugin>.<flavor>", title = ... }`. A block name needs at least three labels, and each plugin needs its own creator (`com.<you>.<plugin>`), because two plugins cannot offer the same one.
+- `README.md`: what it shows, its keys and what it installs. The component page shows it.
+
+Test it in a real Rex Server 1.1 before opening a pull request: link the folder into your config folder, add the `rex.plugin` line, run `rex config reload`, then `rex server status` (the plugin must be `running`) and `rex block new <block type>`.

@@ -46,6 +46,8 @@ export const COMPONENT_TYPES = [
   'mod',
   // CLI after 1.32.1: --plugin (catalog plugins installed through the aitmpl marketplace)
   'plugin',
+  // --ade (plugins for agentic development environments such as Rex)
+  'ade',
   'template',
 ] as const;
 
