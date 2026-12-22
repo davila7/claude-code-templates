@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tenured": {
+      "description": "Lets Claude look up what specialists recommend now, before it starts a job. Covers marketing, SEO, ads, sales, product, design, video and engineering. Every lesson has a date, links to its sources and lists older advice to ignore. Read-only apart from one tool that suggests a topic. Hosted server: run /mcp and sign in with Google, GitHub or email, no API key. Free plan; Pro is $9.99 a month. Docs: https://asktenured.com/docs",
+      "type": "http",
+      "url": "https://asktenured.com/mcp"
+    }
+  }
+}
