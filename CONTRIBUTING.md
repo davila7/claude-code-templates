@@ -300,7 +300,7 @@ Then run the same checks as CI:
 
 ```bash
 pip install lupa hererocks
-hererocks /tmp/lua51 -l5.1 -rlatest && /tmp/lua51/bin/luarocks install luacheck
+hererocks /tmp/lua51 -l5.1 -rlatest --no-readline && /tmp/lua51/bin/luarocks install luacheck
 PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py cli-tool/components/ade/rex/{name}
 python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/{name}   # loads it in a throwaway Rex Server
 ```

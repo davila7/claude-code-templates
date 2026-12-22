@@ -60,7 +60,7 @@ jobs:
       - name: Install Lua 5.1 tools (lupa, luacheck)
         run: |
           pip install lupa==2.9 hererocks==0.25.1
-          hererocks "$RUNNER_TEMP/lua51" -l5.1 -rlatest
+          hererocks "$RUNNER_TEMP/lua51" -l5.1 -rlatest --no-readline
           "$RUNNER_TEMP/lua51/bin/luarocks" install luacheck 1.2.0-1
           echo "$RUNNER_TEMP/lua51/bin" >> "$GITHUB_PATH"
 
