@@ -254,19 +254,21 @@ graph LR
 npx claude-code-templates@latest --command project-management/pac-configure,project-management/pac-create-epic,project-management/pac-create-ticket,project-management/pac-update-status</code></pre>
 
                 <h3>Step 2: Set up the PAC project</h3>
-                <p>Start Claude Code and create the <code>.pac/</code> structure. Skip this if the folder already exists:</p>
+                <p>Start Claude Code in the project:</p>
 
-                <pre><code class="language-bash">claude
+                <pre><code class="language-bash">claude</code></pre>
 
-&gt; /pac-configure my-app --owner maria</code></pre>
+                <p>Then create the <code>.pac/</code> structure from the Claude Code prompt. Skip this if the folder already exists:</p>
+
+                <pre><code class="language-bash">/pac-configure my-app --owner maria</code></pre>
 
                 <h3>Step 3: Create an epic</h3>
                 <p>A ticket needs a parent. The epic command builds its ID from the name, in the form <code>epic-[kebab-case-name]</code>:</p>
 
-                <pre><code class="language-bash">&gt; /pac-create-epic "Checkout redesign" --owner maria</code></pre>
+                <pre><code class="language-bash">/pac-create-epic "Checkout redesign" --owner maria</code></pre>
 
                 <h3>Step 4: Create the ticket</h3>
-                <pre><code class="language-bash">&gt; /pac-create-ticket "Add Apple Pay button" --epic epic-checkout-redesign --type feature --priority high --assignee leo --create-branch</code></pre>
+                <pre><code class="language-bash">/pac-create-ticket "Add Apple Pay button" --epic epic-checkout-redesign --type feature --priority high --assignee leo --create-branch</code></pre>
 
                 <p>Claude confirms the epic exists, asks for a description and acceptance criteria if you did not give them, and writes the file. The exact content depends on your answers. It looks something like this:</p>
 
@@ -292,16 +294,19 @@ spec:
     - Cover the flow with an end-to-end test</code></pre>
 
                 <h3>Step 5: Review and commit</h3>
-                <p>The ticket is a file, so check it like code before it lands:</p>
+                <p>The ticket is a file, so check it like code before it lands. New files do not show in a plain <code>git diff</code>, so stage them first and review what is staged:</p>
 
-                <pre><code class="language-bash">git diff .pac/
-git add .pac/
-git commit -m "pac: add Apple Pay ticket to checkout epic"</code></pre>
+                <pre><code class="language-bash">git add .pac/
+git diff --cached -- .pac/</code></pre>
+
+                <p>When it reads right, commit:</p>
+
+                <pre><code class="language-bash">git commit -m "pac: add Apple Pay ticket to checkout epic"</code></pre>
 
                 <h3>Step 6: Track progress</h3>
                 <p>When work starts, move the ticket with the status command:</p>
 
-                <pre><code class="language-bash">&gt; /pac-update-status --ticket ticket-checkout-redesign-001 --status in-progress</code></pre>
+                <pre><code class="language-bash">/pac-update-status --ticket ticket-checkout-redesign-001 --status in-progress</code></pre>
 
                 <h2>A Practical Use Case</h2>
 
