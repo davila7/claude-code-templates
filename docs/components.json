@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30093,7 +30093,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30176,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,7 +30255,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30614,7 +30614,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30809,7 +30809,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30940,7 +30940,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31422,7 +31422,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31581,7 +31581,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31633,7 +31633,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31837,7 +31837,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32216,7 +32216,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32328,7 +32328,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32532,7 +32532,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32578,7 +32578,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32624,7 +32624,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-22T15:28:56Z",
+        "checkedAt": "2026-12-22T16:59:59Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -155988,7 +155988,7 @@
       "description": "A Rex block that lists every coding agent in the session that reports its status (Claude Code, Codex and others), blocked ones first. Jump to one, approve its permission prompt or type a reply without leaving the board.",
       "author": "Daniel Avila",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": [
         "rex",
@@ -156038,9 +156038,81 @@
         "categories": {
           "MCP Rug Pull": 1
         },
-        "hash": "a87e2eaeb8656e36",
+        "hash": "ae9a40f5e4ed5401",
         "version": "2.12.0",
-        "scannedAt": "2026-12-22T15:28:51Z"
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "aitmpl-catalog",
+      "path": "rex/aitmpl-catalog",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block to search the aitmpl.com catalog of Claude Code components. Enter types the install command into a terminal of the session, without running it.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "aitmpl",
+        "catalog",
+        "search",
+        "claude-code",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "aitmpl-catalog",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.aitmpl-catalog.search"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 2
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "init.lua",
+            "line": 163,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 3
+        },
+        "hash": "cc6b5677d0479138",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
       }
     },
     {
@@ -156051,7 +156123,7 @@
       "description": "A Rex block with your pull requests (to review, yours, failing CI) and today's Todoist tasks. Enter opens Claude Code beside it with the PR or task already in the prompt.",
       "author": "Daniel Avila",
       "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": [
         "rex",
@@ -156094,7 +156166,7 @@
             "severity": "HIGH",
             "title": "Credential Access",
             "file": "init.lua",
-            "line": 16,
+            "line": 19,
             "count": 1
           },
           {
@@ -156112,7 +156184,7 @@
             "severity": "MEDIUM",
             "title": "External Transmission",
             "file": "init.lua",
-            "line": 137,
+            "line": 152,
             "count": 1
           }
         ],
@@ -156121,9 +156193,460 @@
           "MCP Rug Pull": 1,
           "Privilege Escalation": 1
         },
-        "hash": "46a285234a6d8cef",
+        "hash": "aaa4aa6d9ee1918a",
         "version": "2.12.0",
-        "scannedAt": "2026-12-22T15:28:51Z"
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "context-meter",
+      "path": "rex/context-meter",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block with every Claude Code session active on this machine: how full its context window is, the share of the prompt served from cache, the model and the terminal that runs it. Enter jumps to that terminal.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "claude-code",
+        "context",
+        "tokens",
+        "prompt-cache",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "context-meter",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.context-meter.meter"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "0dc802e078b49c5b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "deploys-ci",
+      "path": "rex/deploys-ci",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block with the latest GitHub Actions runs and deployments (Vercel, Cloudflare Pages and others that report GitHub deployment statuses) of your repositories. Enter on a failure opens Claude Code to fix it.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "github-actions",
+        "ci",
+        "deployments",
+        "vercel",
+        "cloudflare",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "deploys-ci",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.deploys-ci.board"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "d9e0fda6373b9ef0",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "dev-servers",
+      "path": "rex/dev-servers",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block with the ports that programs in the session's terminals listen on and an HTTP check of each. Jump to the terminal, open it in the browser, or add a Rex tunnel to reach it from your phone.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "dev-server",
+        "ports",
+        "tunnel",
+        "localhost",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "dev-servers",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.dev-servers.servers"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "872f641c896bfb0a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "inbox",
+      "path": "rex/inbox",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block that collects every desktop notification and every \"waiting on you\" status from the session's terminals, on every host, in one list that survives restarts. Enter jumps to the terminal and marks it read.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "notifications",
+        "program-status",
+        "claude-code",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "inbox",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.inbox.inbox"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "4215433f1b35033c",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "session-timeline",
+      "path": "rex/session-timeline",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block that shows a Claude Code session as a timeline of prompts, tool calls, edits, subagents and replies, read from its transcript. Follows the newest session; enter shows a step in full.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "claude-code",
+        "transcript",
+        "timeline",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "session-timeline",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.session-timeline.timeline"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 13,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "README.md",
+            "line": 20,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1,
+          "Rogue Agent": 1
+        },
+        "hash": "0e711a6a7d4f5f90",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "test-watch",
+      "path": "rex/test-watch",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block that runs your tests in a terminal beside it, again on every file change, and lists the failures. Enter opens Claude Code with the test output to fix the selected failure.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "testing",
+        "watch",
+        "vitest",
+        "pytest",
+        "claude-code",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "test-watch",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.test-watch.tests"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "a4736e1b5b41a204",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
+      }
+    },
+    {
+      "name": "worktrees",
+      "path": "rex/worktrees",
+      "category": "rex",
+      "type": "ade",
+      "description": "A Rex block with the git worktrees of a repository: branch, uncommitted changes, ahead/behind and open pull request. Enter opens Claude Code in a split inside that worktree, n creates one for a new branch.",
+      "author": "Daniel Avila",
+      "repo": "https://github.com/davila7/claude-code-templates",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "rex",
+        "ade",
+        "git",
+        "worktree",
+        "branches",
+        "claude-code",
+        "lua"
+      ],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "ade": "rex",
+      "module": "worktrees",
+      "minServer": "1.1.0",
+      "blockTypes": [
+        "com.aitmpl.worktrees.list"
+      ],
+      "references": [
+        "init.lua",
+        "plugin.json"
+      ],
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 1
+        },
+        "hash": "5653b06320dc952c",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-22T16:59:29Z"
       }
     }
   ],
