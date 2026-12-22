@@ -24,13 +24,16 @@ set up on this machine are shown:
 Network and secrets: each API key is read from the environment and sent only to
 its own provider's HTTPS address above, in one GET request (two for OpenRouter
 keys without a limit). Redirects are refused. Keys are never printed or saved.
-The agy and grok commands use your existing sign-in. To skip a service, so it
+The agy and grok commands use your existing sign-in and don't receive the keys. To skip a service, so it
 is neither contacted nor shown: AGENT_QUOTA_HIDE=openrouter,deepseek
 
 The status line never waits for any of this. It prints from a cache holding
 only percentages, balances and times (~/.cache/agent-quota/quota.json), which a
-background process refreshes when it is older than 5 minutes. A "?" marks a
-reading that could not be refreshed for 30 minutes; after a day it is dropped.
+background process refreshes when it is older than 5 minutes.
+
+A "?" means the number is not confirmed: "0%?" is a window that has reset since
+the last reading, and a "?" after the service is a reading that could not be
+refreshed for 30 minutes (dropped after a day) or a Codex log over a day old.
 
 Python 3.8+, no dependencies. Set NO_COLOR=1 to turn colors off.
 """
@@ -57,11 +60,13 @@ COMMAND_TIMEOUT = 40
 REQUEST_TIMEOUT = 10
 TAIL_BYTES = 1024 * 1024
 PER_LINE = 4
+KEY_NAMES = ("MINIMAX_API_KEY", "DEEPSEEK_API_KEY", "MOONSHOT_API_KEY", "OPENROUTER_API_KEY")
 
 
 # ---- reading each agent's usage ------------------------------------------
 # Each reader returns None or a list of readings. A reading is either
 # {"label", "used", "resets_at"} for a limit or {"balance", "currency"}.
+# Codex adds "logged", the time of the log file it came from.
 
 def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
@@ -112,7 +117,7 @@ def read_codex():
             logs.append((path.stat().st_mtime, path))
         except OSError:
             continue
-    for _, path in sorted(logs, reverse=True)[:5]:
+    for modified, path in sorted(logs, reverse=True)[:5]:
         try:
             with open(path, "rb") as handle:
                 handle.seek(0, os.SEEK_END)
@@ -137,6 +142,7 @@ def read_codex():
                         "label": window_label(window.get("window_minutes")),
                         "used": window["used_percent"],
                         "resets_at": epoch(window.get("resets_at")),
+                        "logged": modified,
                     })
             if windows:
                 return windows
@@ -147,9 +153,11 @@ def run_json(command, *args):
     program = shutil.which(command)
     if not program:
         return None
+    # These commands have their own sign-in and don't need the other providers' keys.
+    env = {name: value for name, value in os.environ.items() if name.upper() not in KEY_NAMES}
     try:
         result = subprocess.run(
-            [program, *args], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            [program, *args], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, timeout=COMMAND_TIMEOUT)
         return json.loads(result.stdout.decode("utf-8", errors="replace"))
     except (OSError, ValueError, subprocess.SubprocessError):
@@ -415,15 +423,19 @@ def session_line(data, now):
 
 def service_text(name, entry, now):
     text = name
+    old = now - entry["checked"] > STALE_AFTER
     for reading in entry["readings"]:
+        old = old or now - reading.get("logged", now) > DROP_AFTER
         if "balance" in reading:
             text += f" {money(reading['balance'], reading['currency'])}"
             continue
         resets_at = reading.get("resets_at")
-        # A reset time in the past means that window has started over.
-        used = 0 if number(resets_at) and resets_at <= now else reading["used"]
-        text += f" {reading['label']} {percent(used)}"
-    if now - entry["checked"] > STALE_AFTER:
+        if number(resets_at) and resets_at <= now:
+            # The window started over. Use since then is not known.
+            text += f" {reading['label']} {paint('0%?', '2')}"
+        else:
+            text += f" {reading['label']} {percent(reading['used'])}"
+    if old:
         text += paint("?", "2")
     return text
 
