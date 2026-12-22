@@ -7320,6 +7320,24 @@
     ]
   },
   {
+    "slug": "cinetic",
+    "name": "Cinetic v3",
+    "author": "Leonxlnx",
+    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "github": "https://github.com/Leonxlnx/cinetic",
+    "stars": 8666,
+    "type": "plugin",
+    "tags": [
+      "skills"
+    ],
+    "contains": {
+      "skills": 2
+    },
+    "highlights": [],
+    "marketplace_name": "cinetic",
+    "plugin_name": "cinetic"
+  },
+  {
     "slug": "claude-octopus",
     "name": "Claude Octopus",
     "author": "nyldn",
