@@ -243,7 +243,7 @@ graph LR
                     <li><strong>The frontmatter</strong> sets <code>allowed-tools: Read, Write, Edit, Bash</code> (tools Claude can use without asking while the command runs), an <code>argument-hint</code> shown in autocomplete and a <code>description</code>.</li>
                 </ul>
 
-                <p>The file also points Claude at <code>.pac/pac.config.yaml</code> with an <code>@</code> file reference, so the project's defaults are taken into account.</p>
+                <p>The file also references <code>.pac/pac.config.yaml</code> with an <code>@</code> file reference, if that file exists, so Claude can read the project's PAC settings while it checks the setup.</p>
 
                 <p>From there the instructions are a short checklist: validate the PAC configuration, validate the epic, generate a unique ticket ID, write the YAML, link it to the epic and create the branch if you asked for one.</p>
 
@@ -270,11 +270,9 @@ npx claude-code-templates@latest --command project-management/pac-configure,proj
                 <h3>Step 4: Create the ticket</h3>
                 <pre><code class="language-bash">/pac-create-ticket "Add Apple Pay button" --epic epic-checkout-redesign --type feature --priority high --assignee leo --create-branch</code></pre>
 
-                <p>Claude confirms the epic exists, asks for a description and acceptance criteria if you did not give them, and writes the file. The exact content depends on your answers. It looks something like this:</p>
+                <p>Claude confirms the epic exists, asks for a description and acceptance criteria if you did not give them, and writes the file. The block below is an illustration built from the fields the command lists, not captured output: the key names and layout in your file can differ.</p>
 
-                <pre><code class="language-yaml">apiVersion: productascode.org/v0.1.0
-kind: Ticket
-metadata:
+                <pre><code class="language-yaml">metadata:
   id: ticket-checkout-redesign-001
   name: Add Apple Pay button
   epic: epic-checkout-redesign
@@ -294,9 +292,10 @@ spec:
     - Cover the flow with an end-to-end test</code></pre>
 
                 <h3>Step 5: Review and commit</h3>
-                <p>The ticket is a file, so check it like code before it lands. New files do not show in a plain <code>git diff</code>, so stage them first and review what is staged:</p>
+                <p>The ticket is a file, so check it like code before it lands. New files do not show in a plain <code>git diff</code>, so list what changed, stage only the new ticket and the epic it was linked to (use the paths from the first command), and review what is staged:</p>
 
-                <pre><code class="language-bash">git add .pac/
+                <pre><code class="language-bash">git status --short .pac/
+git add .pac/tickets/ticket-checkout-redesign-001.yaml .pac/epics/epic-checkout-redesign.yaml
 git diff --cached -- .pac/</code></pre>
 
                 <p>When it reads right, commit:</p>
