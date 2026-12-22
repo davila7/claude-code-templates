@@ -216,14 +216,14 @@ export default function ComponentGrid({ initialType }: Props) {
 
   const isInCart = useCallback(
     (path: string, type: string) => {
-      const typePlural = type.endsWith('s') ? type : type + 's';
+      const typePlural = pluralType(type);
       return cart[typePlural]?.some((item) => item.path === path) ?? false;
     },
     [cart]
   );
 
   const toggleCart = useCallback((component: Component) => {
-    const typePlural = component.type.endsWith('s') ? component.type : component.type + 's';
+    const typePlural = pluralType(component.type);
     setCart((prev) => {
       const items = prev[typePlural] ?? [];
       const exists = items.some((i) => i.path === component.path);
@@ -248,7 +248,7 @@ export default function ComponentGrid({ initialType }: Props) {
     setCart((prev) => {
       const next: CartState = { ...prev };
       for (const component of components) {
-        const typePlural = component.type.endsWith('s') ? component.type : component.type + 's';
+        const typePlural = pluralType(component.type);
         const items = next[typePlural] ?? [];
         const exists = items.some((i) => i.path === component.path);
         if (add && !exists) {

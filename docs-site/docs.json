@@ -59,6 +59,7 @@
               "components/loops",
               "components/mods",
               "components/plugins",
+              "components/ade",
               "components/templates"
             ]
           },
