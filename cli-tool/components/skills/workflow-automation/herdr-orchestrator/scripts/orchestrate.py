@@ -185,10 +185,22 @@ def step(terminal):
         if now in ("idle", "done"):
             deliver(terminal, note, info)
             return "working", ""
-        return ("blocked", message) if now == "blocked" else ("starting", message)
+        return (now if now in ("blocked", "error") else "starting"), message
     if now in ("idle", "done"):
         return ("done", message) if info["turn"] > note["turn"] else ("working", "")
     return now, message
+
+
+def is_new_question(terminal):
+    """Whether the open question differs from the last one reported. Remembers it."""
+    info = get(terminal) or {}
+    note = read_note(terminal)
+    question = [info.get("status_ms"), info.get("status"), info.get("records")]
+    if question == note.get("question"):
+        return False
+    note["question"] = question
+    write_note(terminal, note)
+    return True
 
 
 def report(terminal, now, message):
@@ -314,6 +326,7 @@ def cmd_start(args):
         time.sleep(1)
     report(terminal, now, message)
     if now == "blocked":
+        is_new_question(terminal)
         print("%s needs the person before it can start. Its task is saved and goes out on the "
               "next wait." % args.name, file=sys.stderr)
         return 3
@@ -329,7 +342,7 @@ def cmd_wait(args):
     while left:
         for terminal in list(left):
             now, message = step(terminal)
-            if now == "blocked" and args.answered:
+            if now == "blocked" and not is_new_question(terminal) and args.answered:
                 continue
             if now in ("done", "blocked", "error", "ended"):
                 report(terminal, now, message)
@@ -338,7 +351,7 @@ def cmd_wait(args):
         if left and time.time() >= deadline:
             for terminal in left:
                 report(terminal, *step(terminal))
-            return max(result, 4)
+            return result or 4  # a question or an error matters more than "still working"
         if left:
             time.sleep(1)
     return result
@@ -390,7 +403,7 @@ def main():
     p = commands.add_parser("wait")
     p.add_argument("id", nargs="+")
     p.add_argument("--answered", action="store_true",
-                   help="the person was told: keep waiting through questions")
+                   help="the person was told: skip questions already reported, still report new ones")
     p.add_argument("--timeout", type=float, default=100)
     p = commands.add_parser("send")
     p.add_argument("id")

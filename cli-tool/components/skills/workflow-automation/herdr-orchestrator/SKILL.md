@@ -68,13 +68,13 @@ To lead with another agent, install this skill for it and set `orchestrator`.
    ```
 
    It prints an ID such as `t7`.
-4. **Wait.** `python3 "$O" wait t7 t8`. Exit code 4 means still working: wait again.
+4. **Wait.** `python3 "$O" wait t7 t8`. It prints a line for each one. Exit code 4 means still working: wait again. After 3 or 1, deal with that one, then wait again for the rest.
 5. **Review.** `python3 "$O" result t7`, then read the diff and run the checks yourself. A summary is a claim, not proof. For fixes: `python3 "$O" send t7 "..."`, then wait again.
 6. **Close.** Once you have what you need: `python3 "$O" close t7 t8`. Report who did what, what you checked and what is open.
 
 ## When one needs the person
 
-`blocked` (exit code 3) means it is showing a question: folder trust, a command to approve, a sign-in. Tell the person which tab and what it asks. Do not answer it for them and do not send keys to it. Then run `wait` with `--answered` to continue once they have. A task that could not be sent yet is saved and sent when the agent is ready.
+`blocked` (exit code 3) means it is showing a question: folder trust, a command to approve, a sign-in. Tell the person which tab and what it asks. Do not answer it for them and do not send keys to it. Then run `wait` with `--answered`: it keeps waiting through the question you reported and still reports a new one. A task that could not be sent yet is saved and sent when the agent is ready.
 
 ## Limits
 
