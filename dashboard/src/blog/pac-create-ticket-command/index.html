@@ -262,6 +262,12 @@ npx claude-code-templates@latest --command project-management/pac-configure,proj
 
                 <pre><code class="language-bash">/pac-configure my-app --owner maria</code></pre>
 
+                <p>Back in your shell, check what it created and commit the setup on its own, so later commits hold only epics and tickets:</p>
+
+                <pre><code class="language-bash">git status --short
+git add .pac/
+git commit -m "pac: set up Product as Code structure"</code></pre>
+
                 <h3>Step 3: Create an epic</h3>
                 <p>A ticket needs a parent. The epic command builds its ID from the name, in the form <code>epic-[kebab-case-name]</code>:</p>
 
