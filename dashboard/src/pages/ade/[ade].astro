@@ -3,7 +3,7 @@ import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import SearchModal from '../../components/SearchModal.tsx';
 import CartSidebar from '../../components/CartSidebar.tsx';
-import { ADES, adeBySlug } from '../../lib/ades';
+import { ADES, adeBySlug, adeIconSvg } from '../../lib/ades';
 
 export const prerender = true;
 
@@ -22,7 +22,10 @@ const live = ADES.filter((a) => a.status === 'live');
   <TopBar />
   <div class="px-4 py-8 sm:px-6 sm:py-12 max-w-3xl mx-auto">
     <p class="font-ui-mono text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-tertiary)] mb-2">ADE plugins</p>
-    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--color-text-primary)] tracking-tight mb-3">{ade.name}</h1>
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-primary)] [&>svg]:w-6 [&>svg]:h-6" set:html={adeIconSvg(ade)} />
+      <h1 class="text-2xl sm:text-3xl font-bold text-[var(--color-text-primary)] tracking-tight">{ade.name}</h1>
+    </div>
     <p class="text-[15px] text-[var(--color-text-secondary)] leading-relaxed mb-6">{ade.summary}</p>
 
     <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 mb-6">

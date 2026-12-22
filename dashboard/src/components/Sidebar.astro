@@ -3,7 +3,7 @@ import { NAV_LINKS } from '../lib/constants';
 import { TYPE_CONFIG, ICONS } from '../lib/icons';
 import AuthButton from './AuthButton';
 import MyComponentsSidebarItem from './MyComponentsSidebarItem';
-import { ADES } from '../lib/ades';
+import { ADES, adeIconSvg } from '../lib/ades';
 
 const currentPath = Astro.url.pathname;
 
@@ -94,15 +94,17 @@ function isAdeActive(slug: string, href: string): boolean {
         {isAdeActive(ade.slug, ade.href) && (
           <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[var(--color-accent)] rounded-r-full"></span>
         )}
-        <span
-          class:list={[
-            'sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center rounded-[4px] border text-[10px] font-bold leading-none transition-all duration-200',
-            isAdeActive(ade.slug, ade.href)
-              ? 'border-[var(--color-accent)] text-[var(--color-accent)]'
-              : 'border-[var(--color-border-strong)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]',
-          ]}
-          aria-hidden="true"
-        >{ade.name.charAt(0)}</span>
+        <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center">
+          <span
+            class:list={[
+              'w-full h-full inline-flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:flex-shrink-0 [&>svg]:block [&>svg]:m-auto transition-all duration-200',
+              isAdeActive(ade.slug, ade.href)
+                ? 'text-[var(--color-accent)] scale-110'
+                : 'text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105',
+            ]}
+            set:html={adeIconSvg(ade)}
+          />
+        </span>
         <span class="sidebar-text truncate transition-all duration-300">{ade.name}</span>
         {ade.status === 'live' ? (
           <span class="sidebar-nav-count font-ui-mono ml-auto text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="ade"></span>
