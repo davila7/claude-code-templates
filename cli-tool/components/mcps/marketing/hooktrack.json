@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hooktrack": {
+      "description": "Grow your app on TikTok, Instagram and YouTube right from your AI: find viral formats, watch competitors, track your accounts, schedule posts, and see installs next to them. Your own accounts, installs and live searches need a HookTrack account (free plan, OAuth).",
+      "type": "http",
+      "url": "https://hooktrack.app/api/mcp"
+    }
+  }
+}
