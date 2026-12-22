@@ -75,8 +75,9 @@ function isAdeActive(slug: string, href: string): boolean {
     <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div>
 
     <!-- ADE plugins: one entry per agentic development environment (lib/ades.ts) -->
-    <div class="px-2 pt-1 pb-2 overflow-hidden">
+    <div class="px-2 pt-1 pb-2 overflow-hidden flex items-center gap-2">
       <span class="sidebar-text font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">ADE plugins</span>
+      <span class="sidebar-text text-[0.75rem] font-bold uppercase tracking-wider bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span>
     </div>
 
     {ADES.map((ade) => (
@@ -218,8 +219,7 @@ function isAdeActive(slug: string, href: string): boolean {
         </span>
       </span>
       <span class="sidebar-text shrink-0 transition-all duration-300 ml-1">Companies</span>
-      <span class="sidebar-text ml-auto text-[0.75rem] font-bold uppercase tracking-tighter bg-orange-500/15 text-orange-400 px-0.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span>
-      <span class="sidebar-nav-count font-ui-mono text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-1 py-0.5 rounded min-w-[20px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="companies"></span>
+      <span class="sidebar-nav-count font-ui-mono ml-auto text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="companies"></span>
     </a>
 
     <!-- Divider -->
@@ -266,7 +266,6 @@ function isAdeActive(slug: string, href: string): boolean {
         </svg>
       </span>
       <span class="sidebar-text transition-all duration-300">Leaderboard</span>
-      <span class="sidebar-text ml-auto text-[0.75rem] font-bold uppercase tracking-wider bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span>
     </a>
 
     <a href="/jobs"
@@ -305,7 +304,6 @@ function isAdeActive(slug: string, href: string): boolean {
         </svg>
       </span>
       <span class="sidebar-text transition-all duration-300">Certifications</span>
-      <span class="sidebar-text ml-auto text-[0.75rem] font-bold uppercase tracking-wider bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span>
     </a>
 
     <a href="/supporters"
