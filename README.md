@@ -121,6 +121,7 @@ npx claude-code-templates@latest --hook git/conventional-commits
 npx claude-code-templates@latest --mod security/secret-redactor      # Claude Code 2.1.287+
 npx claude-code-templates@latest --loop engineering/docs-sweep-loop  # also installs the components the loop uses
 npx claude-code-templates@latest --plugin productivity/champion-kit  # via the aitmpl marketplace, Claude Code 2.1.288+
+npx claude-code-templates@latest --ade rex/agent-board               # Rex plugin, Rex Server 1.1+
 ```
 
 </details>
