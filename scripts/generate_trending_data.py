@@ -32,6 +32,7 @@ TYPE_PLURALS = {
     'plugin': 'plugins',
     'workflow': 'workflows',
     'sandbox': 'sandbox',
+    'ade': 'ade',
 }
 
 # Buckets that always exist in the output, with fallback data when Supabase has

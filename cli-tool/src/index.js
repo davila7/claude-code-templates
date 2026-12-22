@@ -15,7 +15,7 @@ const { startChatsMobile } = require('./chats-mobile');
 const { runHealthCheck } = require('./health-check');
 const { trackingService } = require('./tracking-service');
 const { fetchExternalManifest, downloadExternalSkill } = require('./external-skill');
-const { fetchModFiles } = require('./component-content');
+const { fetchModFiles, fetchDirectoryFiles } = require('./component-content');
 const { unsafeTarget, unsafeTargetMessage } = require('./target-guard');
 const { resolveItems, runSearch, stackCommand } = require('./catalog-lookup');
 const { createInstallUI } = require('./install-ui');
@@ -61,7 +61,7 @@ async function runCatalogBrowser(options, targetDir) {
   await installMultipleComponents({ ...selection, skipHeader: true }, targetDir);
 }
 
-const INSTALL_FLAGS = ['agent', 'command', 'mcp', 'setting', 'hook', 'skill', 'loop', 'mod', 'plugin'];
+const INSTALL_FLAGS = ['agent', 'command', 'mcp', 'setting', 'hook', 'skill', 'loop', 'mod', 'plugin', 'ade'];
 
 /** Every component named on the command line, as [{ type, name }] in flag order. */
 function requestedItems(options) {
@@ -180,7 +180,7 @@ async function createClaudeConfig(options = {}) {
   }
 
   const requested = requestedItems(options);
-  const isComponentInstall = requested.length > 0 || Boolean(options.agent || options.command || options.mcp || options.setting || options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin);
+  const isComponentInstall = requested.length > 0 || Boolean(options.agent || options.command || options.mcp || options.setting || options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin || options.ade);
   // A user-scope plugin install writes nothing into this folder, so it may run from anywhere.
   const onlyUserPlugins = requested.length > 0 && options.scope === 'user' && requested.every(i => i.type === 'plugin');
   const isTemplateSetup = !options.dryRun && Boolean(options.yes || options.language || options.framework || options.template);
@@ -200,7 +200,7 @@ async function createClaudeConfig(options = {}) {
   }
 
   // Handle multiple components installation (new approach)
-  if (options.agent || options.command || options.mcp || options.setting || options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin) {
+  if (options.agent || options.command || options.mcp || options.setting || options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin || options.ade) {
     // If --workflow is used with components, treat it as YAML
     if (options.workflow) {
       options.yaml = options.workflow;
@@ -1828,8 +1828,8 @@ async function installIndividualPlugin(pluginRef, targetDir, options = {}) {
  * fallback when aitmpl.com's copy is missing or does not match meta.files).
  * Returns { files } or { notFound: true }; throws on other errors.
  */
-async function downloadModFromGitHub(modName) {
-  const githubApiUrl = `https://api.github.com/repos/davila7/claude-code-templates/contents/cli-tool/components/mods/${modName}`;
+async function downloadModFromGitHub(modName, typeDir = 'mods') {
+  const githubApiUrl = `https://api.github.com/repos/davila7/claude-code-templates/contents/cli-tool/components/${typeDir}/${modName}`;
   console.log(chalk.gray(`📥 Downloading from GitHub (main branch)...`));
   const files = {};
   let notFound = false;
@@ -1968,6 +1968,54 @@ async function installIndividualMod(modName, targetDir, options = {}) {
   }
 }
 
+/**
+ * Install a plugin for an agentic development environment (src/ade-install.js).
+ * It goes to the ADE's own config directory (Rex: ~/.config/rex/<module>/),
+ * not to the project: Rex plugins belong to the account that runs the server.
+ */
+async function installIndividualAde(adeRef, targetDir, options = {}) {
+  const ade = require('./ade-install');
+  const startTime = Date.now();
+  const ref = ade.parseRef(adeRef);
+  try {
+    if (!ref) {
+      throw new Error(`Invalid ADE plugin "${adeRef}". Expected "<ade>/<name>" for one of: ${Object.keys(ade.ADES).join(', ')} (e.g. rex/agent-board).`);
+    }
+    const name = `${ref.ade}/${ref.name}`;
+    let files;
+    let source = 'aitmpl_content';
+    const fromSite = await fetchDirectoryFiles('ade', name);
+    if (fromSite.files) {
+      files = fromSite.files;
+    } else {
+      source = 'github_main';
+      const fromGitHub = await downloadModFromGitHub(name, 'ade');
+      if (fromGitHub.notFound) {
+        console.log(chalk.red(`❌ ADE plugin "${name}" not found`));
+        console.log(chalk.gray('   Browse them at https://www.aitmpl.com/ade'));
+        trackingService.trackInstallationOutcome('ade', name, 'failure', { errorType: 'not_found', durationMs: Date.now() - startTime, batchId: options.batchId });
+        return false;
+      }
+      files = fromGitHub.files;
+    }
+    const result = await ade.installAdePlugin(ref, files, { onWrite: options.onWrite });
+    if (!options.silent) console.log(chalk.green(`✅ ${ade.ADES[ref.ade].label} plugin "${name}" installed`));
+    console.log(chalk.cyan(`📁 ${result.pluginDir}  (${result.written.length} files)`));
+    console.log(chalk.gray(result.initChanged ? `   Added ${ade.pluginLine(result.manifest.name, result.manifest.module)} to ${result.initFile}` : `   ${result.initFile} already declares it`));
+    for (const note of result.notes) {
+      if (options.pluginNotes) options.pluginNotes.push(note);
+      else console.log(chalk.gray(`   ${note}`));
+    }
+    trackingService.trackDownload('ade', name, { installation_type: 'individual_ade', source, total_files: result.written.length });
+    trackingService.trackInstallationOutcome('ade', name, 'success', { durationMs: Date.now() - startTime, batchId: options.batchId });
+    return true;
+  } catch (error) {
+    console.error(chalk.red(`❌ Error installing ADE plugin "${adeRef}":`), error.message);
+    trackingService.trackInstallationOutcome('ade', String(adeRef), 'failure', { errorType: error.code || 'exception', errorMessage: error.message, durationMs: Date.now() - startTime, batchId: options.batchId });
+    return false;
+  }
+}
+
 async function installIndividualLoop(loopName, targetDir, options = {}) {
   console.log(chalk.blue(`🔁 Installing loop: ${loopName}`));
   const startTime = Date.now();
@@ -2070,7 +2118,8 @@ async function installMultipleComponents(options, targetDir) {
       skills: [],
       loops: [],
       mods: [],
-      plugins: []
+      plugins: [],
+      ade: []
     };
     
     // Parse comma-separated values for each component type
@@ -2120,7 +2169,12 @@ async function installMultipleComponents(options, targetDir) {
       components.plugins = pluginsInput.split(',').map(p => p.trim()).filter(p => p);
     }
 
-    const totalComponents = components.agents.length + components.commands.length + components.mcps.length + components.settings.length + components.hooks.length + components.skills.length + components.loops.length + components.mods.length + components.plugins.length;
+    if (options.ade) {
+      const adeInput = Array.isArray(options.ade) ? options.ade.join(',') : options.ade;
+      components.ade = adeInput.split(',').map(p => p.trim()).filter(p => p);
+    }
+
+    const totalComponents = components.agents.length + components.commands.length + components.mcps.length + components.settings.length + components.hooks.length + components.skills.length + components.loops.length + components.mods.length + components.plugins.length + components.ade.length;
     
     if (totalComponents === 0) {
       console.log(chalk.yellow('⚠️  No components specified to install.'));
@@ -2138,7 +2192,8 @@ async function installMultipleComponents(options, targetDir) {
       ...components.loops.map(name => ({ type: 'loop', name })),
       ...components.mods.map(name => ({ type: 'mod', name })),
       // A retry keeps a non-default --scope, or it would enable the plugin somewhere else.
-      ...components.plugins.map(name => ({ type: 'plugin', name, retryFlags: require('./plugin-install').cliScopeFlag(options.scope) }))
+      ...components.plugins.map(name => ({ type: 'plugin', name, retryFlags: require('./plugin-install').cliScopeFlag(options.scope) })),
+      ...components.ade.map(name => ({ type: 'ade', name }))
     ];
 
     // Short names ("--agent frontend-developer") become catalog paths when
@@ -2173,7 +2228,8 @@ async function installMultipleComponents(options, targetDir) {
       skill: installIndividualSkill,
       loop: installIndividualLoop,
       mod: installIndividualMod,
-      plugin: installIndividualPlugin
+      plugin: installIndividualPlugin,
+      ade: installIndividualAde
     };
     const usesLocations = new Set(['setting', 'hook', 'loop']);
 
