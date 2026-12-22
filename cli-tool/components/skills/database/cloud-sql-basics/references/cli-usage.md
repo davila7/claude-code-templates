@@ -57,11 +57,13 @@ gcloud sql [GROUP] [COMMAND] [FLAGS]
   install -m 600 /dev/null my-user.yaml
   ```
 
-  Then add the password in an editor. Do not commit the file:
+  Then add the password in an editor. Keep the single quotes, so that YAML
+  reads characters like `#`, `!` or `&` literally, and write a single quote in
+  the password as `''`. Do not commit the file:
 
   ```yaml
   # my-user.yaml
-  --password: my-password
+  --password: 'my-password'
   ```
 
   ```bash
