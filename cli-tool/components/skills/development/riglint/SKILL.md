@@ -6,11 +6,11 @@ license: MIT
 
 # riglint
 
-Zero-dependency, read-only static auditor for AI coding agent instruction files, MCP server definitions, and multi-agent `SKILL.md` directories.
+Zero-dependency, read-only static auditor for AI coding agent instruction files, MCP server definitions, and multi-agent skill directories.
 
 ## When to Run
 
-- Before adding or editing `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `GEMINI.md`, `.mcp.json`, or `SKILL.md` files.
+- Before adding or editing `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `GEMINI.md`, `.mcp.json`, or agent skill manifest files.
 - When agent sessions feel bloated, ignore project conventions, or mis-route between overlapping skills.
 - In pull request checks using SARIF 2.1.0 or Markdown summaries.
 
@@ -18,20 +18,20 @@ Zero-dependency, read-only static auditor for AI coding agent instruction files,
 
 1. **Full Rig Audit** (project + global configs, read-only, redacted by default):
    ```bash
-   npx @tony-sha/riglint audit
+   npx @tony-sha/riglint@0.1.1 audit
    ```
 2. **Scoped Scans** when targeting one surface:
    ```bash
-   npx @tony-sha/riglint audit --project-only
-   npx @tony-sha/riglint audit --global-only
-   npx @tony-sha/riglint skill-check ./path/to/skill
+   npx @tony-sha/riglint@0.1.1 audit --project-only
+   npx @tony-sha/riglint@0.1.1 audit --global-only
+   npx @tony-sha/riglint@0.1.1 skill-check ./path/to/skill
    ```
 3. **Export Formats** for review, sharing, or CI gates:
    ```bash
-   npx @tony-sha/riglint --html report.html
-   npx @tony-sha/riglint --markdown > summary.md
-   npx @tony-sha/riglint --sarif-out riglint.sarif --strict
-   npx @tony-sha/riglint --json
+   npx @tony-sha/riglint@0.1.1 --html report.html
+   npx @tony-sha/riglint@0.1.1 --markdown > summary.md
+   npx @tony-sha/riglint@0.1.1 --sarif-out riglint.sarif --strict
+   npx @tony-sha/riglint@0.1.1 --json
    ```
 4. **Act on the Ranked Diet Plan**:
    - Fix `error` findings first: broken frontmatter (`RL-SKL-01`), contradictory policies (`RL-CON-01`), and severe trigger collisions (`RL-COL-01`).
@@ -50,7 +50,7 @@ Zero-dependency, read-only static auditor for AI coding agent instruction files,
 
 - Run as a stdio MCP server:
   ```bash
-  npx @tony-sha/riglint mcp
+  npx @tony-sha/riglint@0.1.1 mcp
   ```
 - Optional fail-closed write directory for exported reports: pass `--output-dir <dir>` (or set `RIGLINT_OUTPUT_DIR`). Without it, disk writes remain disabled.
 - In Pi, the bundled extension exposes riglint commands directly alongside this skill.
