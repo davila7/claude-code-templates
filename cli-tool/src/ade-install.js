@@ -88,7 +88,7 @@ function luaString(s) {
 
 /** Does init.lua already declare this plugin? Any rex.plugin call naming it counts. */
 function declaresPlugin(initText, name) {
-  const escaped = name.replace(/[-]/g, '\\-');
+  const escaped = String(name).replace(/[.*+?^${}()|[\]\\\-]/g, '\\$&');
   const re = new RegExp(`rex\\s*\\.\\s*plugin\\s*\\(?\\s*\\{[^}]*name\\s*=\\s*["']${escaped}["']`, 'm');
   return re.test(initText);
 }
