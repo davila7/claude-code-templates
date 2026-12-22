@@ -1,6 +1,6 @@
 ---
 title: "ADE plugins"
-description: "Plugins for agentic development environments: Rex blocks in Lua that show your agents, pull requests and tasks, installed with one command."
+description: "Plugins for agentic development environments: Rex blocks in Lua for your agents, context, tests, worktrees, dev servers and CI, installed with one command."
 ---
 
 An ADE (agentic development environment) is the program your coding agents run in. ADE plugins extend that program, not Claude Code. Today the catalog has plugins for [Rex](https://www.superlogical.com/rex), the terminal from Superlogical: custom blocks written in Lua that sit in a Rex window next to your terminals.
@@ -14,6 +14,14 @@ rex block new com.aitmpl.agent-board.board
 | --- | --- |
 | [rex/agent-board](https://www.aitmpl.com/component/ade/rex/agent-board) | Lists every agent in the session that reports its status, blocked ones first. Focus one, approve its permission prompt or type a reply from the board. |
 | [rex/command-center](https://www.aitmpl.com/component/ade/rex/command-center) | Your PRs to review, your own PRs, the ones failing CI and today's Todoist tasks. Enter opens Claude Code beside it with the context in the prompt. |
+| [rex/context-meter](https://www.aitmpl.com/component/ade/rex/context-meter) | Every Claude Code session on the machine: context used, prompt cache share, model and its terminal. |
+| [rex/inbox](https://www.aitmpl.com/component/ade/rex/inbox) | Desktop notifications and "waiting on you" statuses from every terminal of the session in one list that survives restarts. |
+| [rex/dev-servers](https://www.aitmpl.com/component/ade/rex/dev-servers) | Ports your dev servers listen on with an HTTP check. Jump to the terminal, open it, or add a Rex tunnel for another device. |
+| [rex/worktrees](https://www.aitmpl.com/component/ade/rex/worktrees) | Git worktrees with changes, ahead/behind and PR. Enter opens Claude Code inside one; `n` creates one for a new branch. |
+| [rex/test-watch](https://www.aitmpl.com/component/ade/rex/test-watch) | Runs your tests beside it on every change and lists the failures. Enter opens Claude Code with the output. |
+| [rex/session-timeline](https://www.aitmpl.com/component/ade/rex/session-timeline) | A Claude Code session as a timeline of prompts, tool calls, edits and subagents. |
+| [rex/aitmpl-catalog](https://www.aitmpl.com/component/ade/rex/aitmpl-catalog) | Search the aitmpl catalog; Enter types the install command into a terminal without running it. |
+| [rex/deploys-ci](https://www.aitmpl.com/component/ade/rex/deploys-ci) | GitHub Actions runs and deployments (Vercel, Cloudflare Pages...). Enter on a failure opens Claude Code to fix it. |
 
 ## Requirements
 

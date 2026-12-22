@@ -75,7 +75,7 @@ test('checkManifest refuses a folder that is not the plugin it claims to be', ()
   assert.match(ade.checkManifest({ 'plugin.json': '{"name":"agent-board","module":"../x"}', 'init.lua': '' }, ref).error, /module/);
 });
 
-for (const name of ['agent-board', 'command-center']) {
+for (const name of fs.readdirSync(path.join(COMPONENTS, 'rex'))) {
   test(`catalog plugin rex/${name} has a valid manifest and its block type`, () => {
     const files = pluginFiles(`rex/${name}`);
     const { manifest, error } = ade.checkManifest(files, ade.parseRef(`rex/${name}`));
@@ -91,6 +91,7 @@ for (const name of ['agent-board', 'command-center']) {
       assert.match(files['init.lua'], new RegExp(`\\n  ${method} = \\{\\n    description = "`), `init.lua defines method ${method}`);
     }
     if (manifest.settings) assert.ok(ade.luaTable(manifest.settings).startsWith('{ '), 'settings are plain data');
+    assert.ok(files['README.md'].includes(ade.pluginLine(name, manifest.module, manifest.settings)), 'README shows the line --ade writes');
     const declared = [...files['init.lua'].matchAll(/\n  (\w+) = \{\n    description = "/g)].map(x => x[1]);
     assert.deepEqual(declared.sort(), [...(manifest.methods || [])].sort(), 'plugin.json lists every method');
   });

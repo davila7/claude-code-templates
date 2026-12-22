@@ -1,0 +1,35 @@
+{
+  "name": "inbox",
+  "version": "0.1.0",
+  "description": "A Rex block that collects every desktop notification and every \"waiting on you\" status from the session's terminals, on every host, in one list that survives restarts. Enter jumps to the terminal and marks it read.",
+  "ade": "rex",
+  "module": "inbox",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.inbox.inbox"
+  ],
+  "methods": [
+    "unread",
+    "items"
+  ],
+  "settings": {
+    "includeErrors": true,
+    "includeDone": false,
+    "includeBells": false,
+    "maxItems": 200
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "notifications",
+    "program-status",
+    "claude-code",
+    "lua"
+  ]
+}
