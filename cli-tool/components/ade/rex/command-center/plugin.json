@@ -1,0 +1,13 @@
+{
+  "name": "command-center",
+  "version": "0.1.0",
+  "description": "A Rex block with your pull requests (to review, yours, failing CI) and today's Todoist tasks. Enter opens Claude Code beside it with the PR or task already in the prompt.",
+  "ade": "rex",
+  "module": "command-center",
+  "minServer": "1.1.0",
+  "blockTypes": ["com.aitmpl.command-center.board"],
+  "author": { "name": "Daniel Avila", "url": "https://github.com/davila7" },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": ["rex", "ade", "github", "pull-requests", "todoist", "claude-code", "lua"]
+}

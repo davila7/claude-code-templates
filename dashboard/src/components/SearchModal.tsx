@@ -4,7 +4,7 @@ import TypeIcon from './TypeIcon';
 import { fetchSearchIndex, type SearchIndexEntry } from '../lib/data';
 import { fetchActiveAds, findSponsoredIndex, type ActiveAd } from '../lib/ads';
 import { track } from '../lib/analytics';
-import { componentPath } from '../lib/component-url';
+import { componentPath, pluralType } from '../lib/component-url';
 
 type SearchResult = SearchIndexEntry & { sponsored?: boolean };
 
@@ -321,7 +321,7 @@ export default function SearchModal() {
           )}
 
           {results.map((component, i) => {
-            const typePlural = component.type.endsWith('s') ? component.type : component.type + 's';
+            const typePlural = pluralType(component.type);
             const config = TYPE_CONFIG[typePlural];
 
             return (

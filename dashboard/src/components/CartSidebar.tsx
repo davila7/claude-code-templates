@@ -17,7 +17,7 @@ const EMPTY_CART: Cart = {
 const TYPE_FLAGS: Record<string, string> = {
   agents: '--agent', commands: '--command', settings: '--setting',
   hooks: '--hook', mcps: '--mcp', skills: '--skill', loops: '--loop',
-  mods: '--mod', templates: '--template',
+  mods: '--mod', templates: '--template', ade: '--ade',
 };
 
 function cleanPath(path: string): string {

@@ -36,6 +36,7 @@ program
   .option('--loop <loop>', 'install specific loop component and its referenced components (supports comma-separated values)')
   .option('--mod <mod>', 'install specific Claude Mod (function-hooks plugin) as a local plugin (supports comma-separated values)')
   .option('--plugin <plugin>', 'install a Claude Code plugin from the aitmpl marketplace with Claude Code itself, pinned to its reviewed commit (supports comma-separated values)')
+  .option('--ade <plugin>', 'install a plugin for an agentic development environment, e.g. rex/agent-board for Rex (written to its config directory; supports comma-separated values)')
   .option('--scope <scope>', 'where --plugin enables the plugin: project (.claude/settings.json, default), user (~/.claude/settings.json) or local (.claude/settings.local.json)')
   .addOption(new Option('--function-hook <mod>', 'alias of --mod (kept for older docs)').hideHelp())
   .option('--search <words>', 'search the catalog by text: top 5 matches with their page and install command (installs nothing)')
