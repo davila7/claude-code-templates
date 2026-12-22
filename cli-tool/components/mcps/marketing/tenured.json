@@ -5,5 +5,33 @@
       "type": "http",
       "url": "https://asktenured.com/mcp"
     }
+  },
+  "mcpTools": {
+    "tenured": [
+      {
+        "name": "find_lessons",
+        "title": "Find relevant lessons",
+        "description": "Search or browse the catalog. Returns lesson ids, titles, questions and the date each lesson was last updated.",
+        "readOnly": true
+      },
+      {
+        "name": "get_lessons",
+        "title": "Fetch lessons by subject id",
+        "description": "Read one to five lessons, in brief or in full with the quote and source link behind each step.",
+        "readOnly": true
+      },
+      {
+        "name": "account_status",
+        "title": "Check Tenured access",
+        "description": "Show the plan and connection reference of the signed-in account. No email or payment details.",
+        "readOnly": true
+      },
+      {
+        "name": "request_subject",
+        "title": "Request a new subject",
+        "description": "Suggest a topic that isn't in the catalog yet.",
+        "readOnly": false
+      }
+    ]
   }
 }
