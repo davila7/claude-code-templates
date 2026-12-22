@@ -241,7 +241,7 @@ function Board:draw(screen)
       parts[#parts + 1] = "   "
     end
   end
-  frame:print(1, 1, accent("Agents"), "  ", (table.unpack or unpack)(parts))
+  frame:print(1, 1, accent("Agents"), "  ", (table.unpack or unpack)(parts)) -- luacheck: ignore 143
 
   if #self.rows == 0 then
     frame:print(1, 3, dim("No agent in this session reports its status yet."))

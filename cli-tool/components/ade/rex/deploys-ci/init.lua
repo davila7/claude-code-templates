@@ -14,19 +14,12 @@ local red = rex.tui.style{ fg = "bright_red", bold = true }
 local blue = rex.tui.style{ fg = "bright_blue" }
 local selected = rex.tui.style{ reverse = true }
 
-local HOME = os.getenv("HOME") or ""
 
 local function settings() return type(rex.settings) == "table" and rex.settings or {} end
 local function setting_number(name, default, min, max)
   local v = tonumber(settings()[name])
   if not v then return default end
   return math.max(min, math.min(max, v))
-end
-
-local function expand(path)
-  if type(path) ~= "string" or path == "" then return nil end
-  if path:sub(1, 2) == "~/" then return HOME .. path:sub(2) end
-  return path
 end
 
 local function exec_opts(timeout, cwd)

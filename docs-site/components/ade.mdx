@@ -47,8 +47,26 @@ To remove a plugin, delete its line from `init.lua` and its folder.
 A plugin is a folder `cli-tool/components/ade/rex/<name>/` with:
 
 - `plugin.json`: `name` (the folder name), `description`, `ade: "rex"`, `module` (the folder written under the config folder, usually the name), `minServer`, `blockTypes`, `methods` (the method names agents can call), `settings` (default settings as plain JSON: the CLI writes them into the `rex.plugin` line), `author`, `license`, `keywords`.
-- `init.lua`: the module. It declares its blocks with `rex.block_type{ name = "com.<you>.<plugin>.<flavor>", title = ... }`. A block name needs at least three labels, and each plugin needs its own creator (`com.<you>.<plugin>`), because two plugins cannot offer the same one. It reads its settings from `rex.settings` (check that it is a table and fall back to defaults).
-- Methods: `T.methods = { name = { description = "...", run = function(self, args) return { ... } end } }`. Rex lists them in `rex api list` as `com.<you>.<plugin>.<name>`, and agents call them through Rex's agent skill (`rex block call -b <block> <name> '{}'`). Keep them to reading and refreshing: an action that answers a prompt or starts an agent stays a key a person presses.
+- `init.lua`: the module. It declares its blocks with `rex.block_type{ name = "com.aitmpl.<plugin>.<flavor>", title = ... }`. A block name needs at least three labels, and each plugin needs its own creator (`com.aitmpl.<plugin>`), because two plugins cannot offer the same one. Catalog plugins use the `com.aitmpl.<plugin>` prefix, which CI checks. It reads its settings from `rex.settings` (check that it is a table and fall back to defaults).
+- Methods: `T.methods = { name = { description = "...", run = function(self, args) return { ... } end } }`. Rex lists them in `rex api list` as `com.aitmpl.<plugin>.<name>`, and agents call them through Rex's agent skill (`rex block call -b <block> <name> '{}'`). Keep them to reading and refreshing: an action that answers a prompt, starts an agent or writes anything stays a key a person presses. Text others wrote (PR titles, notifications, test output) goes into an agent prompt only inside a block marked as data.
 - `README.md`: what it shows, its keys and what it installs. The component page shows it.
 
 Test it in a real Rex Server 1.1 before opening a pull request: link the folder into your config folder, add the `rex.plugin` line, run `rex config reload`, then `rex server status` (the plugin must be `running`) and `rex block new <block type>`.
+
+### Checks on your pull request
+
+The **ADE Plugin Validate** workflow runs on every pull request that touches `cli-tool/components/ade/`, and comments the result:
+
+1. `scripts/validate_ade_plugins.py` checks `plugin.json`, the allowed files (`.lua`, `.json`, `.md`, `.txt`, LICENSE; no symlinks), Lua 5.1 syntax, [luacheck](https://github.com/lunarmodules/luacheck) (undefined globals and unreachable code fail), that the methods in `plugin.json` match the ones `init.lua` defines, and that the README shows the install command, `rex block new` and the `init.lua` line. It refuses code loaders and escapes (`loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`) and lists for the reviewer the commands the plugin runs, shell scripts, file writes and network tools.
+2. `scripts/ade_rex_smoke.py` loads the plugin in a real Rex Server with an empty home folder, opens every block type, presses `j`, `k` and `g`, calls every method and fails on any Lua error in the server log.
+
+Run both before you push:
+
+```bash
+pip install lupa hererocks
+hererocks /tmp/lua51 -l5.1 -rlatest --no-readline && /tmp/lua51/bin/luarocks install luacheck
+PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py cli-tool/components/ade/rex/<name>
+python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/<name>
+```
+
+A maintainer still reviews every ADE plugin by hand, because it runs code on your users' machines.

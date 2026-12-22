@@ -99,7 +99,7 @@ local function sessions()
   return out
 end
 
-local function tool_detail(name, input)
+local function tool_detail(_, input)
   if type(input) ~= "table" then return "" end
   local d = input.file_path or input.notebook_path or input.path or input.command or input.pattern
     or input.url or input.query or input.description or input.prompt or input.skill
