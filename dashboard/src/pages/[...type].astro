@@ -45,6 +45,11 @@ const TYPE_META: Record<string, { title: string; description: string; tagline: s
     description: 'Ready-to-run agentic loops for Claude Code. Each loop defines a goal, an interval, and a stop condition, and composes agents, skills and hooks. Install with a single npx command.',
     tagline: 'Autonomous agentic workflows that run until the job is done'
   },
+  ade: {
+    title: 'ADE Plugins: Rex Blocks for Coding Agents',
+    description: 'Plugins for agentic development environments. Rex blocks in Lua that show what your coding agents are doing, your pull requests and your tasks, and open Claude Code with the context already written. Needs Rex Server 1.1+.',
+    tagline: 'Plugins for the environment your agents run in. Rex blocks today.'
+  },
   mods: {
     title: 'Claude Code Mods (Function Hooks): TypeScript Plugins That Rewrite, Deny, Cache and Draw',
     description: 'Claude Mods for Claude Code: plugins built on function hooks, TypeScript middleware over the $ engine interface. Deny destructive commands, redact secrets, cache WebFetch, audit every event, draw in the terminal. Available in Claude Code 2.1.287+.',
@@ -68,6 +73,7 @@ export function getStaticPaths() {
     { params: { type: 'mcps' } },
     { params: { type: 'loops' } },
     { params: { type: 'mods' } },
+    { params: { type: 'ade' } },
   ];
 }
 ---

@@ -359,6 +359,7 @@ def fetch_download_stats():
         'function-hooks': 'mods',
         'template': 'templates',
         'plugin': 'plugins',
+        'ade': 'ade',
         'sandbox': 'sandbox'
     }
 
@@ -452,7 +453,7 @@ def scan_directory_recursively(directory_path, relative_to_path=None):
 # as dashboard/scripts/generate-og-images.mjs, so the share card and the page agree.
 LANGUAGE_BY_EXT = {
     '.md': 'Markdown', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.mjs': 'JavaScript',
-    '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML',
+    '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML', '.lua': 'Lua',
 }
 
 def git_component_history(components_base_path):
@@ -485,7 +486,7 @@ def git_component_history(components_base_path):
                 continue
             keys.add(name)
             parts = name.split('/')
-            if len(parts) > 5 and parts[2] in ('skills', 'mods', 'plugins'):
+            if len(parts) > 5 and parts[2] in ('skills', 'mods', 'plugins', 'ade'):
                 keys.add('/'.join(parts[:5]))
         # Newest first: the first commit seen is the last change, the last one seen is the oldest.
         for key in keys:
@@ -576,7 +577,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     components_base_path = 'cli-tool/components'
     templates_base_path = 'cli-tool/templates'
     output_path = 'docs/components.json'
-    components_data = {'agents': [], 'commands': [], 'mcps': [], 'settings': [], 'hooks': [], 'sandbox': [], 'skills': [], 'loops': [], 'mods': [], 'templates': [], 'plugins': []}
+    components_data = {'agents': [], 'commands': [], 'mcps': [], 'settings': [], 'hooks': [], 'sandbox': [], 'skills': [], 'loops': [], 'mods': [], 'templates': [], 'plugins': [], 'ade': []}
 
     # Run security validation
     security_metadata = run_security_validation()
@@ -587,7 +588,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     download_stats = None if skip_downloads else fetch_download_stats()
     if download_stats is None:
         download_stats = previous_download_stats(output_path)
-    component_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins']
+    component_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins', 'ade']
     marketplace_dirs = []  # catalog plugins that made it into the catalog
     kept_previous = set()  # "type/path" of components copied from the last catalog (upstream unreachable)
 
@@ -880,6 +881,78 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
                     print(f"  Processed mod: {category}/{mod_dir} ({len(references)} files)")
             continue
 
+        # ADE plugins: plugins for agentic development environments, one
+        # directory per plugin under ade/{ade}/{name}/ (the category is the
+        # ADE, e.g. rex). plugin.json is the manifest, README.md the page, and
+        # every text file rides in the content file for --ade and the explorer.
+        if component_type == 'ade':
+            ADE_TEXT_EXT = ('.lua', '.json', '.md', '.txt', '.toml', '.yml', '.yaml')
+            for category in sorted(os.listdir(type_path)):
+                category_path = os.path.join(type_path, category)
+                if not os.path.isdir(category_path):
+                    continue
+                for plugin_dir in sorted(os.listdir(category_path)):
+                    plugin_path = os.path.join(category_path, plugin_dir)
+                    manifest_path = os.path.join(plugin_path, 'plugin.json')
+                    if not (os.path.isdir(plugin_path) and os.path.isfile(manifest_path)):
+                        continue
+                    try:
+                        with open(manifest_path, 'r', encoding='utf-8') as f:
+                            manifest = json.load(f)
+                    except (OSError, ValueError) as e:
+                        print(f"Warning: skipping ADE plugin {category}/{plugin_dir}: {e}")
+                        continue
+                    name = manifest.get('name') or plugin_dir
+                    description = manifest.get('description', '')
+                    author_field = manifest.get('author', '')
+                    author = author_field.get('name', '') if isinstance(author_field, dict) else str(author_field)
+                    readme_path = os.path.join(plugin_path, 'README.md')
+                    content = ''
+                    if os.path.isfile(readme_path):
+                        with open(readme_path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                    if not content:
+                        content = f"# {name}\n\n{description}\n"
+                    files = {}
+                    references = []
+                    for rel in sorted(scan_directory_recursively(plugin_path, plugin_path)):
+                        if rel == 'README.md' or rel.startswith('.'):
+                            continue
+                        references.append(rel)
+                        if rel.endswith(ADE_TEXT_EXT) or os.path.basename(rel) == 'LICENSE':
+                            try:
+                                with open(os.path.join(plugin_path, rel), 'r', encoding='utf-8') as f:
+                                    files[rel] = f.read()
+                            except (OSError, UnicodeDecodeError):
+                                pass
+                    download_key = f"{component_type}/{category}/{name}"
+                    components_data[component_type].append({
+                        'name': name,
+                        'path': f"{category}/{plugin_dir}",
+                        'category': category,
+                        'type': 'ade',
+                        'content': content,
+                        'description': description,
+                        'author': author,
+                        'repo': manifest.get('repository', ''),
+                        'version': manifest.get('version', ''),
+                        'license': manifest.get('license', ''),
+                        'keywords': manifest.get('keywords', []) if isinstance(manifest.get('keywords'), list) else [],
+                        'downloads': download_stats.get(download_key, 0),
+                        'security': security_metadata.get(download_key, {
+                            'validated': False, 'valid': None, 'score': None,
+                            'errorCount': 0, 'warningCount': 0, 'lastValidated': None
+                        }),
+                        'ade': category,
+                        'module': manifest.get('module') or name,
+                        'minServer': manifest.get('minServer', ''),
+                        'blockTypes': manifest.get('blockTypes', []) if isinstance(manifest.get('blockTypes'), list) else [],
+                        'references': references,
+                        'files': files,
+                    })
+                    print(f"  Processed ADE plugin: {category}/{plugin_dir} ({len(references)} files)")
+            continue
+
         # Normal scanning for other component types
         for category in os.listdir(type_path):
             category_path = os.path.join(type_path, category)
@@ -1114,7 +1187,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     attach_server_cards(components_data, output_path, enabled=not skip_server_cards)
 
     # Component types that carry a 'content' field
-    content_bearing_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins']
+    content_bearing_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins', 'ade']
 
     # 1. Write per-component content files directly to dashboard/public/component-content/
     os.makedirs(dashboard_content_dir, exist_ok=True)

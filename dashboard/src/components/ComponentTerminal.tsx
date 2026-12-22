@@ -299,6 +299,19 @@ function buildScript(props: ComponentTerminalProps): Step[] {
       );
       break;
 
+    case 'ade':
+      install.push(
+        { kind: 'work', text: 'Fetching plugin', done: '✓ plugin.json, init.lua', tone: 'green' },
+        { kind: 'out', text: `✅ Rex plugin "${path}" installed`, tone: 'green' },
+        { kind: 'out', text: `📁 ~/.config/rex/${name}/`, tone: 'cyan' },
+        { kind: 'out', text: `   Added rex.plugin { name = "${name}" } to init.lua; rex config reload`, tone: 'gray' },
+      );
+      run.push(
+        { kind: 'cmd', text: `rex block new com.aitmpl.${name}.board` },
+        { kind: 'out', text: `⏺ ${title} opens as a block in your Rex window`, tone: 'green' },
+      );
+      break;
+
     default:
       install.push(
         { kind: 'out', text: `📦 Installing component: ${path}`, tone: 'blue' },

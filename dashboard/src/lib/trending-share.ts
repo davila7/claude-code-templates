@@ -96,7 +96,7 @@ export function isRising(item: { installersWeek?: number; installersPrevWeek?: n
 /** Plural type of a trending item, from its id ("agent-foo" -> "agents"). */
 export function itemType(item: Pick<TrendingItem, 'id'>): string {
   const t = item.id.split('-')[0];
-  return t.endsWith('s') ? t : `${t}s`;
+  return t === 'ade' || t.endsWith('s') ? t : `${t}s`;
 }
 
 /** Only catalog paths made of plain segments become URLs. */

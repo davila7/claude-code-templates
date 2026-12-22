@@ -56,7 +56,7 @@ SCRIPT_EXTS = (".py", ".sh", ".js", ".mjs", ".ts", ".ps1")
 
 SKIP_PARTS = {"node_modules", ".git", "__pycache__"}
 
-SCANNED_TYPES = ("agents", "commands", "mcps", "settings", "hooks", "sandbox", "skills", "loops", "mods", "plugins")
+SCANNED_TYPES = ("agents", "commands", "mcps", "settings", "hooks", "sandbox", "skills", "loops", "mods", "plugins", "ade")
 
 
 def skillspector_version() -> str | None:
@@ -75,7 +75,7 @@ def skillspector_version() -> str | None:
 def source_files(component_type: str, component: dict) -> tuple[Path, list[Path]]:
     """Return (base dir, files) that make up a component on disk."""
     base = COMPONENTS_ROOT / component_type
-    if component_type in ("skills", "mods", "plugins"):
+    if component_type in ("skills", "mods", "plugins", "ade"):
         root = base / component["path"]
         if component_type in ("skills", "plugins") and external_skills.is_external(root):
             # Scanned at its pinned commit, so the hash only moves with the commit.
@@ -127,7 +127,7 @@ def stage(component_type: str, component: dict, root: Path, files: list[Path], t
         return external_skills.stage_plugin_for_scan(root, tmp, component["name"]), 0
     target = tmp / component["name"]
     target.mkdir(parents=True)
-    if component_type == "mods":
+    if component_type in ("mods", "ade"):
         for f in files:
             dest = target / f.relative_to(root)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -191,7 +191,7 @@ def scan(component_type: str, component: dict, root: Path, files: list[Path]) ->
     # Single-file components were staged as SKILL.md; report the real name.
     # Skills, mods and plugins are scanned as directories, with their own files.
     staged_main = None
-    if component_type not in ("skills", "mods", "plugins") and files[0].suffix == ".md":
+    if component_type not in ("skills", "mods", "plugins", "ade") and files[0].suffix == ".md":
         staged_main = files[0].name
     issues = sorted(
         data.get("issues") or [],
@@ -246,7 +246,7 @@ def finding_snippets(component_type: str, component: dict) -> list[dict | None] 
             return None
     except (OSError, ValueError, external_skills.ManifestError):
         return None
-    if component_type in ("skills", "mods", "plugins"):
+    if component_type in ("skills", "mods", "plugins", "ade"):
         by_name = {str(f.relative_to(root)): f for f in files}
     else:
         by_name = {f.name: f for f in files}
