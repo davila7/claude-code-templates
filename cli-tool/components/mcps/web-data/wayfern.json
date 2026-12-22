@@ -1,0 +1,115 @@
+{
+  "mcpServers": {
+    "wayfern": {
+      "description": "Wayfern MCP server - search Google, Bing and DuckDuckGo, scrape a page to markdown or HTML, capture screenshots, map and crawl a site, extract structured data with a prompt and an optional JSON Schema, read a site's brand profile, styleguide and fonts, and teach it a public page once to call it later as a JSON operation. Every call runs on Wayfern's servers in its hosted anti-detect Chromium and fetches only the pages and searches you ask for; nothing runs on your machine. Hosted remote server (Streamable HTTP); sign in with your Wayfern account through the MCP client's OAuth flow, or send an mcp-scoped wf_ API token as a Bearer header. No key goes in the config. Paid plans from $19 a month, no free tier. Each tool states its credit cost, and get_usage is free. Docs: https://wayfern.com/docs/mcp",
+      "type": "http",
+      "url": "https://api.wayfern.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "wayfern": [
+      {
+        "name": "brand_profile",
+        "title": "Build a brand profile",
+        "description": "Identity, colours, logos, social links and company metadata for a domain.",
+        "readOnly": true
+      },
+      {
+        "name": "call_operation",
+        "title": "Call an operation",
+        "description": "Call an operation with operation_id and args (one value per parameter; integers above 2^53 as digit strings).",
+        "readOnly": true
+      },
+      {
+        "name": "capture_screenshot",
+        "title": "Screenshot a page",
+        "description": "Capture a clean image of a page: cookie banners and ads removed, lazy images loaded, tall pages captured end to end.",
+        "readOnly": true
+      },
+      {
+        "name": "crawl_site",
+        "title": "Start a site crawl",
+        "description": "Start a bounded multi-page crawl.",
+        "readOnly": false
+      },
+      {
+        "name": "crawl_status",
+        "title": "Read a crawl's progress and results",
+        "description": "Poll a crawl started with crawl_site and read a page of its results.",
+        "readOnly": true
+      },
+      {
+        "name": "create_operation",
+        "title": "Create an operation",
+        "description": "Create an operation from a learn: a chosen candidate (with slug, name and optionally a subset of renamed fields), or auto: true for the best candidate as it is.",
+        "readOnly": false
+      },
+      {
+        "name": "describe_operation",
+        "title": "Describe an operation",
+        "description": "One operation: its parameters with examples, its output fields and output schema, and its health.",
+        "readOnly": true
+      },
+      {
+        "name": "extract_data",
+        "title": "Extract structured data",
+        "description": "Extract structured data from one or more pages using a prompt and an optional JSON Schema.",
+        "readOnly": true
+      },
+      {
+        "name": "get_usage",
+        "title": "Get usage and credits",
+        "description": "The caller's credit balance, plan, usage in the current billing period, and open browser pages against the plan limit.",
+        "readOnly": true
+      },
+      {
+        "name": "learn_operation",
+        "title": "Learn a public page",
+        "description": "Learn a PUBLIC page (signed-out visitors only) from a trigger URL with {param} placeholders and two examples per parameter.",
+        "readOnly": false
+      },
+      {
+        "name": "list_operations",
+        "title": "List operations",
+        "description": "List the operations of your Wayfern projects (or of one project) as columns and rows: id, slug, site, health and parameters.",
+        "readOnly": true
+      },
+      {
+        "name": "list_search_engines",
+        "title": "List search engines",
+        "description": "List the live search providers accepted by the Wayfern search tool.",
+        "readOnly": true
+      },
+      {
+        "name": "map_site",
+        "title": "Discover a site's URLs",
+        "description": "List the URLs of a site from its sitemaps and page links.",
+        "readOnly": true
+      },
+      {
+        "name": "scrape_page",
+        "title": "Scrape a page",
+        "description": "Fetch one page through a Wayfern anti-detect browser and return clean markdown, HTML, links and metadata.",
+        "readOnly": true
+      },
+      {
+        "name": "search_web",
+        "title": "Search the web",
+        "description": "Search Google, Bing, and DuckDuckGo through Wayfern anti-detect browsers.",
+        "readOnly": true
+      },
+      {
+        "name": "site_fonts",
+        "title": "Detect a site's fonts",
+        "description": "Font families, where each is served from, available weights, file formats and where they are used.",
+        "readOnly": true
+      },
+      {
+        "name": "site_styleguide",
+        "title": "Extract a site styleguide",
+        "description": "Colours, typography, spacing, radii, shadows and declared design tokens for a site.",
+        "readOnly": true
+      }
+    ]
+  }
+}
