@@ -32,7 +32,8 @@ const TYPES = {
   skill:   { icon: unicodeOr('✦', '+'), label: 'skill',   color: chalk.hex('#4ADE80') },
   loop:    { icon: unicodeOr('↻', '@'), label: 'loop',    color: chalk.hex('#FB923C') },
   mod:     { icon: unicodeOr('◈', '&'), label: 'mod',     color: chalk.hex('#FCA5A5') },
-  plugin:  { icon: unicodeOr('▣', '='), label: 'plugin',  color: chalk.hex('#FDE68A') }
+  plugin:  { icon: unicodeOr('▣', '='), label: 'plugin',  color: chalk.hex('#FDE68A') },
+  ade:     { icon: unicodeOr('▤', '~'), label: 'ade',     color: chalk.hex('#A5B4FC') }
 };
 
 const WRITES = {
@@ -44,7 +45,8 @@ const WRITES = {
   skill: '.claude/skills/',
   loop: '.claude/loops/ + referenced',
   mod: '.claude/skills/',
-  plugin: 'settings + ~/.claude/plugins/'
+  plugin: 'settings + ~/.claude/plugins/',
+  ade: '~/.config/rex/ + init.lua'
 };
 
 const LOCATIONS = [

@@ -1,0 +1,50 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SearchModal from '../../components/SearchModal.tsx';
+import CartSidebar from '../../components/CartSidebar.tsx';
+import { ADES, adeBySlug, adeIconSvg } from '../../lib/ades';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return ADES.filter((a) => a.status === 'soon').map((a) => ({ params: { ade: a.slug } }));
+}
+
+const ade = adeBySlug(Astro.params.ade as string)!;
+const live = ADES.filter((a) => a.status === 'live');
+---
+
+<DashboardLayout
+  title={`${ade.name} plugins for coding agents | Claude Code Templates`}
+  description={`${ade.name}: ${ade.summary} Plugins for ${ade.name} are coming to the aitmpl catalog.`}
+>
+  <TopBar />
+  <div class="px-4 py-8 sm:px-6 sm:py-12 max-w-3xl mx-auto">
+    <p class="font-ui-mono text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-tertiary)] mb-2">ADE plugins</p>
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-primary)] [&>svg]:w-6 [&>svg]:h-6" set:html={adeIconSvg(ade)} />
+      <h1 class="text-2xl sm:text-3xl font-bold text-[var(--color-text-primary)] tracking-tight">{ade.name}</h1>
+    </div>
+    <p class="text-[15px] text-[var(--color-text-secondary)] leading-relaxed mb-6">{ade.summary}</p>
+
+    <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5 mb-6">
+      <h2 class="text-[15px] font-semibold text-[var(--color-text-primary)] mb-2">No {ade.name} plugins in the catalog yet</h2>
+      <p class="text-[14px] text-[var(--color-text-secondary)] leading-relaxed mb-3">
+        How {ade.name} is extended: {ade.extensions}
+      </p>
+      <p class="text-[14px] text-[var(--color-text-secondary)] leading-relaxed">
+        Once there is something to install, it will appear here with a one-line <code class="font-ui-mono text-[13px]">npx claude-code-templates@latest --ade {ade.slug}/&lt;name&gt;</code> command, like the plugins for {live.map((a) => a.name).join(', ')}.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <a href={ade.site} target="_blank" rel="noopener" class="font-ui-mono text-[13px] px-3 py-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-primary)]">{ade.name} website ↗</a>
+      {live.map((a) => (
+        <a href={a.href} class="font-ui-mono text-[13px] px-3 py-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-primary)]">Browse {a.name} plugins</a>
+      ))}
+    </div>
+  </div>
+  <SearchModal client:idle />
+  <CartSidebar client:idle />
+</DashboardLayout>
