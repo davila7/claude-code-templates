@@ -67,11 +67,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Basics",
-          "Large Language Models",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-foundations-dnq5w",
@@ -86,10 +82,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Workflow Automation",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-applied-ai-foundations-szsmv",
@@ -104,11 +97,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Agent Directing",
-          "Workflow Improvement",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-agents-and-workflows-y0qoc",
@@ -123,17 +112,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Strategy",
-          "Leadership",
-          "Governance"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-leadership-kaf7k",
         "kind": "course",
         "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption. You’ll strengthen your judgment around evidence, plan clear next actions, and build an AI Strategy Brief Pack others can use to move the work forward.",
         "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
       },
       {
@@ -142,17 +127,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Teaching",
-          "Materials Development",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-educators-lc8j1",
         "kind": "course",
         "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll use your own materials to plan lessons, create activities or assessments, and review responses to decide what belongs in your teaching.",
         "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
       },
       {
@@ -161,17 +142,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Practical Study",
-          "Career Preparation",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-college-students-gxgmr",
         "kind": "course",
         "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews.",
+        "description": "Learn how to use ChatGPT for practical study and career tasks. You’ll practice planning study and group work, reviewing responses critically, improving drafts, and preparing for applications and interviews, guided by your own judgment and your institution’s rules.",
         "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       },
       {
@@ -180,10 +157,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Opportunity Identification",
-          "Solution Planning"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scope-ai-solutions-kjplw",
@@ -198,10 +172,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Evaluation",
-          "Troubleshooting"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-evaluate-ai-applications-pxds7",
@@ -216,10 +187,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "System Design",
-          "Agent Reliability"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-design-and-build-agentic-systems-k5uke",
@@ -234,10 +202,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Retrieval-Augmented Generation",
-          "Quality Improvement"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-build-with-retrieval-augmented-generation-2v6xg",
@@ -252,10 +217,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Performance Optimization",
-          "AI Applications"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-optimize-ai-application-performance-1k50h",
@@ -270,10 +232,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex",
-          "Code Management"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-get-started-with-codex-jkhsq",
@@ -288,10 +247,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Workflow Extension",
-          "Team Management"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-extend-codex-workflows-4e61p",
@@ -306,10 +262,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Team Coordination",
-          "Integration"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scale-codex-across-teams-and-systems-jr83a",
@@ -331,7 +284,7 @@
         "id": "vercel-agent-friendly-apis",
         "kind": "course",
         "title": "Agent-Friendly APIs",
-        "description": "Build a feedback API, then build a Claude Code skill that generates the documentation agents need to use it.",
+        "description": "Agent-Friendly APIs",
         "url": "https://vercel.com/academy/agent-friendly-apis"
       },
       {
@@ -345,7 +298,7 @@
         "id": "vercel-build-and-launch-with-ai",
         "kind": "course",
         "title": "Build and Launch with AI",
-        "description": "Build and launch a website for Small Hours Studio with AI. Start in v0, add workshop pages and an email inquiry form, and learn to publish your own updates with fx, GitHub, and Vercel. No coding experience required.",
+        "description": "Build and Launch with AI",
         "url": "https://vercel.com/academy/build-and-launch-with-ai"
       },
       {
@@ -359,7 +312,7 @@
         "id": "vercel-workflow-foundations",
         "kind": "course",
         "title": "Build Durable Workflows",
-        "description": "Learn the foundations of the Workflow SDK by building a pizza order tracker. Durable, resumable code with two directives and no state machines.",
+        "description": "Build Durable Workflows",
         "url": "https://vercel.com/academy/workflow-foundations"
       },
       {
@@ -373,7 +326,7 @@
         "id": "vercel-visual-workflow-builder-on-vercel",
         "kind": "course",
         "title": "Build Visual Workflow Plugins on Vercel",
-        "description": "Deploy a visual workflow builder on Vercel and extend it with plugins for the APIs you actually use. Learn Vercel Workflow fundamentals along the way.",
+        "description": "Build Visual Workflow Plugins on Vercel",
         "url": "https://vercel.com/academy/visual-workflow-builder-on-vercel"
       },
       {
@@ -387,7 +340,7 @@
         "id": "vercel-nextjs-foundations",
         "kind": "course",
         "title": "Build with Next.js",
-        "description": "Learn Next.js by building real apps. Work through routing, data fetching, caching, forms, and error handling, then deploy everything to Vercel.",
+        "description": "Build with Next.js",
         "url": "https://vercel.com/academy/nextjs-foundations"
       },
       {
@@ -401,7 +354,7 @@
         "id": "vercel-v0-foundations",
         "kind": "course",
         "title": "Build with v0",
-        "description": "Build, customize, and ship a real website with v0. No code required.",
+        "description": "Build with v0",
         "url": "https://vercel.com/academy/v0-foundations"
       },
       {
@@ -415,7 +368,7 @@
         "id": "vercel-build-ai-agent-harness",
         "kind": "course",
         "title": "Build Your Own AI Coding Agent Harness",
-        "description": "Build an AI coding agent harness from scratch using AI SDK, Vercel Sandbox, and just-bash. Covers the tool loop, tool design, system prompts, sandbox abstraction, context pruning, subagent delegation, lifecycle management, and extensibility.",
+        "description": "Build Your Own AI Coding Agent Harness",
         "url": "https://vercel.com/academy/build-ai-agent-harness"
       },
       {
@@ -429,7 +382,7 @@
         "id": "vercel-ai-sdk",
         "kind": "course",
         "title": "Builders Guide to the AI SDK",
-        "description": "Build production-ready AI features with the AI SDK & Next.js. Learn LLMs, prompting, extraction, streaming, & more.",
+        "description": "Builders Guide to the AI SDK",
         "url": "https://vercel.com/academy/ai-sdk"
       },
       {
@@ -443,7 +396,7 @@
         "id": "vercel-building-agents-with-eve",
         "kind": "course",
         "title": "Building Agents with eve",
-        "description": "Build a production bike shop dispatcher agent with eve, from its first typed tool to a deployed app behind Slack, a web dashboard, real auth, and human approval.",
+        "description": "Building Agents with eve",
         "url": "https://vercel.com/academy/building-agents-with-eve"
       },
       {
@@ -457,7 +410,7 @@
         "id": "vercel-filesystem-agents",
         "kind": "course",
         "title": "Building Filesystem Agents",
-        "description": "Build a filesystem agent that uses bash tools and Vercel Sandbox to explore call transcripts and answer questions.",
+        "description": "Building Filesystem Agents",
         "url": "https://vercel.com/academy/filesystem-agents"
       },
       {
@@ -471,7 +424,7 @@
         "id": "vercel-creating-a-software-factory",
         "kind": "course",
         "title": "Creating a Software Factory",
-        "description": "Build a risk-routed software factory that requires evidence before code changes and preserves human control over consequential decisions.",
+        "description": "Creating a Software Factory",
         "url": "https://vercel.com/academy/creating-a-software-factory"
       },
       {
@@ -485,7 +438,7 @@
         "id": "vercel-ai-summary-app-with-nextjs",
         "kind": "course",
         "title": "Creating an AI Summary App with Next.js",
-        "description": "Build an AI-powered summary application using Next.js App Router and the Vercel AI SDK. You'll implement text summarization, structured output, caching, and production-ready patterns.",
+        "description": "Creating an AI Summary App with Next.js",
         "url": "https://vercel.com/academy/ai-summary-app-with-nextjs"
       },
       {
@@ -499,7 +452,7 @@
         "id": "vercel-foundations",
         "kind": "course",
         "title": "Deploy on Vercel",
-        "description": "A 1-hour video series covering the most important Vercel concepts. Nine short sessions to get you productive on the platform.",
+        "description": "Deploy on Vercel",
         "url": "https://vercel.com/academy/vercel-foundations"
       },
       {
@@ -513,7 +466,7 @@
         "id": "vercel-enterprise-apps-agents",
         "kind": "course",
         "title": "Enterprise Apps and Agents",
-        "description": "Take an internal AI prototype from demo to rollout: assign owners, restrict access, test model behavior, and add human approval.",
+        "description": "Enterprise Apps and Agents",
         "url": "https://vercel.com/academy/enterprise-apps-agents"
       },
       {
@@ -527,7 +480,7 @@
         "id": "vercel-subscription-store",
         "kind": "course",
         "title": "Launch a Subscription Store with Vercel and Stripe",
-        "description": "Build a production-ready subscription storefront with Next.js 16, React 19, Supabase Auth, and Stripe. Learn authentication, payments, and access control.",
+        "description": "Launch a Subscription Store with Vercel and Stripe",
         "url": "https://vercel.com/academy/subscription-store"
       },
       {
@@ -541,7 +494,7 @@
         "id": "vercel-make-decisions-with-jev",
         "kind": "course",
         "title": "Make Decisions with Jev",
-        "description": "Use Jev to route customer messages to the right team. Start with a working contact form, teach it who handles cancellations, and test your rules with different requests.",
+        "description": "Make Decisions with Jev",
         "url": "https://vercel.com/academy/make-decisions-with-jev"
       },
       {
@@ -555,7 +508,7 @@
         "id": "vercel-microfrontends-on-vercel",
         "kind": "course",
         "title": "Microfrontends on Vercel",
-        "description": "Build scalable, independent frontend applications with Vercel's microfrontends platform.",
+        "description": "Microfrontends on Vercel",
         "url": "https://vercel.com/academy/microfrontends-on-vercel"
       },
       {
@@ -569,7 +522,7 @@
         "id": "vercel-nuxt-on-vercel",
         "kind": "course",
         "title": "Nuxt on Vercel",
-        "description": "Translate your React and Next.js skills to Nuxt. Build a hot springs finder app using idiomatic Nuxt patterns, from reactivity to auth to deployment.",
+        "description": "Nuxt on Vercel",
         "url": "https://vercel.com/academy/nuxt-on-vercel"
       },
       {
@@ -583,7 +536,7 @@
         "id": "vercel-optimize-your-vercel-account",
         "kind": "course",
         "title": "Optimize Your Vercel Account",
-        "description": "Audit and tune your Vercel account for security, cost, and operations.",
+        "description": "Optimize Your Vercel Account",
         "url": "https://vercel.com/academy/optimize-your-vercel-account"
       },
       {
@@ -597,7 +550,7 @@
         "id": "vercel-production-monorepos",
         "kind": "course",
         "title": "Production Monorepos with Turborepo",
-        "description": "Build a production monorepo from idea to enterprise scale with Turborepo and Next.js.",
+        "description": "Production Monorepos with Turborepo",
         "url": "https://vercel.com/academy/production-monorepos"
       },
       {
@@ -611,7 +564,7 @@
         "id": "vercel-firewall",
         "kind": "course",
         "title": "Protect Your App on Vercel",
-        "description": "Deploy a lobster roll truck's website, attack it with a bundled scalper script, and protect it with Vercel Firewall.",
+        "description": "Protect Your App on Vercel",
         "url": "https://vercel.com/academy/vercel-firewall"
       },
       {
@@ -625,7 +578,7 @@
         "id": "vercel-python-on-vercel",
         "kind": "course",
         "title": "Python on Vercel",
-        "description": "Keep your Python stack and ship it with your frontend. Build a FastAPI + Next.js furniture app deployed as one Vercel project.",
+        "description": "Python on Vercel",
         "url": "https://vercel.com/academy/python-on-vercel"
       },
       {
@@ -639,7 +592,7 @@
         "id": "vercel-shadcn-ui",
         "kind": "course",
         "title": "React UI with shadcn/ui + Radix + Tailwind",
-        "description": "Learn the fundamentals of modern UI development with shadcn/ui. Master component libraries, Radix primitives, and build production-ready interfaces.",
+        "description": "React UI with shadcn/ui + Radix + Tailwind",
         "url": "https://vercel.com/academy/shadcn-ui"
       },
       {
@@ -653,7 +606,7 @@
         "id": "vercel-slack-agents",
         "kind": "course",
         "title": "Slack Agents on Vercel with the AI SDK",
-        "description": "Step-by-step course to build, deploy, and run a real Slack bot on Vercel using the AI SDK, with logging, safeguards, and an ops runbook for your team’s workspace.",
+        "description": "Slack Agents on Vercel with the AI SDK",
         "url": "https://vercel.com/academy/slack-agents"
       },
       {
@@ -667,7 +620,7 @@
         "id": "vercel-svelte-on-vercel",
         "kind": "course",
         "title": "Svelte on Vercel",
-        "description": "Build production-ready SvelteKit applications on Vercel. Learn deployment, AI integration, workflows, and performance optimization.",
+        "description": "Svelte on Vercel",
         "url": "https://vercel.com/academy/svelte-on-vercel"
       },
       {
@@ -681,7 +634,7 @@
         "id": "vercel-ai-gateway",
         "kind": "course",
         "title": "Using AI Gateway in Production",
-        "description": "Learn how AI Gateway handles model access, routing, spend, privacy, developer tools, and production authentication.",
+        "description": "Using AI Gateway in Production",
         "url": "https://vercel.com/academy/ai-gateway"
       },
       {
@@ -695,7 +648,7 @@
         "id": "vercel-sandbox",
         "kind": "course",
         "title": "Vercel Sandbox",
-        "description": "Learn how to safely execute untrusted code using Vercel Sandbox. Build a CLI code review agent that clones repositories, runs tests, and uses AI to analyze code for security and quality issues, all in an isolated environment.",
+        "description": "Vercel Sandbox",
         "url": "https://vercel.com/academy/vercel-sandbox"
       }
     ],
@@ -706,9 +659,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Infrastructure"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-infrastructure-professional",
@@ -723,9 +674,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Operations"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-operations-professional",
@@ -740,9 +689,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Networking"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-networking-professional",
@@ -757,9 +704,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Rack and Interconnect"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-ai-rack-and-interconnect-professional",
@@ -774,9 +719,7 @@
           "Cloud & Infrastructure"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Infrastructure and Operations"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-infrastructure-operations-associate",
@@ -791,15 +734,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Power and Cooling"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Power and Cooling",
-        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories.",
+        "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
       {
@@ -808,9 +749,7 @@
           "Data & Analytics"
         ],
         "eligibility": "public",
-        "topics": [
-          "Accelerated Data Science"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "role": "Data",
         "level": "Advanced",
@@ -826,9 +765,7 @@
           "Data & Analytics"
         ],
         "eligibility": "public",
-        "topics": [
-          "Accelerated Data Science"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "role": "Data",
         "level": "Entry",
@@ -844,15 +781,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Generative AI"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
         "title": "NVIDIA-Certified Professional Generative AI LLMs",
-        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies.",
+        "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
       {
@@ -861,9 +796,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Agentic AI"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-agentic-ai-professional",
@@ -878,9 +811,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Generative AI LLM"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
@@ -895,9 +826,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Generative AI Multimodal"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
@@ -912,15 +841,13 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI Model and Application Development"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
         "title": "NVIDIA-Certified Associate AI Model and Application Development",
-        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform.",
+        "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
       {
@@ -929,9 +856,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "OpenUSD"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Advanced",
         "id": "nvidia-openusd-development-professional",
@@ -946,9 +871,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "OpenUSD Foundations and Workflow"
-        ],
+        "topics": [],
         "source": "nvidia-certification",
         "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
