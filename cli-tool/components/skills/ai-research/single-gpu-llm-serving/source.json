@@ -1,7 +1,7 @@
 {
   "repo": "guscanales/rigup",
   "path": "skills/single-gpu-llm-serving",
-  "commit": "5a66924b6af07c3adeb79d0fc0c783b2eae11679",
+  "commit": "f23c6a332b76a1e566f941e255294fd1b687599b",
   "license": "MIT",
   "author": "Gustavo Canales"
 }
