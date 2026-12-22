@@ -49,11 +49,21 @@ gcloud sql [GROUP] [COMMAND] [FLAGS]
 
 - **Create a user:**
 
+  `users create` has no password prompt. Put the flag in a file that only you
+  can read, so the password does not appear in the command:
+
+  ```yaml
+  # my-user.yaml (chmod 600, do not commit)
+  --password: my-password
+  ```
+
   ```bash
   gcloud sql users create my-user --instance=my-instance \
-      --password=my-password \
+      --flags-file=my-user.yaml \
       --quiet
   ```
+
+  Delete `my-user.yaml` afterwards.
 
 ### Operations and Backups
 
