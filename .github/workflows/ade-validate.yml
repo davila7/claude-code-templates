@@ -1,0 +1,182 @@
+name: ADE Plugin Validate
+
+# ADE plugins (cli-tool/components/ade/{ade}/{name}/): Rex blocks in Lua.
+#
+# 1. validate (blocking): scripts/validate_ade_plugins.py checks plugin.json,
+#    the layout, Lua 5.1 syntax, luacheck (undefined globals, unreachable code),
+#    forbidden calls (loadstring, load, dofile, debug, os.exit...), methods
+#    declared vs defined, and the README. It also lists what each plugin runs
+#    (gh, git, curl...) and the lines a reviewer must read.
+# 2. rex-load (blocking): scripts/ade_rex_smoke.py loads the changed plugins in
+#    a real Rex Server (pinned build, sha256-checked) with a throwaway HOME,
+#    opens every block type, presses j/k/g, calls every method and fails on any
+#    Lua error in the server log. Plugin code runs here like any test suite, so
+#    this job gets no secrets and no GitHub token.
+#
+# Pull requests check only the plugins they change; the weekly run checks all.
+
+on:
+  pull_request:
+    paths:
+      - 'cli-tool/components/ade/**'
+      - 'cli-tool/src/ade-install.js'
+      - 'scripts/validate_ade_plugins.py'
+      - 'scripts/test_validate_ade_plugins.py'
+      - 'scripts/ade_rex_smoke.py'
+      - '.github/workflows/ade-validate.yml'
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Rex Server build used for the load test. Bump all three together, from
+  # https://blob.superlogical.com/api/releases/rex/preview (artifact linux/amd64 zip).
+  REX_VERSION: 1.1.0-preview.2
+  REX_URL: https://blob.superlogical.com/download/rex/preview/be7e4dfeaaa349aba882553a7f6ea50d7ee983e2/rex-linux-amd64.zip
+  REX_SHA256: dac573b8c27993205d86db01b014a9ada1b7abfa45c8dec8bfac00d47735b514
+
+jobs:
+  validate:
+    name: Validate ADE plugins
+    runs-on: ubuntu-latest
+    outputs:
+      has_plugins: ${{ steps.changed.outputs.has_plugins }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install Lua 5.1 tools (lupa, luacheck)
+        run: |
+          pip install lupa==2.9 hererocks==0.25.1
+          hererocks "$RUNNER_TEMP/lua51" -l5.1 -rlatest --no-readline
+          "$RUNNER_TEMP/lua51/bin/luarocks" install luacheck 1.2.0-1
+          echo "$RUNNER_TEMP/lua51/bin" >> "$GITHUB_PATH"
+
+      - name: Validator tests
+        run: python3 -m unittest scripts/test_validate_ade_plugins.py
+
+      - name: Installer tests
+        run: node --test cli-tool/tests/unit/ade-install.node-test.js
+
+      - name: Changed plugins
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- cli-tool/components/ade > changed.txt
+            # A change to the validator or installer re-checks every plugin.
+            if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '^(scripts/(validate_ade_plugins|ade_rex_smoke)\.py|cli-tool/src/ade-install\.js|\.github/workflows/ade-validate\.yml)$'; then
+              find cli-tool/components/ade -mindepth 3 -maxdepth 3 -name plugin.json > changed.txt
+            fi
+          else
+            find cli-tool/components/ade -mindepth 3 -maxdepth 3 -name plugin.json > changed.txt
+          fi
+          cat changed.txt
+          if grep -qE '^cli-tool/components/ade/[^/]+/[^/]+/' changed.txt; then echo "has_plugins=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Validate
+        run: python3 scripts/validate_ade_plugins.py --changed changed.txt --markdown ade-validate.md --report ade-validate.json
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f ade-validate.md ] && cat ade-validate.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ade-validate
+          path: |
+            changed.txt
+            ade-validate.md
+            ade-validate.json
+          if-no-files-found: ignore
+
+  rex-load:
+    name: Load in Rex Server
+    needs: validate
+    if: needs.validate.outputs.has_plugins == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: ade-validate
+
+      - name: Install Rex Server ${{ env.REX_VERSION }}
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/rex.zip" "$REX_URL"
+          echo "$REX_SHA256  $RUNNER_TEMP/rex.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/rex"
+          unzip -q "$RUNNER_TEMP/rex.zip" -d "$RUNNER_TEMP/rex"
+          bin=$(find "$RUNNER_TEMP/rex" -type f -name rex | head -1)
+          chmod +x "$bin"
+          "$bin" version
+
+          echo "REX_BIN=$bin" >> "$GITHUB_ENV"
+
+      - name: Load plugins
+        run: python3 scripts/ade_rex_smoke.py --rex "$REX_BIN" --changed changed.txt --markdown ade-load.md
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f ade-load.md ] && cat ade-load.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ade-load
+          path: ade-load.md
+          if-no-files-found: ignore
+
+  comment:
+    name: Report on the PR
+    needs: [validate, rex-load]
+    if: always() && github.event_name == 'pull_request' && needs.validate.outputs.has_plugins == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: ade-validate
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: ade-load
+      # Fork PRs get a read-only token: the report then stays in the job summary.
+      - uses: actions/github-script@v9
+        continue-on-error: true
+        with:
+          script: |
+            const fs = require('fs');
+            const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+            const marker = '<!-- ade-plugin-validate -->';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let body = `${marker}\n${read('ade-validate.md')}\n${read('ade-load.md') || '_Rex load test did not run: fix the validation errors first._'}\n\n` +
+              `How to fix and re-run locally: [CONTRIBUTING.md § ADE plugins](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md#adding-ade-plugins). [Full run](${run}).`;
+            if (body.length > 60000) body = body.slice(0, 60000) + `\n\n…cut, see the [run](${run}).`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const prev = comments.find(c => c.body && c.body.includes(marker));
+            if (prev) await github.rest.issues.updateComment({ owner, repo, comment_id: prev.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

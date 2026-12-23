@@ -1,13 +1,34 @@
 {
   "name": "agent-board",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Rex block that lists every coding agent in the session that reports its status (Claude Code, Codex and others), blocked ones first. Jump to one, approve its permission prompt or type a reply without leaving the board.",
   "ade": "rex",
   "module": "agent-board",
   "minServer": "1.1.0",
-  "blockTypes": ["com.aitmpl.agent-board.board"],
-  "author": { "name": "Daniel Avila", "url": "https://github.com/davila7" },
+  "blockTypes": [
+    "com.aitmpl.agent-board.board"
+  ],
+  "methods": [
+    "agents",
+    "blocked",
+    "selected"
+  ],
+  "settings": {
+    "refreshSeconds": 2
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
   "repository": "https://github.com/davila7/claude-code-templates",
   "license": "MIT",
-  "keywords": ["rex", "ade", "agents", "program-status", "claude-code", "codex", "lua"]
+  "keywords": [
+    "rex",
+    "ade",
+    "agents",
+    "program-status",
+    "claude-code",
+    "codex",
+    "lua"
+  ]
 }

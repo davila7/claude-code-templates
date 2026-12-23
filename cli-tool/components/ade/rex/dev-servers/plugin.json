@@ -1,0 +1,33 @@
+{
+  "name": "dev-servers",
+  "version": "0.1.0",
+  "description": "A Rex block with the ports that programs in the session's terminals listen on and an HTTP check of each. Jump to the terminal, open it in the browser, or add a Rex tunnel to reach it from your phone.",
+  "ade": "rex",
+  "module": "dev-servers",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.dev-servers.servers"
+  ],
+  "methods": [
+    "servers"
+  ],
+  "settings": {
+    "httpCheck": true,
+    "refreshSeconds": 5
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "dev-server",
+    "ports",
+    "tunnel",
+    "localhost",
+    "lua"
+  ]
+}
