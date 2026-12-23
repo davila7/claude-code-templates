@@ -17,8 +17,8 @@
  * add that one rex.plugin line to init.lua when it is not there yet, and run
  * `rex config reload`, which starts the plugin.
  *
- * Nothing is written when a rex command is found that is older than the
- * plugin's minServer. The line is guarded (`if rex.plugin then ... end`) so a
+ * Nothing is written when the running Rex server (or, with no server running,
+ * the newest rex command found) is older than the plugin's minServer. The line is guarded (`if rex.plugin then ... end`) so a
  * Rex 1.0 server that reads the same init.lua skips it instead of failing.
  */
 
@@ -173,15 +173,72 @@ function run(cmd, args, timeoutMs) {
   });
 }
 
-/** The rex command: REX_BIN, then PATH, then the one inside Rex.app on a Mac. */
-async function findRex(env = process.env) {
-  const candidates = [];
-  if (env.REX_BIN) candidates.push(env.REX_BIN);
-  candidates.push('rex');
-  if (process.platform === 'darwin') candidates.push(MAC_REX);
-  for (const bin of candidates) {
-    const res = await run(bin, ['version'], VERSION_TIMEOUT_MS);
-    if (!res.missing && res.code === 0) return { bin, version: parseRexVersion(res.stdout), raw: res.stdout.trim() };
+function compareVersions(a, b) {
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+/**
+ * The rex command to use, and the Rex server it reaches.
+ *
+ * REX_BIN, when set, is the only candidate. Otherwise every rex that answers
+ * (PATH, then the one inside Rex.app on a Mac) is asked for its version and
+ * the newest wins: an old rex left on PATH must not hide an updated Rex.app,
+ * and the newest command speaks the newest API, so it can reach any server.
+ * That command then asks the running server for its own version
+ * (`rex server status --json`), because the server is what runs the plugin:
+ * an updated app whose old server is still running cannot load it.
+ *
+ * Returns null when no rex answers, else
+ * { bin, version, raw, server: { version, raw, pid } | null, all: [{ bin, raw }] }.
+ */
+async function findRex(env = process.env, { platform = process.platform, runCmd = run } = {}) {
+  const bins = env.REX_BIN ? [env.REX_BIN] : ['rex', ...(platform === 'darwin' ? [MAC_REX] : [])];
+  const found = [];
+  for (const bin of bins) {
+    const res = await runCmd(bin, ['version'], VERSION_TIMEOUT_MS);
+    if (!res.missing && res.code === 0) {
+      const raw = String(res.stdout || '').trim().split('\n')[0];
+      found.push({ bin, version: parseRexVersion(raw), raw });
+    }
+  }
+  if (!found.length) return null;
+  const pick = found.reduce((best, c) => (compareVersions(c.version, best.version) > 0 ? c : best));
+
+  let server = null;
+  const status = await runCmd(pick.bin, ['server', 'status', '--json'], VERSION_TIMEOUT_MS);
+  if (!status.missing && status.code === 0) {
+    try {
+      const info = JSON.parse(status.stdout);
+      if (info && info.rex_version) server = { version: parseRexVersion(info.rex_version), raw: String(info.rex_version), pid: info.pid };
+    } catch {
+      // Not JSON (an older rex): judge by the command's own version.
+    }
+  }
+  return { bin: pick.bin, version: pick.version, raw: pick.raw, server, all: found.map(({ bin, raw }) => ({ bin, raw })) };
+}
+
+/** Why a plugin cannot run on the Rex that was found, or null when it can. */
+function rexTooOld(found, minServer, pluginName) {
+  if (!found || !minServer) return null;
+  const where = bin => (bin.includes('/') || bin.includes('\\') ? bin : `${bin} on PATH`);
+  const need = minServer.join('.');
+  const server = found.server && found.server.version ? found.server : null;
+  if (server && isOlder(server.version, minServer)) {
+    const restart = found.version && !isOlder(found.version, minServer)
+      ? ` The rex command (${where(found.bin)}) is ${found.raw}, so Rex was updated but the old server is still running: quit Rex (or run "rex server stop") and open it again, then retry.`
+      : '';
+    return `The running Rex server is ${server.raw} (pid ${server.pid}); ${pluginName} needs Rex Server ${need} or later.${restart}`;
+  }
+  if (!server && found.version && isOlder(found.version, minServer)) {
+    const listed = (found.all || []).map(c => `${where(c.bin)}: ${c.raw}`).join(', ');
+    return `Rex ${found.version.join('.')} found (${listed || where(found.bin)}); ${pluginName} needs Rex Server ${need} or later. `
+      + 'Lua block plugins ship in Rex Server 1.1 (preview channel until it is released). Set REX_BIN to pick another rex.';
   }
   return null;
 }
@@ -199,9 +256,9 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
 
   const minServer = parseRexVersion(manifest.minServer || ade.defaultMinServer);
   const found = rex === undefined ? await findRex(env) : rex;
-  if (found && found.version && minServer && isOlder(found.version, minServer)) {
-    const err = new Error(`${ade.label} ${found.version.join('.')} is too old: ${ref.name} needs Rex Server ${minServer.join('.')} or later. `
-      + 'Lua block plugins ship in Rex Server 1.1 (preview channel until it is released). Nothing was written.');
+  const tooOld = rexTooOld(found, minServer, ref.name);
+  if (tooOld) {
+    const err = new Error(`${tooOld} Nothing was written.`);
     err.code = 'ade_too_old';
     throw err;
   }
@@ -255,6 +312,8 @@ module.exports = {
   withPluginLine,
   parseRexVersion,
   isOlder,
+  compareVersions,
   findRex,
+  rexTooOld,
   installAdePlugin,
 };

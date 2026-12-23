@@ -65,6 +65,23 @@ function stripAnsi(text) {
   return String(text).replace(ANSI_RE, '');
 }
 
+/** Split text into lines of at most `width` characters, at spaces when it can. */
+function wrapWords(text, width) {
+  const lines = [];
+  let current = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    for (let w = word; w.length; ) {
+      const piece = w.length > width ? w.slice(0, width) : w;
+      w = w.slice(piece.length);
+      if (!current) current = piece;
+      else if (current.length + 1 + piece.length <= width) current += ` ${piece}`;
+      else { lines.push(current); current = piece; }
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 function isInteractive() {
   return Boolean(process.stdout.isTTY) && !process.env.CI;
 }
@@ -295,9 +312,19 @@ function createInstallUI({ version, targetDir }) {
       const room = (process.stdout.columns || 100) - used - 1;
       let time = ` ${seconds}s`;
       if (detail.length + time.length > room) time = '';
-      const shown = detail.length > room ? `…${detail.slice(detail.length - Math.max(room - 1, 8))}` : detail;
-      const text = ok ? chalk.gray(shown) : chalk.red(shown);
-      railLine(`${mark} ${label} ${text}${chalk.gray.dim(time)}`);
+      if (!ok && detail.length > room) {
+        // An error is the one thing the reader needs whole: put it on the
+        // lines under the row, wrapped, instead of cutting it.
+        railLine(`${mark} ${label} ${chalk.red('failed')}${chalk.gray.dim(` ${seconds}s`)}`);
+        const indent = '    ';
+        for (const part of wrapWords(detail, Math.max((process.stdout.columns || 100) - stripAnsi(S_BAR).length - 3 - indent.length, 20))) {
+          railLine(`${indent}${chalk.red(part)}`);
+        }
+      } else {
+        const shown = detail.length > room ? `…${detail.slice(detail.length - Math.max(room - 1, 8))}` : detail;
+        const text = ok ? chalk.gray(shown) : chalk.red(shown);
+        railLine(`${mark} ${label} ${text}${chalk.gray.dim(time)}`);
+      }
     } else {
       line(`  ${ok ? 'ok  ' : 'FAIL'} ${item.type.padEnd(8)} ${item.name.padEnd(nameWidth)} ${detail}`);
     }
@@ -372,4 +399,4 @@ function createInstallUI({ version, targetDir }) {
   return { interactive, header, plan, chooseLocations, runStep, summary, note };
 }
 
-module.exports = { createInstallUI, describeWrites, displayPath, TYPES };
+module.exports = { createInstallUI, describeWrites, displayPath, wrapWords, TYPES };

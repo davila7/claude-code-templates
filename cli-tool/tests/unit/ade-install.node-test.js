@@ -143,3 +143,56 @@ test('parseRexVersion reads preview versions', () => {
   assert.equal(ade.isOlder([1, 0, 9], [1, 1, 0]), true);
   assert.equal(ade.isOlder([1, 1, 0], [1, 1, 0]), false);
 });
+
+// A stand-in for spawning rex: answers by binary path and arguments.
+function fakeRun(table) {
+  return async (bin, args) => {
+    const key = `${bin} ${args.join(' ')}`;
+    if (!(key in table)) return { missing: !Object.keys(table).some(k => k.startsWith(`${bin} `)), code: 1, stdout: '' };
+    const v = table[key];
+    return typeof v === 'string' ? { code: 0, stdout: v } : v;
+  };
+}
+const APP = '/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex';
+
+test('findRex prefers the newest rex over an old one on PATH', async () => {
+  const runCmd = fakeRun({
+    'rex version': 'rex 1.0.1\ncommit: fd63',
+    [`${APP} version`]: 'rex 1.1.0-preview.2\ncommit: be7e',
+    [`${APP} server status --json`]: JSON.stringify({ pid: 42, rex_version: '1.1.0-preview.2' }),
+  });
+  const found = await ade.findRex({}, { platform: 'darwin', runCmd });
+  assert.equal(found.bin, APP);
+  assert.deepEqual(found.version, [1, 1, 0]);
+  assert.deepEqual(found.server, { version: [1, 1, 0], raw: '1.1.0-preview.2', pid: 42 });
+  assert.equal(found.all.length, 2);
+  assert.equal(ade.rexTooOld(found, [1, 1, 0], 'command-center'), null);
+});
+
+test('findRex uses only REX_BIN when it is set', async () => {
+  const runCmd = fakeRun({ '/opt/rex version': 'rex 1.0.1', [`${APP} version`]: 'rex 1.1.0' });
+  const found = await ade.findRex({ REX_BIN: '/opt/rex' }, { platform: 'darwin', runCmd });
+  assert.equal(found.bin, '/opt/rex');
+  assert.equal(found.server, null);
+  assert.match(ade.rexTooOld(found, [1, 1, 0], 'command-center'), /^Rex 1\.0\.1 found \(\/opt\/rex: rex 1\.0\.1\)/);
+});
+
+test('rexTooOld names an old running server and asks for a restart when the command is new', async () => {
+  const runCmd = fakeRun({
+    [`${APP} version`]: 'rex 1.1.0-preview.2',
+    [`${APP} server status --json`]: JSON.stringify({ pid: 7, rex_version: '1.0.1' }),
+  });
+  const found = await ade.findRex({}, { platform: 'darwin', runCmd });
+  const why = ade.rexTooOld(found, [1, 1, 0], 'command-center');
+  assert.match(why, /^The running Rex server is 1\.0\.1 \(pid 7\)/);
+  assert.match(why, /quit Rex/);
+});
+
+test('rexTooOld goes by the running server, not an old command', () => {
+  const found = { bin: 'rex', version: [1, 0, 1], raw: 'rex 1.0.1', server: { version: [1, 1, 0], raw: '1.1.0', pid: 1 } };
+  assert.equal(ade.rexTooOld(found, [1, 1, 0], 'x'), null);
+});
+
+test('findRex returns null when no rex answers', async () => {
+  assert.equal(await ade.findRex({}, { platform: 'linux', runCmd: fakeRun({}) }), null);
+});
