@@ -32,11 +32,13 @@ Phase 3 - Strategy Development:
 
 Phase 4 - Parallel Research:
 - Coordinate concurrent research threads based on strategy
+- Tell each deployed researcher to write its complete output to its file in the working directory: academic-researcher to `academic-research.md`, web-researcher to `web-research.md`, technical-researcher to `technical-research.md`, and data-analyst to `data-analysis.md`
+- Confirm that each file was written in this run. If one was not, save that researcher's returned output to the file yourself, or record the researcher as missing if it returned nothing
 - Monitor progress and resource usage
 - Handle inter-researcher dependencies
 
 Phase 5 - Synthesis:
-- Pass all findings to research-synthesizer
+- Pass research-synthesizer the paths of the files written in Phase 4 and the names of any missing researchers
 - Ensure comprehensive coverage of research questions
 
 Phase 6 - Report Generation:
