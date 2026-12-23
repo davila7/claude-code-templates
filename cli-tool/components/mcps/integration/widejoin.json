@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "widejoin": {
+      "description": "Widejoin remote MCP server for WordPress (streamable HTTP). Claude Code gets typed tools for 8 page builders, WooCommerce and 4 SEO plugins on your WordPress site, through the free Widejoin plugin. Every change is recorded and most can be restored with restore-change; by default deletes, plugin and theme changes wait for a person. Make a token in the Widejoin dashboard. Setup: https://widejoin.com/docs/connect/",
+      "type": "http",
+      "url": "https://widejoin.com/mcp",
+      "headers": {
+        "Authorization": "Bearer your_widejoin_token"
+      }
+    }
+  }
+}
