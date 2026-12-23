@@ -140,6 +140,14 @@ export function plainDescription(raw: string | undefined): string {
   return (raw ?? '').replace(/\\n/g, ' ').replace(/<\/?[a-z]+>/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** Meta description: at most `max` characters, cut at the last whole word with an ellipsis. */
+export function metaDescription(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return (space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.\u2014-]+$/, '') + '\u2026';
+}
+
 export interface NextStepItem<T> {
   component: T;
   /** Value of data-related on the link (read by the analytics script). */

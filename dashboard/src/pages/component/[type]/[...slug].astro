@@ -19,7 +19,7 @@ import { fetchComponents, fetchComponentContentData, getInstallCommand } from '.
 import type { ComponentPageMeta } from '../../../lib/data';
 import type { HarnessResult, ScanSnippet } from '../../../lib/types';
 import { SERVER_CARD_SPEC_URL, isServerCardResult, serverCardSeal, type ServerCardResult } from '../../../lib/server-card';
-import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, plainDescription, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
+import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, metaDescription, plainDescription, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
 import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
 import { jsonForScript } from '../../../lib/sanitize-html';
@@ -364,8 +364,8 @@ const aboutDescription = plainDescription(frontmatter.description);
 const fileOpen = (file: string) => (hasExplorer ? file : '');
 const typeLabel = typePlural === 'mcps' ? 'MCP' : (config?.singular ?? typePlural ?? '').replace(/^./, (c) => c.toUpperCase());
 
-const seoDescription = frontmatter.description
-  ? frontmatter.description.slice(0, 155)
+const seoDescription = aboutDescription
+  ? metaDescription(aboutDescription)
   : `${title} is a ${config?.label?.toLowerCase() ?? 'component'} for Claude Code. Install with a single npx command.`;
 
 const canonicalPath = `/component/${typePlural}/${component?.path?.replace(/\.(md|json)$/, '') ?? ''}`;
