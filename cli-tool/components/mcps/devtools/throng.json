@@ -1,0 +1,100 @@
+{
+  "mcpServers": {
+    "throng": {
+      "description": "Run verified repository checks and coordinate coding agents over local stdio. Requires mise on PATH and a platform supported by the Throng 0.5.20 release. The first launch installs the pinned release via Aqua with project mise configuration disabled. Throng can read local repository files and configured vault notes, execute project commands, and apply edits. Swarm and model-backed tool calls can send repository context to your configured model provider and incur usage charges. Use trusted repositories and approve each tool call.",
+      "command": "mise",
+      "args": [
+        "--no-config",
+        "x",
+        "aqua:Mattbusel/throng@0.5.20",
+        "--",
+        "throng",
+        "mcp"
+      ]
+    }
+  },
+  "mcpTools": {
+    "throng": [
+      {
+        "name": "throng_swarm",
+        "description": "Start coding agents in separate repository overlays with shared build and test verification. Returns a swarm ID and leaves the user’s working tree untouched until throng_apply."
+      },
+      {
+        "name": "throng_improve",
+        "description": "Start a multi-round swarm that plans improvements, verifies changes, and records measured lessons in the project knowledge base. The user’s working tree stays untouched until throng_apply."
+      },
+      {
+        "name": "throng_knowledge",
+        "description": "Return measured lessons from previous swarms, recent attempts, failure reasons, and known flaky tests for a repository."
+      },
+      {
+        "name": "throng_vault_search",
+        "description": "Search the configured Obsidian vault and return up to ten redacted note paths, titles, and excerpts."
+      },
+      {
+        "name": "throng_vault_read",
+        "description": "Read a specific configured Obsidian vault note by path, with redaction and a size limit."
+      },
+      {
+        "name": "throng_forge",
+        "description": "Create a Rust command-line tool from examples used as acceptance tests. Runs agents, builds the tool, and installs the verified binary in the local Throng tools directory."
+      },
+      {
+        "name": "throng_objective_status",
+        "description": "Return current, target, and ceiling metrics for an objective and the progress of an optional background run."
+      },
+      {
+        "name": "throng_objective_run",
+        "description": "Start a background objective loop that measures metrics for up to the supplied number of cycles and stops early if all targets are met."
+      },
+      {
+        "name": "throng_decide_run",
+        "description": "Compare experiment arms against measured evidence and write a replayable decision record with an adopt, reject, or experiment outcome."
+      },
+      {
+        "name": "throng_discover_next",
+        "description": "Rank possible experiments by verified value per hour and dollar and write a replayable record of the proposed actions."
+      },
+      {
+        "name": "throng_gate",
+        "description": "Check whether a decision record authorizes an action tag by verifying its hash, evidence, replay, and revocation status."
+      },
+      {
+        "name": "throng_forged",
+        "description": "List locally forged tools, their status, acceptance test results, usage, and installed binary paths."
+      },
+      {
+        "name": "throng_tool_requests",
+        "description": "List external tools requested by agents with reasons and suggested installation commands."
+      },
+      {
+        "name": "throng_status",
+        "description": "Return a swarm’s current agent states, checks, and recent events. Can wait for a bounded period for the swarm result."
+      },
+      {
+        "name": "throng_result",
+        "description": "Return a finished swarm’s status, winning agent, verification results, and full patch."
+      },
+      {
+        "name": "throng_agent",
+        "description": "Return one agent’s task, transcript, tool results, code changes, and verification checks."
+      },
+      {
+        "name": "throng_apply",
+        "description": "Apply a finished swarm’s verified patch to the working tree. Refuses without writing if affected files changed since the swarm started."
+      },
+      {
+        "name": "throng_stop",
+        "description": "Stop a running swarm after agents finish their current steps and record its result."
+      },
+      {
+        "name": "throng_verify",
+        "description": "Run configured repository builds and tests and report exit codes, counts, failures, and output tails. Reuses content-addressed results for unchanged inputs."
+      },
+      {
+        "name": "throng_env",
+        "description": "Return available processing resources, local model availability, and which hosted-provider keys are configured."
+      }
+    ]
+  }
+}
