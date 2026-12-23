@@ -264,31 +264,6 @@
       "category": "quality-gates"
     },
     {
-      "name": "red-first-review",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/tonydzi/agent-plugins.git",
-        "path": "plugins/red-first-review",
-        "sha": "16eb6879955ee414ebdda83b8a8bb55b011b2451"
-      },
-      "description": "Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.",
-      "author": {
-        "name": "Anton Dziatkovskii",
-        "url": "https://github.com/tonydzi"
-      },
-      "keywords": [
-        "code-review",
-        "mutation-testing",
-        "pull-request",
-        "regression-test",
-        "test-quality"
-      ],
-      "homepage": "https://www.aitmpl.com/component/plugins/quality-gates/red-first-review",
-      "repository": "https://github.com/tonydzi/agent-plugins",
-      "license": "MIT",
-      "category": "quality-gates"
-    },
-    {
       "name": "senpi-agent",
       "source": {
         "source": "url",
