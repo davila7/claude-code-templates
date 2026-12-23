@@ -1,0 +1,109 @@
+{
+  "mcpServers": {
+    "peoplesearch": {
+      "description": "PeopleSearch.im remote MCP server (streamable HTTP): find professionals described in plain English (\"Heads of Sales at fintechs in London\") or by filters, and find and verify their work emails, for one person or a whole list (find_work_emails takes 25 people per call, verify_emails 50 addresses). People and company search works without an account a few times a day; tools that spend credits ask you to sign in to PeopleSearch.im in the browser on first use (OAuth), with no key to paste. Pay-as-you-go credits, no subscription; an email not found costs nothing. Docs: https://peoplesearch.im/mcp",
+      "type": "http",
+      "url": "https://peoplesearch.im/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "peoplesearch": [
+      {
+        "name": "people_search",
+        "title": "Search people",
+        "description": "Search a global professional database for people and get a sample of matches plus the true total match count.",
+        "readOnly": true
+      },
+      {
+        "name": "reveal_profile",
+        "title": "Reveal a person",
+        "description": "Unlock one person from a people_search result: full name, current title and company, location and LinkedIn URL, optionally with their verified work email.",
+        "readOnly": false
+      },
+      {
+        "name": "find_people",
+        "title": "Find & unlock a batch of people",
+        "description": "Run a people search and unlock up to 100 matching profiles in one call, optionally with each person's verified work email.",
+        "readOnly": false
+      },
+      {
+        "name": "fetch_email",
+        "title": "Fetch a verified work email",
+        "description": "Look up the verified professional (work) email for a person you have already unlocked with find_people (or reveal_profile).",
+        "readOnly": false
+      },
+      {
+        "name": "find_work_email",
+        "title": "Find a person's work email",
+        "description": "Find and verify the professional (work) email of a person you can name: give their first name, last name and the company they work at (its domain, such as acme.com, matches best; a company name also works).",
+        "readOnly": false
+      },
+      {
+        "name": "find_work_emails",
+        "title": "Find work emails for a list of people",
+        "description": "Find and verify the work emails of a whole list of people in one call: a lead list, a list of candidates, attendees or contacts pasted from a spreadsheet or a CRM.",
+        "readOnly": false
+      },
+      {
+        "name": "verify_email",
+        "title": "Verify an email address",
+        "description": "Check whether an email address exists and is safe to send to, before it bounces.",
+        "readOnly": false
+      },
+      {
+        "name": "verify_emails",
+        "title": "Verify a list of email addresses",
+        "description": "Check a whole list of email addresses in one call (a mailing list, a CRM export, addresses you found elsewhere) before sending to it: up to 50 addresses, each checked as verify_email checks one (format, the domain's mail servers, then the mailbox itself, without sending anything).",
+        "readOnly": false
+      },
+      {
+        "name": "find_company_emails",
+        "title": "Find a company's emails",
+        "description": "Given a company domain or name, return the contactable role-based email addresses discovered for that organization (such as contact@, sales@, support@), each with a confidence level.",
+        "readOnly": false
+      },
+      {
+        "name": "reverse_email_lookup",
+        "title": "Reverse email lookup",
+        "description": "Turn a professional email address into the real person behind it and their LinkedIn profile.",
+        "readOnly": false
+      },
+      {
+        "name": "find_linkedin_profile",
+        "title": "Find a LinkedIn profile",
+        "description": "Find a named person's LinkedIn profile: its URL with their current title, company and location.",
+        "readOnly": false
+      },
+      {
+        "name": "lookup_linkedin_profile",
+        "title": "Look up a LinkedIn profile",
+        "description": "Turn a LinkedIn profile URL into clean structured data: name, current role and company, and location.",
+        "readOnly": false
+      },
+      {
+        "name": "find_email_from_linkedin",
+        "title": "Find the email behind a LinkedIn profile",
+        "description": "Given a LinkedIn profile URL, return that person's professional email address, verified live, with their current role and company.",
+        "readOnly": false
+      },
+      {
+        "name": "lookup_company",
+        "title": "Look up a company",
+        "description": "Turn a LinkedIn company URL into firmographic data: industry, size, location and website.",
+        "readOnly": false
+      },
+      {
+        "name": "company_search",
+        "title": "Search companies",
+        "description": "Search a global company database and get matching companies with industry, size, location and website.",
+        "readOnly": true
+      },
+      {
+        "name": "check_credits",
+        "title": "Check credit balance",
+        "description": "Return the current credit balance for the API key making the request.",
+        "readOnly": true
+      }
+    ]
+  }
+}
