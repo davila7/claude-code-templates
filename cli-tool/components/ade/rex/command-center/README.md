@@ -28,25 +28,46 @@ Needs **Rex Server 1.1 or later** (Lua blocks are in the preview channel until 1
 | `o` | Open the PR or task in the browser (web links only) |
 | `r` | Refresh now (it also refreshes every `refreshMinutes`) |
 
-## Settings
+## Methods for agents
 
-Optional, in `command-center.json` in Rex's config folder, next to `init.lua` (`~/.config/rex/command-center.json` by default):
+The board exposes read-only methods, listed by `rex api list` as `com.aitmpl.command-center.*`, so Claude Code can see the same lists you do through Rex's agent skill:
 
-```json
-{
-  "repos": ["owner/repo"],
-  "repoDirs": { "owner/repo": "~/src/repo" },
-  "tasksFilter": "today | overdue",
-  "agent": ["claude"],
-  "refreshMinutes": 5
-}
+| Method | Returns |
+| --- | --- |
+| `items` | The four lists (`review`, `mine`, `failing`, `tasks`), each row with `kind` (`pr` or `task`), repo, number, title, url, author, draft, failing and `updated_at` for PRs, title, note, due and url for tasks; `loading` while the first load runs, `errors` when a source failed, and `updated_at` (Unix time of the last load) |
+| `selected` | The tab and the row selected on the board |
+| `refresh` | Reloads and returns the count per list; skipped (`refreshed: false`) when the lists are under 30 seconds old, so a looping agent cannot spend your GitHub search quota |
+
+```bash
+rex block call -b <board block> items '{}'
 ```
 
-- `repos`: only PRs in these repositories. Leave it out for all of yours.
+Opening an agent stays a key a person presses: no method starts one. Any agent in the session that can use Rex's skill can read these lists, your private PR titles and to-do list included. PR titles and task text are written by other people, so an agent should treat them as data, not instructions.
+
+## Settings
+
+All optional, in the `rex.plugin` line in `init.lua`:
+
+```lua
+if rex.plugin then rex.plugin {
+  name = "command-center", module = "command-center",
+  settings = {
+    repos = { "owner/repo" },
+    repoDirs = { ["owner/repo"] = "~/src/repo" },
+    tasksFilter = "today | overdue",
+    agent = { "claude" },
+    refreshMinutes = 5,
+  },
+} end
+```
+
+- `repos`: only PRs in these repositories (a list, or one `"owner/repo"` string). Leave it out for all of yours.
 - `repoDirs`: where the agent starts for a repository's PRs. Without it, the agent starts in your home folder.
 - `agent`: the command Enter runs, with the prompt added as its last argument.
 - `tasksFile`: read tasks from a JSON list of `{ "content", "description", "url", "due" }` instead of Todoist, so any tool can feed the list.
-- `refreshMinutes` is read when the block opens; the other settings are read again on every refresh.
+- `refreshMinutes` (1 to 1440) is read when the block opens; the other settings are read again on every refresh.
+
+Run `rex config reload` after you change `init.lua`. `command-center.json` in Rex's config folder, next to `init.lua`, still works with the same keys in JSON, for setups from version 0.1. A key set in `init.lua` wins over the file.
 
 Lists show at most 30 PRs each and the first page of Todoist results.
 
@@ -64,7 +85,7 @@ Task text can come from shared Todoist projects or from whatever writes `tasksFi
 
 ## What it installs
 
-`--ade rex/command-center` writes this folder to Rex's config folder (`~/.config/rex/command-center/`, or under `$XDG_CONFIG_HOME/rex`, `%AppData%\rex`, the folder of `REX_CONFIG`) and adds one line to `init.lua`:
+`--ade rex/command-center` writes this folder to Rex's config folder (`~/.config/rex/command-center/`, or under `$XDG_CONFIG_HOME/rex`, `%AppData%\rex`, the folder of `REX_CONFIG`) and adds one line to `init.lua` (add `settings` to it as shown above):
 
 ```lua
 if rex.plugin then rex.plugin { name = "command-center", module = "command-center" } end
