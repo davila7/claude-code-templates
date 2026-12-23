@@ -1,0 +1,36 @@
+{
+  "name": "worktrees",
+  "version": "0.1.0",
+  "description": "A Rex block with the git worktrees of a repository: branch, uncommitted changes, ahead/behind and open pull request. Enter opens Claude Code in a split inside that worktree, n creates one for a new branch.",
+  "ade": "rex",
+  "module": "worktrees",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.worktrees.list"
+  ],
+  "methods": [
+    "worktrees",
+    "selected"
+  ],
+  "settings": {
+    "agent": [
+      "claude"
+    ],
+    "refreshSeconds": 15
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "git",
+    "worktree",
+    "branches",
+    "claude-code",
+    "lua"
+  ]
+}

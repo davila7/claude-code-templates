@@ -1,0 +1,32 @@
+{
+  "name": "session-timeline",
+  "version": "0.1.0",
+  "description": "A Rex block that shows a Claude Code session as a timeline of prompts, tool calls, edits, subagents and replies, read from its transcript. Follows the newest session; enter shows a step in full.",
+  "ade": "rex",
+  "module": "session-timeline",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.session-timeline.timeline"
+  ],
+  "methods": [
+    "timeline",
+    "sessions"
+  ],
+  "settings": {
+    "refreshSeconds": 3
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "claude-code",
+    "transcript",
+    "timeline",
+    "lua"
+  ]
+}

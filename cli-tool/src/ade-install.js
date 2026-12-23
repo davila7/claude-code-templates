@@ -77,27 +77,69 @@ function checkManifest(files, ref) {
   return { manifest: { ...manifest, module } };
 }
 
-/** The rex.plugin line for a module. */
-function pluginLine(name, module) {
-  return `if rex.plugin then rex.plugin { name = ${luaString(name)}, module = ${luaString(module)} } end`;
+/**
+ * The rex.plugin line for a module. Default settings from plugin.json are
+ * written out so the user sees what to change; Rex hands them to the plugin
+ * as rex.settings.
+ */
+function pluginLine(name, module, settings) {
+  const fields = [`name = ${luaString(name)}`, `module = ${luaString(module)}`];
+  const table = luaTable(settings);
+  if (table) fields.push(`settings = ${table}`);
+  return `if rex.plugin then rex.plugin { ${fields.join(', ')} } end`;
 }
 
+const LUA_IDENT_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const LUA_KEYWORDS = new Set(['and', 'break', 'do', 'else', 'elseif', 'end', 'false', 'for', 'function', 'goto', 'if', 'in',
+  'local', 'nil', 'not', 'or', 'repeat', 'return', 'then', 'true', 'until', 'while']);
+
 function luaString(s) {
-  return `"${String(s).replace(/[\\"]/g, c => `\\${c}`)}"`;
+  const body = String(s).replace(/[\\"\n\r\0]/g, c => ({ '\n': '\\n', '\r': '\\r', '\0': '\\000' }[c] || `\\${c}`));
+  return `"${body}"`;
+}
+
+/** A JSON value as a Lua literal, or null for anything that is not plain data. */
+function luaValue(v, depth = 0) {
+  if (depth > 4) return null;
+  if (typeof v === 'string') return luaString(v);
+  if (typeof v === 'boolean') return String(v);
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : null;
+  if (Array.isArray(v)) {
+    const items = v.map(x => luaValue(x, depth + 1));
+    return items.includes(null) ? null : `{ ${items.join(', ')} }`;
+  }
+  if (v && typeof v === 'object') return luaTable(v, depth + 1);
+  return null;
+}
+
+/** A settings object as a Lua table, or '' when there is nothing to write. */
+function luaTable(obj, depth = 0) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '';
+  const parts = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const value = luaValue(v, depth);
+    if (value === null) continue;
+    const key = LUA_IDENT_RE.test(k) && !LUA_KEYWORDS.has(k) ? k : `[${luaString(k)}]`;
+    parts.push(`${key} = ${value}`);
+  }
+  if (parts.length) return `{ ${parts.join(', ')} }`;
+  return depth ? '{}' : '';
 }
 
 /** Does init.lua already declare this plugin? Any rex.plugin call naming it counts. */
 function declaresPlugin(initText, name) {
   const escaped = String(name).replace(/[.*+?^${}()|[\]\\\-]/g, '\\$&');
-  const re = new RegExp(`rex\\s*\\.\\s*plugin\\s*\\(?\\s*\\{[^}]*name\\s*=\\s*["']${escaped}["']`, 'm');
+  // Any field order and nested tables (settings) count, as long as no other
+  // rex.plugin call starts between the call and the name.
+  const re = new RegExp(`rex\\s*\\.\\s*plugin\\s*\\(?\\s*\\{(?:(?!rex\\s*\\.\\s*plugin)[\\s\\S])*?\\bname\\s*=\\s*["']${escaped}["']`);
   return re.test(initText);
 }
 
 /** init.lua with the plugin line added at the end, or null when it is already there. */
-function withPluginLine(initText, name, module) {
+function withPluginLine(initText, name, module, settings) {
   if (declaresPlugin(initText, name)) return null;
   const sep = initText === '' || initText.endsWith('\n') ? '' : '\n';
-  return `${initText}${sep}\n-- Installed by claude-code-templates (aitmpl.com/component/ade/rex/${name})\n${pluginLine(name, module)}\n`;
+  return `${initText}${sep}\n-- Installed by claude-code-templates (aitmpl.com/component/ade/rex/${name})\n${pluginLine(name, module, settings)}\n`;
 }
 
 function parseRexVersion(text) {
@@ -179,7 +221,7 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   const initFile = rexInitFile(env);
   let initText = '';
   try { initText = await fs.readFile(initFile, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  const next = withPluginLine(initText, manifest.name, manifest.module);
+  const next = withPluginLine(initText, manifest.name, manifest.module, manifest.settings);
   if (next !== null) {
     await fs.mkdir(path.dirname(initFile), { recursive: true });
     await fs.writeFile(initFile, next, 'utf8');
@@ -208,6 +250,7 @@ module.exports = {
   rexInitFile,
   checkManifest,
   pluginLine,
+  luaTable,
   declaresPlugin,
   withPluginLine,
   parseRexVersion,
