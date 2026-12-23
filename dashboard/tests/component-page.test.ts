@@ -175,3 +175,22 @@ test('metaDescription keeps short text and cuts long text at a word with an elli
   assert.ok(long.startsWith(meta.slice(0, -1)));
   assert.equal(metaDescription('one two three, four', 16), 'one two three\u2026');
 });
+
+test('metaDescription cuts at a character when the last word break is far from the limit', async () => {
+  const { metaDescription } = await import('../src/lib/component-page.ts');
+  const cjk = '中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创作者、用户运营、活动运营、私域、会员、定价、指标异常、数据口径、埋点';
+  const meta = metaDescription(cjk, 80);
+  assert.ok(meta.length > 60, meta);
+  assert.ok(meta.length <= 80);
+  assert.ok(cjk.startsWith(meta.slice(0, -1)));
+  assert.ok(meta.endsWith('\u2026'));
+  const long = `Run ${'x'.repeat(200)}`;
+  assert.equal(metaDescription(long, 50), `Run ${'x'.repeat(45)}\u2026`);
+});
+
+test('metaDescription never splits an emoji or other surrogate pair', async () => {
+  const { metaDescription } = await import('../src/lib/component-page.ts');
+  const meta = metaDescription('🚀'.repeat(30), 10);
+  assert.equal(meta, `${'🚀'.repeat(9)}\u2026`);
+  assert.doesNotMatch(meta, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])/);
+});
