@@ -1,6 +1,6 @@
 ---
 title: "ADE plugins"
-description: "Plugins for agentic development environments: Rex blocks in Lua that show your agents, pull requests and tasks, installed with one command."
+description: "Plugins for agentic development environments: Rex blocks in Lua for your agents, context, tests, worktrees, dev servers and CI, installed with one command."
 ---
 
 An ADE (agentic development environment) is the program your coding agents run in. ADE plugins extend that program, not Claude Code. Today the catalog has plugins for [Rex](https://www.superlogical.com/rex), the terminal from Superlogical: custom blocks written in Lua that sit in a Rex window next to your terminals.
@@ -14,6 +14,14 @@ rex block new com.aitmpl.agent-board.board
 | --- | --- |
 | [rex/agent-board](https://www.aitmpl.com/component/ade/rex/agent-board) | Lists every agent in the session that reports its status, blocked ones first. Focus one, approve its permission prompt or type a reply from the board. |
 | [rex/command-center](https://www.aitmpl.com/component/ade/rex/command-center) | Your PRs to review, your own PRs, the ones failing CI and today's Todoist tasks. Enter opens Claude Code beside it with the context in the prompt. |
+| [rex/context-meter](https://www.aitmpl.com/component/ade/rex/context-meter) | Every Claude Code session on the machine: context used, prompt cache share, model and its terminal. |
+| [rex/inbox](https://www.aitmpl.com/component/ade/rex/inbox) | Desktop notifications and "waiting on you" statuses from every terminal of the session in one list that survives restarts. |
+| [rex/dev-servers](https://www.aitmpl.com/component/ade/rex/dev-servers) | Ports your dev servers listen on with an HTTP check. Jump to the terminal, open it, or add a Rex tunnel for another device. |
+| [rex/worktrees](https://www.aitmpl.com/component/ade/rex/worktrees) | Git worktrees with changes, ahead/behind and PR. Enter opens Claude Code inside one; `n` creates one for a new branch. |
+| [rex/test-watch](https://www.aitmpl.com/component/ade/rex/test-watch) | Runs your tests beside it on every change and lists the failures. Enter opens Claude Code with the output. |
+| [rex/session-timeline](https://www.aitmpl.com/component/ade/rex/session-timeline) | A Claude Code session as a timeline of prompts, tool calls, edits and subagents. |
+| [rex/aitmpl-catalog](https://www.aitmpl.com/component/ade/rex/aitmpl-catalog) | Search the aitmpl catalog; Enter types the install command into a terminal without running it. |
+| [rex/deploys-ci](https://www.aitmpl.com/component/ade/rex/deploys-ci) | GitHub Actions runs and deployments (Vercel, Cloudflare Pages...). Enter on a failure opens Claude Code to fix it. |
 
 ## Requirements
 
@@ -24,10 +32,10 @@ Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in
 `--ade rex/<name>`:
 
 1. Downloads the plugin folder (`plugin.json`, `init.lua`, `README.md`) and writes it to Rex's config folder: `$XDG_CONFIG_HOME/rex/<name>/`, `~/.config/rex/<name>/` or `%AppData%\rex\<name>\`, or next to `REX_CONFIG` when that is set.
-2. Adds one line to `init.lua`, unless it already declares the plugin. The `if` keeps a Rex 1.0 server that reads the same file working:
+2. Adds one line to `init.lua`, unless it already declares the plugin, with the plugin's default settings written out so you can change them there. The `if` keeps a Rex 1.0 server that reads the same file working:
 
    ```lua
-   if rex.plugin then rex.plugin { name = "agent-board", module = "agent-board" } end
+   if rex.plugin then rex.plugin { name = "agent-board", module = "agent-board", settings = { refreshSeconds = 2 } } end
    ```
 
 3. Runs `rex config reload`, which starts the plugin. When `rex` is not on `PATH` (on a Mac it lives inside `Rex.app`), it tries the copy in `Rex.app`, then asks you to reload on the machine that runs your Rex server.
@@ -38,8 +46,27 @@ To remove a plugin, delete its line from `init.lua` and its folder.
 
 A plugin is a folder `cli-tool/components/ade/rex/<name>/` with:
 
-- `plugin.json`: `name` (the folder name), `description`, `ade: "rex"`, `module` (the folder written under the config folder, usually the name), `minServer`, `blockTypes`, `author`, `license`, `keywords`.
-- `init.lua`: the module. It declares its blocks with `rex.block_type{ name = "com.<you>.<plugin>.<flavor>", title = ... }`. A block name needs at least three labels, and each plugin needs its own creator (`com.<you>.<plugin>`), because two plugins cannot offer the same one.
+- `plugin.json`: `name` (the folder name), `description`, `ade: "rex"`, `module` (the folder written under the config folder, usually the name), `minServer`, `blockTypes`, `methods` (the method names agents can call), `settings` (default settings as plain JSON: the CLI writes them into the `rex.plugin` line), `author`, `license`, `keywords`.
+- `init.lua`: the module. It declares its blocks with `rex.block_type{ name = "com.aitmpl.<plugin>.<flavor>", title = ... }`. A block name needs at least three labels, and each plugin needs its own creator (`com.aitmpl.<plugin>`), because two plugins cannot offer the same one. Catalog plugins use the `com.aitmpl.<plugin>` prefix, which CI checks. It reads its settings from `rex.settings` (check that it is a table and fall back to defaults).
+- Methods: `T.methods = { name = { description = "...", run = function(self, args) return { ... } end } }`. Rex lists them in `rex api list` as `com.aitmpl.<plugin>.<name>`, and agents call them through Rex's agent skill (`rex block call -b <block> <name> '{}'`). Keep them to reading and refreshing: an action that answers a prompt, starts an agent or writes anything stays a key a person presses. Text others wrote (PR titles, notifications, test output) goes into an agent prompt only inside a block marked as data.
 - `README.md`: what it shows, its keys and what it installs. The component page shows it.
 
 Test it in a real Rex Server 1.1 before opening a pull request: link the folder into your config folder, add the `rex.plugin` line, run `rex config reload`, then `rex server status` (the plugin must be `running`) and `rex block new <block type>`.
+
+### Checks on your pull request
+
+The **ADE Plugin Validate** workflow runs on every pull request that touches `cli-tool/components/ade/`, and comments the result:
+
+1. `scripts/validate_ade_plugins.py` checks `plugin.json`, the allowed files (`.lua`, `.json`, `.md`, `.txt`, LICENSE; no symlinks), Lua 5.1 syntax, [luacheck](https://github.com/lunarmodules/luacheck) (undefined globals and unreachable code fail), that the methods in `plugin.json` match the ones `init.lua` defines, and that the README shows the install command, `rex block new` and the `init.lua` line. It refuses code loaders and escapes (`loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`) and lists for the reviewer the commands the plugin runs, shell scripts, file writes and network tools.
+2. `scripts/ade_rex_smoke.py` loads the plugin in a real Rex Server with an empty home folder, opens every block type, presses `j`, `k` and `g`, calls every method and fails on any Lua error in the server log.
+
+Run both before you push:
+
+```bash
+pip install lupa hererocks
+hererocks /tmp/lua51 -l5.1 -rlatest --no-readline && /tmp/lua51/bin/luarocks install luacheck
+PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py cli-tool/components/ade/rex/<name>
+python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/<name>
+```
+
+A maintainer still reviews every ADE plugin by hand, because it runs code on your users' machines.

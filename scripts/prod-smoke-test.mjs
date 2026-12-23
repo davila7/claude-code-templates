@@ -13,7 +13,7 @@
 // Exit code 1 when any check fails. Node 22+ (global fetch).
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync, chmodSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -236,20 +236,22 @@ async function api() {
 }
 
 // ─── CLI ──────────────────────────────────────────────────────────────
-function runCli(dir, cliArgs) {
+function runCli(dir, cliArgs, extraEnv = {}) {
   const r = spawnSync('npx', ['-y', ...cliSpec, ...cliArgs], {
     cwd: dir,
     encoding: 'utf8',
     timeout: 240000,
-    env: { ...process.env, CCT_NO_TRACKING: 'true', CCT_NO_ANALYTICS: 'true', CI: 'true' },
+    env: { ...process.env, CCT_NO_TRACKING: 'true', CCT_NO_ANALYTICS: 'true', CI: 'true', ...extraEnv },
   });
   return { code: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
 }
 
 async function cli() {
+  let cliSemver = null;
   await check('cli', `${cliLabel} --version`, async () => {
     const { code, out } = runCli(tmpdir(), ['--version']);
     assert(code === 0 && /\d+\.\d+\.\d+/.test(out), `exit ${code}: ${out.slice(-200)}`);
+    cliSemver = out.match(/(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number);
     return out.trim().split('\n').pop();
   });
 
@@ -306,6 +308,40 @@ async function cli() {
     });
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+
+  // --ade writes to the ADE's own config directory, never the project. REX_CONFIG
+  // keeps it in a temp folder, and REX_BIN points at a stand-in rex so the check
+  // never reloads (or is refused by) a real Rex on the machine that runs it.
+  // --ade shipped in 1.35.0; older published CLIs skip this block.
+  const hasAde = cliSemver && (cliSemver[0] > 1 || (cliSemver[0] === 1 && cliSemver[1] >= 35));
+  if (hasAde && process.platform !== 'win32') {
+    const adeDir = mkdtempSync(join(tmpdir(), 'cct-smoke-ade-'));
+    try {
+      mkdirSync(join(adeDir, 'bin'));
+      const fakeRex = join(adeDir, 'bin', 'rex');
+      const calls = join(adeDir, 'rex-calls.txt');
+      writeFileSync(fakeRex, `#!/bin/sh\necho "$*" >> "${calls}"\n[ "$1" = version ] && echo "rex 1.1.0"\nexit 0\n`);
+      chmodSync(fakeRex, 0o755);
+      const initFile = join(adeDir, 'rex', 'init.lua');
+      const env = { REX_BIN: fakeRex, REX_CONFIG: initFile };
+      await check('cli', 'ade plugin install (rex/agent-board)', async () => {
+        const { code, out } = runCli(adeDir, ['--ade', 'rex/agent-board', '--yes'], env);
+        assert(code === 0, `exit ${code}: ${out.slice(-400)}`);
+        assert(!/\b[1-9]\d* failed\b/.test(out), out.slice(-400));
+        return out.match(/Installed .*/)?.[0] ?? 'exit 0';
+      });
+      await check('cli', 'ade plugin files, init.lua line and rex config reload', async () => {
+        const manifest = JSON.parse(readFileSync(join(adeDir, 'rex', 'agent-board', 'plugin.json'), 'utf8'));
+        assert(manifest.name === 'agent-board', `plugin.json name ${manifest.name}`);
+        assert(existsSync(join(adeDir, 'rex', 'agent-board', 'init.lua')), 'agent-board/init.lua missing');
+        assert(/rex\.plugin\s*\{\s*name = "agent-board"/.test(readFileSync(initFile, 'utf8')), 'no rex.plugin line in init.lua');
+        assert(/config reload/.test(readFileSync(calls, 'utf8')), 'rex config reload was not called');
+        return 'ok';
+      });
+    } finally {
+      rmSync(adeDir, { recursive: true, force: true });
+    }
   }
 }
 

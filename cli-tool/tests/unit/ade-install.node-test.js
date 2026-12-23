@@ -46,6 +46,24 @@ test('the plugin line is guarded and added once', () => {
   assert.equal(ade.withPluginLine(once, 'agent-board', 'agent-board'), null);
   assert.equal(ade.withPluginLine('rex.plugin{name="agent-board",module="x"}', 'agent-board', 'agent-board'), null);
   assert.notEqual(ade.withPluginLine(once, 'command-center', 'command-center'), null);
+  // Hand-edited lines: settings first, nested tables, several lines.
+  assert.equal(ade.withPluginLine('rex.plugin {\n  settings = { repos = { "a/b" } },\n  name = "agent-board",\n}', 'agent-board', 'agent-board'), null);
+  assert.notEqual(ade.withPluginLine('rex.plugin { name = "other" }\nrex.plugin { module = "x" } -- name = "agent-board"', 'command-center', 'command-center'), null);
+  assert.notEqual(ade.withPluginLine('rex.plugin { name = "x" }\nrex.plugin { settings = { a = 1 }, name = "agent-board" }', 'command-center', 'command-center'), null);
+});
+
+test('settings become a Lua table literal and drop what is not plain data', () => {
+  assert.equal(ade.pluginLine('x-y', 'x-y', {}), 'if rex.plugin then rex.plugin { name = "x-y", module = "x-y" } end');
+  assert.equal(ade.luaTable({ a: 1, b: 'q"\\\n', c: [true, 'r'], d: { e: 2 } }),
+    '{ a = 1, b = "q\\"\\\\\\n", c = { true, "r" }, d = { e = 2 } }');
+  assert.equal(ade.luaTable({ 'bad-key': 1, end: 2 }), '{ ["bad-key"] = 1, ["end"] = 2 }');
+  assert.equal(ade.luaTable({ f: () => 1, n: NaN, u: undefined, z: null }), '');
+  assert.equal(ade.luaTable(['a']), '');
+  assert.equal(ade.luaTable({ a: {}, b: [{}], c: { z: null } }), '{ a = {}, b = { {} }, c = {} }');
+  assert.equal(ade.luaTable({ s: 'a\u0000' + '1' }), '{ s = "a\\0001" }');
+  // A settings value can never close the table or the line early.
+  const line = ade.pluginLine('x', 'x', { s: '} end os.exit() --' });
+  assert.ok(line.endsWith('settings = { s = "} end os.exit() --" } } end'));
 });
 
 test('checkManifest refuses a folder that is not the plugin it claims to be', () => {
@@ -57,7 +75,7 @@ test('checkManifest refuses a folder that is not the plugin it claims to be', ()
   assert.match(ade.checkManifest({ 'plugin.json': '{"name":"agent-board","module":"../x"}', 'init.lua': '' }, ref).error, /module/);
 });
 
-for (const name of ['agent-board', 'command-center']) {
+for (const name of fs.readdirSync(path.join(COMPONENTS, 'rex'))) {
   test(`catalog plugin rex/${name} has a valid manifest and its block type`, () => {
     const files = pluginFiles(`rex/${name}`);
     const { manifest, error } = ade.checkManifest(files, ade.parseRef(`rex/${name}`));
@@ -69,6 +87,13 @@ for (const name of ['agent-board', 'command-center']) {
       assert.match(type, /^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+){2,}$/);
       assert.ok(files['init.lua'].includes(`name = "${type}"`), `init.lua declares ${type}`);
     }
+    for (const method of manifest.methods || []) {
+      assert.match(files['init.lua'], new RegExp(`\\n  ${method} = \\{\\n    description = "`), `init.lua defines method ${method}`);
+    }
+    if (manifest.settings) assert.ok(ade.luaTable(manifest.settings).startsWith('{ '), 'settings are plain data');
+    assert.ok(files['README.md'].includes(ade.pluginLine(name, manifest.module, manifest.settings)), 'README shows the line --ade writes');
+    const declared = [...files['init.lua'].matchAll(/\n  (\w+) = \{\n    description = "/g)].map(x => x[1]);
+    assert.deepEqual(declared.sort(), [...(manifest.methods || [])].sort(), 'plugin.json lists every method');
   });
 }
 
@@ -80,7 +105,8 @@ test('installAdePlugin writes the folder and the init.lua line, keeping the user
   assert.ok(fs.existsSync(path.join(root, 'rex', 'agent-board', 'init.lua')));
   const init = fs.readFileSync(path.join(root, 'rex', 'init.lua'), 'utf8');
   assert.ok(init.startsWith('-- my config\nrex.bind("cmd+k", "clear")\n'));
-  assert.ok(init.includes(ade.pluginLine('agent-board', 'agent-board')));
+  assert.ok(init.includes(ade.pluginLine('agent-board', 'agent-board', { refreshSeconds: 2 })));
+  assert.ok(init.includes('settings = { refreshSeconds = 2 }'));
   assert.equal(res.reload, 'skipped');
   assert.ok(res.notes.some(n => n.includes('rex block new com.aitmpl.agent-board.board')));
 

@@ -1,0 +1,35 @@
+{
+  "name": "test-watch",
+  "version": "0.1.0",
+  "description": "A Rex block that runs your tests in a terminal beside it, again on every file change, and lists the failures. Enter opens Claude Code with the test output to fix the selected failure.",
+  "ade": "rex",
+  "module": "test-watch",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.test-watch.tests"
+  ],
+  "methods": [
+    "last_run",
+    "failures"
+  ],
+  "settings": {
+    "watch": true,
+    "pollSeconds": 2
+  },
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "testing",
+    "watch",
+    "vitest",
+    "pytest",
+    "claude-code",
+    "lua"
+  ]
+}
