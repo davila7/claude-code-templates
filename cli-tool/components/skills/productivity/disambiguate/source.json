@@ -1,0 +1,13 @@
+{
+  "repo": "broomva/skills",
+  "path": "skills/tooling/disambiguate",
+  "commit": "f0e6777d46bb90245c9ca9e1ed0f9b46631c4374",
+  "license": "MIT",
+  "author": "Broomva",
+  "include": [
+    "SKILL.md",
+    "README.md",
+    "scripts",
+    "references"
+  ]
+}
