@@ -140,12 +140,33 @@ export function plainDescription(raw: string | undefined): string {
   return (raw ?? '').replace(/\\n/g, ' ').replace(/<\/?[a-z]+>/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Meta description: at most `max` characters, cut at the last whole word with an ellipsis. */
+// Spaces and the CJK comma, full stop and other full-width punctuation end a word.
+const WORD_BREAK = /[\s\u3001\u3002\uff01\uff0c\uff1a\uff1b\uff1f]/;
+const TRAILING_PUNCTUATION = /[\s,;:.\u2014\u3001\u3002\uff0c\uff1a\uff1b-]+$/;
+
+function graphemes(text: string): string[] {
+  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+    return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
+/**
+ * Meta description: at most `max` characters (graphemes) with an ellipsis. Cut at the
+ * last word break when it falls in the last 40% of the limit, otherwise at a character,
+ * so text with few spaces (CJK, long identifiers) keeps most of its length.
+ */
 export function metaDescription(text: string, max = 155): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  const space = cut.lastIndexOf(' ');
-  return (space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.\u2014-]+$/, '') + '\u2026';
+  const chars = graphemes(text);
+  if (chars.length <= max) return text;
+  const cut = chars.slice(0, max - 1);
+  let end = cut.length;
+  if (!WORD_BREAK.test(chars[max - 1]!)) {
+    let i = cut.length - 1;
+    while (i > 0 && !WORD_BREAK.test(cut[i]!)) i--;
+    if (i >= Math.floor(max * 0.6)) end = i;
+  }
+  return cut.slice(0, end).join('').replace(TRAILING_PUNCTUATION, '') + '\u2026';
 }
 
 export interface NextStepItem<T> {
