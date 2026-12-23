@@ -1,0 +1,11 @@
+{
+  "repo": "broomva/skills",
+  "path": "skills/tooling/attempt-audit",
+  "commit": "e3130c6ce73b78babe516746959d59aedcfb0a67",
+  "license": "MIT",
+  "author": "Broomva",
+  "include": [
+    "SKILL.md",
+    "scripts"
+  ]
+}
