@@ -1,0 +1,30 @@
+{
+  "name": "aitmpl-catalog",
+  "version": "0.1.0",
+  "description": "A Rex block to search the aitmpl.com catalog of Claude Code components. Enter types the install command into a terminal of the session, without running it.",
+  "ade": "rex",
+  "module": "aitmpl-catalog",
+  "minServer": "1.1.0",
+  "blockTypes": [
+    "com.aitmpl.aitmpl-catalog.search"
+  ],
+  "methods": [
+    "results",
+    "selected"
+  ],
+  "author": {
+    "name": "Daniel Avila",
+    "url": "https://github.com/davila7"
+  },
+  "repository": "https://github.com/davila7/claude-code-templates",
+  "license": "MIT",
+  "keywords": [
+    "rex",
+    "ade",
+    "aitmpl",
+    "catalog",
+    "search",
+    "claude-code",
+    "lua"
+  ]
+}

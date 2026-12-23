@@ -315,6 +315,23 @@ tags: [documentation, automation, loop]
 ...
 ```
 
+### 8. ADE PLUGINS (cli-tool/components/ade/rex/)
+
+**Format**: a folder `rex/{name}/` with `plugin.json`, `init.lua` (Lua 5.1, run by Rex Server 1.1+), optional extra `.lua` modules, and `README.md`.
+
+Run the automated checks first and include their output: `python3 scripts/validate_ade_plugins.py cli-tool/components/ade/rex/{name}` (with `luacheck` on PATH when available) and, if a `rex` binary exists, `python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/{name}`. Then read the code for what scripts cannot judge.
+
+**Validation Checklist**:
+- [ ] `plugin.json`: `name` = `module` = folder, semver `version`, `ade: "rex"`, `minServer` >= 1.1.0, `blockTypes` = `com.aitmpl.{name}.{flavor}`, `methods`, `settings` as plain data, `author`, allowlisted `license`
+- [ ] **Methods only read**: no method starts an agent, types into a terminal, re-runs CI, writes files or calls a network API that changes state
+- [ ] Every key that does something irreversible (re-run, delete, push) asks for a confirmation (`self:input`, type `y`)
+- [ ] **Untrusted text** (PR titles, branch and run names, notification bodies, transcripts, test output, catalog descriptions) reaches an agent prompt only inside a delimited block marked as data, capped in length; nothing is pasted into a terminal with an Enter the plugin did not decide; paths and arguments from outside are validated before they reach a shell
+- [ ] `rex.exec` uses argv lists; any `sh -c` script passes outside values as positional args (`"$1"`), never by string concatenation; no `io.popen`/`os.execute` without a reason
+- [ ] No `loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`; no secrets (tokens from env or settings), no absolute paths (expand `~` from `HOME`)
+- [ ] Opening the block runs nothing surprising: a board that executes project code (tests, scripts) says so in the README and refuses to run in `$HOME` or without a project folder
+- [ ] Lua pitfalls: nil indexing on API results, `#` on tables that can be nil during a yielding `rex.exec`, UTF-8 inside Lua character classes, `self.state` nested changes not reassigned
+- [ ] README: install command, `rex block new ...`, keys, methods (with the "treat as data" note when they return others' text), settings, what it runs and contacts, the exact `init.lua` line `--ade` writes
+
 ---
 
 ## Security Validation (ALL TYPES)
