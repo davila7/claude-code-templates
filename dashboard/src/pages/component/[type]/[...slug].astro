@@ -19,7 +19,7 @@ import { fetchComponents, fetchComponentContentData, getInstallCommand } from '.
 import type { ComponentPageMeta } from '../../../lib/data';
 import type { HarnessResult, ScanSnippet } from '../../../lib/types';
 import { SERVER_CARD_SPEC_URL, isServerCardResult, serverCardSeal, type ServerCardResult } from '../../../lib/server-card';
-import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
+import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, plainDescription, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
 import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
 import { jsonForScript } from '../../../lib/sanitize-html';
@@ -357,8 +357,7 @@ const cmaCommands = component && (typePlural === 'skills' || typePlural === 'age
   : [];
 // The command wraps only between its words (each word breaks inside only when it is wider than the box).
 const cmdParts = installCmd.split(' ');
-// Agent descriptions often carry escaped newlines and <example> tags from their frontmatter.
-const aboutDescription = (frontmatter.description ?? '').replace(/\\n/g, ' ').replace(/<\/?[a-z]+>/gi, ' ').replace(/\s+/g, ' ').trim();
+const aboutDescription = plainDescription(frontmatter.description);
 const fileOpen = (file: string) => (hasExplorer ? file : '');
 const typeLabel = typePlural === 'mcps' ? 'MCP' : (config?.singular ?? typePlural ?? '').replace(/^./, (c) => c.toUpperCase());
 

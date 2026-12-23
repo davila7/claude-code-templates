@@ -135,6 +135,11 @@ export function displayName(name: string): string {
     .join(' ');
 }
 
+/** The About paragraph: agent descriptions carry escaped newlines and <example> tags. */
+export function plainDescription(raw: string | undefined): string {
+  return (raw ?? '').replace(/\\n/g, ' ').replace(/<\/?[a-z]+>/gi, ' ').replace(/\s+/g, ' ').trim();
+}
+
 export interface NextStepItem<T> {
   component: T;
   /** Value of data-related on the link (read by the analytics script). */
