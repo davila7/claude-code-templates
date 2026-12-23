@@ -157,3 +157,21 @@ test('scanCategories uses full counts when present, else the stored findings', (
   assert.deepEqual(partial, { entries: [['Excessive Agency', 3], ['Agent Snooping', 2]], complete: false });
   assert.equal(scanCategoryName('analysis-evasion'), 'Analysis evasion');
 });
+
+test('plainDescription flattens escaped newlines and <example> tags', async () => {
+  const { plainDescription } = await import('../src/lib/component-page.ts');
+  assert.equal(plainDescription('Use when planning.\\n\\n<example>\\nContext: a team'), 'Use when planning. Context: a team');
+  assert.equal(plainDescription('Debugging specialist for errors, test failures, and unexpected\nbehavior.'), 'Debugging specialist for errors, test failures, and unexpected behavior.');
+  assert.equal(plainDescription(undefined), '');
+});
+
+test('metaDescription keeps short text and cuts long text at a word with an ellipsis', async () => {
+  const { metaDescription } = await import('../src/lib/component-page.ts');
+  assert.equal(metaDescription('Short and complete.'), 'Short and complete.');
+  const long = 'Use this agent when conducting comprehensive accessibility audits, ensuring WCAG compliance, or improving inclusive design for barrier-free digital experiences.';
+  const meta = metaDescription(long, 120);
+  assert.ok(meta.length <= 120);
+  assert.ok(meta.endsWith('\u2026'));
+  assert.ok(long.startsWith(meta.slice(0, -1)));
+  assert.equal(metaDescription('one two three, four', 16), 'one two three\u2026');
+});
