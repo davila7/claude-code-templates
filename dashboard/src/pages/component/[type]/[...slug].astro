@@ -199,6 +199,9 @@ if (component) {
   if (!frontmatter.tags && component.keywords?.length) frontmatter.tags = component.keywords.join(', ');
   // A plugin's content is its README; the description comes from plugin.json.
   if (typePlural === 'plugins' && !frontmatter.description && component.description) frontmatter.description = component.description;
+  // The line parser reads `description: >` as ">" and keeps the escapes and quotes
+  // of a quoted value that wraps; the catalog generator parsed it as YAML.
+  if (component.description && component.content?.startsWith('---')) frontmatter.description = component.description;
 }
 const hasValue = (v?: string) => !!v && v !== '[]' && v !== '""' && v !== "''";
 const chipList = (v: string) => v.replace(/^\[|\]$/g, '').split(/,\s*/).map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
