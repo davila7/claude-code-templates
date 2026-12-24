@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "robot-speed": {
+      "description": "Robot Speed gives Claude Code SEO tools for any website: SEO audits, SEO score, meta tags, page speed, broken links, schema, readability, noindex checks, AI visibility and keyword ideas. This free endpoint needs no account and is rate-limited and read-only. The account endpoint at https://www.robot-speed.com/api/mcp signs in with OAuth 2.1 and adds content management and Search Console traffic. Setup guide: https://www.robot-speed.com/mcp",
+      "type": "http",
+      "url": "https://www.robot-speed.com/api/mcp/free"
+    }
+  }
+}
