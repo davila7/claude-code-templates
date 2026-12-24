@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "desearch": {
+      "description": "Run the official Desearch MCP server for web and public social search in Claude Code. It sends queries to the Desearch API and requires Node.js 20.18.1 or later and a Desearch API key set in the DESEARCH_API_KEY environment variable.",
+      "command": "npx",
+      "args": ["-y", "desearch-mcp-server@0.13.0"],
+      "env": {
+        "DESEARCH_API_KEY": "${DESEARCH_API_KEY}"
+      }
+    }
+  }
+}
