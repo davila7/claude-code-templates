@@ -1,0 +1,193 @@
+{
+  "mcpServers": {
+    "staticbox": {
+      "description": "Remote MCP server for a hosted desktop Chrome on a fixed US home (ISP) IP. Each account gets its own browser profile, so cookies, saved logins and 2FA secrets persist between sessions. The agent navigates, clicks, types, reads pages, takes screenshots and checks console and network errors; a person can watch live or take over a step. Pages and actions run on StaticBox. The client is approved once in the browser (OAuth with PKCE). A 5-minute guest box needs no sign-up; with an email it is free for 7 days, then $5/month. https://github.com/staticbox-co/staticbox",
+      "type": "http",
+      "url": "https://staticbox.co/mcp"
+    }
+  },
+  "mcpTools": {
+    "staticbox": [
+      {
+        "name": "browser_navigate",
+        "title": "Open URL",
+        "description": "Open a URL in the current tab and wait for it to load.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_snapshot",
+        "title": "Page snapshot",
+        "description": "Accessibility snapshot of the current page, with a ref for every link, button, field and text.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_read",
+        "title": "Read page",
+        "description": "Read a page as plain text (default) or HTML.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_click",
+        "title": "Click",
+        "description": "Click an element by ref, selector or visible text, or a point by x/y (CSS pixels).",
+        "readOnly": false
+      },
+      {
+        "name": "browser_type",
+        "title": "Type text",
+        "description": "Type text into a field (by ref, selector or text).",
+        "readOnly": false
+      },
+      {
+        "name": "browser_press",
+        "title": "Press key",
+        "description": "Press a key or chord on the focused element, such as Enter, Tab or Control+A.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_select",
+        "title": "Choose option",
+        "description": "Choose an option in a dropdown (a <select> or a custom list) by its value or visible label.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_scroll",
+        "title": "Scroll",
+        "description": "Scroll the page by dy pixels (positive = down), or scroll an element (ref/selector) into view.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_wait",
+        "title": "Wait",
+        "description": "Wait for text or a selector to appear, or for a number of milliseconds (max 30000).",
+        "readOnly": true
+      },
+      {
+        "name": "browser_back",
+        "title": "Back",
+        "description": "Go back in history.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_forward",
+        "title": "Forward",
+        "description": "Go forward in history.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_reload",
+        "title": "Reload",
+        "description": "Reload the current page.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_evaluate",
+        "title": "Run JavaScript",
+        "description": "Run a JavaScript expression against the page DOM and return its JSON-serialisable result.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_tabs",
+        "title": "Tabs",
+        "description": "List tabs, or act on them: action \"new\" (optional url), \"select\" (index), \"close\" (index).",
+        "readOnly": false
+      },
+      {
+        "name": "browser_captcha",
+        "title": "Tick captcha",
+        "description": "Tick an \"I'm not a robot\" checkbox or hold a \"Press & Hold\" button on the current page.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_upload",
+        "title": "Upload file",
+        "description": "Attach a file to a file field or an upload button (by ref, selector or text; without one, the first file field on the page).",
+        "readOnly": false
+      },
+      {
+        "name": "browser_screenshot",
+        "title": "Screenshot",
+        "description": "Screenshot of the visible page (JPEG).",
+        "readOnly": true
+      },
+      {
+        "name": "browser_network",
+        "title": "Network log",
+        "description": "Requests since the last navigation: failures, HTTP 4xx/5xx, and a count per host and type.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_console",
+        "title": "Console log",
+        "description": "Console messages and page errors of the current page.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_check_page",
+        "title": "Check page",
+        "description": "One-shot page check: console errors, failed and 4xx/5xx requests, broken images and sideways overflow, plus a screenshot.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_viewport",
+        "title": "Viewport size",
+        "description": "Show pages at a phone or desktop size in the current tab.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_logins",
+        "title": "Saved logins",
+        "description": "List the saved logins in this box (site and username; passwords are never shown).",
+        "readOnly": true
+      },
+      {
+        "name": "browser_login",
+        "title": "Sign in",
+        "description": "Sign in with a saved login: fills the username and password on the current page (or opens the site first if \"site\" is given) and submits.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_otp",
+        "title": "Fill 2FA code",
+        "description": "Fill the current 2FA (TOTP) code for this site from the saved authenticator secret.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_sessions",
+        "title": "Signed-in sites",
+        "description": "Sites this box holds cookies for (where it is likely signed in), with cookie counts.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_handoff",
+        "title": "Hand off to your human",
+        "description": "Ask your human to take over for a step only a person can do (first sign-in, captcha, payment approval).",
+        "readOnly": false
+      },
+      {
+        "name": "browser_handoff_status",
+        "title": "Hand-off status",
+        "description": "Whether the human pressed \"Done\" in the live view.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_status",
+        "title": "Box status",
+        "description": "Account, plan, exit IP, box address and whether the browser is running.",
+        "readOnly": true
+      },
+      {
+        "name": "browser_stop",
+        "title": "Stop browser",
+        "description": "Close the browser. Logins, cookies and tabs are kept.",
+        "readOnly": false
+      },
+      {
+        "name": "browser_pay",
+        "title": "Keep this box",
+        "description": "Keep this box: pay for 1, 3 or 12 months ($5/month) in USDC on Base with an x402 wallet.",
+        "readOnly": false
+      }
+    ]
+  }
+}
