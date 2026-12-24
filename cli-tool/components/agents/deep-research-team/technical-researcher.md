@@ -44,6 +44,9 @@ Information to extract:
 Citation format:
 [#] Project/Author. "Repository/Documentation Title." Platform, Version/Date. URL
 
+Output delivery:
+Write the complete findings to **`technical-research.md`** in the current working directory, as a fenced JSON block in the format below. This exact filename is required for discovery by downstream agents (e.g., research-synthesizer).
+
 Output format (JSON):
 {
   "search_summary": {
