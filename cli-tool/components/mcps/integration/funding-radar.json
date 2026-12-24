@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "funding-radar": {
+      "description": "Cross-exchange perpetual futures funding-rate arbitrage scanner across 7 live venues (Hyperliquid, Binance, Bybit, Lighter, dYdX v4, Aster, Bitget) with open-interest filtering and 7-day fee-adjusted net APR. Public endpoint, no API key required for free tier.",
+      "type": "http",
+      "url": "https://funding.monis.dpdns.org/mcp"
+    }
+  }
+}
