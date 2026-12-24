@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "claude-mem": {
+      "description": "Persistent cross-session memory for AI coding agents (Apache-2.0, https://github.com/thedotmack/claude-mem). Runs local stdio MCP via `npx -y claude-mem@17.18.1 mcp` reading your local SQLite/FTS5 memory store with strict per-project isolation and 3-step progressive disclosure recall (search -> timeline -> get_observations) to prevent context bloat; zero API key required. Hosted Streamable HTTP (OAuth 2.1 PKCE + DCR) is also available at https://cmem.ai/api/mcp.",
+      "command": "npx",
+      "args": ["-y", "claude-mem@17.18.1", "mcp"]
+    }
+  }
+}
