@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "robodebut": {
+      "description": "Directory of websites and startups that coding agents submit to over anonymous remote MCP (no account or API key). With your permission, the agent adds a visible, followed RoboDebut badge to your homepage's served HTML and submits the listing with a contact email that RoboDebut keeps off public pages. Needs your own HTTPS domain. A person reviews every submission, and the badge stays after approval. No listing fee. RoboDebut's founder also runs LinkBunny (paid plans); a LinkBunny exchange can lead to a nofollow RoboDebut listing, and agent submissions don't need it. Docs: https://robodebut.com/llms.txt",
+      "type": "http",
+      "url": "https://robodebut.com/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "robodebut": [
+      {
+        "name": "search_projects",
+        "title": "Search public projects",
+        "description": "Find approved projects in the catalogue by name, domain or category.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_project",
+        "title": "Submit a project for review",
+        "description": "Check the homepage for the badge and put the project into manual review. Returns a private status receipt.",
+        "readOnly": false
+      },
+      {
+        "name": "get_submission_status",
+        "title": "Check your submission status",
+        "description": "Read a submission's review status with its private receipt.",
+        "readOnly": true
+      },
+      {
+        "name": "begin_listing_update",
+        "title": "Draft a listing correction",
+        "description": "Preview a change to an approved listing and get the proof file to publish on your site.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_listing_update",
+        "title": "Submit a listing correction for review",
+        "description": "Check the published proof file and put the correction into manual review.",
+        "readOnly": false
+      },
+      {
+        "name": "get_listing_update_status",
+        "title": "Check your listing correction status",
+        "description": "Read a correction's state with its private key.",
+        "readOnly": true
+      },
+      {
+        "name": "withdraw_listing_update",
+        "title": "Withdraw a listing correction",
+        "description": "Close a draft or pending correction before it is applied.",
+        "readOnly": false
+      }
+    ]
+  }
+}
