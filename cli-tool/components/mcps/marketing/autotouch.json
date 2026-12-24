@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "autotouch": {
+      "description": "Autotouch AI remote MCP server (Streamable HTTP with OAuth 2.1 + PKCE and dynamic client registration). Search and manage B2B leads, companies, contact channels, and outbound sales sequences directly from Claude Code. Requires an Autotouch AI account; requests are sent to app.autotouch.ai. Website: https://www.autotouch.ai. Docs: https://github.com/Autotouch-AI/autotouch-mcp",
+      "type": "http",
+      "url": "https://app.autotouch.ai/api/connected-apps/mcp"
+    }
+  }
+}
