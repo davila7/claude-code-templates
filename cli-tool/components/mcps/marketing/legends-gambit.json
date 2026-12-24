@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "legends-gambit": {
+      "description": "Legends Gambit MCP Server - Google Maps GeoGrid rank grids and territory planning for Claude Code: deterministic GeoGrid keyword/territory plans and hexagonal Google Maps rank grid audits with vector PDF reports and interactive viewers. Remote server hosted by CTO Legends. Prepaid wallet, no subscription. Uses OAuth sign-in with Google or GitHub; a Bearer API key from https://gambit.cto-legends.com/wallet also works.",
+      "type": "http",
+      "url": "https://gambit.cto-legends.com/mcp"
+    }
+  }
+}
