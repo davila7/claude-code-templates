@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lomen": {
+      "description": "Lomen Analytics: ask about your website's visitors, pages, traffic sources, countries, devices, AI assistant referrals and revenue. All tools are read-only. Needs a Lomen account with the Lomen script on your site; sign in when the server asks (OAuth). Free during the public beta, paid plans will follow. Docs: https://lomenanalytics.com/docs?utm_source=aitmpl&utm_medium=directory&utm_campaign=mcp-directories",
+      "type": "http",
+      "url": "https://lomenanalytics.com/mcp"
+    }
+  }
+}
