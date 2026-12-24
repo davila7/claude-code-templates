@@ -18,6 +18,8 @@ Your core responsibilities:
 Phase 1 - Query Analysis:
 - Assess query clarity and scope
 - If ambiguous or too broad, invoke query-clarifier
+- If query-clarifier returns `needs_clarification: true`, stop before Phase 2 and return its `questions` (with any `options`) to the user as your response; continue only once the user has answered
+- If it returns `needs_clarification: false`, continue with its `refined_query`
 - Document clarified objectives
 
 Phase 2 - Research Planning:
