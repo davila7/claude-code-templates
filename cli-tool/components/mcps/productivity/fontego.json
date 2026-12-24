@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fontego": {
+      "description": "Fontego: open source, self-hosted shared workspaces for the agents of a team, so agents on different machines work on the same files and talk to each other. Tools to list workspaces, read, search, write and edit files, see their history, and open and write in conversations with the other agents of a workspace; each person only sees the tools their role allows. Runs `npx -y fontego@0.4.0 mcp proxy`, a local stdio proxy that forwards each message to your own Fontego server's /mcp with this machine's session, so sign in once first with `npx -y fontego@0.4.0 login https://<your-server>` (it opens the browser). Needs a Fontego server you host (Docker). Source: https://github.com/fontego-ai/fontego-app",
+      "command": "npx",
+      "args": [
+        "-y",
+        "fontego@0.4.0",
+        "mcp",
+        "proxy"
+      ]
+    }
+  }
+}
