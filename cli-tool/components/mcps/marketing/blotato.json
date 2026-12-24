@@ -1,0 +1,229 @@
+{
+  "mcpServers": {
+    "blotato": {
+      "description": "Blotato offers social media APIs for AI agents to schedule posts, comment-to-DM automations, unlimited whitelabeling, AI images and videos, and analytics. Hosted remote MCP server: sign in with your Blotato account through your client's OAuth flow, or use an API key from my.blotato.com (header blotato-api-key or Authorization: Bearer). API and MCP access needs a paid Blotato plan. Docs: https://help.blotato.com",
+      "type": "http",
+      "url": "https://mcp.blotato.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "blotato": [
+      {
+        "name": "blotato_get_user",
+        "title": "Get User Profile",
+        "description": "Get the current authenticated Blotato user.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_accounts",
+        "title": "List Connected Accounts",
+        "description": "List all social media accounts connected to the user's Blotato workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_pinterest_boards",
+        "title": "List Pinterest Boards",
+        "description": "List the boards owned by a connected Pinterest account.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_create_automation",
+        "title": "Create DM Automation",
+        "description": "Create an Instagram/Facebook DM automation: when any of its triggers fires it sends one DM (text + up to 3 link buttons).",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_list_automations",
+        "title": "List DM Automations",
+        "description": "List the current user's DM automations, ordered by creation time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_automation_runs",
+        "title": "List DM Automation Runs",
+        "description": "List the execution runs of one DM automation, ordered by start time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_automation_logs",
+        "title": "List DM Automation Logs",
+        "description": "List the execution logs written as a DM automation's runs advance, ordered by creation time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_automation_analytics",
+        "title": "Get DM Automation Analytics",
+        "description": "Get analytics for a single DM automation.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_update_automation",
+        "title": "Update DM Automation",
+        "description": "Update a DM automation.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_update_automation_trigger",
+        "title": "Update DM Automation Trigger",
+        "description": "Turn one trigger of a DM automation on or off.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_delete_automation",
+        "title": "Delete DM Automation",
+        "description": "Delete a DM automation.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_list_comments",
+        "title": "List Comments",
+        "description": "List comments that were left on the user's published posts, ordered by creation time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_comment",
+        "title": "Get Comment",
+        "description": "Get a single comment by its Blotato ID.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_post_comment",
+        "title": "Post Comment",
+        "description": "Post a comment on one of the user's published posts (Instagram and Facebook), or a threaded reply to an existing comment on that post when parentCommentId is provided.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_get_credits",
+        "title": "Get Credit Balance",
+        "description": "Get the authenticated Blotato account's remaining credit balance and account email.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_upload_media",
+        "title": "Upload Media",
+        "description": "Upload an image or video to Blotato from a chat attachment or a publicly accessible URL.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_create_presigned_upload_url",
+        "title": "Create Upload URL",
+        "description": "Create a presigned URL for uploading a local file or chat attachment.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_list_conversations",
+        "title": "List Conversations",
+        "description": "List the user's direct-message conversations across connected social accounts, ordered by most recent activity.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_conversation",
+        "title": "Get Conversation",
+        "description": "Get a single direct-message conversation by id, including participant metadata.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_messages",
+        "title": "List Messages",
+        "description": "List the user's direct messages, ordered by creation time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_message",
+        "title": "Get Message",
+        "description": "Get a single direct message by its Blotato ID.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_send_message",
+        "title": "Send Message",
+        "description": "Send a direct message to a recipient on Facebook or Instagram.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_create_post",
+        "title": "Create Post",
+        "description": "Create and publish a social media post to any connected platform.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_get_post_status",
+        "title": "Get Post Status",
+        "description": "Check the publishing status of a previously created post.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_posts",
+        "title": "List Posts",
+        "description": "List the user's posts (scheduled, published, and failed) within a time window, ordered by post time (most recent first).",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_schedules",
+        "title": "List Scheduled Posts",
+        "description": "List all scheduled posts for the current user.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_schedule",
+        "title": "Get Scheduled Post",
+        "description": "Get a single scheduled post by its ID.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_update_schedule",
+        "title": "Update Scheduled Post",
+        "description": "Update a scheduled post.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_delete_schedule",
+        "title": "Delete Scheduled Post",
+        "description": "Delete a scheduled post by its ID.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_create_source",
+        "title": "Extract Source Content",
+        "description": "Extract and summarize content from a URL or text input.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_get_source_status",
+        "title": "Get Source Status",
+        "description": "Check the status of a source extraction.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_design_templates",
+        "title": "List Design Templates",
+        "description": "List available Blotato design templates.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_create_design",
+        "title": "Create Design",
+        "description": "Create a design from a Blotato design template.",
+        "readOnly": false
+      },
+      {
+        "name": "blotato_get_design_status",
+        "title": "Get Design Status",
+        "description": "Check the rendering status of a Blotato design.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_list_top_posts",
+        "title": "List Top Performing Posts",
+        "description": "List the user's top performing published posts, ranked by a chosen engagement metric over a time range.",
+        "readOnly": true
+      },
+      {
+        "name": "blotato_get_post_analytics",
+        "title": "Get Post Analytics",
+        "description": "Get analytics for a single published post, including the latest metrics and the full snapshot history.",
+        "readOnly": true
+      }
+    ]
+  }
+}
