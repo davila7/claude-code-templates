@@ -1,0 +1,14 @@
+{
+  "repo": "starCarlos/shopping-check",
+  "path": "",
+  "commit": "eea1ff9f4f4080ef3aedebe6cb96579ac5e7b33f",
+  "license": "MIT",
+  "author": "starCarlos",
+  "include": [
+    "SKILL.md",
+    "scripts",
+    "references",
+    "agents",
+    "LICENSE"
+  ]
+}
