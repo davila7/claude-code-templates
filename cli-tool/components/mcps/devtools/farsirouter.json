@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "farsirouter": {
+      "description": "FarsiRouter remote MCP server (Streamable HTTP). FarsiRouter is an OpenAI- and Anthropic-compatible AI API platform for Persian-speaking users, paid in Toman. The server lets Claude look up model ids and live prices in USD and Toman, estimate what a workload costs, and search and read the FarsiRouter docs (in Persian). All 7 tools are read-only and none reads files on your machine. Six tools need no account or key. get_balance needs a FarsiRouter API key, read from the optional FARSIROUTER_API_KEY environment variable and sent only to farsirouter.ir; leave it unset to use the other six. The MCP server is free; calling models through the FarsiRouter API uses prepaid credit. Docs: https://farsirouter.ir/docs/integrations/mcp | Repo: https://github.com/farsirouter-ai/farsirouter-mcp",
+      "type": "http",
+      "url": "https://farsirouter.ir/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FARSIROUTER_API_KEY:-}"
+      }
+    }
+  },
+  "mcpTools": {
+    "farsirouter": [
+      {
+        "name": "search_models",
+        "title": "Search models and prices",
+        "description": "Search the FarsiRouter model catalogue and get each model's exact id, capabilities and live price in USD and Toman.",
+        "readOnly": true
+      },
+      {
+        "name": "get_model",
+        "title": "Model details",
+        "description": "Show one model's live price, context window, input and output types, capabilities and API endpoint, with a request example.",
+        "readOnly": true
+      },
+      {
+        "name": "list_providers",
+        "title": "List providers",
+        "description": "List the model providers available through FarsiRouter, with how many callable models each one has and their kinds.",
+        "readOnly": true
+      },
+      {
+        "name": "estimate_cost",
+        "title": "Estimate cost",
+        "description": "Work out what a workload costs on one model at the live price, in USD and Toman, from token or unit counts.",
+        "readOnly": true
+      },
+      {
+        "name": "search_docs",
+        "title": "Search the docs",
+        "description": "Search the FarsiRouter documentation: authentication, billing, errors, the API reference and tool setup guides. The docs are in Persian.",
+        "readOnly": true
+      },
+      {
+        "name": "read_doc",
+        "title": "Read a docs page",
+        "description": "Return one FarsiRouter documentation page as Markdown.",
+        "readOnly": true
+      },
+      {
+        "name": "get_balance",
+        "title": "Wallet balance",
+        "description": "Show the remaining credit of the FarsiRouter account that owns the API key sent in the Authorization header.",
+        "readOnly": true
+      }
+    ]
+  }
+}
