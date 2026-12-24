@@ -675,8 +675,24 @@ class HealthChecker {
                 continue;
               }
               
-              // Check required fields
-              if (!serverConfig.command) {
+              // Check required fields: remote (http/sse) servers are reached by
+              // url, stdio servers by command.
+              const isRemote = serverConfig.type === 'http' || serverConfig.type === 'sse' ||
+                (!serverConfig.type && serverConfig.url && !serverConfig.command);
+              if (isRemote) {
+                let validUrl = false;
+                try {
+                  const url = new URL(typeof serverConfig.url === 'string' ? serverConfig.url : '');
+                  validUrl = url.protocol === 'http:' || url.protocol === 'https:';
+                } catch (error) {
+                  validUrl = false;
+                }
+                if (!validUrl) {
+                  invalidServers++;
+                  issues.push(`Missing or invalid url for ${serverName} in ${path.basename(configPath)}`);
+                  continue;
+                }
+              } else if (!serverConfig.command) {
                 invalidServers++;
                 issues.push(`Missing command for ${serverName} in ${path.basename(configPath)}`);
                 continue;
