@@ -142,6 +142,51 @@ function withPluginLine(initText, name, module, settings) {
   return `${initText}${sep}\n-- Installed by claude-code-templates (aitmpl.com/component/ade/rex/${name})\n${pluginLine(name, module, settings)}\n`;
 }
 
+/** "agent-board" -> "Agent Board", "deploys-ci" -> "Deploys CI": the name the palette shows. */
+function displayName(name) {
+  const fixed = { ci: 'CI', aitmpl: 'aitmpl' };
+  return String(name).split('-').filter(Boolean).map(w => fixed[w] || w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+/** The custom action that opens a plugin's block: aitmpl_open_<module>. */
+function openActionName(module) {
+  return `aitmpl_open_${String(module).replace(/-/g, '_')}`;
+}
+
+/**
+ * Lua for a custom action that opens the block next to the focused one (or in
+ * a new window). Rex lists it in the command palette by its title, so a person
+ * reopens the block without a terminal command. Guarded like the plugin line.
+ */
+function openActionLua(module, blockType, title) {
+  const name = openActionName(module);
+  return [
+    `if rex.plugin and rex.action then rex.action {`,
+    `  name = ${luaString(name)}, title = ${luaString(`Open ${title}`)}, category = "aitmpl",`,
+    `  description = ${luaString(`Opens the ${title} block.`)},`,
+    `  run = function(ctx)`,
+    `    local layout = rex.layout.block { flavor = ${luaString(blockType)} }`,
+    `    if ctx.block_id then`,
+    `      local r, err = rex.session.new_split { anchor_id = ctx.block_id, direction = "horizontal", side = "after", ratio = 0.4, focus = true, layout = layout }`,
+    `      if err == nil then return r end`,
+    `    end`,
+    `    if not ctx.session_id then error("run it from the Rex command palette or a Rex terminal", 0) end`,
+    `    local w, err = rex.session.new_window { layout = layout }`,
+    `    if err ~= nil then error(err, 0) end`,
+    `    return w`,
+    `  end,`,
+    `} end`,
+  ].join('\n');
+}
+
+/** init.lua with the open action added at the end, or null when it is already there. */
+function withOpenAction(initText, name, module, blockType, title) {
+  const action = openActionName(module);
+  if (new RegExp(`\\bname\\s*=\\s*["']${action}["']`).test(initText)) return null;
+  const sep = initText === '' || initText.endsWith('\n') ? '' : '\n';
+  return `${initText}${sep}-- Shift+Cmd+P in Rex: "Open ${title}" (aitmpl.com/component/ade/rex/${name})\n${openActionLua(module, blockType, title)}\n`;
+}
+
 function parseRexVersion(text) {
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(text || ''));
   return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
@@ -247,7 +292,7 @@ function rexTooOld(found, minServer, pluginName) {
  * Install one plugin from already downloaded files.
  * Returns { ok, written, initChanged, reload, notes } or throws.
  */
-async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex } = {}) {
+async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex, open } = {}) {
   const checked = checkManifest(files, ref);
   if (checked.error) throw new Error(checked.error);
   const manifest = checked.manifest;
@@ -278,7 +323,13 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   const initFile = rexInitFile(env);
   let initText = '';
   try { initText = await fs.readFile(initFile, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  const next = withPluginLine(initText, manifest.name, manifest.module, manifest.settings);
+  const blockTypes = Array.isArray(manifest.blockTypes) ? manifest.blockTypes : [];
+  const title = displayName(manifest.name);
+  const withPlugin = withPluginLine(initText, manifest.name, manifest.module, manifest.settings);
+  const withAction = blockTypes.length
+    ? withOpenAction(withPlugin === null ? initText : withPlugin, manifest.name, manifest.module, blockTypes[0], title)
+    : null;
+  const next = withAction !== null ? withAction : withPlugin;
   if (next !== null) {
     await fs.mkdir(path.dirname(initFile), { recursive: true });
     await fs.writeFile(initFile, next, 'utf8');
@@ -286,6 +337,7 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   }
 
   let reload = 'skipped';
+  let opened = false;
   if (found) {
     const res = await run(found.bin, ['config', 'reload'], RELOAD_TIMEOUT_MS);
     reload = res.code === 0 ? 'ok' : 'failed';
@@ -293,10 +345,25 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   } else {
     notes.push('rex was not found on this machine: run "rex config reload" on the machine that runs your Rex server.');
   }
-  const blockTypes = Array.isArray(manifest.blockTypes) ? manifest.blockTypes : [];
-  if (blockTypes.length) notes.push(`Open it: rex block new ${blockTypes[0]}`);
+
+  if (blockTypes.length) {
+    // Inside a Rex terminal the action knows the focused block (REX_BLOCK), so
+    // open the board right there. The plugin may need a moment to start after
+    // the reload, hence one retry.
+    if (reload === 'ok' && env.REX_BLOCK && open !== false) {
+      for (let attempt = 0; attempt < 2 && !opened; attempt++) {
+        if (attempt) await new Promise(r => setTimeout(r, 1500));
+        const res = await run(found.bin, ['do', openActionName(manifest.module)], VERSION_TIMEOUT_MS);
+        opened = res.code === 0;
+      }
+    }
+    const palette = process.platform === 'darwin' ? 'Shift+Cmd+P' : 'the command palette';
+    notes.push(opened
+      ? `Opened ${title} next to this terminal. To open it again: ${palette} in Rex, "Open ${title}".`
+      : `Open it in Rex: ${palette}, then "Open ${title}".`);
+  }
   log({ pluginDir, initFile, initChanged: next !== null });
-  return { ok: true, manifest, pluginDir, initFile, written, initChanged: next !== null, reload, notes };
+  return { ok: true, manifest, pluginDir, initFile, written, initChanged: next !== null, reload, opened, notes };
 }
 
 module.exports = {
@@ -310,6 +377,10 @@ module.exports = {
   luaTable,
   declaresPlugin,
   withPluginLine,
+  displayName,
+  openActionName,
+  openActionLua,
+  withOpenAction,
   parseRexVersion,
   isOlder,
   compareVersions,

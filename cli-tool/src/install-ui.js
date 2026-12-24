@@ -381,7 +381,8 @@ function createInstallUI({ version, targetDir }) {
     railLine();
     if (failed === 0) {
       line(`${chalk.green(S_BAR_END)}  ${chalk.green.bold(`Installed ${installed} of ${results.length}`)} ${chalk.gray(`· 0 failed · ${seconds}s`)}`);
-      line(`   ${chalk.gray('Next:')} run ${chalk.cyan('claude')} in this folder to use them.`);
+      // ADE plugins live in the ADE, not in this folder: their own notes say how to open them.
+      if (items.some(item => item.type !== 'ade')) line(`   ${chalk.gray('Next:')} run ${chalk.cyan('claude')} in this folder to use them.`);
     } else {
       const color = installed > 0 ? chalk.yellow : chalk.red;
       line(`${color(S_BAR_END)}  ${color.bold(`Installed ${installed} of ${results.length}`)} ${chalk.gray('·')} ${chalk.red(`${failed} failed`)} ${chalk.gray(`· ${seconds}s`)}`);

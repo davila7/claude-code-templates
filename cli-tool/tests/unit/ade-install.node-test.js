@@ -108,7 +108,10 @@ test('installAdePlugin writes the folder and the init.lua line, keeping the user
   assert.ok(init.includes(ade.pluginLine('agent-board', 'agent-board', { refreshSeconds: 2 })));
   assert.ok(init.includes('settings = { refreshSeconds = 2 }'));
   assert.equal(res.reload, 'skipped');
-  assert.ok(res.notes.some(n => n.includes('rex block new com.aitmpl.agent-board.board')));
+  assert.ok(init.includes('name = "aitmpl_open_agent_board", title = "Open Agent Board"'));
+  assert.ok(init.includes('flavor = "com.aitmpl.agent-board.board"'));
+  assert.equal(res.opened, false);
+  assert.ok(res.notes.some(n => n.includes('"Open Agent Board"')));
 
   const again = await ade.installAdePlugin(ref, pluginFiles('rex/agent-board'), { env, rex: null });
   assert.equal(again.initChanged, false);
@@ -195,4 +198,43 @@ test('rexTooOld goes by the running server, not an old command', () => {
 
 test('findRex returns null when no rex answers', async () => {
   assert.equal(await ade.findRex({}, { platform: 'linux', runCmd: fakeRun({}) }), null);
+});
+
+test('every catalog plugin gets a valid open action name and title', () => {
+  const dir = path.join(__dirname, '..', '..', 'components', 'ade', 'rex');
+  for (const name of fs.readdirSync(dir).filter(n => fs.existsSync(path.join(dir, n, 'plugin.json')))) {
+    const files = pluginFiles(`rex/${name}`);
+    const manifest = JSON.parse(files['plugin.json']);
+    assert.ok(manifest.blockTypes.length, `${name}: no block type`);
+    assert.match(ade.displayName(manifest.name), /^[A-Za-z][A-Za-z ]+$/);
+    assert.match(ade.openActionName(manifest.module), /^[a-z0-9_]+$/);
+  }
+});
+
+test('an install over an older one adds only the open action', async () => {
+  const line = ade.pluginLine('command-center', 'command-center');
+  const { root, env } = tempConfig(`-- mine\n${line}\n`);
+  const res = await ade.installAdePlugin(ade.parseRef('rex/command-center'), pluginFiles('rex/command-center'), { env, rex: null });
+  const init = fs.readFileSync(path.join(root, 'rex', 'init.lua'), 'utf8');
+  assert.equal(init.split(line).length, 2, 'plugin line written twice');
+  assert.ok(init.includes('"aitmpl_open_command_center"'));
+  assert.equal(res.initChanged, true);
+});
+
+test('inside a Rex terminal the install opens the block with the action', async () => {
+  if (process.platform === 'win32') return;
+  const { root, env } = tempConfig('');
+  const calls = path.join(root, 'calls.txt');
+  const bin = path.join(root, 'fake-rex');
+  fs.writeFileSync(bin, `#!/bin/sh\necho "$*" >> "${calls}"\nexit 0\n`, { mode: 0o755 });
+  const res = await ade.installAdePlugin(ade.parseRef('rex/inbox'), pluginFiles('rex/inbox'), {
+    env: { ...env, REX_BLOCK: 'block:1' },
+    rex: { bin, version: [1, 1, 0], raw: 'rex 1.1.0', server: { version: [1, 1, 0], raw: '1.1.0', pid: 1 } },
+  });
+  assert.equal(res.reload, 'ok');
+  assert.equal(res.opened, true);
+  assert.deepEqual(fs.readFileSync(calls, 'utf8').trim().split('\n'), ['config reload', 'do aitmpl_open_inbox']);
+  assert.ok(res.notes.some(n => n.startsWith('Opened Inbox next to this terminal')));
+  assert.equal(ade.displayName('deploys-ci'), 'Deploys CI');
+  assert.equal(ade.displayName('aitmpl-catalog'), 'aitmpl Catalog');
 });

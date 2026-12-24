@@ -41,9 +41,13 @@ Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in
    if rex.plugin then rex.plugin { name = "agent-board", module = "agent-board", settings = { refreshSeconds = 2 } } end
    ```
 
-3. Runs `rex config reload` with that same `rex`, which starts the plugin. When no `rex` is found, it asks you to reload on the machine that runs your Rex server.
+3. Adds a custom action, `aitmpl_open_<name>`, titled after the plugin ("Open Agent Board"). It shows in Rex's command palette (Shift+Cmd+P on a Mac) and opens the block beside the focused one, so you never need to type the block type.
+4. Runs `rex config reload` with that same `rex`, which starts the plugin. When no `rex` is found, it asks you to reload on the machine that runs your Rex server.
+5. When you run the command in a Rex terminal, it opens the block right there. Anywhere else, it tells you the palette entry to use.
 
-To remove a plugin, delete its line from `init.lua` and its folder.
+It never restarts the Rex server, because that would end the programs running in it.
+
+To remove a plugin, delete its lines from `init.lua` (the `rex.plugin` line and the `aitmpl_open_<name>` action) and its folder.
 
 ## Writing one
 
