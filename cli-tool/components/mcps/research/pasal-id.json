@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "pasal-id": {
+      "description": "Pasal.id remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free Pasal.id account via /mcp; no local runtime needed). Search Indonesian legislation (UU, PP, Perpres, Permen, Perda) and Constitutional Court (MK) decisions, verify exact article (Pasal/Ayat) citations, and check legal-force status (Berlaku, Diubah, Dicabut) with official source links. Legal search queries, citation lookups, and any user-requested data-quality reports submitted via report_issue are sent to mcp.pasal.id; nothing on your machine is read. Official MCP Registry: io.github.Aturio/pasal-id-mcp. Docs: https://pasal.id/hubungkan | Source: https://github.com/Aturio/pasal-id-mcp",
+      "type": "http",
+      "url": "https://mcp.pasal.id/mcp"
+    }
+  },
+  "mcpTools": {
+    "pasal-id": [
+      {
+        "name": "search_legal",
+        "title": "Search Indonesian legislation",
+        "description": "Searches Indonesian national and regional regulations by keywords with optional filters for regulation type, year, legal-force status, issuer, and region.",
+        "readOnly": true
+      },
+      {
+        "name": "resolve_law",
+        "title": "Resolve Indonesian statute citation",
+        "description": "Resolves a statute citation, title, or common shorthand such as UU PDP or UU ITE to its canonical law identifier.",
+        "readOnly": true
+      },
+      {
+        "name": "get_law_context",
+        "title": "Get regulation context and status",
+        "description": "Returns a regulation's structured summary, table of contents, legal-force status, amendment relationships, and linked Constitutional Court rulings.",
+        "readOnly": true
+      },
+      {
+        "name": "read_law",
+        "title": "Read statutory text",
+        "description": "Retrieves full or selected statutory text—including specific articles (Pasal), chapters (BAB), preamble (Menimbang), official elucidation (Penjelasan), and consolidated versions when available.",
+        "readOnly": true
+      },
+      {
+        "name": "search_court_decisions",
+        "title": "Search Constitutional Court decisions",
+        "description": "Searches Indonesian Constitutional Court (Mahkamah Konstitusi) decisions by reviewed statute, case lane, outcome, year, or justice.",
+        "readOnly": true
+      },
+      {
+        "name": "report_issue",
+        "title": "Report corpus data issue",
+        "description": "Submits a user-requested data-quality report for OCR errors, missing articles, broken links, or missing search matches to Pasal.id.",
+        "readOnly": false
+      },
+      {
+        "name": "ping",
+        "title": "Check MCP connection",
+        "description": "Verifies connectivity and authentication status with the Pasal.id MCP server.",
+        "readOnly": true
+      }
+    ]
+  }
+}
