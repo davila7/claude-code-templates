@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "pulsepost": {
+      "description": "PulsePost - social media scheduler for AI assistants. List the channels connected in your PulsePost workspace, read each network's posting rules, create drafts, schedule or publish posts (including threads where the network supports them), list and edit queued posts, delete posts, and upload images or videos from a URL. Hosted remote Streamable HTTP server with OAuth sign-in (or an API key as a Bearer token). Docs: https://nindzia.com/docs/mcp",
+      "type": "http",
+      "url": "https://nindzia.com/mcp"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
