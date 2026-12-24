@@ -1,0 +1,138 @@
+{
+  "mcpServers": {
+    "eu-b2b-compliance": {
+      "description": "Remote Streamable HTTP MCP server exposing 25 read-only deterministic & live-registry tools for EU/FR 2026 B2B compliance: Factur-X / ZUGFeRD PDF/A-3 extraction, generation & embedding, EN 16931 Credit Notes (381), Peppol UBL / XRechnung 3.0 parser & bidirectional converter, live INSEE SIRENE, EU VIES Art. 138, OpenPeppol Directory lookup, EU-27+CH/GB/NO/XI VAT, EPC069-12 SEPA QR, and ISO 20022 SEPA pain.001 & pain.008 Direct Debit + Creditor ID. Hosted at https://compliance.bltech.tech/mcp (zero local binary, free Tier-0 sandbox with no signup or API key required; optional Polar License Key for higher batch/rate limits). Official MCP Registry: tech.bltech/eu-b2b-compliance-api@2.12.0. Docs & examples: https://github.com/usernamap/eu-b2b-compliance-mcp.",
+      "type": "http",
+      "url": "https://compliance.bltech.tech/mcp"
+    }
+  },
+  "mcpTools": {
+    "eu-b2b-compliance": [
+      {
+        "name": "validate_siren",
+        "readOnly": true,
+        "description": "Validate a French 9-digit SIREN (Luhn) and derive its exact FR Intra-EU VAT key."
+      },
+      {
+        "name": "validate_siret",
+        "readOnly": true,
+        "description": "Validate a French 14-digit SIRET (Luhn + official INSEE La Poste HQ & post-2012 mod-5 rule)."
+      },
+      {
+        "name": "validate_eu_vat",
+        "readOnly": true,
+        "description": "Validate ALL 31/31 European jurisdictions (EU-27 + XI + GB + CH + NO) VAT syntax and national check-digit math."
+      },
+      {
+        "name": "verify_eu_vies_live",
+        "readOnly": true,
+        "description": "LIVE European Commission VIES REST lookup. Supply optional requester_vat to invoke POST /check-vat-number and obtain an official Art. 138 consultation_number."
+      },
+      {
+        "name": "enrich_fr_company_live",
+        "readOnly": true,
+        "description": "LIVE French Government INSEE SIRENE company status lookup (active/ceased, legal name, NAF/APE, siège SIRET)."
+      },
+      {
+        "name": "validate_iban",
+        "readOnly": true,
+        "description": "Validate ISO 13616 IBAN (Mod-97-10, check digits 02..98, 75+ countries) and optional ISO 9362 BIC/SWIFT."
+      },
+      {
+        "name": "validate_facturx_xml",
+        "readOnly": true,
+        "description": "Linear-time O(N) validator for Factur-X CII or Peppol UBL 2.1 XML against EN 16931 math (BR-16/BR-CO-10/13/15/16) & FR 2026 rules."
+      },
+      {
+        "name": "validate_facturx_pdf",
+        "readOnly": true,
+        "description": "Extract embedded Factur-X CII or Peppol UBL XML from a hybrid PDF/A-3 (uncompressed or FlateDecode zlib, zip-bomb safe, <= 2 MiB) and validate EN 16931 math & FR 2026 compliance with a signed SHA-256 receipt."
+      },
+      {
+        "name": "calculate_fr_2026_fiscal",
+        "readOnly": true,
+        "description": "Compare France 2026 Micro-BNC (25.8% SSI+CFP, Art. 293 E VAT) vs SASU capitalized/dividends (PFU 31.4% + PUMa)."
+      },
+      {
+        "name": "audit_eu_supplier_kyb",
+        "readOnly": true,
+        "description": "Composite 1-call KYB gate: validates French SIREN/SIRET & 31-country EU VAT, queries LIVE INSEE SIRENE (active/ceased) and LIVE EU Commission VIES (optional Art. 138 consultation_number), verifies SEPA IBAN country consistency, and returns PASS/REVIEW/REJECT + risk_score (0-100) + signed SHA-256 receipt."
+      },
+      {
+        "name": "audit_facturx_2026",
+        "readOnly": true,
+        "description": "Full France Sept 2026 e-invoicing readiness audit: extracts XML from Factur-X/ZUGFeRD PDF/A-3 (or parses CII/UBL XML), verifies EN 16931 math, checks France 2026 mandatory mentions, and live-verifies seller & buyer SIREN/VAT against INSEE SIRENE & EU VIES in parallel."
+      },
+      {
+        "name": "generate_facturx_xml",
+        "readOnly": true,
+        "description": "Convert clean invoice JSON (seller, buyer, lines, VAT rates, issue_date) into 100% EN 16931-valid Factur-X CII (factur-x.xml) or Peppol BIS 3.0 UBL 2.1 XML (< 1 ms, auto-derives FR VAT from SIREN, self-checks BR-16 & BR-CO-10/13/15/16) with a signed SHA-256 receipt."
+      },
+      {
+        "name": "embed_facturx_pdf",
+        "readOnly": true,
+        "description": "Embed self-validated EN 16931 factur-x.xml + ISO 19005-3 XMP pdfaid:part=3 metadata into any existing invoice PDF (pdf_base64, supports classic xref and PDF 1.5+ XRef streams) via ISO 32000-1 incremental update, OR generate a complete A4 hybrid Factur-X PDF/A-3 directly from invoice JSON. Round-trip verified with SHA-256 receipt."
+      },
+      {
+        "name": "generate_sepa_pain001",
+        "readOnly": true,
+        "description": "Generate bank-ready ISO 20022 SEPA Credit Transfer XML (pain.001.001.03 or pain.001.001.09) for European banks (Qonto, Shine, BNP, SG, Revolut, Sparkasse). Strictly validates debtor & creditor IBANs (Mod-97-10), transliterates EPC SEPA charset, computes cent-exact CtrlSum. Free Tier-0: up to 5 transfers/file; Indie: 50; Pack5k/Starter/Scale: 250."
+      },
+      {
+        "name": "verify_peppol_participant",
+        "readOnly": true,
+        "description": "Query the official OpenPeppol Directory live (directory.peppol.eu) by EU VAT, French SIREN (0225/0002), Belgian 0208 Enterprise #, explicit Peppol ID, or company name + country to verify Peppol BIS 3.0 UBL / Factur-X CII / France CDV reachability with a signed SHA-256 receipt."
+      },
+      {
+        "name": "verify_compliance_receipt",
+        "readOnly": true,
+        "description": "Independently verify full-payload SHA-256 integrity and constant-time server HMAC-SHA256 authenticity of any v1.7.0+ JSON response issued by this API."
+      },
+      {
+        "name": "convert_einvoice_format",
+        "readOnly": true,
+        "description": "Losslessly convert between Peppol BIS 3.0 UBL 2.1, German XRechnung 3.0, Factur-X/ZUGFeRD CII XML, and human-readable Hybrid Factur-X PDF/A-3B (with optional vector EPC SEPA QR). Also accepts Factur-X PDF/A-3 (`pdf_base64`) as input to extract and convert to Peppol UBL or XRechnung. Enforces cent-exact financial conservation (`totals_preserved`) with a signed SHA-256 receipt."
+      },
+      {
+        "name": "generate_epc_qr",
+        "readOnly": true,
+        "description": "Generate a standard European Payments Council EPC069-12 v002 SEPA Credit Transfer QR Code (GiroCode in DE, Stuzza in AT, Payconiq/EU banks in BE/NL/FR) with Mod-97-10 IBAN validation, optional ISO 11649 RF reference, exact ECC Level M ISO/IEC 18004 vector SVG, and a signed SHA-256 receipt."
+      },
+      {
+        "name": "validate_payment_reference",
+        "readOnly": true,
+        "description": "Validate or generate official European B2B invoice payment & routing references: Belgian OGM/VCS (+++XXX/XXXX/XXXXX+++ Mod-97), German XRechnung 3.0 Leitweg-ID (BT-10 ISO 7064 Mod-97-10), pan-EU ISO 11649 Creditor Reference (RFxx...), and Swiss QR-Bill Reference (27-digit QRR Mod-10 recursive), with SHA-256 receipt."
+      },
+      {
+        "name": "validate_sepa_pain001",
+        "readOnly": true,
+        "description": "Pre-flight bank rejection validator for ISO 20022 SEPA Credit Transfer XML (pain.001.001.03 & .09 for Qonto, Shine, BNP, SG, Sparkasse, ING, KBC, DATEV). Audits GrpHdr/PmtInf NbOfTxs & cent-exact CtrlSum, all Debtor/Creditor IBANs (ISO 13616 Mod-97-10) & BICs, EPC Latin charset violations (with exact offending chars + sanitized fix), duplicate EndToEndId, EUR currency, structured RF/OGM references & XXE safety. Free Tier-0: up to 5 transfers/file (402 above 5); Indie: 50; Prepaid 5k Pack/Starter/Scale: 250."
+      },
+      {
+        "name": "audit_einvoice_readiness_2026",
+        "readOnly": true,
+        "description": "Audit any European company or B2B counterparty in 1 parallel call (VAT, FR SIREN/SIRET, BE KBO, or Peppol ID): combines offline check-digits, live French INSEE SIRENE (active status + GE/ETI vs PME/TPE Sept 2026/2027 deadline), live EU VIES Art. 138, live OpenPeppol Directory (0208/0225/9930/EU-27), 0-100 readiness score, recommended format & SHA-256 receipt."
+      },
+      {
+        "name": "parse_einvoice_to_json",
+        "readOnly": true,
+        "description": "Extract ERP-ready canonical JSON (seller, buyer, lines, VAT breakdown, totals, IBAN, payment reference) and EN 16931 / XRechnung 3.0 audit errors from Factur-X CII XML, Peppol BIS 3.0 UBL XML, German XRechnung 3.0 XML, or Hybrid Factur-X/ZUGFeRD PDF/A-3 (`pdf_base64`)."
+      },
+      {
+        "name": "generate_sepa_pain008",
+        "readOnly": true,
+        "description": "Generate bank-ready ISO 20022 SEPA Direct Debit XML (CORE or B2B, FRST/RCUR/OOFF/FNAL) with EPC016-08 Creditor Identifier (ICS / Gläubiger-ID) Mod-97 check, Mandate ID/Date, cent-exact CtrlSum & Mod-97 IBANs (5 free / 50 Indie / 250 Paid)."
+      },
+      {
+        "name": "validate_sepa_pain008",
+        "readOnly": true,
+        "description": "Validate SEPA Direct Debit pain.008.001.02/.08 XML before bank upload: checks EPC016-08 Creditor ID Mod-97, Mandate ID/Date, cent-exact CtrlSum, NbOfTxs, Mod-97 IBANs, EPC Latin charset & duplicate EndToEndId (5 free / 50 Indie / 250 Paid)."
+      },
+      {
+        "name": "validate_batch",
+        "readOnly": true,
+        "description": "Validate multiple compliance checks (siren, siret, vat, iban, facturx_xml, fiscal_fr_2026, and live OpenPeppol 'peppol' readiness up to 20 live lookups/batch) in a single atomic request with one signed SHA-256 batch receipt. Free Tier-0: up to 5 items; Indie (9 EUR/mo): 50 items; Prepaid 5k Pack (19 EUR) / Starter / Scale: up to 100 items."
+      }
+    ]
+  }
+}
