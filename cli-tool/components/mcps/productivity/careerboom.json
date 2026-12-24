@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "careerboom": {
+      "description": "CareerBoom AI job search workspace MCP server: search global jobs with match scoring, build & tailor ATS resumes and cover letters, manage your Career Profile and Apply Tracker, schedule interviews, read/send job emails, and run Auto Apply. Connects via remote Streamable HTTP with OAuth.",
+      "type": "http",
+      "url": "https://mcp.careerboom.ai"
+    }
+  }
+}
