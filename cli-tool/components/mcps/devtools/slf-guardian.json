@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "slf-guardian": {
+      "description": "SLF Guardian pre-action security checks for AI coding agents (hosted remote MCP server, Streamable HTTP; 8 tools): check_package before installing an npm/PyPI package, check_command before running a shell or SQL command, audit_code before delivering generated code, check_prompt on untrusted text, check_domain before opening a link, scan_site (passive site check), check_mcp_server before connecting to an MCP server, and check_data_leak before sending data out. Returns pass, warn, review or block with findings. Sends the submitted input over HTTPS to the SLF Guardian API (https://slfguardian.com/api); nothing is installed or executed locally. Optional API key (Authorization: Bearer slf_live_...); no key: 50 keyless calls per IP per day; free key: 500 checks per month (POST https://slfguardian.com/v1/keys, no signup). Official MCP Registry: io.github.slfguardian/slf-guardian-mcp. Repo: https://github.com/slfguardian/slf-guardian-mcp (MIT).",
+      "type": "http",
+      "url": "https://mcp.slfguardian.com/mcp"
+    }
+  }
+}
