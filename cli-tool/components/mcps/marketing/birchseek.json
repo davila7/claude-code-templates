@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "birchseek": {
+      "description": "BirchSeek writes SEO articles from your Search Console and the pages that rank today, checks each claim against the page it cites, and waits for your approval at the topic, brief, draft and publish gates. It publishes to your own site: a GitHub pull request, WordPress, Ghost, Webflow, Shopify and other CMSs. Hosted remote server; sign in with your BirchSeek account through the MCP client's OAuth flow, no key to paste. Paid plans (Solo $79, Business $139, Agency $499 a month), no free tier. Docs: https://birchseek.com/docs/mcp/",
+      "type": "http",
+      "url": "https://api.birchseek.com/v1/mcp"
+    }
+  }
+}
