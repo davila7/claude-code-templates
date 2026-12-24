@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "ink-card": {
+      "description": "InkCardHQ: Real pen-written cards and physical gift cards, mailed from our card desk. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://inkcardhq.com/connect",
+      "type": "http",
+      "url": "https://inkcardhq.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "ink-card": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your InkCardHQ workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_card_designs",
+        "title": "List Handwritten Card Designs & Gift Cards",
+        "description": "Returns all heavyweight cotton card designs written with real ballpoint ink at our in-house card desk, plus optional physical Starbucks, Amazon, Target, and Visa gift card inserts.",
+        "readOnly": true
+      },
+      {
+        "name": "send_handwritten_card",
+        "title": "Send Handwritten Card",
+        "description": "Queues a real ballpoint-ink handwritten card (with optional physical Starbucks, Amazon, Target, or Visa gift card insert) for our in-house card desk to write, stuff, stamp, and mail.",
+        "readOnly": false
+      },
+      {
+        "name": "get_card_order",
+        "title": "Get Handwritten Card Order",
+        "description": "Returns status, recipient summary, pricing breakdown, and mailing proof for a card order.",
+        "readOnly": true
+      },
+      {
+        "name": "list_card_orders",
+        "title": "List Handwritten Card Orders",
+        "description": "Lists recent handwritten card orders placed in your InkCardHQ workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_card_order",
+        "title": "Cancel Handwritten Card Order",
+        "description": "Cancels and refunds a queued card order only before production or gift card activation.",
+        "readOnly": false
+      }
+    ]
+  }
+}

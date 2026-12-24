@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "send-real-ink": {
+      "description": "SendRealInk: Send real handwritten letters on heavy stationery with real pen ink and postage stamps. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://sendrealink.com/connect",
+      "type": "http",
+      "url": "https://sendrealink.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "send-real-ink": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your SendRealInk workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_stationery_and_styles",
+        "title": "List Stationery Stocks & Ink Styles",
+        "description": "Returns available heavy paper stocks (Cream Cotton, Linen Ivory, Executive White), real-ink handwriting styles (Neat Cursive, Natural Print, Executive Script), ink colors, and page/word limits.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_handwritten_letter",
+        "title": "Preview Handwritten Letter",
+        "description": "Checks word and character limits, estimates handwritten page count and turnaround, validates stationery and ink selections, and returns the exact credit cost ($8.99 single page / $12.99 multi-page).",
+        "readOnly": true
+      },
+      {
+        "name": "send_handwritten_letter",
+        "title": "Send Real Handwritten Letter",
+        "description": "Charges workspace credits ($8.99 single page / $12.99 multi-page) and queues a physical handwritten letter on heavy archival stationery with real ink and postage stamp at our in-house handwriting desk.",
+        "readOnly": false
+      },
+      {
+        "name": "get_letter_status",
+        "title": "Get Handwritten Letter Status",
+        "description": "Returns fulfillment status, stationery and ink choices, page count, recipient details, and timeline for a handwritten letter.",
+        "readOnly": true
+      },
+      {
+        "name": "list_letters",
+        "title": "List Handwritten Letters",
+        "description": "Lists handwritten letters ordered from your workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_letter",
+        "title": "Cancel Pending Handwritten Letter",
+        "description": "Cancels a handwritten letter before writing begins at the handwriting desk and refunds the exact workspace credits charged.",
+        "readOnly": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "florist-drop": {
+      "description": "FloristDrop: Same-day local flower delivery arranged directly with top-rated neighborhood florists. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://floristdrop.com/connect",
+      "type": "http",
+      "url": "https://floristdrop.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "florist-drop": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your FloristDrop workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "browse_bouquet_tiers",
+        "title": "Browse Bouquet Tiers & Delivery Windows",
+        "description": "Lists FloristDrop's local florist bouquet tiers with delivered all-in pricing and checks zip-code delivery windows for same-day or scheduled delivery.",
+        "readOnly": true
+      },
+      {
+        "name": "send_flowers",
+        "title": "Send Local Flowers",
+        "description": "Charges the selected bouquet tier, validates the recipient address, card message, and delivery date, and dispatches a real order to our 24/7 florist ops desk to place directly with a top-rated local florist near the recipient's zip code.",
+        "readOnly": false
+      },
+      {
+        "name": "get_flower_order",
+        "title": "Get Flower Order",
+        "description": "Returns status, local florist dispatch details, delivery window, and confirmation proof for a flower order.",
+        "readOnly": true
+      },
+      {
+        "name": "list_flower_orders",
+        "title": "List Flower Orders",
+        "description": "Lists recent local florist orders placed in your FloristDrop workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_flower_order",
+        "title": "Cancel Flower Order",
+        "description": "Cancels a pending flower order before the local florist confirms it and refunds the full credit charge to your workspace balance.",
+        "readOnly": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "stayed-live": {
+      "description": "StayedLive: 24/7 website, competitor change, restock, and backlink takedown monitor. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://stayedlive.com/connect",
+      "type": "http",
+      "url": "https://stayedlive.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "stayed-live": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your StayedLive workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "create_watch",
+        "title": "Create 24/7 Website or Backlink Watch",
+        "description": "Creates a persistent hourly or daily monitor (one-time $2.00 setup charge) for website text, price, selector, restock, or required backlink/anchor changes and captures an initial SHA-256 baseline snapshot.",
+        "readOnly": false
+      },
+      {
+        "name": "check_watch_now",
+        "title": "Check Watch Now (Live Fetch & Diff)",
+        "description": "Fetches the watched URL immediately, computes a SHA-256 content hash and extracted snippet, checks required strings or backlinks, compares against the previous snapshot, and appends to history. In sandbox mode supports simulate_change to test diff detection.",
+        "readOnly": false
+      },
+      {
+        "name": "list_watches",
+        "title": "List Watches",
+        "description": "Lists all active and paused StayedLive monitors in your workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "get_watch_history",
+        "title": "Get Watch Snapshot History",
+        "description": "Returns recorded SHA-256 snapshots, snippets, required string/link results, and change diffs for a watch.",
+        "readOnly": true
+      },
+      {
+        "name": "pause_or_delete_watch",
+        "title": "Pause, Resume, or Delete Watch",
+        "description": "Pauses, resumes, or permanently deletes an existing StayedLive monitor.",
+        "readOnly": false
+      }
+    ]
+  }
+}

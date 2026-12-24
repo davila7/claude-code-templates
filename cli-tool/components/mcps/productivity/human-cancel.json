@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "human-cancel": {
+      "description": "HumanCancel: Real human advocates sit on hold to cancel subscriptions and negotiate lower bills. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://humancancel.com/connect",
+      "type": "http",
+      "url": "https://humancancel.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "human-cancel": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your HumanCancel workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "request_cancellation",
+        "title": "Request Subscription Cancellation or Bill Negotiation",
+        "description": "Dispatches a HumanCancel Desk advocate to contact the provider by phone/chat, handle retention pushback, and cancel a gym/telecom/subscription or negotiate a lower bill. Costs $15 in workspace credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_cancellation_status",
+        "title": "Get Cancellation Status",
+        "description": "Returns the latest status, confirmation number, cancellation timestamp, and monthly savings for a cancellation or bill negotiation request.",
+        "readOnly": true
+      },
+      {
+        "name": "list_cancellations",
+        "title": "List Cancellations",
+        "description": "Lists your workspace's recent subscription cancellation and bill negotiation requests.",
+        "readOnly": true
+      },
+      {
+        "name": "provide_verification_info",
+        "title": "Coordinate a Provider Call",
+        "description": "Provide non-secret scheduling, contact, or account reference details. Handle authentication directly with the provider.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_request",
+        "title": "Cancel HumanCancel Request",
+        "description": "Stops a pending cancellation or bill negotiation request before an advocate finishes it. Refunds $15 credit automatically if still queued.",
+        "readOnly": false
+      }
+    ]
+  }
+}
