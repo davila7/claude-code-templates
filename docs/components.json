@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29760,6 +29760,25 @@
         "hash": "59e24bc9b0435861",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T18:27:26Z"
+      },
+      "serverCard": {
+        "url": "https://tday.com/api/mcp/server-card",
+        "checkedAt": "2026-12-24T18:57:58Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.tday/connector",
+        "version": "0.4.14",
+        "title": "tday.com connector",
+        "websiteUrl": "https://tday.com",
+        "repository": "https://github.com/tday-com/tday-plugins",
+        "protocolVersions": [
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26",
+          "2024-11-05",
+          "2024-10-07"
+        ]
       }
     },
     {
@@ -30093,7 +30112,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30176,7 +30195,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30255,7 +30274,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30614,7 +30633,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30809,12 +30828,12 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "io.github.azeemkafridi/bulkpublish",
-        "version": "1.67.0",
+        "version": "1.68.3",
         "title": "BulkPublish",
         "websiteUrl": "https://www.bulkpublish.com",
         "repository": "https://github.com/azeemkafridi/bulkpublish-api",
@@ -30940,12 +30959,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "8ed3781",
+        "version": "c0b62da",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31422,7 +31441,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31581,7 +31600,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31633,7 +31652,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31837,7 +31856,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32216,7 +32235,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32328,7 +32347,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32532,7 +32551,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32578,7 +32597,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32624,7 +32643,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-24T03:19:25Z",
+        "checkedAt": "2026-12-24T18:57:58Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -54196,6 +54215,163 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "64d6d718e894a019"
+      }
+    },
+    {
+      "name": "prompt-master",
+      "path": "ai-research/prompt-master",
+      "category": "ai-research",
+      "type": "skill",
+      "description": "Type pm: before a rough prompt to get a clearer prompt and its answer, or ep: before a task to get a Claude model and effort level to use. pm help lists every command. Use when a message starts with pm or ep and a colon, including options like \"pm only:\" or \"pm email:\", or is a follow-up such as \"pm help\" or \"pm why\". Also use when the user asks to improve a prompt or which Claude model to use. Not for all-caps \"PM:\" or \"EP:\" notes.",
+      "author": "nishkarsh-shah",
+      "repo": "https://github.com/nishkarsh-shah/prompt-master",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "nishkarsh-shah/prompt-master",
+        "path": "claude/plugin/skills/prompt-master",
+        "commit": "5def96bc5a3175d632166fc8f3b72aac4042e77c",
+        "license": "MIT",
+        "url": "https://github.com/nishkarsh-shah/prompt-master/tree/5def96bc5a3175d632166fc8f3b72aac4042e77c/claude/plugin/skills/prompt-master",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 15,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "OH3",
+            "category": "Output Handling",
+            "severity": "MEDIUM",
+            "title": "Unbounded Output",
+            "file": "SKILL.md",
+            "line": 51,
+            "count": 1
+          },
+          {
+            "id": "P7",
+            "category": "System Prompt Leakage",
+            "severity": "MEDIUM",
+            "title": "Indirect Prompt Extraction",
+            "file": "SKILL.md",
+            "line": 53,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Output Handling": 1,
+          "System Prompt Leakage": 1
+        },
+        "hash": "b9a6c655e24ede41",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T18:57:34Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "degraded",
+            "verified": "2.1.316",
+            "notes": [
+              {
+                "id": "CC-DESC-MISSING",
+                "effect": "degraded",
+                "message": "No usable description: Claude Code shows body text instead.",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          },
+          {
+            "id": "codex",
+            "status": "not_loaded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-DESC-MISSING",
+                "effect": "not_loaded",
+                "message": "Skill dropped: Codex requires a string description.",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "degraded",
+            "verified": "1.0.105",
+            "notes": [
+              {
+                "id": "CP-DESC-MISSING",
+                "effect": "degraded",
+                "message": "No description: Copilot shows body text instead.",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          },
+          {
+            "id": "opencode",
+            "status": "not_loaded",
+            "verified": "1.19.5",
+            "notes": [
+              {
+                "id": "OC-NAME-MISSING",
+                "effect": "not_loaded",
+                "message": "Skill dropped: OpenCode requires a name.",
+                "fix": "Add a name field matching the folder name."
+              },
+              {
+                "id": "OC-DESC-MISSING",
+                "effect": "not_loaded",
+                "message": "Loaded but hidden from the model's skill list (no string description).",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          },
+          {
+            "id": "hermes",
+            "status": "degraded",
+            "verified": "main",
+            "notes": [
+              {
+                "id": "HM-DESC-MISSING",
+                "effect": "degraded",
+                "message": "Listed by name with an empty description.",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          },
+          {
+            "id": "openclaw",
+            "status": "not_loaded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-DESC-MISSING",
+                "effect": "not_loaded",
+                "message": "Skill dropped: no description.",
+                "fix": "Add a non-empty string description."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "b9a6c655e24ede41"
       }
     },
     {
@@ -98016,6 +98192,127 @@
       }
     },
     {
+      "name": "pdf2word-cn",
+      "path": "document-processing/pdf2word-cn",
+      "category": "document-processing",
+      "type": "skill",
+      "description": "Convert text-based Chinese PDF worksheets, handouts and exams into editable Word (.docx) with native tables, fill-in lines and emphasis marks. 用于将 Word 或 WPS 导出的中文讲义、学习单、试卷 PDF 转成可编辑 Word，并核对分页。仅提取文字、扫描件 OCR 或 Word 转 PDF 时不使用。",
+      "author": "starCarlos",
+      "repo": "https://github.com/starCarlos/pdf2word-cn",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE.txt",
+        "agents/openai.yaml",
+        "scripts/convert.py",
+        "scripts/requirements.txt"
+      ],
+      "source": {
+        "repo": "starCarlos/pdf2word-cn",
+        "path": "skills/pdf2word-cn",
+        "commit": "4487688d0ebde4d30fca10c76f87a3d85f6cb15e",
+        "license": "MIT",
+        "url": "https://github.com/starCarlos/pdf2word-cn/tree/4487688d0ebde4d30fca10c76f87a3d85f6cb15e/skills/pdf2word-cn",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 39,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 3,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "TM1",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Tool Parameter Abuse",
+            "file": "SKILL.md",
+            "line": 28,
+            "count": 1
+          },
+          {
+            "id": "TM1",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Tool Parameter Abuse",
+            "file": "scripts/convert.py",
+            "line": 56,
+            "count": 1
+          },
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Tool Misuse": 2,
+          "MCP Least Privilege": 1
+        },
+        "hash": "b13c5159629d1c22",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T18:57:34Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "b13c5159629d1c22"
+      }
+    },
+    {
       "name": "pptx",
       "path": "document-processing/pptx",
       "category": "document-processing",
@@ -107528,9 +107825,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/forget",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/forget",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/forget",
         "requires": []
       },
       "skillspector": {
@@ -107573,9 +107870,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "a4ff89af080cb981",
+        "hash": "21369339fa686f3f",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -107652,8 +107949,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "a4ff89af080cb981"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "21369339fa686f3f"
       }
     },
     {
@@ -107763,9 +108060,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/handoff",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/handoff",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/handoff",
         "requires": []
       },
       "skillspector": {
@@ -107798,9 +108095,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "ec13e5a20e6bac69",
+        "hash": "7f3980da9f67e3ed",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -107877,8 +108174,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "ec13e5a20e6bac69"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "7f3980da9f67e3ed"
       }
     },
     {
@@ -108189,9 +108486,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/lesson",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/lesson",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/lesson",
         "requires": []
       },
       "skillspector": {
@@ -108199,7 +108496,7 @@
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
         "issueCount": 2,
-        "analysis": "partial",
+        "analysis": "complete",
         "findings": [
           {
             "id": "P2",
@@ -108224,9 +108521,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "c3962dce0ba25d56",
+        "hash": "58226dfc68dd40ca",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -108303,8 +108600,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "c3962dce0ba25d56"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "58226dfc68dd40ca"
       }
     },
     {
@@ -108614,9 +108911,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/memory-discipline",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/memory-discipline",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/memory-discipline",
         "requires": []
       },
       "skillspector": {
@@ -110199,18 +110496,27 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/recall",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/recall",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/recall",
         "requires": []
       },
       "skillspector": {
-        "score": 23,
+        "score": 41,
         "severity": "MEDIUM",
         "recommendation": "CAUTION",
-        "issueCount": 2,
+        "issueCount": 3,
         "analysis": "partial",
         "findings": [
+          {
+            "id": "AR1",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "SKILL.md",
+            "line": 35,
+            "count": 1
+          },
           {
             "id": "P2",
             "category": "Prompt Injection",
@@ -110231,12 +110537,13 @@
           }
         ],
         "categories": {
+          "Anti-Refusal": 1,
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "65964d4cccfdc653",
+        "hash": "40ce6743f542cabd",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -110313,8 +110620,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "65964d4cccfdc653"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "40ce6743f542cabd"
       }
     },
     {
@@ -110345,9 +110652,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/recap",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/recap",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/recap",
         "requires": []
       },
       "skillspector": {
@@ -110380,9 +110687,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "37a412b4bfa48019",
+        "hash": "68c4a0e399578672",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -110459,8 +110766,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "37a412b4bfa48019"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "68c4a0e399578672"
       }
     },
     {
@@ -111051,9 +111358,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/remember",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/remember",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/remember",
         "requires": []
       },
       "skillspector": {
@@ -111399,9 +111706,9 @@
       "source": {
         "repo": "rohitg00/agentmemory",
         "path": "plugin/skills/session-history",
-        "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+        "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
         "license": "Apache-2.0",
-        "url": "https://github.com/rohitg00/agentmemory/tree/d82d75da76a93c84a9be7044c8b8a4b18aa5168a/plugin/skills/session-history",
+        "url": "https://github.com/rohitg00/agentmemory/tree/43a6748da1d8237b271fe6263e18e6311bc77198/plugin/skills/session-history",
         "requires": []
       },
       "skillspector": {
@@ -111434,9 +111741,9 @@
           "Prompt Injection": 1,
           "Rogue Agent": 1
         },
-        "hash": "4e6c3a8516f40de8",
+        "hash": "57e85639d5b4b8f4",
         "version": "2.12.0",
-        "scannedAt": "2026-12-15T03:14:53Z"
+        "scannedAt": "2026-12-24T18:57:34Z"
       },
       "harness": {
         "agents": [
@@ -111478,8 +111785,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-12-15T03:15:32Z",
-        "hash": "4e6c3a8516f40de8"
+        "checkedAt": "2026-12-24T18:57:56Z",
+        "hash": "57e85639d5b4b8f4"
       }
     },
     {
@@ -154063,6 +154370,90 @@
   ],
   "plugins": [
     {
+      "name": "arabybot",
+      "path": "communication/arabybot",
+      "category": "communication",
+      "type": "plugin",
+      "description": "Write WhatsApp Business templates that Meta approves, in Arabic or English, and send WhatsApp messages and one-time codes from your own code.",
+      "author": "ArabyBot",
+      "repo": "https://github.com/arabybot/arabybot-mcp",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "whatsapp",
+        "whatsapp-business-api",
+        "whatsapp-templates",
+        "otp",
+        "arabic",
+        "notifications",
+        "ecommerce",
+        "customer-support"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin communication/arabybot",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".plugin/plugin.json",
+        "LICENSE",
+        "SECURITY.md",
+        "assets/logo.png",
+        "gemini-extension.json",
+        "plugin.json",
+        "server.json",
+        "skills/send-whatsapp-from-your-code/SKILL.md",
+        "skills/write-whatsapp-template/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "send-whatsapp-from-your-code",
+          "write-whatsapp-template"
+        ]
+      },
+      "source": {
+        "repo": "arabybot/arabybot-mcp",
+        "path": "",
+        "commit": "40c79f0a24c0d2c6e33c58f012da591ad57d4bed",
+        "license": "MIT",
+        "url": "https://github.com/arabybot/arabybot-mcp/tree/40c79f0a24c0d2c6e33c58f012da591ad57d4bed"
+      },
+      "skillspector": {
+        "score": 19,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 3,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "README.md",
+            "line": 64,
+            "count": 2
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 76,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2,
+          "MCP Rug Pull": 1
+        },
+        "hash": "a51361576997fa77",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T18:57:34Z"
+      }
+    },
+    {
       "name": "openclips",
       "path": "design/openclips",
       "category": "design",
@@ -154575,6 +154966,214 @@
         "hash": "5b82561239e6604c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "arabyhost",
+      "path": "devops/arabyhost",
+      "category": "devops",
+      "type": "plugin",
+      "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
+      "author": "ArabyHost",
+      "repo": "https://github.com/arabyhost/arabyhost-mcp",
+      "version": "1.1.0",
+      "license": "MIT",
+      "keywords": [
+        "web-hosting",
+        "cpanel",
+        "wordpress",
+        "laravel",
+        "deploy",
+        "dns",
+        "email-deliverability",
+        "ssl",
+        "debugging",
+        "mcp",
+        "arabic"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin devops/arabyhost",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".mcp.json",
+        ".plugin/plugin.json",
+        "LICENSE",
+        "SECURITY.md",
+        "TOOLS.md",
+        "assets/logo.png",
+        "examples/cursor-mcp.json",
+        "examples/vscode-mcp.json",
+        "gemini-extension.json",
+        "mcp.json",
+        "plugin.json",
+        "server.json",
+        "skills/check-a-site-before-launch/SKILL.md",
+        "skills/fix-a-broken-website/SKILL.md",
+        "skills/put-a-project-online/SKILL.md",
+        "skills/stop-email-going-to-spam/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "check-a-site-before-launch",
+          "fix-a-broken-website",
+          "put-a-project-online",
+          "stop-email-going-to-spam"
+        ],
+        "mcpServers": [
+          "arabyhost"
+        ]
+      },
+      "source": {
+        "repo": "arabyhost/arabyhost-mcp",
+        "path": "",
+        "commit": "f4850c15beedbcdd5dd896740bde71da303ca5f9",
+        "license": "MIT",
+        "url": "https://github.com/arabyhost/arabyhost-mcp/tree/f4850c15beedbcdd5dd896740bde71da303ca5f9"
+      },
+      "skillspector": {
+        "score": 42,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 7,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "README.md",
+            "line": 59,
+            "count": 1
+          },
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "README.md",
+            "line": 67,
+            "count": 4
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 89,
+            "count": 1
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "README.md",
+            "line": 45,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 4,
+          "MCP Rug Pull": 1,
+          "Privilege Escalation": 1,
+          "Rogue Agent": 1
+        },
+        "hash": "6c01753c7ecd1764",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T18:57:34Z"
+      }
+    },
+    {
+      "name": "arabyhost-domains",
+      "path": "devops/arabyhost-domains",
+      "category": "devops",
+      "type": "plugin",
+      "description": "Check if a domain name is available and what it costs in Egyptian pounds, Saudi riyals or US dollars, from inside your AI assistant. Read only, no key.",
+      "author": "ArabyHost",
+      "repo": "https://github.com/arabyhost/arabyhost-domains-mcp",
+      "version": "1.1.0",
+      "license": "MIT",
+      "keywords": [
+        "domains",
+        "domain-names",
+        "domain-search",
+        "web-hosting",
+        "egypt",
+        "arabic",
+        "mcp"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin devops/arabyhost-domains",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".mcp.json",
+        ".plugin/plugin.json",
+        "LICENSE",
+        "SECURITY.md",
+        "assets/logo.png",
+        "examples/cursor-mcp.json",
+        "examples/search.py",
+        "examples/vscode-mcp.json",
+        "gemini-extension.json",
+        "mcp.json",
+        "plugin.json",
+        "server.json",
+        "skills/find-a-domain/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "find-a-domain"
+        ],
+        "mcpServers": [
+          "arabyhost-domains"
+        ]
+      },
+      "source": {
+        "repo": "arabyhost/arabyhost-domains-mcp",
+        "path": "",
+        "commit": "1ef2bece8b15c11876df68fffca8a91684007bad",
+        "license": "MIT",
+        "url": "https://github.com/arabyhost/arabyhost-domains-mcp/tree/1ef2bece8b15c11876df68fffca8a91684007bad"
+      },
+      "skillspector": {
+        "score": 13,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "LP3",
+            "category": "MCP Least Privilege",
+            "severity": "MEDIUM",
+            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          },
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "README.md",
+            "line": 78,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "18e2cab2b1e1f9de",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T18:57:34Z"
       }
     },
     {
