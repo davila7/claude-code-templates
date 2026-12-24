@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wtc": {
+      "description": "Gives each git worktree its own Docker Compose stack (ports, containers, volumes, env files). Requires Node.js 20+, Git and Docker Compose v2 or Podman.",
+      "command": "npx",
+      "args": ["-y", "worktree-compose@2.1.0", "mcp"]
+    }
+  }
+}
