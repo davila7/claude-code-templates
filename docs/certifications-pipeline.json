@@ -69,8 +69,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "large language models",
-          "ChatGPT"
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
@@ -87,9 +86,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "workflow",
-          "ChatGPT"
+          "Applied AI",
+          "Foundations"
         ],
         "source": "openai-academy",
         "price": null,
@@ -106,9 +104,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "agents",
-          "workflow"
+          "Agents",
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -126,64 +123,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "leadership",
-          "strategy"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-leadership-kaf7k",
-        "kind": "course",
-        "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
-        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "education",
-          "teaching materials"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-educators-lc8j1",
-        "kind": "course",
-        "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
-        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "education",
-          "students"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-college-students-gxgmr",
-        "kind": "course",
-        "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks.",
-        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
-      },
-      {
-        "provider": "OpenAI",
-        "categories": [
-          "AI & Agents"
-        ],
-        "eligibility": "public",
-        "topics": [
-          "AI",
-          "solutions"
+          "Solutions"
         ],
         "source": "openai-academy",
         "price": null,
@@ -201,7 +141,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "evaluation"
+          "Applications"
         ],
         "source": "openai-academy",
         "price": null,
@@ -218,9 +158,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "agents",
-          "systems"
+          "Agents",
+          "Systems"
         ],
         "source": "openai-academy",
         "price": null,
@@ -237,9 +176,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
-          "retrieval",
-          "evaluation"
+          "Retrieval-Augmented Generation",
+          "AI"
         ],
         "source": "openai-academy",
         "price": null,
@@ -257,7 +195,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "performance"
+          "Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -275,7 +213,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "programming"
+          "AI"
         ],
         "source": "openai-academy",
         "price": null,
@@ -293,7 +231,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "workflows"
+          "Workflows"
         ],
         "source": "openai-academy",
         "price": null,
@@ -311,7 +249,7 @@
         "eligibility": "public",
         "topics": [
           "Codex",
-          "teams"
+          "Governed Teams"
         ],
         "source": "openai-academy",
         "price": null,
@@ -320,6 +258,60 @@
         "title": "Scale Codex Across Governed Teams and Systems",
         "description": "Coordinate parallel Codex workstreams and integrate their outputs safely.",
         "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Leadership"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-leadership-kaf7k",
+        "kind": "course",
+        "title": "AI Leadership",
+        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
+        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Educators"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-educators-lc8j1",
+        "kind": "course",
+        "title": "AI for Educators",
+        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
+        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
+      },
+      {
+        "provider": "OpenAI",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [
+          "AI",
+          "Students"
+        ],
+        "source": "openai-academy",
+        "price": null,
+        "id": "openai-ai-for-college-students-gxgmr",
+        "kind": "course",
+        "title": "AI for College Students",
+        "description": "Learn how to use ChatGPT for practical study and career tasks.",
+        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
       }
     ],
     "vercel-academy": [
