@@ -73,11 +73,15 @@ Lists show at most 30 PRs each and the first page of Todoist results.
 
 ## Todoist token
 
-Set `TODOIST_API_TOKEN` in the environment Rex Server starts with, or on macOS keep it in the Keychain:
+Todoist is optional: without a token the Tasks tab explains how to connect it, and the PR lists work as usual. Get a token at todoist.com, Settings > Integrations > Developer.
+
+On macOS, press `t` on the Tasks tab: a terminal opens beside the board and asks for the token, which goes to the Keychain (it never lands in shell history). Then press `r`. That runs:
 
 ```bash
-security add-generic-password -s rex-command-center-todoist -a todoist -w
+security add-generic-password -U -s rex-command-center-todoist -a todoist -w
 ```
+
+Elsewhere, set `TODOIST_API_TOKEN` in the environment Rex Server starts with.
 
 The block sends the token to `curl` on standard input, so it never appears in the process list. The prompt the agent starts with (PR title or task text) is a command-line argument, so it does show there.
 

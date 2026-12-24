@@ -108,7 +108,10 @@ test('installAdePlugin writes the folder and the init.lua line, keeping the user
   assert.ok(init.includes(ade.pluginLine('agent-board', 'agent-board', { refreshSeconds: 2 })));
   assert.ok(init.includes('settings = { refreshSeconds = 2 }'));
   assert.equal(res.reload, 'skipped');
-  assert.ok(res.notes.some(n => n.includes('rex block new com.aitmpl.agent-board.board')));
+  assert.ok(init.includes('name = "aitmpl_open_agent_board", title = "Open Agent Board"'));
+  assert.ok(init.includes('flavor = "com.aitmpl.agent-board.board"'));
+  assert.equal(res.opened, false);
+  assert.ok(res.notes.some(n => n.includes('"Open Agent Board"')));
 
   const again = await ade.installAdePlugin(ref, pluginFiles('rex/agent-board'), { env, rex: null });
   assert.equal(again.initChanged, false);
@@ -142,4 +145,96 @@ test('parseRexVersion reads preview versions', () => {
   assert.deepEqual(ade.parseRexVersion('rex 1.1.0-preview.2 (api 64)'), [1, 1, 0]);
   assert.equal(ade.isOlder([1, 0, 9], [1, 1, 0]), true);
   assert.equal(ade.isOlder([1, 1, 0], [1, 1, 0]), false);
+});
+
+// A stand-in for spawning rex: answers by binary path and arguments.
+function fakeRun(table) {
+  return async (bin, args) => {
+    const key = `${bin} ${args.join(' ')}`;
+    if (!(key in table)) return { missing: !Object.keys(table).some(k => k.startsWith(`${bin} `)), code: 1, stdout: '' };
+    const v = table[key];
+    return typeof v === 'string' ? { code: 0, stdout: v } : v;
+  };
+}
+const APP = '/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex';
+
+test('findRex prefers the newest rex over an old one on PATH', async () => {
+  const runCmd = fakeRun({
+    'rex version': 'rex 1.0.1\ncommit: fd63',
+    [`${APP} version`]: 'rex 1.1.0-preview.2\ncommit: be7e',
+    [`${APP} server status --json`]: JSON.stringify({ pid: 42, rex_version: '1.1.0-preview.2' }),
+  });
+  const found = await ade.findRex({}, { platform: 'darwin', runCmd });
+  assert.equal(found.bin, APP);
+  assert.deepEqual(found.version, [1, 1, 0]);
+  assert.deepEqual(found.server, { version: [1, 1, 0], raw: '1.1.0-preview.2', pid: 42 });
+  assert.equal(found.all.length, 2);
+  assert.equal(ade.rexTooOld(found, [1, 1, 0], 'command-center'), null);
+});
+
+test('findRex uses only REX_BIN when it is set', async () => {
+  const runCmd = fakeRun({ '/opt/rex version': 'rex 1.0.1', [`${APP} version`]: 'rex 1.1.0' });
+  const found = await ade.findRex({ REX_BIN: '/opt/rex' }, { platform: 'darwin', runCmd });
+  assert.equal(found.bin, '/opt/rex');
+  assert.equal(found.server, null);
+  assert.match(ade.rexTooOld(found, [1, 1, 0], 'command-center'), /^Rex 1\.0\.1 found \(\/opt\/rex: rex 1\.0\.1\)/);
+});
+
+test('rexTooOld names an old running server and asks for a restart when the command is new', async () => {
+  const runCmd = fakeRun({
+    [`${APP} version`]: 'rex 1.1.0-preview.2',
+    [`${APP} server status --json`]: JSON.stringify({ pid: 7, rex_version: '1.0.1' }),
+  });
+  const found = await ade.findRex({}, { platform: 'darwin', runCmd });
+  const why = ade.rexTooOld(found, [1, 1, 0], 'command-center');
+  assert.match(why, /^The running Rex server is 1\.0\.1 \(pid 7\)/);
+  assert.match(why, /quit Rex/);
+});
+
+test('rexTooOld goes by the running server, not an old command', () => {
+  const found = { bin: 'rex', version: [1, 0, 1], raw: 'rex 1.0.1', server: { version: [1, 1, 0], raw: '1.1.0', pid: 1 } };
+  assert.equal(ade.rexTooOld(found, [1, 1, 0], 'x'), null);
+});
+
+test('findRex returns null when no rex answers', async () => {
+  assert.equal(await ade.findRex({}, { platform: 'linux', runCmd: fakeRun({}) }), null);
+});
+
+test('every catalog plugin gets a valid open action name and title', () => {
+  const dir = path.join(__dirname, '..', '..', 'components', 'ade', 'rex');
+  for (const name of fs.readdirSync(dir).filter(n => fs.existsSync(path.join(dir, n, 'plugin.json')))) {
+    const files = pluginFiles(`rex/${name}`);
+    const manifest = JSON.parse(files['plugin.json']);
+    assert.ok(manifest.blockTypes.length, `${name}: no block type`);
+    assert.match(ade.displayName(manifest.name), /^[A-Za-z][A-Za-z ]+$/);
+    assert.match(ade.openActionName(manifest.module), /^[a-z0-9_]+$/);
+  }
+});
+
+test('an install over an older one adds only the open action', async () => {
+  const line = ade.pluginLine('command-center', 'command-center');
+  const { root, env } = tempConfig(`-- mine\n${line}\n`);
+  const res = await ade.installAdePlugin(ade.parseRef('rex/command-center'), pluginFiles('rex/command-center'), { env, rex: null });
+  const init = fs.readFileSync(path.join(root, 'rex', 'init.lua'), 'utf8');
+  assert.equal(init.split(line).length, 2, 'plugin line written twice');
+  assert.ok(init.includes('"aitmpl_open_command_center"'));
+  assert.equal(res.initChanged, true);
+});
+
+test('inside a Rex terminal the install opens the block with the action', async () => {
+  if (process.platform === 'win32') return;
+  const { root, env } = tempConfig('');
+  const calls = path.join(root, 'calls.txt');
+  const bin = path.join(root, 'fake-rex');
+  fs.writeFileSync(bin, `#!/bin/sh\necho "$*" >> "${calls}"\nexit 0\n`, { mode: 0o755 });
+  const res = await ade.installAdePlugin(ade.parseRef('rex/inbox'), pluginFiles('rex/inbox'), {
+    env: { ...env, REX_BLOCK: 'block:1' },
+    rex: { bin, version: [1, 1, 0], raw: 'rex 1.1.0', server: { version: [1, 1, 0], raw: '1.1.0', pid: 1 } },
+  });
+  assert.equal(res.reload, 'ok');
+  assert.equal(res.opened, true);
+  assert.deepEqual(fs.readFileSync(calls, 'utf8').trim().split('\n'), ['config reload', 'do aitmpl_open_inbox']);
+  assert.ok(res.notes.some(n => n.startsWith('Opened Inbox next to this terminal')));
+  assert.equal(ade.displayName('deploys-ci'), 'Deploys CI');
+  assert.equal(ade.displayName('aitmpl-catalog'), 'aitmpl Catalog');
 });

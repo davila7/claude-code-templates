@@ -17,8 +17,8 @@
  * add that one rex.plugin line to init.lua when it is not there yet, and run
  * `rex config reload`, which starts the plugin.
  *
- * Nothing is written when a rex command is found that is older than the
- * plugin's minServer. The line is guarded (`if rex.plugin then ... end`) so a
+ * Nothing is written when the running Rex server (or, with no server running,
+ * the newest rex command found) is older than the plugin's minServer. The line is guarded (`if rex.plugin then ... end`) so a
  * Rex 1.0 server that reads the same init.lua skips it instead of failing.
  */
 
@@ -142,6 +142,51 @@ function withPluginLine(initText, name, module, settings) {
   return `${initText}${sep}\n-- Installed by claude-code-templates (aitmpl.com/component/ade/rex/${name})\n${pluginLine(name, module, settings)}\n`;
 }
 
+/** "agent-board" -> "Agent Board", "deploys-ci" -> "Deploys CI": the name the palette shows. */
+function displayName(name) {
+  const fixed = { ci: 'CI', aitmpl: 'aitmpl' };
+  return String(name).split('-').filter(Boolean).map(w => fixed[w] || w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+/** The custom action that opens a plugin's block: aitmpl_open_<module>. */
+function openActionName(module) {
+  return `aitmpl_open_${String(module).replace(/-/g, '_')}`;
+}
+
+/**
+ * Lua for a custom action that opens the block next to the focused one (or in
+ * a new window). Rex lists it in the command palette by its title, so a person
+ * reopens the block without a terminal command. Guarded like the plugin line.
+ */
+function openActionLua(module, blockType, title) {
+  const name = openActionName(module);
+  return [
+    `if rex.plugin and rex.action then rex.action {`,
+    `  name = ${luaString(name)}, title = ${luaString(`Open ${title}`)}, category = "aitmpl",`,
+    `  description = ${luaString(`Opens the ${title} block.`)},`,
+    `  run = function(ctx)`,
+    `    local layout = rex.layout.block { flavor = ${luaString(blockType)} }`,
+    `    if ctx.block_id then`,
+    `      local r, err = rex.session.new_split { anchor_id = ctx.block_id, direction = "horizontal", side = "after", ratio = 0.4, focus = true, layout = layout }`,
+    `      if err == nil then return r end`,
+    `    end`,
+    `    if not ctx.session_id then error("run it from the Rex command palette or a Rex terminal", 0) end`,
+    `    local w, err = rex.session.new_window { layout = layout }`,
+    `    if err ~= nil then error(err, 0) end`,
+    `    return w`,
+    `  end,`,
+    `} end`,
+  ].join('\n');
+}
+
+/** init.lua with the open action added at the end, or null when it is already there. */
+function withOpenAction(initText, name, module, blockType, title) {
+  const action = openActionName(module);
+  if (new RegExp(`\\bname\\s*=\\s*["']${action}["']`).test(initText)) return null;
+  const sep = initText === '' || initText.endsWith('\n') ? '' : '\n';
+  return `${initText}${sep}-- Shift+Cmd+P in Rex: "Open ${title}" (aitmpl.com/component/ade/rex/${name})\n${openActionLua(module, blockType, title)}\n`;
+}
+
 function parseRexVersion(text) {
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(String(text || ''));
   return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
@@ -173,15 +218,72 @@ function run(cmd, args, timeoutMs) {
   });
 }
 
-/** The rex command: REX_BIN, then PATH, then the one inside Rex.app on a Mac. */
-async function findRex(env = process.env) {
-  const candidates = [];
-  if (env.REX_BIN) candidates.push(env.REX_BIN);
-  candidates.push('rex');
-  if (process.platform === 'darwin') candidates.push(MAC_REX);
-  for (const bin of candidates) {
-    const res = await run(bin, ['version'], VERSION_TIMEOUT_MS);
-    if (!res.missing && res.code === 0) return { bin, version: parseRexVersion(res.stdout), raw: res.stdout.trim() };
+function compareVersions(a, b) {
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+/**
+ * The rex command to use, and the Rex server it reaches.
+ *
+ * REX_BIN, when set, is the only candidate. Otherwise every rex that answers
+ * (PATH, then the one inside Rex.app on a Mac) is asked for its version and
+ * the newest wins: an old rex left on PATH must not hide an updated Rex.app,
+ * and the newest command speaks the newest API, so it can reach any server.
+ * That command then asks the running server for its own version
+ * (`rex server status --json`), because the server is what runs the plugin:
+ * an updated app whose old server is still running cannot load it.
+ *
+ * Returns null when no rex answers, else
+ * { bin, version, raw, server: { version, raw, pid } | null, all: [{ bin, raw }] }.
+ */
+async function findRex(env = process.env, { platform = process.platform, runCmd = run } = {}) {
+  const bins = env.REX_BIN ? [env.REX_BIN] : ['rex', ...(platform === 'darwin' ? [MAC_REX] : [])];
+  const found = [];
+  for (const bin of bins) {
+    const res = await runCmd(bin, ['version'], VERSION_TIMEOUT_MS);
+    if (!res.missing && res.code === 0) {
+      const raw = String(res.stdout || '').trim().split('\n')[0];
+      found.push({ bin, version: parseRexVersion(raw), raw });
+    }
+  }
+  if (!found.length) return null;
+  const pick = found.reduce((best, c) => (compareVersions(c.version, best.version) > 0 ? c : best));
+
+  let server = null;
+  const status = await runCmd(pick.bin, ['server', 'status', '--json'], VERSION_TIMEOUT_MS);
+  if (!status.missing && status.code === 0) {
+    try {
+      const info = JSON.parse(status.stdout);
+      if (info && info.rex_version) server = { version: parseRexVersion(info.rex_version), raw: String(info.rex_version), pid: info.pid };
+    } catch {
+      // Not JSON (an older rex): judge by the command's own version.
+    }
+  }
+  return { bin: pick.bin, version: pick.version, raw: pick.raw, server, all: found.map(({ bin, raw }) => ({ bin, raw })) };
+}
+
+/** Why a plugin cannot run on the Rex that was found, or null when it can. */
+function rexTooOld(found, minServer, pluginName) {
+  if (!found || !minServer) return null;
+  const where = bin => (bin.includes('/') || bin.includes('\\') ? bin : `${bin} on PATH`);
+  const need = minServer.join('.');
+  const server = found.server && found.server.version ? found.server : null;
+  if (server && isOlder(server.version, minServer)) {
+    const restart = found.version && !isOlder(found.version, minServer)
+      ? ` The rex command (${where(found.bin)}) is ${found.raw}, so Rex was updated but the old server is still running: quit Rex (or run "rex server stop") and open it again, then retry.`
+      : '';
+    return `The running Rex server is ${server.raw} (pid ${server.pid}); ${pluginName} needs Rex Server ${need} or later.${restart}`;
+  }
+  if (!server && found.version && isOlder(found.version, minServer)) {
+    const listed = (found.all || []).map(c => `${where(c.bin)}: ${c.raw}`).join(', ');
+    return `Rex ${found.version.join('.')} found (${listed || where(found.bin)}); ${pluginName} needs Rex Server ${need} or later. `
+      + 'Lua block plugins ship in Rex Server 1.1 (preview channel until it is released). Set REX_BIN to pick another rex.';
   }
   return null;
 }
@@ -190,7 +292,7 @@ async function findRex(env = process.env) {
  * Install one plugin from already downloaded files.
  * Returns { ok, written, initChanged, reload, notes } or throws.
  */
-async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex } = {}) {
+async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex, open } = {}) {
   const checked = checkManifest(files, ref);
   if (checked.error) throw new Error(checked.error);
   const manifest = checked.manifest;
@@ -199,9 +301,9 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
 
   const minServer = parseRexVersion(manifest.minServer || ade.defaultMinServer);
   const found = rex === undefined ? await findRex(env) : rex;
-  if (found && found.version && minServer && isOlder(found.version, minServer)) {
-    const err = new Error(`${ade.label} ${found.version.join('.')} is too old: ${ref.name} needs Rex Server ${minServer.join('.')} or later. `
-      + 'Lua block plugins ship in Rex Server 1.1 (preview channel until it is released). Nothing was written.');
+  const tooOld = rexTooOld(found, minServer, ref.name);
+  if (tooOld) {
+    const err = new Error(`${tooOld} Nothing was written.`);
     err.code = 'ade_too_old';
     throw err;
   }
@@ -221,7 +323,13 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   const initFile = rexInitFile(env);
   let initText = '';
   try { initText = await fs.readFile(initFile, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  const next = withPluginLine(initText, manifest.name, manifest.module, manifest.settings);
+  const blockTypes = Array.isArray(manifest.blockTypes) ? manifest.blockTypes : [];
+  const title = displayName(manifest.name);
+  const withPlugin = withPluginLine(initText, manifest.name, manifest.module, manifest.settings);
+  const withAction = blockTypes.length
+    ? withOpenAction(withPlugin === null ? initText : withPlugin, manifest.name, manifest.module, blockTypes[0], title)
+    : null;
+  const next = withAction !== null ? withAction : withPlugin;
   if (next !== null) {
     await fs.mkdir(path.dirname(initFile), { recursive: true });
     await fs.writeFile(initFile, next, 'utf8');
@@ -229,6 +337,7 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   }
 
   let reload = 'skipped';
+  let opened = false;
   if (found) {
     const res = await run(found.bin, ['config', 'reload'], RELOAD_TIMEOUT_MS);
     reload = res.code === 0 ? 'ok' : 'failed';
@@ -236,10 +345,25 @@ async function installAdePlugin(ref, files, { env = process.env, log = () => {},
   } else {
     notes.push('rex was not found on this machine: run "rex config reload" on the machine that runs your Rex server.');
   }
-  const blockTypes = Array.isArray(manifest.blockTypes) ? manifest.blockTypes : [];
-  if (blockTypes.length) notes.push(`Open it: rex block new ${blockTypes[0]}`);
+
+  if (blockTypes.length) {
+    // Inside a Rex terminal the action knows the focused block (REX_BLOCK), so
+    // open the board right there. The plugin may need a moment to start after
+    // the reload, hence one retry.
+    if (reload === 'ok' && env.REX_BLOCK && open !== false) {
+      for (let attempt = 0; attempt < 2 && !opened; attempt++) {
+        if (attempt) await new Promise(r => setTimeout(r, 1500));
+        const res = await run(found.bin, ['do', openActionName(manifest.module)], VERSION_TIMEOUT_MS);
+        opened = res.code === 0;
+      }
+    }
+    const palette = process.platform === 'darwin' ? 'Shift+Cmd+P' : 'the command palette';
+    notes.push(opened
+      ? `Opened ${title} next to this terminal. To open it again: ${palette} in Rex, "Open ${title}".`
+      : `Open it in Rex: ${palette}, then "Open ${title}".`);
+  }
   log({ pluginDir, initFile, initChanged: next !== null });
-  return { ok: true, manifest, pluginDir, initFile, written, initChanged: next !== null, reload, notes };
+  return { ok: true, manifest, pluginDir, initFile, written, initChanged: next !== null, reload, opened, notes };
 }
 
 module.exports = {
@@ -253,8 +377,14 @@ module.exports = {
   luaTable,
   declaresPlugin,
   withPluginLine,
+  displayName,
+  openActionName,
+  openActionLua,
+  withOpenAction,
   parseRexVersion,
   isOlder,
+  compareVersions,
   findRex,
+  rexTooOld,
   installAdePlugin,
 };

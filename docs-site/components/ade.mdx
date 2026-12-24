@@ -25,7 +25,10 @@ rex block new com.aitmpl.agent-board.board
 
 ## Requirements
 
-Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in the preview channel: select it in your package manager or Rex client. The CLI runs `rex version` first and refuses, writing nothing, when the server is older.
+Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in the preview channel: select it in your package manager or Rex client. The CLI checks before writing anything, and refuses when Rex is too old:
+
+- It asks every `rex` it finds (on `PATH`, and on a Mac the one inside `Rex.app`) for its version and uses the newest. An old `rex` left on `PATH` does not hide an updated app. Set `REX_BIN` to the path of a `rex` to use only that one.
+- It then asks the running server for its version (`rex server status --json`), because the server is what runs the plugin. After updating the app, quit Rex and open it again (or run `rex server stop`): until then the old server keeps running and the CLI says so.
 
 ## What the CLI does
 
@@ -38,9 +41,13 @@ Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in
    if rex.plugin then rex.plugin { name = "agent-board", module = "agent-board", settings = { refreshSeconds = 2 } } end
    ```
 
-3. Runs `rex config reload`, which starts the plugin. When `rex` is not on `PATH` (on a Mac it lives inside `Rex.app`), it tries the copy in `Rex.app`, then asks you to reload on the machine that runs your Rex server.
+3. Adds a custom action, `aitmpl_open_<name>`, titled after the plugin ("Open Agent Board"). It shows in Rex's command palette (Shift+Cmd+P on a Mac) and opens the block beside the focused one, so you never need to type the block type.
+4. Runs `rex config reload` with that same `rex`, which starts the plugin. When no `rex` is found, it asks you to reload on the machine that runs your Rex server.
+5. When you run the command in a Rex terminal, it opens the block right there. Anywhere else, it tells you the palette entry to use.
 
-To remove a plugin, delete its line from `init.lua` and its folder.
+It never restarts the Rex server, because that would end the programs running in it.
+
+To remove a plugin, delete its lines from `init.lua` (the `rex.plugin` line and the `aitmpl_open_<name>` action) and its folder.
 
 ## Writing one
 
