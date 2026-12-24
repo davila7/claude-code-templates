@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "postgale": {
+      "description": "Postgale - hosted MCP server and REST API for AI agents to publish and schedule posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram, Discord and WhatsApp Business, with optional human approval before anything goes live. Sign in with your Postgale account through the MCP client's OAuth flow, or send an API key as a Bearer header. Paid after a 3-day free trial. Docs: https://postgale.com/docs/mcp",
+      "type": "http",
+      "url": "https://postgale.com/mcp"
+    }
+  }
+}
