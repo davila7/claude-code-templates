@@ -1,7 +1,7 @@
 {
   "repo": "rohitg00/agentmemory",
   "path": "plugin/skills/handoff",
-  "commit": "d82d75da76a93c84a9be7044c8b8a4b18aa5168a",
+  "commit": "43a6748da1d8237b271fe6263e18e6311bc77198",
   "license": "Apache-2.0",
   "author": "Rohit Ghumare",
   "include": [
