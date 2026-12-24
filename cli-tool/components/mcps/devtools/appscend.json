@@ -1,0 +1,217 @@
+{
+  "mcpServers": {
+    "appscend": {
+      "description": "Publish your iOS app from Claude Code: fix what Apple would reject, set up App Store Connect, submit. It catches the common rejections (privacy manifest ITMS-91061, Sign in with Apple, paywall 3.1.2, 4.3 spam), sets up in-app purchases and subscriptions (Missing Metadata included), screenshots, review notes and a demo account, tests the app in the Simulator, submits, and drafts your reply when Apple rejects. For Expo, React Native, Flutter and Swift apps. Hosted Streamable HTTP server with OAuth sign-in in the browser, no API key; work runs on your own Mac and anything that publishes or spends asks you first. Docs: https://appscend.ai/mcp | Repo: https://github.com/appscend-ai/appscend-mcp",
+      "type": "http",
+      "url": "https://api.appscend.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "appscend": [
+      {
+        "name": "list_apps",
+        "title": "List apps",
+        "description": "Lists your apps, worst first, with their open blockers and warnings, last scan, App Store Connect status and the Mac that has their code.",
+        "readOnly": true
+      },
+      {
+        "name": "get_today",
+        "title": "What to do next",
+        "description": "A ranked to-do list for one app or all of them: what waits on you, what stands between the app and App Review, then the rest.",
+        "readOnly": true
+      },
+      {
+        "name": "get_app",
+        "title": "Read an area of an app",
+        "description": "Reads one area of an app's page, such as its approval blockers, App Store Connect setup, test runs or screenshots.",
+        "readOnly": true
+      },
+      {
+        "name": "get_finding",
+        "title": "Read a finding (fix brief)",
+        "description": "Reads one finding in full, with the fix brief a coding agent can apply.",
+        "readOnly": true
+      },
+      {
+        "name": "get_job",
+        "title": "Follow a job",
+        "description": "Shows a job on your Mac (scan, fix, test run and others): its status, what it did lately, its result and any question it is waiting on.",
+        "readOnly": true
+      },
+      {
+        "name": "get_account",
+        "title": "Read the account",
+        "description": "Reads your account: what is left to set up, connected services, Macs and plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_docs",
+        "title": "Read the docs",
+        "description": "Reads AppScend's docs: the App Store submission checklist, what a guideline means, and a guide per rejection reason.",
+        "readOnly": true
+      },
+      {
+        "name": "get_brief",
+        "title": "Brief: write something for the developer",
+        "description": "Returns everything needed to write a text yourself (such as review notes or a reply to Apple), with the rules AppScend's own drafts follow.",
+        "readOnly": true
+      },
+      {
+        "name": "scan_app",
+        "title": "Scan the app",
+        "description": "Scans the app's code on your Mac, and its App Store Connect setup when connected, for what App Review would reject.",
+        "readOnly": false
+      },
+      {
+        "name": "fix_finding",
+        "title": "Fix a finding with the Mac's agent",
+        "description": "Hands a finding to the coding agent on your Mac, which checks it is real and fixes it on a new git branch that AppScend then scans.",
+        "readOnly": false
+      },
+      {
+        "name": "change_store_setting",
+        "title": "Change App Store Connect from the Mac",
+        "description": "Changes a setting in App Store Connect from the Mac that holds your key, after you agree.",
+        "readOnly": false
+      },
+      {
+        "name": "merge_fix",
+        "title": "Merge a fix",
+        "description": "Merges a finished fix's branch into the branch it came from on your Mac, then scans the result.",
+        "readOnly": false
+      },
+      {
+        "name": "open_pull_request",
+        "title": "Open a pull request for a fix",
+        "description": "Pushes a finished fix's branch to GitHub and opens a pull request with your own gh login.",
+        "readOnly": false
+      },
+      {
+        "name": "undo_fix",
+        "title": "Undo a fix",
+        "description": "Undoes a fix: deletes its branch if it was never merged, or writes its revert on a new branch if it was.",
+        "readOnly": false
+      },
+      {
+        "name": "dismiss_finding",
+        "title": "Dismiss or restore a finding or a Today item",
+        "description": "Dismisses a finding you decided not to fix, with the reason, or brings a dismissed one back.",
+        "readOnly": false
+      },
+      {
+        "name": "stop_job",
+        "title": "Stop a job",
+        "description": "Stops a running job on your Mac, such as a fix, a test run or a screenshot step.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_for_review",
+        "title": "Submit to App Review",
+        "description": "Submits the version waiting in App Store Connect to App Review from your Mac, after you agree.",
+        "readOnly": false
+      },
+      {
+        "name": "app_review",
+        "title": "App Review: rejections, withdraw, release, pass",
+        "description": "Handles a version before, in and after review: reads a rejection and matches it to findings, drafts your reply, uploads a build, withdraws or releases.",
+        "readOnly": false
+      },
+      {
+        "name": "test_run",
+        "title": "Test run in the Simulator (beta)",
+        "description": "Builds the app on your Mac and uses it in the Simulator the way App Review does: sign-in, paywall, purchase sheet, features and account deletion.",
+        "readOnly": false
+      },
+      {
+        "name": "store_setup",
+        "title": "App Store Connect: set up an app, or change a setting",
+        "description": "Sets up App Store Connect: in-app purchases and subscriptions, prices, age rating, App Privacy, review notes and the listing.",
+        "readOnly": false
+      },
+      {
+        "name": "add_app",
+        "title": "Add an app from App Store Connect",
+        "description": "Adds an app your App Store Connect key can see to AppScend.",
+        "readOnly": false
+      },
+      {
+        "name": "screenshots",
+        "title": "App Store screenshots",
+        "description": "Makes App Store screenshots in every required size from a Simulator run on your Mac.",
+        "readOnly": false
+      },
+      {
+        "name": "analyze",
+        "title": "Ask the Mac's agent for an analysis",
+        "description": "Has the coding agent on your Mac read what AppScend knows about part of the app and write what to do.",
+        "readOnly": false
+      },
+      {
+        "name": "use_analysis_action",
+        "title": "Act on an analysis's action",
+        "description": "Carries out one of an analysis's numbered actions, such as a code fix on a branch.",
+        "readOnly": false
+      },
+      {
+        "name": "connect_service",
+        "title": "Connect a service (on the Mac)",
+        "description": "Starts connecting a service such as App Store Connect or RevenueCat; the key is typed into a window on your Mac and stays in its Keychain.",
+        "readOnly": false
+      },
+      {
+        "name": "sync_data",
+        "title": "Read a service again",
+        "description": "Reads a connected service again for an app, on the Mac that holds its key.",
+        "readOnly": false
+      },
+      {
+        "name": "manage_connection",
+        "title": "Link, unlink or disconnect a service",
+        "description": "Links an app to a connected service's project by hand, unlinks it, or disconnects the service.",
+        "readOnly": false
+      },
+      {
+        "name": "answer_question",
+        "title": "Answer the Mac's question",
+        "description": "Answers a question a job on your Mac is waiting on, such as a choice or a demo account.",
+        "readOnly": false
+      },
+      {
+        "name": "mac",
+        "title": "Work on the Mac itself",
+        "description": "Jobs about your Mac, such as finding the app's code folders.",
+        "readOnly": false
+      },
+      {
+        "name": "website",
+        "title": "The app's website",
+        "description": "Checks and improves the app's website (support and privacy pages, reach).",
+        "readOnly": false
+      },
+      {
+        "name": "alerts",
+        "title": "Alert channels",
+        "description": "Sets where AppScend's alerts go (such as a rejection or the site going down) and shows the last ones sent.",
+        "readOnly": false
+      },
+      {
+        "name": "settings",
+        "title": "Settings",
+        "description": "Changes your AppScend settings, such as which coding agent on your Mac does fixes.",
+        "readOnly": false
+      },
+      {
+        "name": "find_action",
+        "title": "Find an action",
+        "description": "Finds what AppScend can do by words, across every tool, with each action's arguments.",
+        "readOnly": true
+      },
+      {
+        "name": "run_action",
+        "title": "Run an action",
+        "description": "Runs an action find_action found, with the same checks as calling the tool itself.",
+        "readOnly": false
+      }
+    ]
+  }
+}
