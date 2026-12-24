@@ -518,6 +518,22 @@
       "repository": "https://github.com/qaokss/claude-agents-view",
       "license": "MIT",
       "category": "productivity"
+    },
+    {
+      "name": "traceroot-observability",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/traceroot-ai/traceroot-claude-code-plugin.git",
+        "sha": "b17e2ead470299d6cc1deb38290b2d20caa92f7a"
+      },
+      "description": "Trace every Claude Code session to traceroot — turns, tools, sub-agents, tokens.",
+      "author": {
+        "name": "traceroot"
+      },
+      "homepage": "https://www.aitmpl.com/component/plugins/observability/traceroot-observability",
+      "repository": "https://github.com/traceroot-ai/traceroot-claude-code-plugin",
+      "license": "Apache-2.0",
+      "category": "observability"
     }
   ]
 }

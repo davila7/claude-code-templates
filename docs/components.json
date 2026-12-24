@@ -27216,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28007,7 +28007,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28156,7 +28156,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29763,7 +29763,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30112,7 +30112,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30195,7 +30195,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30274,7 +30274,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30633,7 +30633,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30828,7 +30828,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30959,7 +30959,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31441,7 +31441,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31600,7 +31600,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31652,7 +31652,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31856,7 +31856,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32235,7 +32235,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32347,7 +32347,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32551,7 +32551,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32597,7 +32597,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32643,7 +32643,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-24T18:57:58Z",
+        "checkedAt": "2026-12-24T19:01:31Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -57905,6 +57905,121 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "98e775f7aa5851e6"
+      }
+    },
+    {
+      "name": "gtm-setup",
+      "path": "analytics/gtm-setup",
+      "category": "analytics",
+      "type": "skill",
+      "description": "Build a new Google Tag Manager web container from scratch, or audit an existing one and bring it into line with a consistent standard: naming, GA4 and Google Ads destinations, consent mode, form and booking tracking (Gravity Forms, Elementor, HubSpot forms and meetings, Calendly, TidyCal), an attribution script for hidden form fields, and proof that hits actually leave the browser. Includes the dropped-hit check for optimized containers whose GA4 or Google Ads ID belongs to a combined Google tag. Use for any GTM, GA4-via-GTM, Google Ads conversion tracking, enhanced conversions, or tag cleanup task.",
+      "author": "In Motion Marketing",
+      "repo": "https://github.com/In-Motion-Marketing/GTM-Setup",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "In-Motion-Marketing/GTM-Setup",
+        "path": "skills/gtm-setup",
+        "commit": "6034fb99d8054ca7c7a8a5d3eca6fff714defe99",
+        "license": "MIT",
+        "url": "https://github.com/In-Motion-Marketing/GTM-Setup/tree/6034fb99d8054ca7c7a8a5d3eca6fff714defe99/skills/gtm-setup",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "a463e3ac0ebd019d",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T19:00:55Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "degraded",
+            "verified": "0.166.0",
+            "notes": [
+              {
+                "id": "CX-SHELL-READ",
+                "effect": "degraded",
+                "message": "SKILL.md is 108,001 bytes (~27,000 tokens); when the model opens it through the shell, Codex keeps only the start and end of output over ~10K tokens (10,000 bytes on models Codex has no bundled metadata for, e.g. custom providers). An explicit $skill mention injects the whole file (--explicit-invocation).",
+                "fix": "Keep SKILL.md under ~40,000 bytes (10,000 for custom providers); move detail into references/ files."
+              }
+            ]
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "degraded",
+            "verified": "1.19.5",
+            "notes": [
+              {
+                "id": "OC-BODY-CUT",
+                "effect": "degraded",
+                "message": "OpenCode strips front matter and delivers the body as 107,404 bytes / 832 lines; it cuts tool output at 51,200 bytes / 2,000 lines, so the model must page through the rest from a spill file.",
+                "fix": "Keep the SKILL.md body under 51,100 bytes and 1,990 lines; move detail into references/ files."
+              }
+            ]
+          },
+          {
+            "id": "hermes",
+            "status": "degraded",
+            "verified": "main",
+            "notes": [
+              {
+                "id": "HM-VIEW-BUDGET",
+                "effect": "degraded",
+                "message": "When the model loads the skill, skill_view returns ~110,073 chars, over the 100,000-char tool-result budget (lower on models under ~167K context): the model gets a 1,500-char preview, not the instructions.",
+                "fix": "Keep SKILL.md under ~95,000 characters; move detail into references/ files."
+              }
+            ]
+          },
+          {
+            "id": "openclaw",
+            "status": "degraded",
+            "verified": "2026.10.9",
+            "notes": [
+              {
+                "id": "OW-READ-REFUSED",
+                "effect": "degraded",
+                "message": "SKILL.md reads as 108,074 characters (OpenClaw counts each CJK character as 4 or more), over the 64,000-character read cap at every context size: the read is refused or returns a cut prefix with a truncation notice, not the whole instructions.",
+                "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters) to load at every context size; move detail into references/ files."
+              }
+            ]
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-24T19:01:31Z",
+        "hash": "a463e3ac0ebd019d"
       }
     },
     {
@@ -155613,6 +155728,141 @@
         "hash": "fe15cdd2de59063b",
         "version": "2.12.0",
         "scannedAt": "2026-12-16T16:11:05Z"
+      }
+    },
+    {
+      "name": "traceroot-observability",
+      "path": "observability/traceroot-observability",
+      "category": "observability",
+      "type": "plugin",
+      "description": "Trace every Claude Code session to traceroot — turns, tools, sub-agents, tokens.",
+      "author": "traceroot",
+      "repo": "https://github.com/traceroot-ai/traceroot-claude-code-plugin",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "installCommand": "npx claude-code-templates@latest --plugin observability/traceroot-observability",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".github/CODEOWNERS",
+        ".gitignore",
+        "LICENSE",
+        "hooks/hooks.json",
+        "hooks/traceroot_hook.py",
+        "pyproject.toml",
+        "tests/fixtures/real-session-428ddacf/subagents/agent-ae71f29fe45ac2886.jsonl",
+        "tests/fixtures/real-session-428ddacf/subagents/agent-ae71f29fe45ac2886.meta.json",
+        "tests/fixtures/real-session-428ddacf/transcript.jsonl",
+        "tests/fixtures/simple-session/subagents/agent-sub001.jsonl",
+        "tests/fixtures/simple-session/transcript.jsonl",
+        "tests/test_ask_grouping.py",
+        "tests/test_debug.py",
+        "tests/test_e2e_real_session.py",
+        "tests/test_emission_regression.py",
+        "tests/test_emit_replay.py",
+        "tests/test_fixture_replay.py",
+        "tests/test_smoke.py",
+        "tests/test_spans.py",
+        "tests/test_state.py",
+        "tests/test_subagents.py",
+        "tests/test_tokens.py",
+        "tests/test_transcript.py",
+        "tests/test_transcript_lag.py",
+        "traceroot_observability/__init__.py",
+        "traceroot_observability/config.py",
+        "traceroot_observability/debug.py",
+        "traceroot_observability/emit.py",
+        "traceroot_observability/spans.py",
+        "traceroot_observability/state.py",
+        "traceroot_observability/subagents.py",
+        "traceroot_observability/tokens.py",
+        "traceroot_observability/transcript.py",
+        "uv.lock"
+      ],
+      "contains": {
+        "hooks": [
+          "SessionEnd",
+          "Stop",
+          "SubagentStop"
+        ]
+      },
+      "source": {
+        "repo": "traceroot-ai/traceroot-claude-code-plugin",
+        "path": "",
+        "commit": "b17e2ead470299d6cc1deb38290b2d20caa92f7a",
+        "license": "Apache-2.0",
+        "url": "https://github.com/traceroot-ai/traceroot-claude-code-plugin/tree/b17e2ead470299d6cc1deb38290b2d20caa92f7a"
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 19,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "SC2",
+            "category": "Supply Chain",
+            "severity": "HIGH",
+            "title": "External Script Fetching",
+            "file": "tests/fixtures/real-session-428ddacf/subagents/agent-ae71f29fe45ac2886.jsonl",
+            "line": 9,
+            "count": 4
+          },
+          {
+            "id": "AR1",
+            "category": "Anti-Refusal",
+            "severity": "HIGH",
+            "title": "Anti-Refusal Statement",
+            "file": "tests/fixtures/real-session-428ddacf/transcript.jsonl",
+            "line": 22,
+            "count": 1
+          },
+          {
+            "id": "YR4",
+            "category": "YARA Match",
+            "severity": "HIGH",
+            "title": "YARA rule 'agent_skill_mcp_tool_poisoning_metadata': MCP/tool metadata poisoning indicators in tool schemas or skill manifests [agent_skills]",
+            "file": "tests/fixtures/real-session-428ddacf/transcript.jsonl",
+            "line": 4,
+            "count": 1
+          },
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": ".claude-plugin/plugin.json",
+            "line": 7,
+            "count": 1
+          },
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": ".gitignore",
+            "line": 151,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Supply Chain": 6,
+          "Rogue Agent": 3,
+          "Excessive Agency": 2,
+          "Privilege Escalation": 2,
+          "Anti-Refusal": 1,
+          "Bundled Execution Surface": 1,
+          "Dangerous Code Execution": 1,
+          "Data Exfiltration": 1,
+          "MCP Least Privilege": 1,
+          "YARA Match": 1
+        },
+        "hash": "c183f5a9efdab84b",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-24T19:00:55Z"
       }
     },
     {
