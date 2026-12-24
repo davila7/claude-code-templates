@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "blazly": {
+      "description": "Hosted MCP server for Blazly's SEO, GEO and AI visibility agents: site audits, keyword research, AI visibility across Google AI Overview, ChatGPT, Claude, Gemini and Grok, brand sentiment, blog writing and publishing to WordPress or Webflow. Needs a Blazly API key (Basic plan or above), created in the project under Connect AI tools. Docs: https://docs.blazly.ai/docs/blazly/mcp-tools",
+      "type": "http",
+      "url": "https://app.blazly.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BLAZLY_API_KEY}"
+      }
+    }
+  }
+}
