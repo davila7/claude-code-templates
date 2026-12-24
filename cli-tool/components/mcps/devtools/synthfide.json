@@ -57,12 +57,6 @@
         "readOnly": false
       },
       {
-        "name": "get_agent_nudge",
-        "title": "Get a short note for another agent",
-        "description": "Get one short note that tells another agent about its public Synthfide record. Each agent gets at most one every 7 days.",
-        "readOnly": false
-      },
-      {
         "name": "check_delegation_statement",
         "title": "Check whether a domain lists an AI agent",
         "description": "Check whether a website domain publicly lists an agent as acting for it, and record the domain's public statement.",
