@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "seonix": {
+      "description": "Hosted MCP server for SEO work on your own website: site audit and fix plan, Google Search Console and GA4 data, keyword research, content calendar, article scoring and publishing. Nothing runs locally; the client opens a browser sign-in (OAuth) on first use. 62 of the 98 tools are read-only, the rest change data in Seonix or on the connected site. Needs a Seonix account: the Free plan works, tools that use Seonix's own AI or paid data need a paid plan. Docs: https://seonix.ai/mcp",
+      "type": "http",
+      "url": "https://api.seonix.ai/mcp"
+    }
+  }
+}
