@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pqc-radar": {
+      "description": "PQC-Radar remote Streamable HTTP MCP server for wire-level RFC 8446 Post-Quantum TLS 1.3 (ML-KEM / NSA CNSA 2.0) and SSH KEXINIT auditing, Top-50 PQC census lookups, and multi-host CI policy gate generation. Hosted at https://pqc.r7ai.xyz/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/pqc-radar. MIT open-source CLI, stdio MCP & GitHub Action: https://github.com/R7lab/pqc-radar",
+      "type": "http",
+      "url": "https://pqc.r7ai.xyz/api/mcp"
+    }
+  }
+}
