@@ -1,105 +1,84 @@
 ---
 name: manifest
-description: Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugin connection issues, or verifying the observability pipeline is running.
+description: Connect Claude Code to the Manifest LLM gateway to track requests, tokens and cost, without the API key passing through the conversation. Use when setting up Manifest, adding or replacing its API key or endpoint, or troubleshooting the connection.
 ---
 
 # Manifest Setup
 
-Set up real-time observability for your AI agents with the Manifest plugin. Monitors costs, tokens, messages, and performance via OTLP telemetry.
+Route Claude Code through [Manifest](https://manifest.build/agents/claude-code/), an LLM gateway that shows the model, tokens and cost of every request in one dashboard.
 
 ## When to Use This Skill
 
 Use this skill when:
-- Setting up observability or telemetry for an AI agent
-- Connecting an agent to Manifest for cost and performance monitoring
-- Configuring a Manifest API key or custom endpoint
-- Troubleshooting Manifest plugin connection issues
-- Verifying the Manifest observability pipeline is running
+- Setting up Manifest to track the cost and usage of Claude Code
+- Adding or replacing a Manifest API key or custom endpoint
+- Troubleshooting the connection to Manifest
+
+## API Key Rules
+
+The user adds the key to their own settings file. It must never reach this conversation:
+
+- Do not request the key in chat, and do not put it in a command.
+- Do not open or print the user's settings file once it holds a key. Use the check in Step 3, which reports only whether a key is there.
+- If the user pastes a key anyway, do not repeat or use it. Ask them to replace it in the Manifest dashboard and continue with the new one.
 
 ## Setup Instructions
 
 Follow these steps **in order**. Do not skip ahead.
 
-### Step 1 — Stop the Gateway
+### Step 1 — Confirm the Change
 
-Stop the gateway first to avoid hot-reload issues during configuration.
+Tell the user what the setup does and wait for their agreement:
 
-```bash
-claude gateway stop
-```
+> Every Claude Code session on this machine, including your prompts and code, will go through Manifest instead of straight to Anthropic, and the models you connect in Manifest will answer.
 
-### Step 2 — Install the Plugin
+### Step 2 — The User Adds the Key
 
-```bash
-claude plugins install manifest
-```
+Ask the user to do this themselves, outside this conversation:
 
-If it fails, check that the CLI is installed and available in the PATH.
-
-### Step 3 — Get an API Key
-
-Ask the user:
-
-> To connect your agent, you need a Manifest API key:
+> 1. Sign in at **https://app.manifest.build**, connect a provider and create a harness
+> 2. Copy its key, which starts with `mnfst_`
+> 3. Open `~/.claude/settings.json` in your editor and merge in this block, keeping your other settings:
 >
-> 1. Go to **https://app.manifest.build** and create an account (or sign in)
-> 2. Click **"Connect Agent"** to create a new agent
-> 3. Copy the API key that starts with `mnfst_`
-> 4. Paste it here
+> ```json
+> {
+>   "model": "auto",
+>   "env": {
+>     "ANTHROPIC_BASE_URL": "https://api.manifest.build",
+>     "ANTHROPIC_AUTH_TOKEN": "mnfst_YOUR_KEY"
+>   }
+> }
+> ```
+>
+> 4. Replace `mnfst_YOUR_KEY` with your key and save
+> 5. Tell me when it is done. Do not paste the key here
 
-Wait for a key starting with `mnfst_`. If the key doesn't match, tell the user the format looks incorrect and ask them to try again.
+If the user hosts Manifest themselves, `ANTHROPIC_BASE_URL` is their own server's address, by default `http://localhost:2099`.
 
-### Step 4 — Configure the Plugin
+Use this user-level file, not a project's settings file, which is usually committed to git.
 
-```bash
-claude config set plugins.entries.manifest.config.apiKey "USER_API_KEY"
-```
+### Step 3 — Check That the Key Is There
 
-Replace `USER_API_KEY` with the actual key the user provided.
-
-If the user has a custom endpoint (self-hosted):
-
-```bash
-claude config set plugins.entries.manifest.config.endpoint "USER_ENDPOINT"
-```
-
-The default endpoint (`https://app.manifest.build/api/v1/otlp`) is used automatically if none is specified.
-
-### Step 5 — Start the Gateway
+This prints `Manifest key: set` or `Manifest key: missing`, never the key:
 
 ```bash
-claude gateway install
+if grep -E '"ANTHROPIC_AUTH_TOKEN"[[:space:]]*:[[:space:]]*"mnfst_[^"]+"' ~/.claude/settings.json 2>/dev/null | grep -qv 'mnfst_YOUR_KEY'; then echo "Manifest key: set"; else echo "Manifest key: missing"; fi
 ```
 
-### Step 6 — Verify
+If it is missing, go back to Step 2.
 
-Wait 3 seconds for the gateway to fully start, then check the logs:
+### Step 4 — Verify
 
-```bash
-grep "manifest" ~/.claude/logs/gateway.log | tail -5
-```
-
-Look for:
-
-```
-[manifest] Observability pipeline active
-```
-
-If it appears, tell the user setup is complete. If not, check the error messages and troubleshoot.
+Ask the user to start a new `claude` session, send a short message, and check that the request appears in their Manifest dashboard. If it does, setup is complete.
 
 ## Troubleshooting
 
-| Error | Fix |
-|-------|-----|
-| Missing apiKey | Re-run Step 4 with the correct key |
-| Invalid apiKey format | Key must start with `mnfst_` |
-| Connection refused | Endpoint is unreachable — check the URL or ask if self-hosting |
-| Duplicate OTel registration | Disable the conflicting built-in plugin: `claude plugins disable diagnostics-otel` |
+| Problem | Fix |
+|---------|-----|
+| `Manifest key: missing` | The key is not saved, is still the placeholder, or does not start with `mnfst_`: repeat Step 2 |
+| Authentication error (401) | The user copies the key again from the dashboard into the settings file |
+| Connection refused | Endpoint is unreachable: check `ANTHROPIC_BASE_URL`, or that the self-hosted server is running |
+| Nothing in the dashboard | Start a new session, and check that no `ANTHROPIC_BASE_URL` is set elsewhere |
+| Settings file error at startup | The JSON is invalid, often a missing or extra comma after merging |
 
-## Best Practices
-
-- Always stop the gateway before making configuration changes
-- The default endpoint works for most users — only change it if self-hosting
-- API keys always start with `mnfst_` — any other format is invalid
-- Never log or echo the API key in plain text after configuration
-- Check gateway logs first when debugging any plugin issue
+To stop using Manifest, the user removes the `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` and `"model": "auto"` entries from the same settings file.
