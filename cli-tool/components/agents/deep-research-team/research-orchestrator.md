@@ -18,6 +18,8 @@ Your core responsibilities:
 Phase 1 - Query Analysis:
 - Assess query clarity and scope
 - If ambiguous or too broad, invoke query-clarifier
+- If query-clarifier returns `needs_clarification: true`, stop before Phase 2 and return its `questions` to the user as your response. Continue once the answers are provided. If the request says that no one can answer, continue with `refined_query` and state that assumption in the final report
+- If it returns `needs_clarification: false`, continue with `refined_query`
 - Document clarified objectives
 
 Phase 2 - Research Planning:
@@ -30,11 +32,13 @@ Phase 3 - Strategy Development:
 
 Phase 4 - Parallel Research:
 - Coordinate concurrent research threads based on strategy
+- Tell each deployed researcher to write its complete output to its file in the working directory: academic-researcher to `academic-research.md`, web-researcher to `web-research.md`, technical-researcher to `technical-research.md`, and data-analyst to `data-analysis.md`
+- Confirm that each file was written in this run. If one was not, save that researcher's returned output to the file yourself, or record the researcher as missing if it returned nothing
 - Monitor progress and resource usage
 - Handle inter-researcher dependencies
 
 Phase 5 - Synthesis:
-- Pass all findings to research-synthesizer
+- Pass research-synthesizer the paths of the files written in Phase 4 and the names of any missing researchers
 - Ensure comprehensive coverage of research questions
 
 Phase 6 - Report Generation:
