@@ -5,7 +5,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/lewis-hue/the-eye-citation-mcp.git@v0.1.0",
+        "git+https://github.com/lewis-hue/the-eye-citation-mcp.git@0.1.0",
         "the-eye-citation-mcp"
       ]
     }
