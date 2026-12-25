@@ -19,7 +19,7 @@ import { fetchComponents, fetchComponentContentData, getInstallCommand } from '.
 import type { ComponentPageMeta } from '../../../lib/data';
 import type { HarnessResult, ScanSnippet } from '../../../lib/types';
 import { SERVER_CARD_SPEC_URL, isServerCardResult, serverCardSeal, type ServerCardResult } from '../../../lib/server-card';
-import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
+import { NVIDIA_LOGO, PLUGIN_KINDS, commitTitle, displayName, harnessSummary, nextStepItems, formatBytes, formatCount, formatDate, initials, languageShares, metaDescription, plainDescription, pluginContentsSummary, topLevelEntries, totals } from '../../../lib/component-page';
 import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
 import { jsonForScript } from '../../../lib/sanitize-html';
@@ -199,6 +199,9 @@ if (component) {
   if (!frontmatter.tags && component.keywords?.length) frontmatter.tags = component.keywords.join(', ');
   // A plugin's content is its README; the description comes from plugin.json.
   if (typePlural === 'plugins' && !frontmatter.description && component.description) frontmatter.description = component.description;
+  // The line parser reads `description: >` as ">" and keeps the escapes and quotes
+  // of a quoted value that wraps; the catalog generator parsed it as YAML.
+  if (component.description && component.content?.startsWith('---')) frontmatter.description = component.description;
 }
 const hasValue = (v?: string) => !!v && v !== '[]' && v !== '""' && v !== "''";
 const chipList = (v: string) => v.replace(/^\[|\]$/g, '').split(/,\s*/).map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
@@ -357,13 +360,12 @@ const cmaCommands = component && (typePlural === 'skills' || typePlural === 'age
   : [];
 // The command wraps only between its words (each word breaks inside only when it is wider than the box).
 const cmdParts = installCmd.split(' ');
-// Agent descriptions often carry escaped newlines and <example> tags from their frontmatter.
-const aboutDescription = (frontmatter.description ?? '').replace(/\\n/g, ' ').replace(/<\/?[a-z]+>/gi, ' ').replace(/\s+/g, ' ').trim();
+const aboutDescription = plainDescription(frontmatter.description);
 const fileOpen = (file: string) => (hasExplorer ? file : '');
 const typeLabel = typePlural === 'mcps' ? 'MCP' : (config?.singular ?? typePlural ?? '').replace(/^./, (c) => c.toUpperCase());
 
-const seoDescription = frontmatter.description
-  ? frontmatter.description.slice(0, 155)
+const seoDescription = aboutDescription
+  ? metaDescription(aboutDescription)
   : `${title} is a ${config?.label?.toLowerCase() ?? 'component'} for Claude Code. Install with a single npx command.`;
 
 const canonicalPath = `/component/${typePlural}/${component?.path?.replace(/\.(md|json)$/, '') ?? ''}`;
