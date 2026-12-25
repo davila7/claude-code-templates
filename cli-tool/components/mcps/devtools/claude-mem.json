@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "claude-mem": {
-      "description": "Persistent cross-session memory for AI coding agents via hosted Streamable HTTP MCP (Apache-2.0, https://github.com/thedotmack/claude-mem). Connects directly to https://cmem.ai/api/mcp using OAuth 2.1 PKCE and RFC 7591 dynamic client registration (sign in on first connect; zero static API keys and zero local plugin or worker setup required). Provides explicit memory save and 3-step progressive disclosure recall (search -> timeline -> get_observations) with per-project isolation.",
+      "description": "Persistent cross-session memory for Claude Code via Claude-Mem hosted Streamable HTTP (OAuth 2.1). Requires a cmem.ai account with Cloud Sync enabled and synced memories; saving requires explicit write-scope consent (read-only otherwise).",
       "type": "http",
       "url": "https://cmem.ai/api/mcp"
     }
