@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chargebackdesk": {
+      "description": "Official ChargebackDesk remote MCP server for Stripe chargebacks and disputes: inspect each dispute with its deadline, answer evidence questions from your own records, and review draft responses. Responses are sent only from the ChargebackDesk website, by your tap or Autopilot; no assistant tool sends a response or moves money. Connects via Streamable HTTP with OAuth at https://app.thechargebackdesk.com/mcp. Docs: https://thechargebackdesk.com/assistants/mcp.",
+      "type": "http",
+      "url": "https://app.thechargebackdesk.com/mcp"
+    }
+  }
+}
