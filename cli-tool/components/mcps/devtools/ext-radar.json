@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ext-radar": {
+      "description": "EXT-Radar remote Streamable HTTP MCP server for Chrome Extension Manifest V3 (MV3) binary CRX3 manifest.json security auditing, 0-100 deterministic risk scoring, broad host access (<all_urls>) & high-risk permission detection, 311.6M-install Top-30 census queries, and multi-extension enterprise CI policy gate generation. Hosted at https://r7ai.xyz/ext/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/ext-radar. MIT open-source CLI, Docker stdio MCP & GitHub Action: https://github.com/R7lab/ext-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/ext/api/mcp"
+    }
+  }
+}
