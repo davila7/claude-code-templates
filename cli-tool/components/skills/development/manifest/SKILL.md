@@ -1,105 +1,86 @@
 ---
 name: manifest
-description: Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugin connection issues, or verifying the observability pipeline is running.
+description: Connect Claude Code to the Manifest LLM gateway to track requests, tokens and cost, without the API key passing through the conversation. Use when setting up Manifest, adding or replacing its API key or endpoint, or troubleshooting the connection.
 ---
 
 # Manifest Setup
 
-Set up real-time observability for your AI agents with the Manifest plugin. Monitors costs, tokens, messages, and performance via OTLP telemetry.
+Route Claude Code through [Manifest](https://manifest.build/), an LLM gateway that shows the model, tokens and cost of every request in one dashboard.
 
 ## When to Use This Skill
 
 Use this skill when:
-- Setting up observability or telemetry for an AI agent
-- Connecting an agent to Manifest for cost and performance monitoring
-- Configuring a Manifest API key or custom endpoint
-- Troubleshooting Manifest plugin connection issues
-- Verifying the Manifest observability pipeline is running
+- Setting up Manifest to track the cost and usage of Claude Code
+- Adding or replacing a Manifest API key or custom endpoint
+- Troubleshooting the connection to Manifest
+
+## API Key Rules
+
+The user adds the key to their own settings. It must never reach this conversation:
+
+- Do not request the key in chat, and do not put it in a command.
+- Leave the user's settings file and environment variables alone: do not open, search or print them. The check in Step 3 reports only whether a key is there.
+- If the user pastes a key anyway, do not repeat or use it. Ask them to replace it in the Manifest dashboard and continue with the new one.
 
 ## Setup Instructions
 
-Follow these steps **in order**. Do not skip ahead.
+Follow these steps **in order**. Do not skip ahead. If the user has already added the key and asks you to check it, start at Step 3.
 
-### Step 1 — Stop the Gateway
+### Step 1 — Confirm the Change
 
-Stop the gateway first to avoid hot-reload issues during configuration.
+Tell the user what the setup does and wait for their agreement:
 
-```bash
-claude gateway stop
-```
+> Every Claude Code session on this machine, including your prompts and code, will go through Manifest instead of straight to Anthropic, and the models you connect in Manifest will answer.
 
-### Step 2 — Install the Plugin
+### Step 2 — The User Adds the Key
 
-```bash
-claude plugins install manifest
-```
+If the user hosts Manifest themselves, first replace `https://app.manifest.build` in both places below with their own server's address, by default `http://localhost:2099`. The key must come from that server's own dashboard: a key from the cloud one does not work there.
 
-If it fails, check that the CLI is installed and available in the PATH.
+Ask the user to do this themselves, outside this conversation:
 
-### Step 3 — Get an API Key
-
-Ask the user:
-
-> To connect your agent, you need a Manifest API key:
+> 1. Sign in at **https://app.manifest.build**, connect a provider and create a harness
+> 2. Copy its key, which starts with `mnfst_`
+> 3. Open your user-level `settings.json` for Claude Code in your editor ([where it is](https://code.claude.com/docs/en/settings)), or create it, and merge in this block, keeping your other settings:
 >
-> 1. Go to **https://app.manifest.build** and create an account (or sign in)
-> 2. Click **"Connect Agent"** to create a new agent
-> 3. Copy the API key that starts with `mnfst_`
-> 4. Paste it here
+> ```json
+> {
+>   "model": "auto",
+>   "env": {
+>     "ANTHROPIC_BASE_URL": "https://app.manifest.build",
+>     "ANTHROPIC_AUTH_TOKEN": "mnfst_YOUR_KEY"
+>   }
+> }
+> ```
+>
+> 4. Replace `mnfst_YOUR_KEY` with your key and save
+> 5. Start a new `claude` session in this same folder and ask it to check the Manifest key. Do not paste the key there. A notice that the model `auto` isn't recognized is expected
+>
+> If that session keeps retrying, or ends with `Please run /login · API Error: 401`, do not log in: the key is wrong or still the placeholder. Copy it again from the dashboard into the settings file. Claude cannot answer in any session until this is fixed or the block is removed.
 
-Wait for a key starting with `mnfst_`. If the key doesn't match, tell the user the format looks incorrect and ask them to try again.
+Use the user-level file, not a project's settings file, which is usually committed to git.
 
-### Step 4 — Configure the Plugin
+### Step 3 — Check That the Key Is There
 
-```bash
-claude config set plugins.entries.manifest.config.apiKey "USER_API_KEY"
-```
-
-Replace `USER_API_KEY` with the actual key the user provided.
-
-If the user has a custom endpoint (self-hosted):
-
-```bash
-claude config set plugins.entries.manifest.config.endpoint "USER_ENDPOINT"
-```
-
-The default endpoint (`https://app.manifest.build/api/v1/otlp`) is used automatically if none is specified.
-
-### Step 5 — Start the Gateway
+In the new session, run this. It prints `Manifest key: set` or `Manifest key: missing`, never the key:
 
 ```bash
-claude gateway install
+case "$ANTHROPIC_AUTH_TOKEN" in mnfst_YOUR_KEY) echo "Manifest key: missing" ;; mnfst_*) echo "Manifest key: set" ;; *) echo "Manifest key: missing" ;; esac
 ```
 
-### Step 6 — Verify
+If it is missing, go back to Step 2.
 
-Wait 3 seconds for the gateway to fully start, then check the logs:
+### Step 4 — Verify
 
-```bash
-grep "manifest" ~/.claude/logs/gateway.log | tail -5
-```
-
-Look for:
-
-```
-[manifest] Observability pipeline active
-```
-
-If it appears, tell the user setup is complete. If not, check the error messages and troubleshoot.
+Ask the user to check that the request appears in their Manifest dashboard. If it does, setup is complete.
 
 ## Troubleshooting
 
-| Error | Fix |
-|-------|-----|
-| Missing apiKey | Re-run Step 4 with the correct key |
-| Invalid apiKey format | Key must start with `mnfst_` |
-| Connection refused | Endpoint is unreachable — check the URL or ask if self-hosting |
-| Duplicate OTel registration | Disable the conflicting built-in plugin: `claude plugins disable diagnostics-otel` |
+| Problem | Fix |
+|---------|-----|
+| `Manifest key: missing` | The key is not saved, is still the placeholder, or does not start with `mnfst_`: repeat Step 2 |
+| Authentication error (401) in the new session | The key is wrong, is still the placeholder, or comes from another Manifest server than `ANTHROPIC_BASE_URL`: the user copies it again from that server's dashboard into the settings file |
+| Connection refused | Endpoint is unreachable: the user checks `ANTHROPIC_BASE_URL`, or that the self-hosted server is running |
+| Nothing in the dashboard | The user starts a new session, and checks that the project's own settings files do not set another `ANTHROPIC_BASE_URL` |
+| Settings file error at startup | The JSON is invalid, often a missing or extra comma after merging |
 
-## Best Practices
-
-- Always stop the gateway before making configuration changes
-- The default endpoint works for most users — only change it if self-hosting
-- API keys always start with `mnfst_` — any other format is invalid
-- Never log or echo the API key in plain text after configuration
-- Check gateway logs first when debugging any plugin issue
+To stop using Manifest, the user removes the `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` and `"model": "auto"` entries from the same settings file, then restarts every open `claude` session: a running one keeps sending to Manifest.
