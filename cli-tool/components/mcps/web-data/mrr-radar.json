@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mrr-radar": {
+      "description": "MRR-Radar remote Streamable HTTP MCP server for sub-2ms Stripe/RevenueCat/Paddle/Whop-verified SaaS MRR leaderboards, active TrustMRR /acquire M&A deal screening with live annualized revenue multiples and 30-day profit margins, and full startup valuation dossiers with tech stack and founder X leads. Hosted at https://r7ai.xyz/mrr/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/mrr-radar. MIT open-source CLI & Docker stdio MCP: https://github.com/R7lab/mrr-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/mrr/api/mcp"
+    }
+  }
+}
