@@ -1,12 +1,100 @@
 {
   "mcpServers": {
     "blazly": {
-      "description": "Hosted MCP server for Blazly's SEO, GEO and AI visibility agents: site audits, keyword research, AI visibility across Google AI Overview, ChatGPT, Claude, Gemini and Grok, brand sentiment, blog writing and publishing to WordPress or Webflow. Needs a Blazly API key (Basic plan or above), created in the project under Connect AI tools. Docs: https://docs.blazly.ai/docs/blazly/mcp-tools",
+      "description": "Hosted MCP server for Blazly's SEO, GEO and AI visibility agents: site audits, keyword research, AI visibility across Google AI Overview, ChatGPT, Claude, Gemini and Grok, brand sentiment, blog writing and publishing to WordPress or Webflow. Needs a Blazly API key (Basic plan or above), created in the project under Connect AI tools. Set BLAZLY_API_KEY in Claude Code's environment before starting it, because the configuration reads the key from that environment variable. Docs: https://docs.blazly.ai/docs/blazly/mcp-tools",
       "type": "http",
       "url": "https://app.blazly.ai/mcp",
       "headers": {
         "Authorization": "Bearer ${BLAZLY_API_KEY}"
       }
     }
+  },
+  "mcpTools": {
+    "blazly": [
+      {
+        "name": "get_project",
+        "description": "Shows the project this connection uses: name, website, brand and which integrations are connected."
+      },
+      {
+        "name": "keyword_research",
+        "description": "Search volume, keyword difficulty, CPC, trend and related keywords for one keyword."
+      },
+      {
+        "name": "site_audit",
+        "description": "Full technical and on-page SEO audit (crawls the sitemap, 200+ checks). Takes several minutes."
+      },
+      {
+        "name": "write_seo_blog",
+        "description": "Researches and writes a long-form SEO/AEO article in the brand's voice. Returns title, meta description, slug and HTML."
+      },
+      {
+        "name": "write_geo_blog",
+        "description": "Writes a GEO article built to be cited by AI assistants (citations, FAQs, entity-rich)."
+      },
+      {
+        "name": "humanize_text",
+        "description": "Rewrites an article or landing page copy so it reads naturally."
+      },
+      {
+        "name": "find_ranking_opportunities",
+        "description": "Winnable long-tail keywords a website can realistically rank for."
+      },
+      {
+        "name": "find_backlinks",
+        "description": "Editorial backlink prospects (sites, pages and angles) for a keyword."
+      },
+      {
+        "name": "serp_tracking",
+        "description": "Top ranking pages and keywords for a domain in Google."
+      },
+      {
+        "name": "ai_visibility",
+        "description": "How a website shows up in Google AI Overview, ChatGPT, Claude, Gemini and Grok answers."
+      },
+      {
+        "name": "brand_sentiment",
+        "description": "How AI assistants describe and feel about a brand."
+      },
+      {
+        "name": "competitor_research",
+        "description": "Compares competitor websites to yours on SEO and AI visibility."
+      },
+      {
+        "name": "prompt_research",
+        "description": "Estimated AI-search volume for a prompt across AI assistants."
+      },
+      {
+        "name": "local_seo_audit",
+        "description": "Google Business Profile audit and local SEO checklist."
+      },
+      {
+        "name": "find_b2b_leads",
+        "description": "Companies and contacts that match an ideal customer profile."
+      },
+      {
+        "name": "search_console_and_analytics",
+        "description": "Answers questions with the project's real Search Console and GA4 data. Requires Google to be connected."
+      },
+      {
+        "name": "get_task_result",
+        "description": "Checks a long-running task. Returns the report (and the article, for blog writers) once done."
+      },
+      {
+        "name": "publish_post",
+        "description": "Publishes an article live or as a draft on the project's connected WordPress, Webflow or custom site."
+      },
+      {
+        "name": "schedule_task",
+        "description": "Schedules Blazly work once, daily or weekly, up to 30 days ahead. Can chain up to 4 steps, such as writing an article and then publishing it."
+      },
+      {
+        "name": "list_scheduled_tasks",
+        "description": "Lists the project's scheduled tasks and their recent runs."
+      },
+      {
+        "name": "cancel_scheduled_task",
+        "description": "Cancels a scheduled task."
+      }
+    ]
   }
 }
