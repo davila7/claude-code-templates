@@ -1,9 +1,9 @@
 {
-  "repo": "starCarlos/shopping-check",
+  "repo": "Suvun/shopping-check",
   "path": "",
-  "commit": "eea1ff9f4f4080ef3aedebe6cb96579ac5e7b33f",
+  "commit": "9aef4ef990f8bddc6c86cc3e1796e5f61e4999ee",
   "license": "MIT",
-  "author": "starCarlos",
+  "author": "Suvun",
   "include": [
     "SKILL.md",
     "scripts",
