@@ -76,7 +76,7 @@
         "id": "openai-ai-foundations-dnq5w",
         "kind": "course",
         "title": "AI Foundations",
-        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
+        "description": "Learn the basics of AI, large language models, and ChatGPT.",
         "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
       },
       {
@@ -86,15 +86,15 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Applied AI",
-          "Foundations"
+          "AI",
+          "Applied"
         ],
         "source": "openai-academy",
         "price": null,
         "id": "openai-applied-ai-foundations-szsmv",
         "kind": "course",
         "title": "Applied AI Foundations",
-        "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
+        "description": "Turn a recurring task into a repeatable workflow.",
         "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv"
       },
       {
@@ -104,7 +104,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agents",
+          "AI",
           "Workflows"
         ],
         "source": "openai-academy",
@@ -112,7 +112,7 @@
         "id": "openai-agents-and-workflows-y0qoc",
         "kind": "course",
         "title": "Agents and Workflows",
-        "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
+        "description": "Practice directing agents through structured work.",
         "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc"
       },
       {
@@ -141,7 +141,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Applications"
+          "Evaluation"
         ],
         "source": "openai-academy",
         "price": null,
@@ -158,8 +158,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Agents",
-          "Systems"
+          "AI",
+          "Design"
         ],
         "source": "openai-academy",
         "price": null,
@@ -176,8 +176,8 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Retrieval-Augmented Generation",
-          "AI"
+          "AI",
+          "Retrieval"
         ],
         "source": "openai-academy",
         "price": null,
@@ -212,8 +212,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Codex",
-          "AI"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -230,8 +229,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Codex",
-          "Workflows"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -248,8 +246,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Codex",
-          "Governed Teams"
+          "Codex"
         ],
         "source": "openai-academy",
         "price": null,
@@ -285,7 +282,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Educators"
+          "Education"
         ],
         "source": "openai-academy",
         "price": null,
@@ -303,7 +300,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Students"
+          "Education"
         ],
         "source": "openai-academy",
         "price": null,
