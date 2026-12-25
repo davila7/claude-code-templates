@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-24T03:18:35.043842+00:00",
-  "totalJobs": 1396,
+  "lastUpdated": "2026-12-25T03:12:24.315462+00:00",
+  "totalJobs": 1390,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,418 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "gr-coast-6212510004",
+      "company": "Coast",
+      "position": "Staff Product Manager, Corporate Spend",
+      "location": "New York City, New York",
+      "locations": [
+        "New York City, New York"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Coast is building the smart financial infrastructure powering America's fleets. AI is fundamentally changing how fleets run their financial operations, and we're shaping the tools this new era requires. Founded in 2020, Coast has become the payments and expense management platform of choice for the...",
+      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6212510004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6212510004",
+      "postedAt": "2026-12-24T15:25:03-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-coast-6251205004",
+      "company": "Coast",
+      "position": "AI Operations Engineer ",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "$150,000 - $180,000",
+      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
+      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251205004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251205004",
+      "postedAt": "2026-12-24T15:25:01-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-coast-6251426004",
+      "company": "Coast",
+      "position": "Staff Product Designer",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Coast, is building the smart financial infrastructure powering America's fleets. AI is fundamentally changing how fleets run their financial operations, and we're shaping the tools this new era requires. Founded in 2020, Coast has become the payments and expense management platform of choice for...",
+      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251426004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251426004",
+      "postedAt": "2026-12-24T15:25:01-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-coast-6267274004",
+      "company": "Coast",
+      "position": "Engineer, Platform",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "$160,000 – $215,000",
+      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
+      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6267274004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6267274004",
+      "postedAt": "2026-12-24T15:25:00-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "AWS",
+        "Kubernetes",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-coast-6251527004",
+      "company": "Coast",
+      "position": "Operations Engineer ",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "$150,000 - $180,000",
+      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
+      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251527004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251527004",
+      "postedAt": "2026-12-24T15:25:00-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-brex-8999765002",
+      "company": "Brex",
+      "position": "Senior Product Marketing Manager",
+      "location": "San Francisco, California, United States",
+      "locations": [
+        "San Francisco, California, United States"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Why join us Brex is the intelligent finance platform that enables companies to spend smarter and move faster in more than 200 markets. By combining global corporate cards and banking with intuitive spend management, bill pay, and travel software, Brex enables founders and finance teams to...",
+      "applyUrl": "https://www.brex.com/careers/8999765002?gh_jid=8999765002",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.brex.com/careers/8999765002?gh_jid=8999765002",
+      "postedAt": "2026-12-24T15:01:47-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": "https://brex.com/favicon.ico"
+    },
+    {
+      "id": "anth-5228463008",
+      "company": "Anthropic",
+      "position": "Support Engineer",
+      "location": "San Francisco, CA · New York City, NY · Seattle, WA",
+      "locations": [
+        "San Francisco, CA",
+        "New York City, NY",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We are hiring Support Engineers to serve as the named, dedicated Product Support point of contact for Anthropic's most strategic enterprise customers. As a Support Engineer, you'll be providing high-touch, deeply contextual support to a defined book of accounts — embedded in your customers' shared...",
+      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5228463008",
+      "source": "Anthropic",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5228463008",
+      "postedAt": "2026-12-24T13:42:57-05:00",
+      "tags": [
+        "Claude Code",
+        "JavaScript",
+        "Python",
+        "AWS",
+        "GCP",
+        "Anthropic"
+      ],
+      "companyIcon": "https://www.anthropic.com/favicon.ico"
+    },
+    {
+      "id": "as-lemrock-06a7236b-7805-418e-be02-7919025b03eb",
+      "company": "Lemrock",
+      "position": "AI R&D (Intern)",
+      "location": "Paris",
+      "locations": [
+        "Paris"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "WHO WE ARE\n\nLemrock builds the infrastructure of agentic commerce.\n\nTomorrow, consumers won't just buy on e-commerce websites. They will discover, compare and purchase directly inside conversational AI interfaces like ChatGPT, Perplexity, and a growing long tail of specialized AI assistants.\n\nFor...",
+      "applyUrl": "https://jobs.ashbyhq.com/lemrock/06a7236b-7805-418e-be02-7919025b03eb",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/lemrock/06a7236b-7805-418e-be02-7919025b03eb",
+      "postedAt": "2026-12-24T12:45:44.241+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-sonyinteractiveentertainmentglobal-6286139004",
+      "company": "PlayStation Global",
+      "position": "Senior Software Eng",
+      "location": "United States, San Diego, CA",
+      "locations": [
+        "United States, San Diego, CA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Why Sony Interactive Entertainment? Sony Interactive Entertainment isn’t just the Best Place to Play — it’s also the Best Place to Work. Sony Interactive Entertainment (SIE) is the company behind the PlayStation brand. As a subsidiary of Sony Group Corporation, we’re part of a proud legacy of...",
+      "applyUrl": "https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal/jobs/6286139004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal/jobs/6286139004",
+      "postedAt": "2026-12-24T11:39:21-05:00",
+      "tags": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "Java",
+        "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-intercom-8509526",
+      "company": "Intercom",
+      "position": "Staff Product Designer, Web Foundations",
+      "location": "Berlin, Germany · Dublin, Ireland · London, England",
+      "locations": [
+        "Berlin, Germany",
+        "Dublin, Ireland",
+        "London, England"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Fin , now part of Salesforce, is on a mission to help businesses provide perfect customer experiences. Our AI Agent Fin is the highest-performing AI Customer Agent on the market today, enabling businesses to deliver impeccable, always-on customer support across the customer journey, from service,...",
+      "applyUrl": "https://job-boards.greenhouse.io/intercom/jobs/8509526",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/intercom/jobs/8509526",
+      "postedAt": "2026-12-24T09:49:14-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": "https://intercom.com/favicon.ico"
+    },
+    {
+      "id": "gr-gitlab-8999384002",
+      "company": "GitLab",
+      "position": "Senior Revenue Analytics Analyst ",
+      "location": "Remote, United States",
+      "locations": [
+        "Remote, United States"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the...",
+      "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8999384002",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8999384002",
+      "postedAt": "2026-12-24T09:48:59-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "MCP"
+      ],
+      "companyIcon": "https://gitlab.com/favicon.ico"
+    },
+    {
+      "id": "gr-databento-8406501",
+      "company": "Databento",
+      "position": "Senior Design Engineer",
+      "location": "Remote US",
+      "locations": [
+        "Remote US"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Databento is challenging decades of convention in an industry dominated by legacy institutions and brands. We anticipate that within two years, more finance professionals will know how to use Databento than a Bloomberg terminal. This is a rare opportunity to shape a generational shift in how the...",
+      "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
+      "postedAt": "2026-12-24T06:42:10-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-hud-ed3cca5d-1662-4312-9756-8cb61d63d4cf",
+      "company": "Hud",
+      "position": "Product Manager, Platform",
+      "location": "San Francisco · Singapore · Remote (Asia) · Remote (North America)",
+      "locations": [
+        "San Francisco",
+        "Singapore",
+        "Remote (Asia)",
+        "Remote (North America)"
+      ],
+      "remote": true,
+      "salary": "$100K – $225K",
+      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
+      "applyUrl": "https://jobs.ashbyhq.com/hud/ed3cca5d-1662-4312-9756-8cb61d63d4cf",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/hud/ed3cca5d-1662-4312-9756-8cb61d63d4cf",
+      "postedAt": "2026-12-24T04:05:27.772+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-hud-c7910863-f102-46df-9adb-f70afed28820",
+      "company": "Hud",
+      "position": "Product Manager, Marketplace",
+      "location": "San Francisco · Singapore · Remote (Asia) · Remote (North America)",
+      "locations": [
+        "San Francisco",
+        "Singapore",
+        "Remote (Asia)",
+        "Remote (North America)"
+      ],
+      "remote": true,
+      "salary": "$100K – $225K",
+      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
+      "applyUrl": "https://jobs.ashbyhq.com/hud/c7910863-f102-46df-9adb-f70afed28820",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/hud/c7910863-f102-46df-9adb-f70afed28820",
+      "postedAt": "2026-12-24T04:05:09.513+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-hud-efebb114-5ae0-4b19-b934-972e8fb8161f",
+      "company": "Hud",
+      "position": "Product Engineer",
+      "location": "San Francisco · Singapore · Remote (Asia) · Remote (North America)",
+      "locations": [
+        "San Francisco",
+        "Singapore",
+        "Remote (Asia)",
+        "Remote (North America)"
+      ],
+      "remote": true,
+      "salary": "$100K – $225K",
+      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
+      "applyUrl": "https://jobs.ashbyhq.com/hud/efebb114-5ae0-4b19-b934-972e8fb8161f",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/hud/efebb114-5ae0-4b19-b934-972e8fb8161f",
+      "postedAt": "2026-12-24T04:04:00.154+00:00",
+      "tags": [
+        "Claude Code",
+        "AWS",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-binance-5007086101",
+      "company": "Binance",
+      "position": "Full Stack Engineer (Web,Frontend Oriented) — AI Facial Recognition, Identity & Security (Fully Remote)",
+      "location": "Australia · Hong Kong · New Zealand · Singapore · Taiwan · United Arab Emirates",
+      "locations": [
+        "Australia",
+        "Hong Kong",
+        "New Zealand",
+        "Singapore",
+        "Taiwan",
+        "United Arab Emirates"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Binance is a leading global blockchain ecosystem behind the world’s largest cryptocurrency exchange by trading volume and registered users. We are trusted by 300+ million people in 100+ countries for our industry-leading security, user fund transparency, trading engine speed, deep liquidity, and an...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5007086101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5007086101",
+      "postedAt": "2026-12-23T23:18:05-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-binance-5002607101",
+      "company": "Binance",
+      "position": "Android Engineer（APAC - Remote)",
+      "location": "Hong Kong · Taiwan",
+      "locations": [
+        "Hong Kong",
+        "Taiwan"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Binance is a leading global blockchain ecosystem behind the world’s largest cryptocurrency exchange by trading volume and registered users. We are trusted by 300+ million people in 100+ countries for our industry-leading security, user fund transparency, trading engine speed, deep liquidity, and an...",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5002607101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5002607101",
+      "postedAt": "2026-12-23T22:26:04-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor",
+        "Copilot",
+        "Kotlin",
+        "Java",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "gr-intercom-8509699",
       "company": "Intercom",
@@ -116,6 +528,32 @@
       "tags": [
         "Claude Code",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-guusto-gifts-f823aba4-e40c-4d84-beb3-9b06f09ec1d8",
+      "company": "Guusto Gifts",
+      "position": "Senior Software Engineer",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": " About the role: Guusto helps companies build cultures where people feel appreciated, from head office to the frontline. We partner with HR leaders at frontline-heavy organizations in healthcare, retail, manufacturing and hospitality. Our recognition and rewards programs reach every employee,...",
+      "applyUrl": "https://jobs.lever.co/guusto-gifts/f823aba4-e40c-4d84-beb3-9b06f09ec1d8",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/guusto-gifts/f823aba4-e40c-4d84-beb3-9b06f09ec1d8",
+      "postedAt": "2026-12-23T19:30:12.218000+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Node.js",
+        "AWS",
+        "Java",
+        "Angular",
+        "MCP"
       ],
       "companyIcon": ""
     },
@@ -307,19 +745,19 @@
       "companyIcon": "https://fivetran.com/favicon.ico"
     },
     {
-      "id": "gr-fivetran-8003725003",
+      "id": "gr-fivetran-7980977003",
       "company": "Fivetran",
       "position": "Senior Software Engineer, Orchestration",
-      "location": "Oakland, California, United States",
+      "location": "Ontario, Canada",
       "locations": [
-        "Oakland, California, United States"
+        "Ontario, Canada"
       ],
       "remote": false,
       "salary": "",
       "description": "From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer data arrives in their warehouses, canonical and ready to query, with no engineering or maintenance required. We’re proud that more...",
-      "applyUrl": "https://www.fivetran.com/careers/job?gh_jid=8003725003",
+      "applyUrl": "https://www.fivetran.com/careers/job?gh_jid=7980977003",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8003725003",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7980977003",
       "postedAt": "2026-12-23T17:54:05-05:00",
       "tags": [
         "Claude Code",
@@ -727,28 +1165,6 @@
         "TypeScript",
         "JavaScript",
         "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-distrokid-4552213009",
-      "company": "DistroKid",
-      "position": "Customer Support Escalation Specialist",
-      "location": "Remote - European Union · Remote - Latin America & the Caribbean · Remote - United Kingdom",
-      "locations": [
-        "Remote - European Union",
-        "Remote - Latin America & the Caribbean",
-        "Remote - United Kingdom"
-      ],
-      "remote": true,
-      "salary": "€24,000–€52,000",
-      "description": "At DistroKid, we help artists share their music with the world. Around 40-50% of the world's new music is released through DistroKid today. What You’ll Do: Resolve complex and high-priority customer cases. Serve as the final point of escalation for issues frontline and outsourced support teams...",
-      "applyUrl": "https://job-boards.greenhouse.io/distrokid/jobs/4552213009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/distrokid/jobs/4552213009",
-      "postedAt": "2026-12-23T12:56:31-05:00",
-      "tags": [
-        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -1190,31 +1606,6 @@
         "Copilot"
       ],
       "companyIcon": ""
-    },
-    {
-      "id": "gr-bitwarden-8237396003",
-      "company": "Bitwarden",
-      "position": "Senior Software Engineer ",
-      "location": "Noida",
-      "locations": [
-        "Noida"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Bitwarden promotes better internet security and safety with the leading open source password management solution for individuals, teams, and business organizations. Our philosophy on security is that “we are all in this together” – we continue to offer a full-featured free version of Bitwarden so...",
-      "applyUrl": "https://bitwarden.com/careers/8237396003/?gh_jid=8237396003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://bitwarden.com/careers/8237396003/?gh_jid=8237396003",
-      "postedAt": "2026-12-23T06:01:39-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Docker"
-      ],
-      "companyIcon": "https://bitwarden.com/favicon.ico"
     },
     {
       "id": "gr-veeamsoftware-5033110101",
@@ -1970,30 +2361,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-dscout-4509416009",
-      "company": "Dscout",
-      "position": "Analyst - Data & AI",
-      "location": "Chicago, Illinois",
-      "locations": [
-        "Chicago, Illinois"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "At Dscout, we’re building the most flexible and powerful UX research platform on the market—trusted by the world’s top brands in finance (JP Morgan Chase, Intuit, Charles Schwab, PayPal), healthcare (Aya, Headspace), consumer goods (Keen, Verizon, Target, Northface), and tech (Google, Amazon,...",
-      "applyUrl": "https://job-boards.greenhouse.io/dscout/jobs/4509416009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/dscout/jobs/4509416009",
-      "postedAt": "2026-12-22T15:43:22-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor",
-        "Copilot",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-dscout-4472803009",
       "company": "Dscout",
       "position": "Senior Forward Deployed Engineer (Full-Stack)",
@@ -2178,19 +2545,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-zetaglobal-6281761004",
+      "id": "gr-zetaglobal-6290563004",
       "company": "Zeta Global",
       "position": "Senior Frontend Engineer",
-      "location": "San Francisco, CA",
+      "location": "Remote - United States",
       "locations": [
-        "San Francisco, CA"
+        "Remote - United States"
       ],
-      "remote": false,
+      "remote": true,
       "salary": "$170,000 - $190,000,",
       "description": "WHO WE ARE Zeta Global (NYSE: ZETA) is the AI-Powered Marketing Cloud that leverages advanced artificial intelligence (AI) and trillions of consumer signals to make it easier for marketers to acquire, grow, and retain customers more efficiently. Through the Zeta Marketing Platform (ZMP), our vision...",
-      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281761004",
+      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290563004",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281761004",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290563004",
       "postedAt": "2026-12-22T12:06:54-05:00",
       "tags": [
         "Claude Code",
@@ -2206,19 +2573,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-zetaglobal-6290616004",
+      "id": "gr-zetaglobal-6281753004",
       "company": "Zeta Global",
       "position": "Senior Full Stack Engineer",
-      "location": "Remote - United States",
+      "location": "San Francisco, CA",
       "locations": [
-        "Remote - United States"
+        "San Francisco, CA"
       ],
-      "remote": true,
+      "remote": false,
       "salary": "$170,000 - $190,000,",
       "description": "WHO WE ARE Zeta Global (NYSE: ZETA) is the AI-Powered Marketing Cloud that leverages advanced artificial intelligence (AI) and trillions of consumer signals to make it easier for marketers to acquire, grow, and retain customers more efficiently. Through the Zeta Marketing Platform (ZMP), our vision...",
-      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290616004",
+      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281753004",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290616004",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281753004",
       "postedAt": "2026-12-22T12:06:49-05:00",
       "tags": [
         "Claude Code",
@@ -2298,28 +2665,6 @@
       "source": "Greenhouse",
       "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
       "postedAt": "2026-12-22T11:46:55-05:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": "https://gitlab.com/favicon.ico"
-    },
-    {
-      "id": "gr-gitlab-8922013002",
-      "company": "GitLab",
-      "position": "Senior Data Scientist, Enterprise Analytics",
-      "location": "Remote, Canada · Remote, United States",
-      "locations": [
-        "Remote, Canada",
-        "Remote, United States"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the...",
-      "applyUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8922013002",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8922013002",
-      "postedAt": "2026-12-22T11:46:48-05:00",
       "tags": [
         "Claude Code",
         "Python"
@@ -2425,34 +2770,6 @@
         "Cursor",
         "Django",
         "MongoDB"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-tribalscale-4731215006",
-      "company": "TribalScale",
-      "position": "AI Engineer - Agent Infrastructure & AI Workflow",
-      "location": "Miami, Florida, United States",
-      "locations": [
-        "Miami, Florida, United States"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Shape the Future with TribalScale TribalScale is a digital innovation firm that helps organizations adapt and thrive in a rapidly changing world. We partner with clients to build transformative digital products, modernize technology platforms, and apply emerging technologies—including artificial...",
-      "applyUrl": "https://job-boards.greenhouse.io/tribalscale/jobs/4731215006",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/tribalscale/jobs/4731215006",
-      "postedAt": "2026-12-22T10:43:31-05:00",
-      "tags": [
-        "Claude Code",
-        "React Native",
-        "React",
-        "Node.js",
-        "AWS",
-        "Kubernetes",
-        "Cursor",
-        "Copilot",
-        "MCP"
       ],
       "companyIcon": ""
     },
@@ -2579,19 +2896,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-8036348",
+      "id": "gr-mongodb-7778975",
       "company": "MongoDB",
       "position": "Senior Administrator - Business Systems",
-      "location": "Gurugram",
+      "location": "India",
       "locations": [
-        "Gurugram"
+        "India"
       ],
       "remote": false,
       "salary": "",
-      "description": "The IT SaaS Engineering Team plays a critical role in optimizing MongoDB sales processes, streamlining customer interactions, and maximizing the efficiency of our sales efforts. By leveraging Salesforce, the team ensures that business users have the tools, automation, security, and governance...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
+      "description": "We are looking to speak to candidates who are based in India for our hybrid working model. About MongoDB The database market is massive, and MongoDB is at the head of its disruption. The MongoDB community is transforming industries and empowering developers to build amazing applications that people...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
       "postedAt": "2026-12-22T09:28:14-05:00",
       "tags": [
         "Claude Code",
@@ -2688,26 +3005,28 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-8401912",
+      "id": "gr-mongodb-8404811",
       "company": "MongoDB",
       "position": "Senior Solutions Architect - Application Modernisation",
-      "location": "Cork, Ireland · Dublin · London",
+      "location": "Brazil · Mexico · Mexico City",
       "locations": [
-        "Cork, Ireland",
-        "Dublin",
-        "London"
+        "Brazil",
+        "Mexico",
+        "Mexico City"
       ],
       "remote": false,
       "salary": "",
-      "description": "MongoDB's Application Modernization Platform (AMP) team aims to grow the adoption of MongoDB by accelerating the rate at which legacy applications built on RDBMS can be modernized to MongoDB. The AMP team uses modernization methodologies defined as agentic playbooks and skills for AI Coding...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
+      "description": "AMP Solutions Architect MongoDB’s mission is to empower innovators to create, transform, and disrupt industries by unleashing the power of software and data. We enable organizations of all sizes to easily build, scale, and run modern applications by helping them modernize legacy workloads, embrace...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "postedAt": "2026-12-22T09:28:14-05:00",
       "tags": [
         "Claude Code",
         "Python",
         "Node.js",
+        "AWS",
+        "Azure",
         "Docker",
         "Cursor",
         "Copilot",
@@ -4506,27 +4825,6 @@
       "companyIcon": "https://mattermost.com/favicon.ico"
     },
     {
-      "id": "as-Clera-68535f25-bde7-4bc8-915c-836242cd9b52",
-      "company": "Clera",
-      "position": "Founders Associate, Customer Growth",
-      "location": "Munich",
-      "locations": [
-        "Munich"
-      ],
-      "remote": false,
-      "salary": "€48K – €65K",
-      "description": "ABOUT THE ROLE\n\nJoin an early-stage AI-powered content software company as a technical partner to enterprise customers. You will guide clients from strategy through implementation, helping them improve how their content appears in AI-powered search and measuring its business impact.\n\n\nWHAT YOU'LL...",
-      "applyUrl": "https://jobs.ashbyhq.com/Clera/68535f25-bde7-4bc8-915c-836242cd9b52",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Clera/68535f25-bde7-4bc8-915c-836242cd9b52",
-      "postedAt": "2026-12-18T17:06:24.249+00:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-block-5514635008",
       "company": "Block",
       "position": "Senior Machine Learning Modeler, Afterpay Fraud",
@@ -4812,19 +5110,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-systemstechnologyresearch-4728527006",
+      "id": "gr-systemstechnologyresearch-4728422006",
       "company": "STR",
       "position": "Software Developer - Business Applications & Analytics",
-      "location": "Arlington, VA",
+      "location": "Woburn, MA",
       "locations": [
-        "Arlington, VA"
+        "Woburn, MA"
       ],
       "remote": false,
       "salary": "$111,000 - $145,000",
       "description": "STR is seeking a motivated and versatile Software Developer to join our Strategic Projects, Analytics & Applications (SPAA) team within the Operations Division. SPAA is responsible for developing and sustaining enterprise business capabilities through cross-functional project execution, business...",
-      "applyUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728527006",
+      "applyUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728422006",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728527006",
+      "sourceUrl": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4728422006",
       "postedAt": "2026-12-18T13:14:11-05:00",
       "tags": [
         "Claude Code",
@@ -4911,29 +5209,6 @@
         "Python",
         "Cursor",
         "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-databento-8406501",
-      "company": "Databento",
-      "position": "Senior Design Engineer",
-      "location": "Remote US",
-      "locations": [
-        "Remote US"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "Databento is challenging decades of convention in an industry dominated by legacy institutions and brands. We anticipate that within two years, more finance professionals will know how to use Databento than a Bloomberg terminal. This is a rare opportunity to shape a generational shift in how the...",
-      "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
-      "postedAt": "2026-12-18T11:37:11-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "JavaScript"
       ],
       "companyIcon": ""
     },
@@ -5402,27 +5677,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-Clera-8ac1ca93-b14d-4005-b7ae-a530a328a0b7",
-      "company": "Clera",
-      "position": "AI Engineering Intern",
-      "location": "Munich",
-      "locations": [
-        "Munich"
-      ],
-      "remote": false,
-      "salary": "€20K – €30K",
-      "description": "ABOUT THE ROLE\n\nJoin an early-stage AI financial services team building technology for debt collection and receivables management. You will work closely with product and engineering leaders to develop decision models and ship software used in real customer workflows.\n\n\nWHAT YOU'LL DO\n\n - Train and...",
-      "applyUrl": "https://jobs.ashbyhq.com/Clera/8ac1ca93-b14d-4005-b7ae-a530a328a0b7",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Clera/8ac1ca93-b14d-4005-b7ae-a530a328a0b7",
-      "postedAt": "2026-12-17T22:03:37.329+00:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-notion-f1c9385c-3be2-4f91-afdf-dadf302b5fe5",
       "company": "Notion",
       "position": "Applied AI Architect, Enterprise",
@@ -5839,7 +6093,7 @@
         "Remote - United States"
       ],
       "remote": true,
-      "salary": "$3,000/year",
+      "salary": "$166K – $386K • Multiple Ranges",
       "description": "GC AI https://gc.ai/ is the legal intelligence platform built for in-house legal teams and companies. Your decisions shape the product, your impact is immediate, and you own your work from day one.\n\nMore than 2,100 companies https://gc.ai/customers run their legal work on GC AI, including 300+...",
       "applyUrl": "https://jobs.ashbyhq.com/gc-ai/7fafc91c-d3b3-4c1c-a2ac-9aa1b02cda86",
       "source": "Ashby",
@@ -6237,26 +6491,6 @@
         "Go"
       ],
       "companyIcon": ""
-    },
-    {
-      "id": "gr-datadog-8349721",
-      "company": "Datadog",
-      "position": "Senior Demand Generation Marketing Manager – Integrated Campaigns",
-      "location": "New York, New York, USA",
-      "locations": [
-        "New York, New York, USA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Datadog is looking for an experienced Senior Demand Generation Marketing Manager – Integrated Campaigns to strategize and execute full-funnel campaigns for a portfolio of key products. You will act as the bridge between product marketing, sales, and global marketing functions, driving how your...",
-      "applyUrl": "https://careers.datadoghq.com/detail/8349721/?gh_jid=8349721",
-      "source": "Greenhouse",
-      "sourceUrl": "https://careers.datadoghq.com/detail/8349721/?gh_jid=8349721",
-      "postedAt": "2026-12-17T11:22:04-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": "https://datadoghq.com/favicon.ico"
     },
     {
       "id": "as-gen-digital-cf3cc3fe-8d55-4203-b151-f1e8157c81e7",
@@ -7312,19 +7546,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-7752678",
+      "id": "gr-samsara-8109358",
       "company": "Samsara",
       "position": "Staff Software Engineer, DevEx",
-      "location": "Remote - US",
+      "location": "Remote - Canada",
       "locations": [
-        "Remote - US"
+        "Remote - Canada"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "postedAt": "2026-12-16T12:21:40-05:00",
       "tags": [
         "Claude Code",
@@ -7629,27 +7863,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-deliveroo-8330898",
-      "company": "Deliveroo ",
-      "position": "Senior Revenue Accounting Manager (12m FTC)",
-      "location": "London, United Kingdom",
-      "locations": [
-        "London, United Kingdom"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8330898",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8330898",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-deliveroo-8243077",
       "company": "Deliveroo ",
       "position": "Senior Software Engineer, Backend - New Verticals",
@@ -7841,6 +8054,32 @@
         "Cursor",
         "Ruby",
         "Rails"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8334486",
+      "company": "Deliveroo ",
+      "position": "Software Platform Engineer, EU Traffic",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
+      "postedAt": "2026-12-16T08:19:28-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -8519,7 +8758,7 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-toast-8038744",
+      "id": "gr-toast-8333416",
       "company": "Toast",
       "position": "Android Software Engineer",
       "location": "Dublin, Ireland",
@@ -8529,9 +8768,9 @@
       "remote": false,
       "salary": "",
       "description": "Toast creates technology to help restaurants and local businesses succeed in a digital world, helping business owners operate, increase sales, engage customers, and keep employees happy. Are you interested in using the latest technology to help our customers build amazing relationships with their...",
-      "applyUrl": "https://careers.toasttab.com/jobs?gh_jid=8038744",
+      "applyUrl": "https://careers.toasttab.com/jobs?gh_jid=8333416",
       "source": "Greenhouse",
-      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8038744",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8333416",
       "postedAt": "2026-12-15T16:03:41-05:00",
       "tags": [
         "Claude Code",
@@ -9201,33 +9440,6 @@
       "companyIcon": ""
     },
     {
-      "id": "anth-5228463008",
-      "company": "Anthropic",
-      "position": "Support Engineer",
-      "location": "San Francisco, CA · New York City, NY · Seattle, WA",
-      "locations": [
-        "San Francisco, CA",
-        "New York City, NY",
-        "Seattle, WA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "We are hiring Support Engineers to serve as the named, dedicated Product Support point of contact for Anthropic's most strategic enterprise customers. As a Support Engineer, you'll be providing high-touch, deeply contextual support to a defined book of accounts — embedded in your customers' shared...",
-      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5228463008",
-      "source": "Anthropic",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5228463008",
-      "postedAt": "2026-12-15T09:10:43-05:00",
-      "tags": [
-        "Claude Code",
-        "JavaScript",
-        "Python",
-        "AWS",
-        "GCP",
-        "Anthropic"
-      ],
-      "companyIcon": "https://www.anthropic.com/favicon.ico"
-    },
-    {
       "id": "gr-nscaleoperationsukltd-5021031101",
       "company": "Nscale",
       "position": "Senior Manager, Developer Platforms",
@@ -9629,28 +9841,6 @@
         "Claude Code",
         "JavaScript",
         "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-Clera-9543dd0f-3d88-4f1a-bf9e-06d5ed2f0621",
-      "company": "Clera",
-      "position": "Applied AI Engineer",
-      "location": "Munich",
-      "locations": [
-        "Munich"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "ABOUT THE ROLE\n\nJoin an AI startup as its first applied AI engineer, building and shipping agents that solve real customer problems. You will work across customers, company leadership, and engineering, owning solutions from prototype through production and measuring their impact.\n\n\nWHAT YOU'LL DO\n\n...",
-      "applyUrl": "https://jobs.ashbyhq.com/Clera/9543dd0f-3d88-4f1a-bf9e-06d5ed2f0621",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Clera/9543dd0f-3d88-4f1a-bf9e-06d5ed2f0621",
-      "postedAt": "2026-12-14T18:17:51.738+00:00",
-      "tags": [
-        "TypeScript",
-        "Python",
-        "MCP"
       ],
       "companyIcon": ""
     },
@@ -11419,60 +11609,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-binance-5007086101",
-      "company": "Binance",
-      "position": "Full Stack Engineer (Web,Frontend Oriented) — AI Facial Recognition, Identity & Security (Fully Remote)",
-      "location": "Australia · Hong Kong · New Zealand · Singapore · Taiwan · United Arab Emirates",
-      "locations": [
-        "Australia",
-        "Hong Kong",
-        "New Zealand",
-        "Singapore",
-        "Taiwan",
-        "United Arab Emirates"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Binance is a leading global blockchain ecosystem behind the world’s largest cryptocurrency exchange by trading volume and registered users. We are trusted by 300+ million people in 100+ countries for our industry-leading security, user fund transparency, trading engine speed, deep liquidity, and an...",
-      "applyUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5007086101",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5007086101",
-      "postedAt": "2026-12-10T22:53:57-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Cursor",
-        "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-binance-5002673101",
-      "company": "Binance",
-      "position": "Java Backend Engineer, Global Travel Rule (GTR)",
-      "location": "Hong Kong · Singapore",
-      "locations": [
-        "Hong Kong",
-        "Singapore"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Binance is a leading global blockchain ecosystem behind the world’s largest cryptocurrency exchange by trading volume and registered users. We are trusted by 300+ million people in 100+ countries for our industry-leading security, user fund transparency, trading engine speed, deep liquidity, and an...",
-      "applyUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5002673101",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.eu.greenhouse.io/binance/jobs/5002673101",
-      "postedAt": "2026-12-10T22:53:56-05:00",
-      "tags": [
-        "Claude Code",
-        "AWS",
-        "Java"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-provectus-f81d5b1d-ce33-4966-ac47-0bcbfad7e42c",
       "company": "Provectus",
       "position": "Forward Deployed Engineer",
@@ -11850,27 +11986,6 @@
       "companyIcon": "https://www.anthropic.com/favicon.ico"
     },
     {
-      "id": "anth-5486776008",
-      "company": "Anthropic",
-      "position": "Applied AI Architect, Beneficial Deployment",
-      "location": "Bangalore, India",
-      "locations": [
-        "Bangalore, India"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "We're looking for an Applied AI Architect to join Beneficial Deployments in India. You'll be the technical lead for nonprofits, research organizations and public institutions across education, health and economic mobility. You'll run discovery with partners, build alongside their teams, support a...",
-      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
-      "source": "Anthropic",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
-      "postedAt": "2026-12-10T15:06:58-05:00",
-      "tags": [
-        "Claude Code",
-        "Anthropic"
-      ],
-      "companyIcon": "https://www.anthropic.com/favicon.ico"
-    },
-    {
       "id": "anth-5486780008",
       "company": "Anthropic",
       "position": "Applied AI Architect, Beneficial Deployment",
@@ -11884,6 +11999,27 @@
       "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486780008",
       "source": "Anthropic",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486780008",
+      "postedAt": "2026-12-10T15:06:58-05:00",
+      "tags": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "companyIcon": "https://www.anthropic.com/favicon.ico"
+    },
+    {
+      "id": "anth-5486776008",
+      "company": "Anthropic",
+      "position": "Applied AI Architect, Beneficial Deployment",
+      "location": "Bangalore, India",
+      "locations": [
+        "Bangalore, India"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We're looking for an Applied AI Architect to join Beneficial Deployments in India. You'll be the technical lead for nonprofits, research organizations and public institutions across education, health and economic mobility. You'll run discovery with partners, build alongside their teams, support a...",
+      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
+      "source": "Anthropic",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
       "postedAt": "2026-12-10T15:06:58-05:00",
       "tags": [
         "Claude Code",
@@ -17919,19 +18055,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-affirm-8011038003",
+      "id": "gr-affirm-8011040003",
       "company": "Affirm",
       "position": "Staff Product Manager, Consumer Growth Loyalty",
-      "location": "Remote US",
+      "location": "Remote Canada",
       "locations": [
-        "Remote US"
+        "Remote Canada"
       ],
       "remote": true,
-      "salary": "$230,000 - $290,000",
+      "salary": "$181,000 - $241,000",
       "description": "At Affirm, we exist for the moments that matter—giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no tradeoffs on what matters most. About the Product team The Product team listens to our customers’ needs and translates those insights into a clear...",
-      "applyUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011038003",
+      "applyUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011040003",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011038003",
+      "sourceUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011040003",
       "postedAt": "2026-12-01T14:26:48-05:00",
       "tags": [
         "Claude Code",
@@ -19741,35 +19877,6 @@
       "companyIcon": ""
     },
     {
-      "id": "le-eleks-b60a3929-f9b6-463e-9a53-bdd112e1bb37",
-      "company": "Eleks",
-      "position": "(health, sport), Senior Software Developer Java, JR999, JR1005, JR1006, JR1027, JR1052, JR1054",
-      "location": "Krakow",
-      "locations": [
-        "Krakow"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "ELEKS Software Engineering & Development Office is looking for a Senior Software Developer (Java) in Poland, Croatia and Ukraine.\n \nABOUT PROJECT\nOur client is Europe's leading health, sport, and leisure group, operating more than 100 clubs across the UK, Ireland, and mainland Europe.\nThe project...",
-      "applyUrl": "https://jobs.lever.co/eleks/b60a3929-f9b6-463e-9a53-bdd112e1bb37",
-      "source": "Lever",
-      "sourceUrl": "https://jobs.lever.co/eleks/b60a3929-f9b6-463e-9a53-bdd112e1bb37",
-      "postedAt": "2026-11-24T16:42:05.309000+00:00",
-      "tags": [
-        "Claude Code",
-        "PostgreSQL",
-        "AWS",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "Cursor",
-        "Copilot",
-        "Java",
-        "Redis"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-tatari-8955202002",
       "company": "Tatari",
       "position": "Staff Backend Engineer",
@@ -21018,26 +21125,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-intercom-8172406",
-      "company": "Intercom",
-      "position": "Director of Solutions Marketing",
-      "location": "San Francisco, California",
-      "locations": [
-        "San Francisco, California"
-      ],
-      "remote": false,
-      "salary": "$285,000 - $305,000",
-      "description": "Fin , now part of Salesforce, is on a mission to help businesses provide perfect customer experiences. Our AI Agent Fin is the highest-performing AI Customer Agent on the market today, enabling businesses to deliver impeccable, always-on customer support across the customer journey, from service,...",
-      "applyUrl": "https://job-boards.greenhouse.io/intercom/jobs/8172406",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/intercom/jobs/8172406",
-      "postedAt": "2026-11-20T16:16:39-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": "https://intercom.com/favicon.ico"
-    },
-    {
       "id": "as-ideasoft-38540691-d9ca-4a61-8e43-72c4892e4886",
       "company": "Ideasoft",
       "position": "Windows Internals Engineer (C++) ",
@@ -21104,32 +21191,6 @@
         "JavaScript",
         "Python",
         "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-coast-6267274004",
-      "company": "Coast",
-      "position": "Engineer, Platform",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "$160,000 – $215,000",
-      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
-      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6267274004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6267274004",
-      "postedAt": "2026-11-20T11:32:31-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "AWS",
-        "Kubernetes",
-        "Cursor",
-        "MCP"
       ],
       "companyIcon": ""
     },
@@ -23238,54 +23299,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-coast-6251527004",
-      "company": "Coast",
-      "position": "Operations Engineer ",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "$150,000 - $180,000",
-      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
-      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251527004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251527004",
-      "postedAt": "2026-11-13T17:09:42-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "Cursor",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-coast-6251205004",
-      "company": "Coast",
-      "position": "AI Operations Engineer ",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "$150,000 - $180,000",
-      "description": "What is Coast Coast is re-imagining the trillion-dollar U.S. B2B card payments infrastructure, with a focus on the country’s 500,000 commercial fleets, 40 million commercial vehicles, and many millions of commercial drivers. The incumbent technologies that cater to these customers are decades old,...",
-      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251205004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251205004",
-      "postedAt": "2026-11-13T16:28:15-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "Cursor",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-vacancies-dd394ddd-5dbc-4e8d-af44-65789062e100",
       "company": "Vacancies",
       "position": "Manual Web QA Engineer",
@@ -25139,27 +25152,6 @@
         "Docker",
         "Cursor",
         "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-coast-6251426004",
-      "company": "Coast",
-      "position": "Staff Product Designer",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Coast, is building the smart financial infrastructure powering America's fleets. AI is fundamentally changing how fleets run their financial operations, and we're shaping the tools this new era requires. Founded in 2020, Coast has become the payments and expense management platform of choice for...",
-      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6251426004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6251426004",
-      "postedAt": "2026-11-06T12:14:27-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -27030,72 +27022,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-hud-5c5cb5a1-a677-43f3-8d51-db6e0d41b396",
-      "company": "Hud",
-      "position": "Outbound Account Executive - Remote (PT)",
-      "location": "Remote",
-      "locations": [
-        "Remote"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
-      "applyUrl": "https://jobs.ashbyhq.com/hud/5c5cb5a1-a677-43f3-8d51-db6e0d41b396",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/hud/5c5cb5a1-a677-43f3-8d51-db6e0d41b396",
-      "postedAt": "2026-10-29T19:28:18.053+00:00",
-      "tags": [
-        "Claude Code",
-        "AWS",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-hud-58ded995-6a89-458a-b422-4cb27f255458",
-      "company": "Hud",
-      "position": "Outbound Account Executive - Remote (SGT)",
-      "location": "Remote",
-      "locations": [
-        "Remote"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "ABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators building...",
-      "applyUrl": "https://jobs.ashbyhq.com/hud/58ded995-6a89-458a-b422-4cb27f255458",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/hud/58ded995-6a89-458a-b422-4cb27f255458",
-      "postedAt": "2026-10-29T19:26:31.827+00:00",
-      "tags": [
-        "Claude Code",
-        "AWS",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-hud-b45c2a8c-7de0-4e21-a21f-bb3c9db2f318",
-      "company": "Hud",
-      "position": "Outbound Account Executive - Singapore",
-      "location": "Singapore",
-      "locations": [
-        "Singapore"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": " \n\n\nABOUT HUD\n\nHUD https://www.hud.ai/'s mission is to build reliable, fair and open infrastructure for AI data. We want data to be valuable for the people who create it and trustworthy for the labs that train on it. Our team is a quickly growing group of researchers, engineers and operators...",
-      "applyUrl": "https://jobs.ashbyhq.com/hud/b45c2a8c-7de0-4e21-a21f-bb3c9db2f318",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/hud/b45c2a8c-7de0-4e21-a21f-bb3c9db2f318",
-      "postedAt": "2026-10-29T19:22:03.459+00:00",
-      "tags": [
-        "Claude Code",
-        "AWS",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-cscgeneration-2-5a3fb9cb-6135-417c-93db-afd91b1bd7d5",
       "company": "Cscgeneration 2",
       "position": "Senior Automation QA",
@@ -27712,27 +27638,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-coast-6212510004",
-      "company": "Coast",
-      "position": "Staff Product Manager, Corporate Spend",
-      "location": "New York City, New York",
-      "locations": [
-        "New York City, New York"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Coast is building the smart financial infrastructure powering America's fleets. AI is fundamentally changing how fleets run their financial operations, and we're shaping the tools this new era requires. Founded in 2020, Coast has become the payments and expense management platform of choice for the...",
-      "applyUrl": "https://job-boards.greenhouse.io/coast/jobs/6212510004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/coast/jobs/6212510004",
-      "postedAt": "2026-10-27T15:32:17-04:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-prudentia-sciences-5dc7a742-e9ce-4ded-ad39-07423dc0f024",
       "company": "Prudentia Sciences",
       "position": "QA Automation Engineer",
@@ -28135,30 +28040,6 @@
         "Claude Code",
         "JavaScript",
         "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-mark43-8029031",
-      "company": "Mark43",
-      "position": "Software Engineer - Integrations",
-      "location": "Manchester",
-      "locations": [
-        "Manchester"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Applicants must be authorized to work for any employer in the country in which the role is being hired. We are unable to sponsor or take over sponsorship of an employment visa at this time. About Mark43 Mark43 empowers communities and their governments with technology that improves safety and...",
-      "applyUrl": "https://mark43.com/list-job/8029031?gh_jid=8029031",
-      "source": "Greenhouse",
-      "sourceUrl": "https://mark43.com/list-job/8029031?gh_jid=8029031",
-      "postedAt": "2026-10-23T13:43:21-04:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "JavaScript",
-        "Java",
-        "MySQL"
       ],
       "companyIcon": ""
     },
@@ -29000,6 +28881,27 @@
         "Cursor"
       ],
       "companyIcon": "https://ramp.com/favicon.ico"
+    },
+    {
+      "id": "le-keboola-6c6a5804-a5c2-4e35-a237-4d64b6119e02",
+      "company": "Keboola",
+      "position": "Forward Deployed Engineer",
+      "location": "Prague",
+      "locations": [
+        "Prague"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the role\nThis role is based in Prague (3 days/week in the office). You own a client's problem from the first conversation to the thing running in production, and then you find the next problem. As a Forward Deployed Engineer at Keboola, you sit with our clients, figure out what will actually...",
+      "applyUrl": "https://jobs.lever.co/keboola/6c6a5804-a5c2-4e35-a237-4d64b6119e02",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/keboola/6c6a5804-a5c2-4e35-a237-4d64b6119e02",
+      "postedAt": "2026-10-16T15:37:28.571000+00:00",
+      "tags": [
+        "Claude Code",
+        "MCP"
+      ],
+      "companyIcon": ""
     },
     {
       "id": "as-partsbase-200bd8a9-059a-4b6a-bb89-c1fff72dc458",
@@ -29901,35 +29803,6 @@
         "TypeScript",
         "Node.js",
         "AWS",
-        "Cursor",
-        "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "le-vendavo-714e6997-4145-42ae-bf65-857b3a9ba1cd",
-      "company": "Vendavo",
-      "position": "Software Engineer (Backend Focus  .NET - CPQ)",
-      "location": "Prague, CZ",
-      "locations": [
-        "Prague, CZ"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "We're a growing team, and as we scale, so does our need to expand our engineering team. You'll be joining a people-focused company as a Software Engineer on Vendavo's Enterprise CPQ (eCPQ) platform — a greenfield, event-sourced, cloud-native product being built on AWS, while our established CPQ and...",
-      "applyUrl": "https://jobs.lever.co/vendavo/714e6997-4145-42ae-bf65-857b3a9ba1cd",
-      "source": "Lever",
-      "sourceUrl": "https://jobs.lever.co/vendavo/714e6997-4145-42ae-bf65-857b3a9ba1cd",
-      "postedAt": "2026-10-09T19:56:13.225000+00:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "PostgreSQL",
-        "AWS",
-        "Azure",
-        "Docker",
-        "Kubernetes",
         "Cursor",
         "Copilot"
       ],
@@ -31419,19 +31292,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-babylist-5678188004",
+      "id": "gr-babylist-6103791004",
       "company": "Babylist",
       "position": "Staff Software Engineer",
-      "location": "Canada",
+      "location": "United States",
       "locations": [
-        "Canada"
+        "United States"
       ],
       "remote": false,
       "salary": "",
       "description": "What The Role Is As a Staff Engineer at Babylist, you own some of our hardest domains and decide where they go. Millions of families depend on what we build. Agents write most of the code now. So the hard part is yours: what to build, how it should work and whether what shipped was right. You're...",
-      "applyUrl": "https://job-boards.greenhouse.io/babylist/jobs/5678188004",
+      "applyUrl": "https://job-boards.greenhouse.io/babylist/jobs/6103791004",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/babylist/jobs/5678188004",
+      "sourceUrl": "https://job-boards.greenhouse.io/babylist/jobs/6103791004",
       "postedAt": "2026-09-03T17:15:06-04:00",
       "tags": [
         "Claude Code",
