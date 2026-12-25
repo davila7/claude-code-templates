@@ -5,7 +5,7 @@ description: Connect Claude Code to the Manifest LLM gateway to track requests, 
 
 # Manifest Setup
 
-Route Claude Code through [Manifest](https://manifest.build/agents/claude-code/), an LLM gateway that shows the model, tokens and cost of every request in one dashboard.
+Route Claude Code through [Manifest](https://manifest.build/), an LLM gateway that shows the model, tokens and cost of every request in one dashboard.
 
 ## When to Use This Skill
 
@@ -34,6 +34,8 @@ Tell the user what the setup does and wait for their agreement:
 
 ### Step 2 — The User Adds the Key
 
+If the user hosts Manifest themselves, first replace `https://app.manifest.build` in both places below with their own server's address, by default `http://localhost:2099`. The key must come from that server's own dashboard: a key from the cloud one does not work there.
+
 Ask the user to do this themselves, outside this conversation:
 
 > 1. Sign in at **https://app.manifest.build**, connect a provider and create a harness
@@ -44,7 +46,7 @@ Ask the user to do this themselves, outside this conversation:
 > {
 >   "model": "auto",
 >   "env": {
->     "ANTHROPIC_BASE_URL": "https://api.manifest.build",
+>     "ANTHROPIC_BASE_URL": "https://app.manifest.build",
 >     "ANTHROPIC_AUTH_TOKEN": "mnfst_YOUR_KEY"
 >   }
 > }
@@ -54,8 +56,6 @@ Ask the user to do this themselves, outside this conversation:
 > 5. Start a new `claude` session in this same folder and ask it to check the Manifest key. Do not paste the key there. A notice that the model `auto` isn't recognized is expected
 >
 > If that session keeps retrying, or ends with `Please run /login · API Error: 401`, do not log in: the key is wrong or still the placeholder. Copy it again from the dashboard into the settings file. Claude cannot answer in any session until this is fixed or the block is removed.
-
-If the user hosts Manifest themselves, `ANTHROPIC_BASE_URL` is their own server's address, by default `http://localhost:2099`.
 
 Use the user-level file, not a project's settings file, which is usually committed to git.
 
@@ -78,7 +78,7 @@ Ask the user to check that the request appears in their Manifest dashboard. If i
 | Problem | Fix |
 |---------|-----|
 | `Manifest key: missing` | The key is not saved, is still the placeholder, or does not start with `mnfst_`: repeat Step 2 |
-| Authentication error (401) in the new session | The key is wrong or still the placeholder: the user copies it again from the dashboard into the settings file |
+| Authentication error (401) in the new session | The key is wrong, is still the placeholder, or comes from another Manifest server than `ANTHROPIC_BASE_URL`: the user copies it again from that server's dashboard into the settings file |
 | Connection refused | Endpoint is unreachable: the user checks `ANTHROPIC_BASE_URL`, or that the self-hosted server is running |
 | Nothing in the dashboard | The user starts a new session, and checks that the project's own settings files do not set another `ANTHROPIC_BASE_URL` |
 | Settings file error at startup | The JSON is invalid, often a missing or extra comma after merging |
