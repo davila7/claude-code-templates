@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "roam": {
+      "description": "Official Roam Virtual Office remote MCP server (Streamable HTTP, OAuth sign-in with a Roam account, no key in the file). Search and read meetings, transcripts and chats, check calendars, post messages, and create events and meeting links as the signed-in person. Needs a Roam workspace, and a Roam admin may have to approve the connection. Docs: https://developer.ro.am/docs/integrations/mcp",
+      "type": "http",
+      "url": "https://api.ro.am/mcp"
+    }
+  }
+}
