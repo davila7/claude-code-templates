@@ -7,6 +7,92 @@
   "description": "Claude Code plugins listed on aitmpl.com, each pinned to the commit that was reviewed and scanned.",
   "plugins": [
     {
+      "name": "arabybot",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabybot/arabybot-mcp.git",
+        "sha": "40c79f0a24c0d2c6e33c58f012da591ad57d4bed"
+      },
+      "description": "Write WhatsApp Business templates that Meta approves, in Arabic or English, and send WhatsApp messages and one-time codes from your own code.",
+      "author": {
+        "name": "ArabyBot",
+        "email": "support@arabybot.com",
+        "url": "https://arabybot.com/?lang=en"
+      },
+      "homepage": "https://arabybot.com/developers?lang=en",
+      "repository": "https://github.com/arabybot/arabybot-mcp",
+      "keywords": [
+        "whatsapp",
+        "whatsapp-business-api",
+        "whatsapp-templates",
+        "otp",
+        "arabic",
+        "notifications",
+        "ecommerce",
+        "customer-support"
+      ],
+      "license": "MIT",
+      "category": "communication"
+    },
+    {
+      "name": "arabyhost",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabyhost/arabyhost-mcp.git",
+        "sha": "f4850c15beedbcdd5dd896740bde71da303ca5f9"
+      },
+      "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
+      "author": {
+        "name": "ArabyHost",
+        "email": "support@arabyhost.com",
+        "url": "https://arabyhost.com/en/"
+      },
+      "homepage": "https://arabyhost.com/en/ai/",
+      "repository": "https://github.com/arabyhost/arabyhost-mcp",
+      "keywords": [
+        "web-hosting",
+        "cpanel",
+        "wordpress",
+        "laravel",
+        "deploy",
+        "dns",
+        "email-deliverability",
+        "ssl",
+        "debugging",
+        "mcp",
+        "arabic"
+      ],
+      "license": "MIT",
+      "category": "devops"
+    },
+    {
+      "name": "arabyhost-domains",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabyhost/arabyhost-domains-mcp.git",
+        "sha": "1ef2bece8b15c11876df68fffca8a91684007bad"
+      },
+      "description": "Check if a domain name is available and what it costs in Egyptian pounds, Saudi riyals or US dollars, from inside your AI assistant. Read only, no key.",
+      "author": {
+        "name": "ArabyHost",
+        "email": "support@arabyhost.com",
+        "url": "https://arabyhost.com/en/"
+      },
+      "homepage": "https://arabyhost.com/en/domain-registration/",
+      "repository": "https://github.com/arabyhost/arabyhost-domains-mcp",
+      "keywords": [
+        "domains",
+        "domain-names",
+        "domain-search",
+        "web-hosting",
+        "egypt",
+        "arabic",
+        "mcp"
+      ],
+      "license": "MIT",
+      "category": "devops"
+    },
+    {
       "name": "champion-kit",
       "source": {
         "source": "git-subdir",
@@ -432,6 +518,22 @@
       "repository": "https://github.com/qaokss/claude-agents-view",
       "license": "MIT",
       "category": "productivity"
+    },
+    {
+      "name": "traceroot-observability",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/traceroot-ai/traceroot-claude-code-plugin.git",
+        "sha": "b17e2ead470299d6cc1deb38290b2d20caa92f7a"
+      },
+      "description": "Trace every Claude Code session to traceroot — turns, tools, sub-agents, tokens.",
+      "author": {
+        "name": "traceroot"
+      },
+      "homepage": "https://www.aitmpl.com/component/plugins/observability/traceroot-observability",
+      "repository": "https://github.com/traceroot-ai/traceroot-claude-code-plugin",
+      "license": "Apache-2.0",
+      "category": "observability"
     }
   ]
 }
