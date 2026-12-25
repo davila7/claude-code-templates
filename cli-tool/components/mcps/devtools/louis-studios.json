@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "louis-studios": {
-      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 28 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. It also shoots the app or site on iPhone and MacBook as studio-lit photos and videos, rendered on the user's own machine. Each component is a single TSX file with React 18 as its only dependency (400+ in the library). Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Not open source. Docs: https://louisstudios.dev/agents",
+      "description": "Louis Studios designer, a hosted MCP server (streamable HTTP, 33 tools) that designs React sites. From a brief it offers three design directions, plans and composes whole pages as TSX, installs animated React components fitted to the site's colours, type, corners and motion, and reviews each page for contrast, phone width, alt text and reduced motion. It also shoots the app or site on iPhone and MacBook as studio-lit photos and videos, rendered on the user's own machine. Each component is a single TSX file with React 18 as its only dependency. Needs a Louis Studios agent key (starts with lsk_; any account, Free included, can make one under Agent access at https://louisstudios.dev/account), read from the LOUIS_STUDIOS_KEY environment variable. Planning, directions, previews and layouts cost nothing; each installed component costs coins (a Free account gets 3 a month, the paid Unlimited plan has no limit). Showroom shoots cost 2 coins per 3 photos, or 1 coin per 5 seconds of video, and are free on Unlimited. Ask the user before a shoot that spends coins. Not open source. Docs: https://louisstudios.dev/agents",
       "type": "http",
       "url": "https://louisstudios.dev/mcp",
       "headers": {
@@ -74,13 +74,13 @@
       {
         "name": "design_options",
         "title": "Show three directions",
-        "description": "Call this first, before any page or component work on a new site, once you know what the site is (ask for the brand, what it does, who it is for, the mood and any brand colours if you cannot read...",
+        "description": "Call this first, before any page or component work on a new site, once you know what the site is. Ask for the brand, what it does, who it is for, the mood and any brand colours if you cannot read them from the project. Returns three clearly different design directions.",
         "readOnly": true
       },
       {
         "name": "set_direction",
         "title": "Save the direction",
-        "description": "Call this once the user has picked one of the design_options (pass the same brief plus option 1, 2 or 3), or straight away when the user already knows the look (pass world, blend and knobs, or a...",
+        "description": "Call this once the user has picked one of the design_options, passing the same brief plus option 1, 2 or 3, or straight away when the user already knows the look. Saves the direction and returns its direction_id.",
         "readOnly": false
       },
       {
@@ -92,13 +92,13 @@
       {
         "name": "fit_component",
         "title": "Install a component, fitted to the site",
-        "description": "Installs a component licensed to the account, fully fitted to the direction: its colours and type become the product's, and its motion speed and intensity, corners, stroke and border weight,...",
+        "description": "Installs a component licensed to the account, fully fitted to the direction: colours, type, motion, corners, stroke, density, light or dark build, and sample copy. Costs the same as install_component.",
         "readOnly": false
       },
       {
         "name": "fit_preview",
         "title": "What fitting a component changes",
-        "description": "Lists, in plain words, what fit_component will change in one component for a direction (colours, motion, corners, stroke, density, light or dark build, copy) and what stays as made and why, plus...",
+        "description": "Lists, in plain words, what fit_component will change in one component for a direction, and what stays as made and why. Never returns source and costs nothing.",
         "readOnly": true
       },
       {
@@ -110,7 +110,7 @@
       {
         "name": "get_icons",
         "title": "Get icons drawn for the site",
-        "description": "Icon Room icons drawn for the product: the stroke weight from the direction's world and borders, the size from its type scale, the accent and quiet parts from its colour tokens (the main stroke is...",
+        "description": "Icon Room icons drawn for the product, using the direction's stroke, size and colour tokens. Costs 1 coin an icon, or 10 for the whole archive, and is free on Unlimited.",
         "readOnly": false
       },
       {
@@ -122,7 +122,7 @@
       {
         "name": "make_mark",
         "title": "Make a mark for the brand",
-        "description": "Draws a mark for the brand from the Logo Room: its initials (or letters you choose) alone or in a circle, rounded or square container, drawn in the direction's colours and weight, flat or with a...",
+        "description": "Draws a mark for the brand from the Logo Room, using its initials or letters you choose, in the direction's colours and weight. Costs 1 coin, and is free on Unlimited.",
         "readOnly": false
       },
       {
@@ -134,13 +134,13 @@
       {
         "name": "compose_page",
         "title": "Compose a page",
-        "description": "Designs one page as finished TSX files: the page file, one file per block (nav, hero, sections, footer) and the site layer CSS, laid out for the direction's world, responsive from phone to...",
+        "description": "Designs one page as finished TSX files: the page file, one file per block, and the site layer CSS, responsive from phone to desktop.",
         "readOnly": true
       },
       {
         "name": "compose_block",
         "title": "Compose a block",
-        "description": "Designs one block as a finished TSX file in the direction's world: nav, hero, features, stats, cta, loading, footer, pricing, faq, testimonials, logos, gallery, timeline, contact, feature-icons,...",
+        "description": "Designs one block as a finished TSX file in the direction's world, such as nav, hero, features, pricing, faq, gallery, or contact.",
         "readOnly": true
       },
       {
@@ -152,13 +152,13 @@
       {
         "name": "remix_preview",
         "title": "What can be reworked in a component",
-        "description": "Shows what a component is made of and what you could reshape in its code: its props, its constants by kind (colours, content, sizes, timing), its drawing code, effects and the outline of what it...",
+        "description": "Shows what a component is made of and what you could reshape in its code, before installing it. Never returns source and costs nothing.",
         "readOnly": true
       },
       {
         "name": "remix_component",
         "title": "Install a component to rework",
-        "description": "Installs a component licensed to the account as code you are free to rework for this project: restructure its layout, move its styles into the project's styling system, swap its parts for the...",
+        "description": "Installs a component licensed to the account as code you are free to rework for this project. Costs the same as install_component, and is free again for 30 days.",
         "readOnly": false
       },
       {
@@ -170,13 +170,43 @@
       {
         "name": "showroom_options",
         "title": "Showroom options",
-        "description": "Everything a Showroom shoot can use: iPhone 18 Pro Max, iPhone Duo and MacBook Pro with their finishes, shots, 30 camera moves, lights, kits, aspects and sizes, plus the prices and the account's coins.",
+        "description": "Lists Showroom devices, shots, moves, looks, scenes, lights, prices, and the account balance. Free. Call before showroom_shoot.",
         "readOnly": true
       },
       {
         "name": "showroom_shoot",
         "title": "Plan a Showroom shoot",
-        "description": "Plans brand photos and videos of the user's design, app or website on iPhone or MacBook and returns one command that renders them on the user's machine, in its own Chrome without a window.",
+        "description": "Plans studio photos and videos of a design, app, or website on iPhone or MacBook, and returns one command that renders them on the user's machine. Costs 2 coins per 3 photos, or 1 coin per 5 seconds of video, and is free on Unlimited. Ask the user before spending coins. Set preview to true for free marked photos.",
+        "readOnly": false
+      },
+      {
+        "name": "find_component",
+        "title": "Find the right component",
+        "description": "Say what the UI must do in plain words and get the pieces that fit, ranked, each with why it fits and when to avoid it. Free.",
+        "readOnly": true
+      },
+      {
+        "name": "component_guide",
+        "title": "Read the guide for components",
+        "description": "For one to six components, read what each is for, when to avoid it, and how they sit together. Free.",
+        "readOnly": true
+      },
+      {
+        "name": "library_map",
+        "title": "Map of the library",
+        "description": "Shows how many components each role holds, the strongest picks, and what the rooms and collections are for. Free.",
+        "readOnly": true
+      },
+      {
+        "name": "read_canvas",
+        "title": "Read the board",
+        "description": "Reads the current project in the read-only viewer at louisstudios.dev/agents. Free to read.",
+        "readOnly": true
+      },
+      {
+        "name": "canvas_notes",
+        "title": "Notes the user left on the board",
+        "description": "Reads earlier feedback left on the board, and marks a note done once it is applied.",
         "readOnly": false
       }
     ]
