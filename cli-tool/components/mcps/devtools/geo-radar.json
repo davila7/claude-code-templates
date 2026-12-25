@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "geo-radar": {
+      "description": "GEO-Radar remote Streamable HTTP MCP server for AI Search Readiness (GEO/AEO), /llms.txt compliance (rejecting HTML soft-404s), 10-bot /robots.txt AI crawler policies, Schema.org JSON-LD, Accept: text/markdown negotiation, Post-Quantum TLS 1.3 (ML-KEM), Top-50 GEO census lookups, and multi-host CI policy gate generation. Hosted at https://r7ai.xyz/geo/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/geo-radar. MIT open-source CLI, Docker stdio MCP & GitHub Action: https://github.com/R7lab/geo-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/geo/api/mcp"
+    }
+  }
+}
