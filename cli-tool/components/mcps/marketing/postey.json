@@ -227,7 +227,7 @@
       {
         "name": "create_store_item",
         "title": "Create Store item",
-        "description": "Add a product, booking or link card to the Store draft.",
+        "description": "Add a product or a link card to the Store draft.",
         "readOnly": false
       },
       {
