@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cyberstory-ai": {
+      "description": "CyberStory AI remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Browse published stories and reading adventures, inspect or revise drafts, choose cover/scene art styles, and submit stories for review. Write actions create or revise drafts, update image styles, and submit for review. Pricing: free browsing and daily-limited drafts; one-time credit top-ups from $2.99 (1,000 credits for $9.99) or monthly plans (Adventurer $49.99/mo, Pro $99.99/mo founding). Docs: https://cyberstory.ai/connect",
+      "type": "http",
+      "url": "https://cyberstory.ai/mcp"
+    }
+  }
+}
