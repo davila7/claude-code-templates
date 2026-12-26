@@ -5,5 +5,63 @@
       "type": "http",
       "url": "https://rpgaiselfie.com/mcp"
     }
+  },
+  "mcpTools": {
+    "rpg-ai-selfie": [
+      {
+        "name": "list_selfie_pools",
+        "title": "List selfie pools",
+        "description": "Lists the signed-in user's selfie pools available for portrait generation.",
+        "readOnly": true
+      },
+      {
+        "name": "create_selfie_pool",
+        "title": "Create a selfie pool (person)",
+        "description": "Creates a new selfie pool for the signed-in user and returns its pool ID.",
+        "readOnly": false
+      },
+      {
+        "name": "add_selfie_to_pool",
+        "title": "Add a selfie to a pool",
+        "description": "Uploads a JPEG, PNG, or WebP selfie (up to ~10 MB; HEIC unsupported) into one of the user's pools via imageUrl or imageBase64 with mimeType.",
+        "readOnly": false
+      },
+      {
+        "name": "list_character_options",
+        "title": "List available races, classes, and poses",
+        "description": "Lists the available character races, classes/scenes, and poses accepted by generate_portrait.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_portrait",
+        "title": "Generate RPG portrait",
+        "description": "Generates one or more fantasy RPG portraits from a selfie pool and returns an orderId. Debits gold from the user's balance.",
+        "readOnly": false
+      },
+      {
+        "name": "get_order",
+        "title": "Get portrait order status",
+        "description": "Returns a single portrait order with per-job status and signed URLs for completed portraits.",
+        "readOnly": true
+      },
+      {
+        "name": "list_orders",
+        "title": "List orders",
+        "description": "Lists the signed-in user's recent RPG portrait orders, most recent first.",
+        "readOnly": true
+      },
+      {
+        "name": "list_recent_jobs",
+        "title": "List recent portrait generation jobs",
+        "description": "Lists the signed-in user's recent portrait generation jobs with status, character, and timestamps.",
+        "readOnly": true
+      },
+      {
+        "name": "get_gold_balance",
+        "title": "Get gold balance",
+        "description": "Returns the signed-in user's current gold balance from the credit ledger.",
+        "readOnly": true
+      }
+    ]
   }
 }
