@@ -6,6 +6,15 @@ const { execSync } = require('child_process');
 const ora = require('ora');
 const boxen = require('boxen');
 
+function isRemoteMcpUrl(value) {
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return false;
+  try {
+    return Boolean(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Health Check module for Claude Code CLI
  * Validates system requirements, configuration, and project setup
@@ -675,8 +684,14 @@ class HealthChecker {
                 continue;
               }
               
-              // Check required fields
-              if (!serverConfig.command) {
+              // Remote transports connect to a URL instead of starting a local command.
+              if (serverConfig.type === 'http' || serverConfig.type === 'sse') {
+                if (!isRemoteMcpUrl(serverConfig.url)) {
+                  invalidServers++;
+                  issues.push(`Invalid URL for ${serverName} in ${path.basename(configPath)}`);
+                  continue;
+                }
+              } else if (!serverConfig.command) {
                 invalidServers++;
                 issues.push(`Missing command for ${serverName} in ${path.basename(configPath)}`);
                 continue;
