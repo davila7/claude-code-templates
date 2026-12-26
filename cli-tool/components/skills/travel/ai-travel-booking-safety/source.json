@@ -1,0 +1,8 @@
+{
+  "repo": "travelkitdev/skills",
+  "path": "skills/ai-travel-booking-safety",
+  "commit": "b500ef6344c7cb47bbab48e39fa18bc2e8ddd7a0",
+  "license": "MIT",
+  "author": "travelkitdev",
+  "include": ["SKILL.md", "references"]
+}
