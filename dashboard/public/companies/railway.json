@@ -10,7 +10,7 @@
  "listedBy": null,
  "components": 13,
  "official": 13,
- "installs": 1911,
+ "installs": 1941,
  "counts": {
   "skills": 12,
   "mcps": 1
@@ -22,7 +22,7 @@
    "path": "railway/database",
    "name": "database",
    "description": "Add official Railway database services (Postgres, Redis, MySQL, MongoDB). Use when user wants to add a database, says \"add postgres\", \"add redis\", \"add database\", \"connect to database\", or \"wire up the database\". For other templates (Ghost, Strapi, n8n), use the railway-templates skill.",
-   "installs": 784,
+   "installs": 804,
    "official": true,
    "signal": "author Railway",
    "addedAt": null
@@ -32,7 +32,7 @@
    "path": "devtools/railway",
    "name": "railway",
    "description": "Railway MCP server provides seamless integration with Railway's deployment platform, enabling Claude to manage projects, deployments, and infrastructure directly from the CLI.",
-   "installs": 293,
+   "installs": 300,
    "official": true,
    "signal": "package @railway/mcp-server",
    "addedAt": "2026-01-10"
@@ -112,7 +112,7 @@
    "path": "railway/new",
    "name": "new",
    "description": "Create Railway projects, services, and databases with proper configuration. Use when user says \"setup\", \"deploy to railway\", \"initialize\", \"create project\", \"create service\", or wants to deploy from GitHub. Handles initial setup AND adding services to existing projects. For databases, use railway-railway-database skill instead.",
-   "installs": 54,
+   "installs": 55,
    "official": true,
    "signal": "author Railway",
    "addedAt": "2026-01-10"
@@ -122,7 +122,7 @@
    "path": "railway/metrics",
    "name": "metrics",
    "description": "Query resource usage metrics for Railway services. Use when user asks about resource usage, CPU, memory, network, disk, or service performance like \"how much memory is my service using\" or \"is my service slow\".",
-   "installs": 53,
+   "installs": 54,
    "official": true,
    "signal": "author Railway",
    "addedAt": "2026-01-10"
@@ -132,7 +132,7 @@
    "path": "railway/projects",
    "name": "projects",
    "description": "List, switch, and configure Railway projects. Use when user wants to list all projects, switch projects, rename a project, enable/disable PR deploys, make a project public/private, or modify project settings.",
-   "installs": 49,
+   "installs": 50,
    "official": true,
    "signal": "author Railway",
    "addedAt": "2026-01-10"
