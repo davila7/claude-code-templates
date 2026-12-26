@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "the-eye-citation-mcp": {
+      "description": "Zero-key Model Context Protocol server for live Crossref and OpenAlex academic DOI verification, retraction checks, manuscript citation auditing, and APA 7th, IEEE, and BibTeX formatting. Runs cross-platform via uvx with no pre-installation required. Source: https://github.com/lewis-hue/the-eye-citation-mcp",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/lewis-hue/the-eye-citation-mcp.git@0.1.0",
+        "the-eye-citation-mcp"
+      ]
+    }
+  }
+}
