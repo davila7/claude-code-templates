@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hn-radar": {
+      "description": "HN-Radar remote Streamable HTTP MCP server for live Hacker News Firebase feeds, full-text Algolia HN search, flattened DFS comment trees, and structured monthly 'Ask HN: Who is hiring?' job lead extraction (company, remote/onsite/hybrid/visa flags, salary hint, roles, emails, restored URLs). Hosted at https://r7ai.xyz/hn/api/mcp (nothing runs locally), read-only, free up to 15 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/hn-radar. Zero-dependency MIT open-source Python CLI & multi-arch Docker stdio MCP: https://github.com/R7lab/hn-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/hn/api/mcp"
+    }
+  }
+}
