@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tunesizzle": {
+      "description": "TuneSizzle remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Search the public song catalog, read lyrics and style tags, browse your library, check generation jobs, retrieve release packages, toggle track visibility, and generate AI songs or music videos. Write/billing actions spend credits for song/video generation (failed runs refunded) and change track visibility. Pricing: 100 free credits on signup (no card, 2 song versions with art and reel); $1/song (50 credits), non-expiring packs, optional monthly plans. Docs: https://tunesizzle.com/connect",
+      "type": "http",
+      "url": "https://tunesizzle.com/mcp"
+    }
+  }
+}
