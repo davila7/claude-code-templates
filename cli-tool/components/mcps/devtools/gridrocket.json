@@ -5,5 +5,87 @@
       "type": "http",
       "url": "https://gridrocket.dev/mcp"
     }
+  },
+  "mcpTools": {
+    "gridrocket": [
+      {
+        "name": "list_my_servers",
+        "title": "List my servers",
+        "description": "Lists the signed-in user's rented GridRocket servers with plan, status, and machine address.",
+        "readOnly": true
+      },
+      {
+        "name": "list_plans",
+        "title": "List server plans",
+        "description": "Lists the GridRocket server plans available to rent.",
+        "readOnly": true
+      },
+      {
+        "name": "list_test_options",
+        "title": "List test options (admin)",
+        "description": "Admin only. Lists agent, provider, location, and size plans available for test launches, marking the cheapest default per agent, provider, and OS.",
+        "readOnly": true
+      },
+      {
+        "name": "start_server_test",
+        "title": "Start server test (admin)",
+        "description": "Admin only. Launches an unbilled test machine for a plan and starts health checks. Incurs real provider charges.",
+        "readOnly": false
+      },
+      {
+        "name": "get_server_test",
+        "title": "Get server test (admin)",
+        "description": "Admin only. Runs a fresh check round for a test machine and returns status, the five checks, machine address, and any error.",
+        "readOnly": false
+      },
+      {
+        "name": "list_server_tests",
+        "title": "List server tests (admin)",
+        "description": "Admin only. Lists the 100 most recent test-harness runs with status and machine address.",
+        "readOnly": true
+      },
+      {
+        "name": "destroy_test_machine",
+        "title": "Destroy test machine (admin)",
+        "description": "Admin only. Stops a test run (marking it failed if still running) and destroys its machine.",
+        "readOnly": false
+      },
+      {
+        "name": "destroy_all_test_machines",
+        "title": "Destroy all test machines (admin)",
+        "description": "Admin only. Destroys every living test-harness machine.",
+        "readOnly": false
+      },
+      {
+        "name": "get_server",
+        "title": "Get server",
+        "description": "Returns details for one of the user's servers, including status, machine status, address, and recent health checks with uptime.",
+        "readOnly": true
+      },
+      {
+        "name": "relaunch_server",
+        "title": "Launch machine on server",
+        "description": "Starts a fresh machine on one of the user's paid servers that currently has no machine.",
+        "readOnly": false
+      },
+      {
+        "name": "reboot_server",
+        "title": "Reboot server",
+        "description": "Restarts the machine on one of the user's servers while keeping its data.",
+        "readOnly": false
+      },
+      {
+        "name": "destroy_server_machine",
+        "title": "Destroy server machine",
+        "description": "Destroys the machine on one of the user's servers (losing machine data) while keeping the paid server for relaunch.",
+        "readOnly": false
+      },
+      {
+        "name": "call_agent",
+        "title": "Call agent",
+        "description": "Sends one HTTP request to the agent on a user server (serverId) or admin test machine (testId) with server-side gateway token injection and returns the response.",
+        "readOnly": false
+      }
+    ]
   }
 }
