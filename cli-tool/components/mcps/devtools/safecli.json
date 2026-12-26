@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "safecli": {
+      "description": "Check a public hostname you manage after deployment. The hosted check_website tool sends that hostname to SafeCLI and returns public DNS, HTTPS and website observations with the next owner action. No local process or API key is needed for public checks. Private monitoring requires a paid plan, hostname verification and scoped OAuth consent. Docs at https://safecli.org/docs/agents",
+      "type": "http",
+      "url": "https://safecli.org/mcp"
+    }
+  }
+}
