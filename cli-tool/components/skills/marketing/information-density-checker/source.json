@@ -1,0 +1,8 @@
+{
+  "repo": "sensai-academy/sensai-free-skills",
+  "path": "skills/information-density-checker",
+  "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+  "license": "MIT",
+  "author": "SensAI Academy",
+  "include": ["SKILL.md"]
+}
