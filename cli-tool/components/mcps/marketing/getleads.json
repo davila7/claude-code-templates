@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "getleads": {
+      "description": "Search B2B contacts and companies, check match counts, find decision makers, enrich records, and export results through the official GetLeads remote MCP server. OAuth 2.1 or a GetLeads API key is required. New accounts include 1,000 free credits. Setup guide: https://www.getleads.io/mcp/",
+      "type": "http",
+      "url": "https://app.getleads.io/api/mcp"
+    }
+  }
+}
