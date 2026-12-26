@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kimchi-radar": {
+      "description": "KIMCHI-Radar remote Streamable HTTP MCP server for real-time Korean Crypto Kimchi Premium (Upbit/Bithumb/Coinone KRW vs global USD spot at live Hana Bank FX), intra-Korea KRW arbitrage spreads, live Upbit top-15 L2 orderbook depth & simulated $10k USD slippage, and global perpetual futures funding rates across Binance, Bybit, OKX, Hyperliquid & Kraken Futures. Hosted at https://r7ai.xyz/kimchi/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/kimchi-radar. MIT open-source CLI & Docker stdio MCP: https://github.com/R7lab/kimchi-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/kimchi/api/mcp"
+    }
+  }
+}
