@@ -1,0 +1,103 @@
+{
+  "mcpServers": {
+    "imagineart": {
+      "description": "Install together with the creative-design/make-asset skill, then run /mcp in Claude Code to sign in with your ImagineArt account (OAuth, no API key). Official ImagineArt remote MCP server (mcp.imagine.art) for generating and editing images and videos, logos, thumbnails, posters, product photos and talking avatars. Generations spend ImagineArt credits; the skill shows the plan and cost first. Local Claude Code only: cloud /try sessions do not configure remote MCP servers, so generation cannot run there.",
+      "type": "http",
+      "url": "https://mcp.imagine.art"
+    }
+  },
+  "mcpTools": {
+    "imagineart": [
+      {
+        "name": "generate_image",
+        "description": "Generate or edit an image from a prompt, with optional reference image links, aspect ratio, count and resolution.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_image_batch",
+        "description": "Generate a batch of images, one prompt per image, for example the slides of a carousel.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_video",
+        "description": "Generate a video clip from a prompt, optionally animating a still image or using reference images.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_speech",
+        "description": "Generate spoken audio from a script, for example for a talking avatar.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_music",
+        "description": "Generate music or an instrumental track from a prompt.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_sound_effect",
+        "description": "Generate a sound effect from a prompt, with optional looping.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_video_captions",
+        "description": "Burn styled captions into a finished ImagineArt video.",
+        "readOnly": false
+      },
+      {
+        "name": "render_edit",
+        "description": "Cut finished clips into one edited video on the server.",
+        "readOnly": false
+      },
+      {
+        "name": "create_ad",
+        "description": "Open the ad studio card to set product, presenter, format, hook and output settings for a video ad.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_ad",
+        "description": "Generate the video ad configured in the ad studio.",
+        "readOnly": false
+      },
+      {
+        "name": "create_fashion",
+        "description": "Open the fashion studio for lookbooks, editorials and campaign shots from clothing photos.",
+        "readOnly": false
+      },
+      {
+        "name": "remove_background",
+        "description": "Remove the background from a product photo for a clean cutout.",
+        "readOnly": false
+      },
+      {
+        "name": "enhance_image",
+        "description": "Make a sharper or larger version of an image.",
+        "readOnly": false
+      },
+      {
+        "name": "inspect_video",
+        "description": "Read an ImagineArt-hosted video: duration, size, frame rate, cut times, audio peaks and contact sheets. Generates nothing and costs no credits.",
+        "readOnly": true
+      },
+      {
+        "name": "show_assets",
+        "description": "Show the assets the user already made in ImagineArt.",
+        "readOnly": true
+      },
+      {
+        "name": "list_assets",
+        "description": "List the user's ImagineArt assets.",
+        "readOnly": true
+      },
+      {
+        "name": "get_balance",
+        "description": "Check the ImagineArt credit balance.",
+        "readOnly": true
+      },
+      {
+        "name": "fetch_status",
+        "description": "Check the status of a generation.",
+        "readOnly": true
+      }
+    ]
+  }
+}
