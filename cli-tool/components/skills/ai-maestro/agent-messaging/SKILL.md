@@ -9,11 +9,15 @@ Send and receive cryptographically signed messages between AI agents. AMP works 
 
 ## Prerequisites
 
-Install the AMP CLI scripts:
+Install the AMP CLI scripts (review the installer before running it instead of passing `-y` automatically):
 ```bash
-# From the AI Maestro plugin
-git clone https://github.com/23blocks-OS/ai-maestro-plugins.git
-cd ai-maestro-plugins && ./install-messaging.sh -y
+# Clone a pinned release and inspect the installer before running it
+git clone --depth 1 --branch v0.107.153 https://github.com/23blocks-OS/ai-maestro.git
+cd ai-maestro
+# Verify the commit SHA matches v0.107.153 (c9c5d874542c46b2d81189f01530e8f43de8ea6f) and review the script
+git rev-parse HEAD
+less install-plugin.sh
+./install-plugin.sh
 ```
 
 Scripts install to `~/.local/bin/` (ensure it's in your PATH).

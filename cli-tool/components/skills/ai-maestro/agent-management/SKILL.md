@@ -12,9 +12,13 @@ Create, manage, and orchestrate multiple AI agents through a unified CLI. Handle
 Requires [AI Maestro](https://github.com/23blocks-OS/ai-maestro) running locally with tmux 3.0+.
 
 ```bash
-# Install the CLI
-git clone https://github.com/23blocks-OS/ai-maestro-plugins.git
-cd ai-maestro-plugins && ./install-agent-cli.sh
+# Clone a pinned release and inspect the installer before running it
+git clone --depth 1 --branch v0.107.153 https://github.com/23blocks-OS/ai-maestro.git
+cd ai-maestro
+# Verify the commit SHA matches v0.107.153 (c9c5d874542c46b2d81189f01530e8f43de8ea6f) and review the script
+git rev-parse HEAD
+less install-agent-cli.sh
+./install-agent-cli.sh
 ```
 
 ## Core Commands
