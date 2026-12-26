@@ -1,9 +1,13 @@
 {
   "mcpServers": {
     "ai-slopsquat-osv-guard": {
-      "description": "Remote Streamable-HTTP MCP server for checking npm and PyPI packages against AI slopsquatting (404 existence and 30-day age), OSV.dev CVEs, and copyleft license risks before installing dependencies. No sign-in required for the free daily sandbox tier (read-only analysis).",
-      "type": "http",
-      "url": "https://ai-slopsquat-osv-license-guard-mcp-gateway.f76560453.workers.dev/mcp"
+      "description": "Remote MCP server for checking npm and PyPI packages against AI slopsquatting (404 existence and 30-day age), OSV.dev CVEs, and copyleft license risks before installing dependencies. No sign-in required for the free daily sandbox tier (read-only analysis).",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.19.1",
+        "https://ai-slopsquat-osv-license-guard-mcp-gateway.f76560453.workers.dev/mcp"
+      ]
     }
   }
 }
