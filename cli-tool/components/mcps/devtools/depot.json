@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "depot": {
+      "description": "Diagnose failed container builds and Depot CI runs, read logs, start, cancel, and retry CI runs, manage projects, and compare usage. Hosted by Depot; signs in with OAuth and requires a Depot account.",
+      "type": "http",
+      "url": "https://mcp.depot.dev/mcp"
+    }
+  }
+}
