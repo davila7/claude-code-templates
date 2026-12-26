@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gridrocket": {
+      "description": "GridRocket remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Manage provisioned cloud AI agent servers across Hermes, Paperclip, PasClaw, OpenClaw, and OpenCode: browse plans and regions, inspect status and health checks, launch, reboot, or destroy servers and test machines, and call deployed agents via HTTP with server-side token injection. Destructive/billing actions include launching, rebooting, and destroying servers, and calling deployed agents. Pricing: dedicated single-tenant agent servers from $99/mo ($199/mo GPU pod), cancel anytime, includes GridRocket Relay. Docs: https://gridrocket.dev/connect",
+      "type": "http",
+      "url": "https://gridrocket.dev/mcp"
+    }
+  }
+}
