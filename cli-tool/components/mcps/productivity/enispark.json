@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "enispark": {
+      "description": "Compare your plan with independent alternatives. Pass the original in clientOptions to spark_diverge. The remote ENISpark service receives the brief and options you submit. Paid runs require ENISPARK_API_KEY and a one-time credit pack at enispark.com.",
+      "type": "http",
+      "url": "https://enispark.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ENISPARK_API_KEY}"
+      }
+    }
+  }
+}
