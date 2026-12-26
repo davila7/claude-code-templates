@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "depot": {
+      "description": "Diagnose failed container builds and Depot CI runs, read logs, start, cancel, and retry CI runs, manage projects, and compare usage. Hosted by Depot; signs in with OAuth. Paid: requires a Depot account (plans start at $20/month, with a 7-day free trial).",
+      "type": "http",
+      "url": "https://mcp.depot.dev/mcp"
+    }
+  }
+}
