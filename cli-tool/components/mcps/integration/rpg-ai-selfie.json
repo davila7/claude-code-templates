@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rpg-ai-selfie": {
+      "description": "RPG AI Selfie remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Browse fantasy character races, classes, scenes, and poses, manage selfie pools and uploaded photos, generate face-locked RPG portraits, and inspect order statuses and gold balance. Write/billing actions create selfie pools, upload selfies, and generate portraits (spends gold). Pricing: one-time gold packs ($19/$49/$99, never expire); optional Keeper $6.99/mo (storage; otherwise 30 days) or Pro $99.99/mo. Some new accounts see a card-required 3-day Keeper trial ($0 today, then $6.99/mo unless canceled; no gold included). Docs: https://rpgaiselfie.com/connect",
+      "type": "http",
+      "url": "https://rpgaiselfie.com/mcp"
+    }
+  }
+}
