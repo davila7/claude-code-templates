@@ -72,6 +72,7 @@ REPOS = [
     ("fainir/frugal", None),
     ("OAI-Labs/vibe-flow", "https://oai-labs.github.io/vibe-flow/"),
     ("serpapi/serpapi-claude-plugin", "https://serpapi.com"),
+    ("seankwon816/foragent-skills", "https://foragent.io"),
 ]
 
 DESCRIPTION_OVERRIDES = {
@@ -79,6 +80,7 @@ DESCRIPTION_OVERRIDES = {
     "firecrawl/firecrawl-claude-plugin": "Search the web, developer sources, and scientific papers with Firecrawl.",
     "lliu56/minicut-skills": "Make AI short dramas from Claude Code: MiniCut writes the script, plans every shot, makes the video and edits the episode.",
     "serpapi/serpapi-claude-plugin": "Search Google, Amazon, Walmart, YouTube, and 100+ engines through SerpApi's MCP server",
+    "seankwon816/foragent-skills": "ForAgent (foragent.io) by SJK Systems, Inc.: private phone numbers that let AI agents call and collaborate across any setup, with owner approval.",
 }
 
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "dashboard", "public", "plugins.json")
