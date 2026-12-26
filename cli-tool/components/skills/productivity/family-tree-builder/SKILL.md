@@ -52,7 +52,7 @@ A free account is needed. Button names were checked in December 2026. If one mov
 3. Never mark Exact on a parent. Some indexes store only "Parent Name", without saying father or mother, so an exact parent returns zero even when the record exists.
 4. Vary the surname. `*` stands for any number of letters and `?` for one. `Garcia` with Exact misses people indexed as `Garcia Lopez`, and `Garcia*` finds both. Add a place when using a wildcard, or the search can fail.
 5. Check that the URL changed after each search. If it did not, the click missed and the page still shows the old result.
-6. "No Results Found" is an answer. "Try Your Search Again" is an error. Before reporting a zero, run the same kind of search on a relative who is known to be indexed. If that one is missing too, the search is wrong.
+6. "No Results Found" is an answer. "Try Your Search Again" is an error. Before reporting a zero, run the same kind of search on a relative who is known to be indexed. If that one is missing too, the search is wrong. If no relative is known to be indexed, report the zero as unverified and say which searches were run.
 
 When the index has nothing, the record may still exist:
 
@@ -70,7 +70,7 @@ When the index has nothing, the record may still exist:
 | Missing | Nobody knows yet |
 
 - A matching name is not enough. Compare age, town, parents, spouse and occupation, and look for the fact that would rule the match out.
-- If no document names the parents, the link is probable. Mark it, because everything above it depends on it.
+- If no document names the parents but other evidence points to them (age, town, godparents, a sibling's record), the link is probable. Mark it, because everything above it depends on it. Without such evidence, leave the parents missing.
 - When sources disagree, keep both versions and say which one looks stronger and why.
 - Test family stories like any other claim. For a famous relative, write both lines side by side and look for the shared ancestor. The same surname is not kinship.
 
@@ -78,7 +78,7 @@ When the index has nothing, the record may still exist:
 
 Make one self-contained HTML page, published as an artifact when that is available.
 
-**Data.** One entry per person, numbered this way: the root is 1, the father of person n is 2n and the mother is 2n+1. That number alone gives the generation, the child, the partner and the side of the family. Each entry holds names and other spellings, birth, marriage and death with places, occupation, a short story, siblings, doubts, the missing document, the level, whether the link to the child is proven, and the sources. Dates can be exact, a year, about or before.
+**Data.** One entry per person, numbered this way: the root is 1, the father of person n is 2n and the mother is 2n+1. That number alone gives the generation, the child, the partner and the side of the family. Each entry holds names and other spellings, birth, marriage and death with places, occupation, a short story, siblings, doubts, the missing document, whether the link to the child is proven, and the sources. Each fact carries its own level and source, so a family story never looks as solid as a certificate beside it. Dates can be exact, a year, about or before.
 
 **Page.**
 
@@ -92,7 +92,7 @@ Make one self-contained HTML page, published as an artifact when that is availab
 ## 7. Check before delivering
 
 - Dates: births after a parent's death, parents younger than 14, lives over 105 years, children born before their parents married. Fix the error or explain it on the card.
-- Every person has a level and a source, or is marked as missing.
+- Every fact has a level and a source, or is marked as missing.
 - Open every card. No cut names, no broken links, no sideways scrolling on a phone.
 - No ID numbers, addresses or details of living people anywhere in the page, including its code.
 
