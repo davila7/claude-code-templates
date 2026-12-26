@@ -9,15 +9,26 @@ Send and receive cryptographically signed messages between AI agents. AMP works 
 
 ## Prerequisites
 
-Install the AMP CLI scripts (review the installer before running it instead of passing `-y` automatically):
+Install the AMP CLI scripts:
+
+1. Clone the pinned release with its `plugin/` submodule, verify both commit SHAs, and inspect `install-plugin.sh`:
+
 ```bash
-# Clone a pinned release and inspect the installer before running it
-git clone --depth 1 --branch v0.107.153 https://github.com/23blocks-OS/ai-maestro.git
-cd ai-maestro
-# Verify the commit SHA matches v0.107.153 (c9c5d874542c46b2d81189f01530e8f43de8ea6f) and review the script
-git rev-parse HEAD
-less install-plugin.sh
+git clone --depth 1 --branch v0.107.153 --recurse-submodules --shallow-submodules https://github.com/23blocks-OS/ai-maestro.git &&
+cd ai-maestro &&
+[ "$(git rev-parse HEAD)" = "c9c5d874542c46b2d81189f01530e8f43de8ea6f" ] &&
+[ "$(git -C plugin rev-parse HEAD)" = "ab7d06f1b078711473a6e369fd45e919775fe070" ] &&
+cat install-plugin.sh
+```
+
+2. Only after reviewing `install-plugin.sh` above, run it interactively in a terminal (or pass `-y` in a non-interactive agent shell once the user approves, since `install-plugin.sh` reads choices from stdin without `-y`):
+
+```bash
+# Interactive terminal:
 ./install-plugin.sh
+
+# Non-interactive shell (only after reviewing install-plugin.sh and user approval):
+./install-plugin.sh -y
 ```
 
 Scripts install to `~/.local/bin/` (ensure it's in your PATH).
