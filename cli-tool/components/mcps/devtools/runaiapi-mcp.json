@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "runaiapi": {
+      "description": "RunAIAPI remote Streamable HTTP MCP server providing unified access to OpenAI-/Anthropic-compatible LLM chat (Claude, Codex, DeepSeek, GLM, Qwen), image generation (Nano Banana, GPT Image, Seedream, Qwen Image), and async video generation (Seedance, Kling, Vidu, Wan, Hailuo, HappyHorse) behind one API key. Set RUNAIAPI_API_KEY for authenticated chat, image, and video tools; list_models and estimate_video_cost also work without a key. Official MCP Registry: com.runaiapi/mcp. Docs: https://runaiapi.com/mcp. Open-source MIT stdio bridge: https://github.com/xiaosanpao/runaiapi-mcp.",
+      "type": "http",
+      "url": "https://runaiapi.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RUNAIAPI_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "runaiapi": [
+      {
+        "name": "list_models",
+        "readOnly": true,
+        "description": "List available RunAIAPI models across chat, image, video, and audio TTS with optional category and model family filters. No API key required."
+      },
+      {
+        "name": "estimate_video_cost",
+        "readOnly": true,
+        "description": "Calculate estimated USD cost for RunAIAPI video models (Seedance, Kling, Vidu, Wan, Hailuo, HappyHorse) by resolution and clip duration. No API key required."
+      },
+      {
+        "name": "chat_completion",
+        "readOnly": false,
+        "description": "Call a RunAIAPI chat or coding model (Claude, Codex, GPT, DeepSeek, Kimi, GLM, Qwen, Grok, Gemini). Requires Authorization: Bearer header."
+      },
+      {
+        "name": "generate_image",
+        "readOnly": false,
+        "description": "Generate an image using RunAIAPI /v1/images/generations across Nano Banana, GPT Image, Seedream, and Qwen Image. Requires Authorization: Bearer header."
+      },
+      {
+        "name": "create_video_task",
+        "readOnly": false,
+        "description": "Submit an async text-to-video or image-to-video generation job on Seedance, Kling, Vidu, Wan, Hailuo, or HappyHorse. Requires Authorization: Bearer header."
+      },
+      {
+        "name": "get_video_task",
+        "readOnly": true,
+        "description": "Poll an async RunAIAPI video job status by task_id and retrieve the output MP4 URL once completed. Requires Authorization: Bearer header."
+      }
+    ]
+  }
+}
