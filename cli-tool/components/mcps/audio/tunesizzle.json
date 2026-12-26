@@ -5,5 +5,63 @@
       "type": "http",
       "url": "https://tunesizzle.com/mcp"
     }
+  },
+  "mcpTools": {
+    "tunesizzle": [
+      {
+        "name": "generate_song",
+        "title": "Generate a song",
+        "description": "Generates two AI-produced song versions (title, lyrics, cover art, and audio) from a text prompt for the signed-in user. Charges credits and returns job IDs.",
+        "readOnly": false
+      },
+      {
+        "name": "check_generation",
+        "title": "Check song generation progress",
+        "description": "Checks the status of a song generation job and advances it one step. Returns the song ID when complete.",
+        "readOnly": false
+      },
+      {
+        "name": "list_my_songs",
+        "title": "List my songs",
+        "description": "Lists the signed-in user's TuneSizzle songs, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_song",
+        "title": "Get song details",
+        "description": "Returns a TuneSizzle song's prompt, lyrics, and style tags for the user's own songs or published tracks.",
+        "readOnly": true
+      },
+      {
+        "name": "search_public_songs",
+        "title": "Search published songs",
+        "description": "Searches the public TuneSizzle feed of published songs by title or style.",
+        "readOnly": true
+      },
+      {
+        "name": "set_song_visibility",
+        "title": "Publish or unpublish a song",
+        "description": "Publishes one of the signed-in user's songs to the public feed or sets it back to private.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_music_video",
+        "title": "Generate a full music video",
+        "description": "Creates a full music video for one of the signed-in user's songs by planning scenes, rendering video blocks, and assembling the MP4 with audio. Charges credits up front (failed blocks are refunded) and returns a video_id.",
+        "readOnly": false
+      },
+      {
+        "name": "check_music_video",
+        "title": "Check music video progress",
+        "description": "Checks music video rendering progress, advances rendering, and returns the download link when complete.",
+        "readOnly": false
+      },
+      {
+        "name": "get_release_package",
+        "title": "Get a song's release package",
+        "description": "Returns a Pro song release package with links expiring after 1 hour. Without authorization it quotes credits for missing cover or thumbnail images; passing quote_key and max_credits authorizes generation and credit spending (saved artwork is free).",
+        "readOnly": false
+      }
+    ]
   }
 }
