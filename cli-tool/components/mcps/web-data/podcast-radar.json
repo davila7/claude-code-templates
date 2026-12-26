@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "podcast-radar": {
+      "description": "Podcast-Radar remote Streamable HTTP MCP server for Apple Podcasts directory search, SSRF/XXE-hardened RSS 2.0 / Atom 1.0 episode extraction (direct MP3/M4A audio, Podcasting 2.0 VTT/SRT transcripts, clean show notes), and verified host/owner outreach email leads. Hosted at https://r7ai.xyz/podcast/api/mcp (nothing runs locally), read-only, free up to 15 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/podcast-radar. MIT zero-dependency stdlib CLI & Docker stdio MCP: https://github.com/R7lab/podcast-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/podcast/api/mcp"
+    }
+  }
+}
