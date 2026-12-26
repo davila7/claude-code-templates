@@ -21,13 +21,17 @@ cd ai-maestro &&
 cat install-plugin.sh
 ```
 
-2. Only after reviewing `install-plugin.sh` above, run it interactively in a terminal (or pass `-y` in a non-interactive agent shell once the user approves, since `install-plugin.sh` reads choices from stdin without `-y`):
+2. Only after reviewing `install-plugin.sh` above, run one of the following (do not run both):
+
+Interactive terminal:
 
 ```bash
-# Interactive terminal:
 ./install-plugin.sh
+```
 
-# Non-interactive shell (only after reviewing install-plugin.sh and user approval):
+Non-interactive agent shell (only after reviewing `install-plugin.sh` and receiving user approval, since `install-plugin.sh` reads choices from stdin without `-y`):
+
+```bash
 ./install-plugin.sh -y
 ```
 
