@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "skipcalls": {
+      "description": "SkipCalls remote MCP server (streamable HTTP, OAuth 2.1). 106 tools to manage AI phone receptionists, calls, SMS, bookings, webhooks, and lead alerts. Requires a SkipCalls account (Starter $29.99/mo with 7-day trial, PRO $49.99/mo, Business $129/mo).",
+      "type": "http",
+      "url": "https://be.skipcalls.com/mcp"
+    }
+  }
+}
