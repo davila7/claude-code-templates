@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chroma-audio": {
+      "description": "Official Chroma Audio MCP server (v1.1.0, io.github.haidood/chroma-audio-mcp): search 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins, recommend mixing chains, browse 5 permanently free zero-signup plugins and the Chroma Pocket web groovebox, compare $0/$5/$15 lifetime licensing, and fetch SHA-256 verification checksums. Read-only Streamable HTTP with no API key or sign-in required. Docs: https://github.com/haidood/chroma-audio-mcp",
+      "type": "http",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/mcp"
+    }
+  }
+}
