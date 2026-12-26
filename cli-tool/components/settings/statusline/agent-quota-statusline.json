@@ -1,0 +1,7 @@
+{
+  "description": "Shows how much you have left with the other AI services you use next to Claude, so you can see who still has room before delegating. Line one: model, folder, context, and Claude's 5-hour and weekly limits (from Claude Code's own rate_limits). Below it: plan usage for Codex, Gemini (Antigravity CLI), Grok and MiniMax, balance for DeepSeek and Kimi, and key limit or balance for OpenRouter. Only services set up on your machine appear. Codex is read from its local session logs; Gemini and Grok by running `agy usage --json` and `grok usage --json` with your existing sign-in. If MINIMAX_API_KEY, DEEPSEEK_API_KEY, MOONSHOT_API_KEY or OPENROUTER_API_KEY is set in your environment, that key is sent only to its own provider's official HTTPS usage endpoint, with redirects refused; keys are never printed, saved or passed to the agy and grok commands. Skip any service with AGENT_QUOTA_HIDE=openrouter,deepseek. A background process refreshes at most every 5 minutes, so the status line never waits, and only percentages, balances and times are cached in ~/.cache/agent-quota/. Requires Python 3.8+.",
+  "statusLine": {
+    "type": "command",
+    "command": "python3 \".claude/scripts/agent-quota-statusline.py\""
+  }
+}
