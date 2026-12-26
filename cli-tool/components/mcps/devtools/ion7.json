@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ion7": {
+      "description": "ion7 remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Build, preview, and deploy full-stack Object Pascal (Free Pascal + HTMX) and PHP web apps: inspect runtimes and projects, ask read-only codebase questions, check previews, create or duplicate apps, steer builds, approve plans, stop builds, and publish live URLs. Write/deploy actions create or modify apps and publish live URLs. Pricing: free to start (no card, lighter models); Basic $20/mo, Creator $49/mo, Pro $99/mo; subscriber top-ups $5-$150. Docs: https://ion7.com/connect",
+      "type": "http",
+      "url": "https://ion7.com/mcp"
+    }
+  }
+}
