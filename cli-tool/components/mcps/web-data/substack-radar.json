@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "substack-radar": {
+      "description": "Substack-Radar remote Streamable HTTP MCP server for Substack newsletter archives with optional full cleaned Markdown (*.substack.com, custom domains, @handles, /p/<slug>), all 35 official category leaderboards (paid/trending/all), and global post & Note search with cursor pagination. Hosted at https://r7ai.xyz/substack/api/mcp (nothing runs locally), read-only, SSRF-hardened, free up to 15 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/substack-radar. MIT zero-dependency stdlib CLI & Docker stdio MCP: https://github.com/R7lab/substack-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/substack/api/mcp"
+    }
+  }
+}
