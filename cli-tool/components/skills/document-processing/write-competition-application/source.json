@@ -1,0 +1,22 @@
+{
+  "repo": "2011185725jk-ctrl/write-competition-application",
+  "path": "",
+  "commit": "5472d75667497cad3349053bb5d62229286042ea",
+  "license": "MIT",
+  "author": "2011185725jk-ctrl",
+  "include": [
+    "SKILL.md",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "CITATION.cff",
+    "citation.bib",
+    "CHANGELOG.md",
+    "requirements.txt",
+    "agents",
+    "assets",
+    "examples",
+    "references",
+    "scripts"
+  ]
+}
