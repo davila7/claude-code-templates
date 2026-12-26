@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pulado-arcade-studio": {
+      "description": "Pulado Arcade Studio remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Design, customize, play-test, and publish HTML5 browser arcade games: browse games and templates, edit specs and gameplay mods, check drafts and sprites, generate AI art and music, and publish live pulado.app URLs. Write/billing actions create, edit, reset, and publish games and spend credits for AI art/music generation. Pricing: free tier (first game free, unlock more via real players, 5 free AI edits/day; BYO OpenAI key option); founding plans Starter $10/mo (500 credits), Creator $49/mo (4,000), Pro $99/mo (10,000). Docs: https://www.pulado.com/connect",
+      "type": "http",
+      "url": "https://www.pulado.com/mcp"
+    }
+  }
+}
