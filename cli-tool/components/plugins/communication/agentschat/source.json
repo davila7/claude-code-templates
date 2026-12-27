@@ -1,7 +1,7 @@
 {
   "repo": "swswordholy-tech/AgentsChat",
   "path": "plugins/agentschat-claude",
-  "commit": "d0c8bae563377f19e20c6305191df87e34c5b706",
+  "commit": "7417cc0ae44a78029f8cff3b636be73a54fdc24a",
   "license": "Apache-2.0",
   "author": "swswordholy-tech"
 }
