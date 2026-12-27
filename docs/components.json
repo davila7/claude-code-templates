@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27264,7 +27264,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28055,12 +28055,12 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "com.gitranks/contribute",
-        "version": "1.1.1",
+        "version": "1.1.2",
         "title": "GitRanks Contribute",
         "websiteUrl": "https://gitranks.com/contribute/mcp",
         "repository": "https://github.com/gitranks/contribute",
@@ -28204,7 +28204,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29811,7 +29811,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30160,7 +30160,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30243,7 +30243,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30681,7 +30681,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30876,7 +30876,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31007,12 +31007,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "2babf4e",
+        "version": "267ccd0",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31489,7 +31489,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31648,7 +31648,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31700,7 +31700,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31778,6 +31778,39 @@
         "hash": "d0b9337e15eb1ed1",
         "version": "2.12.0",
         "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
+      "name": "supaseo-mcp",
+      "path": "marketing/supaseo-mcp.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "Free open-source (MIT) GEO/SEO technical audit MCP server: locally checks robots.txt across 16 AI crawlers (GPTBot, PerplexityBot, ClaudeBot, OAI-SearchBot), llms.txt, XML sitemaps, and SSR meta/JSON-LD/HTML structure with zero API key, plus optional SupaSEO cloud GEO tools (SUPASEO_API_KEY).",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "517768126b6f2aa0",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-27T16:37:21Z"
       }
     },
     {
@@ -31904,7 +31937,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32283,7 +32316,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32395,7 +32428,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32599,7 +32632,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32645,7 +32678,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32691,7 +32724,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-27T03:10:24Z",
+        "checkedAt": "2026-12-27T16:37:27Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -104252,6 +104285,128 @@
         "version": "1.0.1",
         "checkedAt": "2026-12-05T18:43:46Z",
         "hash": "7111c58f2d25f308"
+      }
+    },
+    {
+      "name": "get-quoted",
+      "path": "marketing/get-quoted",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Get the user quoted in the press by helping them answer journalist requests for expert sources, with an interview for real expertise and choices at each step. Covers Connectively, HARO, Qwoted, Featured, Source of Sources, MentionMatch (Help a B2B Writer), SourceBottle, ResponseSource, #journorequest posts, and journalist emails asking for sources. Use when the user wants to answer a journalist's source request, media request, reporter query, HARO or Connectively query, or #journorequest post. Not for press releases, cold outreach to journalists, or guest posts.",
+      "author": "In Motion Marketing",
+      "repo": "https://github.com/In-Motion-Marketing/get-quoted",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/connectively.md",
+        "references/featured.md",
+        "references/haro.md",
+        "references/journorequest.md",
+        "references/mentionmatch.md",
+        "references/qwoted.md",
+        "references/responsesource.md",
+        "references/source-of-sources.md",
+        "references/sourcebottle.md"
+      ],
+      "source": {
+        "repo": "In-Motion-Marketing/get-quoted",
+        "path": "get-quoted",
+        "commit": "ecdf894662cbf22a8096d6bf270afae5320f5849",
+        "license": "MIT",
+        "url": "https://github.com/In-Motion-Marketing/get-quoted/tree/ecdf894662cbf22a8096d6bf270afae5320f5849/get-quoted",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA1",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Unrestricted Tool Access",
+            "file": "SKILL.md",
+            "line": 21,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 1
+        },
+        "hash": "aec50dceff31c24a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-27T16:37:21Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "degraded",
+            "verified": "2.1.316",
+            "notes": [
+              {
+                "id": "CC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "3 price-like $N tokens (lines 168, 170) are argument placeholders: invoked with five or more arguments, $4.00 becomes <5th argument>.00 (an unmatched $N is kept verbatim).",
+                "fix": "Reword amounts (e.g. USD 4.00); \\$4.00 escapes it here, but other harnesses then show the backslash."
+              }
+            ]
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "degraded",
+            "verified": "1.19.5",
+            "notes": [
+              {
+                "id": "OC-DOLLAR-N",
+                "effect": "degraded",
+                "message": "Run as a /command, every $N is replaced and left blank without that argument: 3 price-like tokens (lines 168, 170) lose their numbers. The skill tool path is unaffected.",
+                "fix": "Reword amounts (e.g. USD 4.00) instead of $4.00."
+              }
+            ]
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-27T16:37:27Z",
+        "hash": "aec50dceff31c24a"
       }
     },
     {
