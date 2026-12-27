@@ -42,12 +42,13 @@ savings figure because the plan does not pretend everything should move.
 Run the scanner from the project root (Python 3.8+, no dependencies, no network):
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/scan_stack.py" .            # Markdown summary
-python3 "${CLAUDE_SKILL_DIR}/scripts/scan_stack.py" . --json     # for your own parsing
+python3 "<skill-folder>/scripts/scan_stack.py" .            # Markdown summary
+python3 "<skill-folder>/scripts/scan_stack.py" . --json     # for your own parsing
 ```
 
-If `CLAUDE_SKILL_DIR` is not set, the scripts are in `.claude/skills/cloudflare-exodus/scripts/`
-(project install) or `~/.claude/skills/cloudflare-exodus/scripts/` (user install). In a monorepo,
+`<skill-folder>` is the folder that holds this SKILL.md (all paths in this skill are relative to
+it), e.g. `.claude/skills/cloudflare-exodus` or `~/.claude/skills/cloudflare-exodus`.
+In a monorepo,
 run it on the root and then on each app folder.
 
 It reports hosting configs, frameworks, databases, KV/cache, storage, queues, cron, realtime,
@@ -99,9 +100,9 @@ If the `cloudflare-deploy` skill is installed, use its per-product references fo
 2. Put the usage in a JSON file (outside the project, e.g. the system temp dir) and run:
 
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/scripts/estimate_cost.py" --keys                 # usage keys
-   python3 "${CLAUDE_SKILL_DIR}/scripts/estimate_cost.py" usage.json             # Markdown tables
-   python3 "${CLAUDE_SKILL_DIR}/scripts/estimate_cost.py" usage.json --prices live.json
+   python3 "<skill-folder>/scripts/estimate_cost.py" --keys                 # usage keys
+   python3 "<skill-folder>/scripts/estimate_cost.py" usage.json             # Markdown tables
+   python3 "<skill-folder>/scripts/estimate_cost.py" usage.json --prices live.json
    ```
 
    `current` holds only the line items the plan removes; `kept` holds providers that stay (shown in
