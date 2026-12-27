@@ -476,6 +476,23 @@ class DesignTokenGenerator:
         
         return '\n'.join(css)
     
+    def _export_as_scss(self, tokens: Dict) -> str:
+        """Export as SCSS variables"""
+        
+        scss = []
+        
+        def flatten_dict(obj, prefix=''):
+            for key, value in obj.items():
+                name = f'{prefix}-{key}' if prefix else str(key)
+                if isinstance(value, dict):
+                    flatten_dict(value, name)
+                else:
+                    scss.append(f'${name}: {value};')
+        
+        flatten_dict(tokens)
+        
+        return '\n'.join(scss)
+    
     def _hex_to_rgb(self, hex_color: str) -> Tuple[int, int, int]:
         """Convert hex to RGB"""
         hex_color = hex_color.lstrip('#')
