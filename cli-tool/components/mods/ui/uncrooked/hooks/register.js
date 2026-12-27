@@ -17,7 +17,7 @@ const HERE = 'A recording begins only by your own hand, at this Mac: press Recor
 
 // One chat, one row. state: rest, starting, recording, said (a few words for a moment), missing (the app is not on this Mac)
 const row = { state: 'rest', words: '', since: 0, things: 0, take: '', ending: '', turn: 0, round: 0, tick: null,
-  command: '', folder: '', site: false, server: false, on: true, used: true, busy: false, looked: false }
+  command: '', folder: '', site: false, server: false, on: true, used: true, busy: false, looked: false, asked: false }
 
 export function register(on) {
   on('session.start', async ($, e, next) => {
@@ -99,8 +99,11 @@ async function helper($) {
 
 // Asks for a recording and follows it. `first` hears the first thing that is said about it.
 async function record($, first = () => {}) {
-  if (row.state === 'starting' || row.state === 'recording') return first({ state: row.state })
-  const turn = ++row.turn, program = await helper($)
+  if (row.asked || row.state === 'starting' || row.state === 'recording') return first({ state: row.asked ? 'starting' : row.state })
+  const turn = ++row.turn
+  let program = ''
+  row.asked = true // a second press while the helper is looked for begins nothing
+  try { program = await helper($) } finally { row.asked = false }
   if (!program) {
     const mac = await $.fs.exists('/System/Library/CoreServices/SystemVersion.plist')
     if (mac) say($, '', 30000, 'missing')

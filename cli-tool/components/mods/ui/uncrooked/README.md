@@ -2,7 +2,7 @@
 
 A Record button above the line you write in. Press it, point at what's wrong on your page in your own browser and say it. Each thing you point at arrives in that chat with its place in the code, and Claude gets to work.
 
-![The row at rest, while it records, and the note as it arrives in the chat](row.png)
+![The row at rest, while it records, and the note as it arrives in the chat](https://raw.githubusercontent.com/uncrooked/record/main/row.png)
 
 ## Install
 
