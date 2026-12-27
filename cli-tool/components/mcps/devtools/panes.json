@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "panes": {
+      "description": "Panes remote MCP server (Streamable HTTP): on-demand Windows Server computers for agents. Create a Windows computer in about a minute, run PowerShell, read and write files, take screenshots, send mouse and keyboard input, snapshot and fork, and open a browser viewer for sign-ins. The 16 GB template has desktop Excel, Word and PowerPoint installed; Office activates with your own Microsoft 365 Apps for enterprise, E3, E5 or Business Premium sign-in. Commands run on Panes computers, never on your machine. Prepaid credit from $5, $0.33/hr for 4 GB and $0.75/hr for 16 GB, billed by the second, nothing while stopped. Discovery and signup work without a key; create a key at https://usepanes.com/signup and set PANES_API_KEY before connecting. Docs: https://usepanes.com/docs/mcp",
+      "type": "http",
+      "url": "https://api.usepanes.com/mcp/agent",
+      "headers": {
+        "Authorization": "Bearer ${PANES_API_KEY:-}"
+      }
+    }
+  }
+}
