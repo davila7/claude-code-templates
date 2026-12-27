@@ -1,0 +1,117 @@
+{
+  "mcpServers": {
+    "filesystem-guarded": {
+      "description": "The filesystem MCP server behind taintwall-mcp: once Claude reads outside text, writes and moves wait for your approval in a terminal; results are redacted.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "taintwall-mcp@0.4.1",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.2.0",
+        "/path/to/allowed/files"
+      ]
+    }
+  },
+  "mcpTools": {
+    "filesystem-guarded": [
+      {
+        "name": "read_file",
+        "title": "Read File (Deprecated)",
+        "description": "Read a file as text (deprecated alias of read_text_file).",
+        "readOnly": true
+      },
+      {
+        "name": "read_text_file",
+        "title": "Read Text File",
+        "description": "Read a file's full contents as text.",
+        "readOnly": true
+      },
+      {
+        "name": "read_media_file",
+        "title": "Read Media File",
+        "description": "Read an image or audio file and return it base64-encoded with its MIME type.",
+        "readOnly": true
+      },
+      {
+        "name": "read_multiple_files",
+        "title": "Read Multiple Files",
+        "description": "Read several files at once.",
+        "readOnly": true
+      },
+      {
+        "name": "write_file",
+        "title": "Write File",
+        "description": "Create a file or overwrite an existing one.",
+        "readOnly": false
+      },
+      {
+        "name": "append_file",
+        "title": "Append File",
+        "description": "Append text to the end of a file, creating it if needed.",
+        "readOnly": false
+      },
+      {
+        "name": "edit_file",
+        "title": "Edit File",
+        "description": "Make line-based edits to a text file.",
+        "readOnly": false
+      },
+      {
+        "name": "create_directory",
+        "title": "Create Directory",
+        "description": "Create a directory, including any missing parents.",
+        "readOnly": false
+      },
+      {
+        "name": "list_directory",
+        "title": "List Directory",
+        "description": "List the files and directories in a path.",
+        "readOnly": true
+      },
+      {
+        "name": "list_directory_with_sizes",
+        "title": "List Directory with Sizes",
+        "description": "List the files and directories in a path, with sizes.",
+        "readOnly": true
+      },
+      {
+        "name": "directory_tree",
+        "title": "Directory Tree",
+        "description": "Return a recursive tree of files and directories as JSON.",
+        "readOnly": true
+      },
+      {
+        "name": "move_file",
+        "title": "Move File",
+        "description": "Move or rename a file or directory.",
+        "readOnly": false
+      },
+      {
+        "name": "copy_file",
+        "title": "Copy File",
+        "description": "Copy a file to a new location.",
+        "readOnly": false
+      },
+      {
+        "name": "search_files",
+        "title": "Search Files",
+        "description": "Find files and directories by name.",
+        "readOnly": true
+      },
+      {
+        "name": "get_file_info",
+        "title": "Get File Info",
+        "description": "Return metadata about a file or directory.",
+        "readOnly": true
+      },
+      {
+        "name": "list_allowed_directories",
+        "title": "List Allowed Directories",
+        "description": "List the directories the server may access.",
+        "readOnly": true
+      }
+    ]
+  }
+}
