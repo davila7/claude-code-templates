@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "videotranslator": {
+      "description": "VideoTranslator.org remote MCP server (Streamable HTTP, OAuth 2.1 sign-in, no API key): 14 tools for resumable video uploads (up to 2 hours / 2 GB), Whisper transcription, 31-language subtitle translation, inline subtitle editing, SRT/VTT/TXT export, burned-in or soft-muxed MP4 rendering, and AI voice dubbing. 100 free signup credits + free 2-minute preview; pay-as-you-go packs from $2. Docs: https://videotranslator.org/docs/mcp",
+      "type": "http",
+      "url": "https://videotranslator.org/mcp"
+    }
+  }
+}
