@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "openrouter-bill-diff": {
+      "description": "Keyless MCP server that compares live OpenRouter and Jarbird relay prices, estimates prompt-cache break-even, and checks relay audit data from the public Jarbird feeds.",
+      "command": "npx",
+      "args": ["-y", "openrouter-bill-diff-mcp"]
+    }
+  }
+}
