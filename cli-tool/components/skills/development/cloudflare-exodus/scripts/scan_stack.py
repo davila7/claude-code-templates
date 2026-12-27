@@ -3,9 +3,9 @@
 
 Prints what the project runs on today, so a migration plan to Cloudflare can be
 built from evidence instead of guesses. It only reads files: no network, no
-writes. From `.env*` files it reads variable NAMES only, never their values,
-except in `.env.example` / `.env.sample` / `.env.template`, which hold no
-secrets by convention.
+writes. It never opens real environment files (which hold secrets); it reads
+only the committed templates listed in ENV_TEMPLATES, which hold no secrets by
+convention, and uses their variable names.
 
 Usage:
     python3 scan_stack.py [PROJECT_DIR] [--json]
@@ -176,6 +176,8 @@ NEXT_ONLY_FLAGS = {"Next.js nodejs runtime", "Next.js ISR/cache"}
 SERVER_ONLY_FLAGS = {"setInterval"}
 NON_RUNTIME = re.compile(r"(^|/)(tests?|__tests__|e2e|scripts|fixtures|mocks?)/|\.(test|spec|config|stories)\.[a-z]+$|^[^/]*\.config\.")
 SERVER_PATH = re.compile(r"(^|/)(api|server|functions|routes|workers?|jobs|cron)/|(^|/)(server|index|main|app)\.(js|mjs|cjs|ts|py)$")
+ENV_TEMPLATES = {"env.example", "env.sample", "env.template", "env.dist", "env.defaults",
+                 "env.local.example", "env.development.example", "env.production.example", "dev.vars.example"}
 NATIVE_DEPS = {"sharp", "bcrypt", "canvas", "better-sqlite3", "sqlite3", "argon2", "node-gyp", "puppeteer", "playwright", "@prisma/client"}
 
 
@@ -329,9 +331,9 @@ def scan(root: Path) -> dict:
             add("framework", "PHP app (composer.json)", rel)
         elif name == "go.mod":
             add("framework", "Go app (go.mod)", rel)
-        elif name.startswith(".env"):
+        elif name.lstrip(".") in ENV_TEMPLATES:
             text = read_text(path)
-            example = any(s in name for s in ("example", "sample", "template"))
+            example = True
             for key, line in env_keys(text):
                 env_names.add(key)
                 for pattern, cat, svc in ENV_SIGNALS:
