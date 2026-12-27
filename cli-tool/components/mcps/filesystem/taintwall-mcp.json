@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "filesystem-guarded": {
-      "description": "The filesystem MCP server behind taintwall-mcp: once Claude reads outside text, writes and moves wait for your approval in a terminal; results are redacted.",
+      "description": "The filesystem MCP server behind taintwall-mcp. With no --config, every file call waits for your approval in a terminal; with a config, reads run and writes wait once Claude has read outside text. Results are redacted. On Windows, start the inner command with cmd /c.",
       "command": "npx",
       "args": [
         "-y",
