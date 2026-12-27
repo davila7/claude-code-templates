@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "overchat": {
+      "description": "Official Overchat remote MCP for generating and editing images and videos with 60 AI models. Uses OAuth and the connected Overchat account's credits; works on the free plan. This configuration points to the hosted service; this repository does not contain its server implementation. Guide: https://overchat.ai/mcp",
+      "type": "http",
+      "url": "https://api.overchat.ai/mcp"
+    }
+  }
+}
