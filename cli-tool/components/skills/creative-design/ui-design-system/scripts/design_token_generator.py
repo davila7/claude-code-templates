@@ -479,7 +479,10 @@ class DesignTokenGenerator:
     def _export_as_scss(self, tokens: Dict) -> str:
         """Export as SCSS variables"""
         
-        scss = []
+        # Metadata is text, not a CSS value: quote it so that 1.0.0 or an
+        # empty style is still valid Sass
+        meta = tokens.get('meta', {})
+        scss = [f'$meta-{key}: {json.dumps(value)};' for key, value in meta.items()]
         
         def flatten_dict(obj, prefix=''):
             for key, value in obj.items():
@@ -489,7 +492,7 @@ class DesignTokenGenerator:
                 else:
                     scss.append(f'${name}: {value};')
         
-        flatten_dict(tokens)
+        flatten_dict({key: value for key, value in tokens.items() if key != 'meta'})
         
         return '\n'.join(scss)
     
