@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-26T03:14:47.661050+00:00",
-  "totalJobs": 1404,
+  "lastUpdated": "2026-12-27T03:09:40.817611+00:00",
+  "totalJobs": 1406,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -7687,19 +7687,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-7752678",
+      "id": "gr-samsara-8109358",
       "company": "Samsara",
       "position": "Staff Software Engineer, DevEx",
-      "location": "Remote - US",
+      "location": "Remote - Canada",
       "locations": [
-        "Remote - US"
+        "Remote - Canada"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/7752678?gh_jid=7752678",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8109358?gh_jid=8109358",
       "postedAt": "2026-12-16T12:21:40-05:00",
       "tags": [
         "Claude Code",
@@ -9100,32 +9100,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-toast-8191597",
-      "company": "Toast",
-      "position": "Senior Software Engineer, Release Engineering",
-      "location": "Remote, US",
-      "locations": [
-        "Remote, US"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "Toast creates technology to help restaurants and local businesses succeed in a digital world, helping business owners operate, increase sales, engage customers, and keep employees happy. The mission of the Release Engineering team is “to empower Toasters to build and deploy software with speed,...",
-      "applyUrl": "https://careers.toasttab.com/jobs?gh_jid=8191597",
-      "source": "Greenhouse",
-      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8191597",
-      "postedAt": "2026-12-15T16:03:41-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Go",
-        "PostgreSQL",
-        "AWS",
-        "Kotlin",
-        "Java"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-toast-8190711",
       "company": "Toast",
       "position": "Senior Software Engineer-Timekeeping",
@@ -9148,6 +9122,31 @@
         "Java",
         "Tailwind",
         "GraphQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-toast-8368738",
+      "company": "Toast",
+      "position": "Staff Machine Learning Engineer - Vision AI",
+      "location": "Remote, US",
+      "locations": [
+        "Remote, US"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Toast creates technology to help restaurants and local businesses succeed in a digital world, helping business owners operate, increase sales, engage customers, and keep employees happy. Toast powers restaurants of every size, from neighborhood favorites to the largest multi-unit brands in the...",
+      "applyUrl": "https://careers.toasttab.com/jobs?gh_jid=8368738",
+      "source": "Greenhouse",
+      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8368738",
+      "postedAt": "2026-12-15T16:03:41-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Go",
+        "Cursor",
+        "Kotlin",
+        "Java"
       ],
       "companyIcon": ""
     },
@@ -14039,6 +14038,52 @@
       "tags": [
         "Claude Code",
         "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-punctua-d1425a53-5b2f-4912-8ba3-2332ab3d1a20",
+      "company": "Punctua",
+      "position": "Founding Deployment Architect",
+      "location": "punctua HQ",
+      "locations": [
+        "punctua HQ"
+      ],
+      "remote": false,
+      "salary": "$175K – $405K • Offers Equity",
+      "description": "The promise of AI has been made to every great enterprise on Earth, and almost none of it has been kept: vast investment, endless pilots, little in production and less on the P&L. punctua exists to keep that promise. Small elite squads put frontier AI into production inside the world’s best...",
+      "applyUrl": "https://jobs.ashbyhq.com/punctua/d1425a53-5b2f-4912-8ba3-2332ab3d1a20",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/punctua/d1425a53-5b2f-4912-8ba3-2332ab3d1a20",
+      "postedAt": "2026-12-09T13:01:30.496+00:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-punctua-f8926c1a-3fc5-414d-a871-5960bec00a5f",
+      "company": "Punctua",
+      "position": "Founding Forward Deployed Engineer",
+      "location": "punctua HQ",
+      "locations": [
+        "punctua HQ"
+      ],
+      "remote": false,
+      "salary": "$175K – $405K • Offers Equity",
+      "description": "The promise of AI has been made to every great enterprise on Earth, and almost none of it has been kept: vast investment, endless pilots, little in production and less on the P&L. punctua exists to keep that promise. Small elite squads put frontier AI into production inside the world’s best...",
+      "applyUrl": "https://jobs.ashbyhq.com/punctua/f8926c1a-3fc5-414d-a871-5960bec00a5f",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/punctua/f8926c1a-3fc5-414d-a871-5960bec00a5f",
+      "postedAt": "2026-12-09T12:59:38.691+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "AWS",
+        "Azure",
+        "MCP"
       ],
       "companyIcon": ""
     },
