@@ -1,12 +1,12 @@
 ---
-name: migrate-to-cloudflare-and-save
+name: move-my-stack-to-cloudflare
 description: Audit a project's hosting, databases, storage and third-party services, write a migration plan to Cloudflare (Workers, D1, R2, KV, Durable Objects, Queues, Hyperdrive) with the monthly savings and the real trade-offs per component, then carry out the migration wave by wave only after the user approves. Use when the user asks "should I move to Cloudflare", "how much would I save on Cloudflare", "migrate from Vercel / Supabase / Netlify / Turso / Heroku / AWS S3 to Cloudflare", "cut my hosting bill", or wants to leave a provider for Cloudflare. Analysis is read-only; nothing is created, deployed or changed until the user picks the waves to run.
 metadata:
   author: davila7
   version: "1.0"
 ---
 
-# Migrate to Cloudflare and save
+# Move my stack to Cloudflare
 
 Answer three questions for the user's project, in this order, with evidence:
 
@@ -48,7 +48,7 @@ python3 "<skill-folder>/scripts/scan_stack.py" . --json     # for your own parsi
 ```
 
 `<skill-folder>` is the folder that holds this SKILL.md (all paths in this skill are relative to
-it), e.g. `.claude/skills/migrate-to-cloudflare-and-save` or `~/.claude/skills/migrate-to-cloudflare-and-save`.
+it), e.g. `.claude/skills/move-my-stack-to-cloudflare` or `~/.claude/skills/move-my-stack-to-cloudflare`.
 In a monorepo,
 run it on the root and then on each app folder.
 
