@@ -36,7 +36,7 @@ SDK equivalents are `emails.sendTest` in TypeScript and `send_test` in Python (s
 A verified domain is what lets Sendly send to anyone.
 
 1. Register it: `POST /api/v1/domains` with `{"domain": "mail.example.com"}`. Prefer a subdomain such as `mail.` so the domain keeps its own sender reputation. The first domain a project adds locks the project to one AWS SES region, so ask before passing `region`.
-2. Publish the DNS records Sendly returns. There are three groups: 3 DKIM CNAME records (these decide verification), a custom MAIL FROM pair (an MX and an SPF TXT on `sendly.<domain>`), and one DMARC TXT record. Copy the values exactly from the API response or the dashboard.
+2. Publish the DNS records Sendly returns. There are three groups: 3 DKIM CNAME records (these decide verification), a custom MAIL FROM pair (an MX and an SPF TXT on `sendly.<domain>`), and one DMARC TXT record. The `POST /api/v1/domains` and `/verify` responses carry the status only, not the records. Read them with `GET /api/domains/{id}/verify` (the list is `data.dnsRecords`, each with `type`, `name`, `value` and `purpose`) or from the domain tab in the dashboard, and copy the values exactly.
 3. Poll `POST /api/v1/domains/{id}/verify`. This call does not verify anything by itself: it re-reads what SES and DNS currently show. Verification happens when the records are live, and DNS can take time to propagate. Do not loop faster than once a minute.
 4. Sendly can also publish the records for the user through guided DNS setup (`domains.startSetup(id)` in the SDKs returns a `connectUrl` that a person must open and approve). See https://docs.sendly.now/guides/guided-dns-setup.
 
