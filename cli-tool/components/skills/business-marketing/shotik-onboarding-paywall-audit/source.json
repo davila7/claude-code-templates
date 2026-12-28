@@ -1,0 +1,10 @@
+{
+  "repo": "rahimwws/shotik-audit",
+  "path": "skills/shotik-onboarding-paywall-audit",
+  "commit": "51bc6edff648647eed5adde5a7f474b9cc930da9",
+  "license": "MIT",
+  "author": "Shotik",
+  "include": [
+    "SKILL.md"
+  ]
+}
