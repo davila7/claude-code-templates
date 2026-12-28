@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ctxbuf": {
+      "description": "Local indexed context buffer for AI coding agents (SQLite WAL + zstd + FTS5/trigram, tree-sitter chunking, secret/SSRF/IPI guards, diagnostic diffs, and bounded 8.8 KB MCP replies). Install with: cargo install ctxbuf.",
+      "command": "ctxbuf",
+      "args": ["mcp"]
+    }
+  }
+}
