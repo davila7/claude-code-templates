@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rankinpublic": {
+      "type": "http",
+      "url": "https://rankinpublic.xyz/api/mcp",
+      "description": "Zero-auth remote MCP server to submit SaaS, AI tools, and indie products to RankInPublic (DR 55) and verify a homepage badge or social mention for a permanent dofollow backlink."
+    }
+  }
+}
