@@ -12,7 +12,7 @@ Facts below come from https://docs.sendly.now and its OpenAPI document (https://
 ## Before writing code
 
 1. Ask which language the project uses and whether it already sends mail through another provider.
-2. The user needs a Sendly API key. A secret key starts with `sk_` and can do everything; a public key starts with `pk_` and can only send. Ask them to create one in the dashboard (https://app.sendly.now) and put it in the environment as `SENDLY_API_KEY`. Never ask them to paste a key into chat and never write one into a file, a test or a commit.
+2. The user needs a Sendly API key. A secret key starts with `sk_` and holds every scope. A public key starts with `pk_` and holds only `emails:send`, so it can make the production send in step 3 but is refused (403) in steps 1 and 2, which need `emails:test` and `domains:write`. Use an `sk_` key for setup. Ask them to create one in the dashboard (https://app.sendly.now) and put it in the environment as `SENDLY_API_KEY`. Never ask them to paste a key into chat and never write one into a file, a test or a commit.
 3. Decide where sends happen. Send from the server only. A `pk_` key is the only kind that is acceptable in client-side code, and even then prefer a server route.
 
 ## Step 1: prove sending works with the sandbox (no domain needed)
@@ -38,7 +38,7 @@ A verified domain is what lets Sendly send to anyone.
 1. Register it: `POST /api/v1/domains` with `{"domain": "mail.example.com"}`. Prefer a subdomain such as `mail.` so the domain keeps its own sender reputation. The first domain a project adds locks the project to one AWS SES region, so ask before passing `region`.
 2. Publish the DNS records Sendly returns. There are three groups: 3 DKIM CNAME records (these decide verification), a custom MAIL FROM pair (an MX and an SPF TXT on `sendly.<domain>`), and one DMARC TXT record. The `POST /api/v1/domains` and `/verify` responses carry the status only, not the records. Read them with `GET /api/domains/{id}/verify` (the list is `data.dnsRecords`, each with `type`, `name`, `value` and `purpose`) or from the domain tab in the dashboard, and copy the values exactly.
 3. Poll `POST /api/v1/domains/{id}/verify`. This call does not verify anything by itself: it re-reads what SES and DNS currently show. Verification happens when the records are live, and DNS can take time to propagate. Do not loop faster than once a minute.
-4. Sendly can also publish the records for the user through guided DNS setup (`domains.startSetup(id)` in the SDKs returns a `connectUrl` that a person must open and approve). See https://docs.sendly.now/guides/guided-dns-setup.
+4. Sendly can also publish the records for the user through guided DNS setup (`domains.startSetup(id)` in TypeScript or `domains.start_setup(id)` in Python returns a `connectUrl` that a person must open and approve). See https://docs.sendly.now/guides/guided-dns-setup.
 
 Never claim a domain is verified until the response says so.
 
@@ -61,7 +61,7 @@ curl -sS -X POST https://api.sendly.now/api/v1/emails \
 
 - `to` is required and names one recipient. Copy others with `cc` and `bcc` (up to 50 addresses in total per request).
 - Either `subject` and `body` (HTML) or a `template` id is required.
-- The `202` response has `id`, `status`, `from`, `to` and `duplicate`. `status` is a real delivery state, so a refused send is visible without a second request. Read `from` too: a template may have supplied the sender.
+- The `202` response has `id`, `status`, `from` and `to`, plus `duplicate: true` only when identical content went to the same recipient seconds ago and nothing new was sent. `202` means the message is queued: `status` is usually `PENDING`, not delivered. Later states (`DELIVERED`, `BOUNCED` and others) arrive by webhook, or read them with `emails.get(id)` using the returned `id`. Read `from` too: a template may have supplied the sender.
 - `Idempotency-Key` makes a retry safe. Use a key built from the business event (order id plus message type), never a random value generated on each attempt.
 
 TypeScript (`npm install sendly-sdk`):
@@ -76,7 +76,7 @@ const receipt = await sendly.emails.send({
   to: "customer@example.org",
   subject: "Your receipt",
   body: "<p>Thanks for your order.</p>",
-});
+}, { idempotencyKey: "order-1042-receipt" });
 console.log(receipt.id, receipt.status);
 ```
 
@@ -93,12 +93,13 @@ receipt = sendly.emails.send(
         "to": "customer@example.org",
         "subject": "Your receipt",
         "body": "<p>Thanks for your order.</p>",
-    }
+    },
+    idempotency_key="order-1042-receipt",
 )
 print(receipt["id"], receipt["status"])
 ```
 
-Poll `emails.get(id)` for the events behind a status. Attachments go in the `attachments` array as base64 (up to 10 files, 10 MB in total); on a paid project an email with attachments counts as two emails.
+`emails.get(id)` returns the delivery events behind a status. Attachments go in the `attachments` array as base64 (up to 10 files, 10 MB in total); on a paid project an email with attachments counts as two emails.
 
 ## Moving from Resend
 
