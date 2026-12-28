@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sodax": {
+      "description": "SODAX MCP by SODAX, official remote MCP server (Streamable HTTP, no key needed for the builder and docs tools). Gives your agent stats and docs to build with SODAX: live cross-network trade and money market data, supported networks and tokens across 20+ networks, and the SODAX API docs. Official MCP Registry: io.github.gosodax/sodax-mcp.",
+      "type": "http",
+      "url": "https://mcp.sodax.com/mcp"
+    }
+  }
+}
