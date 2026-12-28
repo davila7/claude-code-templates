@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "raisekit": {
+      "description": "RaiseKit: Find Investors - hosted Streamable HTTP MCP server that works as a fundraising CRM for founders raising investment. Lets the assistant find and match investors, keep the fundraising pipeline current, prep investor meetings, review term sheets, and draft follow-ups. Drafts wait for the founder to approve them; nothing is sent on its own. OAuth sign-in to your own RaiseKit account. Docs: https://raisekit.co/mcp",
+      "type": "http",
+      "url": "https://raisekit.co/api/mcp"
+    }
+  }
+}
