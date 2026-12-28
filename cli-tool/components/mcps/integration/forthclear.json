@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "forthclear": {
+      "description": "ForthClear remote Streamable HTTP MCP server for B2B wholesale, liquidation, and surplus inventory sourcing. Search live wholesale lots, inspect full manifests and MOQs, simulate resale margins, estimate liquidation recovery pricing, request seller quotes, or submit sourcing briefs directly from Claude Code. Public catalog search, margin checks, and pricing estimation work with zero API key; optional OAuth 2.1 or scoped API key unlocks buyer quotes, orders, and seller listings. Docs: https://app.forthclear.io/developers/mcp",
+      "type": "http",
+      "url": "https://app.forthclear.io/mcp"
+    }
+  }
+}
