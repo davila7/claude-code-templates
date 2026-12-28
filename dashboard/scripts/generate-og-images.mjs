@@ -29,7 +29,7 @@ const COMPONENTS_DIR = join(ROOT, '..', 'cli-tool', 'components');
 const WIDTH = 1200;
 const HEIGHT = 630;
 // Bump when the design changes so cached images are re-rendered.
-const DESIGN_VERSION = '2';
+const DESIGN_VERSION = '3';
 const SITE_DESIGN_VERSION = '1';
 const TRENDING_DESIGN_VERSION = '1';
 const BLOG_DESIGN_VERSION = '1';
@@ -125,7 +125,7 @@ const titleSize = (text) => (text.length <= 34 ? 66 : text.length <= 48 ? 56 : 4
 function card({ category, name, description, stats, bar }) {
   const size = titleSize(`${category}/${name}`);
   return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
-    h('div', { display: 'flex', flexGrow: 1, padding: '84px 84px 0 84px' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
       h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 820 }, [
         h('div', { display: 'block', fontSize: size, lineHeight: 1.1, color: C.ink, letterSpacing: -size * 0.023, lineClamp: 2 }, [
           h('span', { fontWeight: 400, color: C.muted }, `${category}/`),
@@ -135,7 +135,7 @@ function card({ category, name, description, stats, bar }) {
       ]),
       h('div', { display: 'flex', marginLeft: 56, flexShrink: 0 }, [logo(168)]),
     ]),
-    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 84px 84px' }, [
       h('div', { display: 'flex' }, stats.map(([icon, value, label]) => stat(icon, value, label))),
       h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 30 }, 'aitmpl.com'),
     ]),
@@ -391,7 +391,9 @@ function entries() {
       const path = c.path?.replace(/\.(md|json)$/, '') ?? c.name;
       if (!path || path.includes('..')) continue;
       const { bar, files } = languages(typeKey, c.path ?? path);
-      const stats = [['downloads', compact(c.downloads ?? 0), 'Downloads'], ['type', TYPE_LABEL[typeKey], 'Type']];
+      // Below 100 a download count reads as a weak signal on a share card: leave it out.
+      const stats = (c.downloads ?? 0) >= 100 ? [['downloads', compact(c.downloads), 'Downloads']] : [];
+      stats.push(['type', TYPE_LABEL[typeKey], 'Type']);
       if (files > 1) stats.push(['files', `${files}`, 'Files']);
       if (c.version) stats.push(['version', `v${String(c.version).replace(/^v/, '')}`, 'Version']);
       out.push({

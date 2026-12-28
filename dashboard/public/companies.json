@@ -12,7 +12,7 @@
    "listedBy": null,
    "components": 30,
    "official": 30,
-   "installs": 134667,
+   "installs": 136549,
    "counts": {
     "skills": 29,
     "plugins": 1
@@ -31,7 +31,7 @@
    "listedBy": null,
    "components": 29,
    "official": 1,
-   "installs": 36365,
+   "installs": 36815,
    "counts": {
     "commands": 11,
     "skills": 6,
@@ -54,7 +54,7 @@
    "listedBy": null,
    "components": 15,
    "official": 3,
-   "installs": 22685,
+   "installs": 22975,
    "counts": {
     "commands": 8,
     "skills": 3,
@@ -76,7 +76,7 @@
    "listedBy": null,
    "components": 28,
    "official": 3,
-   "installs": 16764,
+   "installs": 17044,
    "counts": {
     "agents": 15,
     "mcps": 6,
@@ -97,7 +97,7 @@
    "listedBy": null,
    "components": 71,
    "official": 64,
-   "installs": 9314,
+   "installs": 9766,
    "counts": {
     "commands": 48,
     "skills": 16,
@@ -118,7 +118,7 @@
    "listedBy": null,
    "components": 10,
    "official": 1,
-   "installs": 7018,
+   "installs": 7131,
    "counts": {
     "skills": 5,
     "commands": 2,
@@ -139,7 +139,7 @@
    "listedBy": null,
    "components": 24,
    "official": 21,
-   "installs": 6908,
+   "installs": 7079,
    "counts": {
     "skills": 23,
     "agents": 1
@@ -158,7 +158,7 @@
    "listedBy": null,
    "components": 7,
    "official": 4,
-   "installs": 5844,
+   "installs": 5912,
    "counts": {
     "skills": 6,
     "mcps": 1
@@ -177,7 +177,7 @@
    "listedBy": null,
    "components": 14,
    "official": 2,
-   "installs": 3419,
+   "installs": 3486,
    "counts": {
     "agents": 5,
     "skills": 4,
@@ -199,7 +199,7 @@
    "listedBy": null,
    "components": 8,
    "official": 6,
-   "installs": 2820,
+   "installs": 2902,
    "counts": {
     "skills": 6,
     "mcps": 2
@@ -218,31 +218,12 @@
    "listedBy": null,
    "components": 13,
    "official": 13,
-   "installs": 1911,
+   "installs": 1941,
    "counts": {
     "skills": 12,
     "mcps": 1
    },
    "lastAdded": "2026-01-10"
-  },
-  {
-   "slug": "notion",
-   "name": "Notion",
-   "description": "Claude Code components for Notion: the official MCP server and skills for docs, specs and meetings.",
-   "website": "https://www.notion.com",
-   "github": "makenotion",
-   "accent": "#ededed",
-   "logo": "/companies/logos/notion.svg",
-   "relationship": null,
-   "listedBy": null,
-   "components": 6,
-   "official": 1,
-   "installs": 1439,
-   "counts": {
-    "skills": 5,
-    "mcps": 1
-   },
-   "lastAdded": "2026-01-25"
   },
   {
    "slug": "zai",
@@ -256,12 +237,31 @@
    "listedBy": null,
    "components": 5,
    "official": 5,
-   "installs": 1433,
+   "installs": 1465,
    "counts": {
     "mcps": 4,
     "settings": 1
    },
    "lastAdded": "2026-01-08"
+  },
+  {
+   "slug": "notion",
+   "name": "Notion",
+   "description": "Claude Code components for Notion: the official MCP server and skills for docs, specs and meetings.",
+   "website": "https://www.notion.com",
+   "github": "makenotion",
+   "accent": "#ededed",
+   "logo": "/companies/logos/notion.svg",
+   "relationship": null,
+   "listedBy": null,
+   "components": 6,
+   "official": 1,
+   "installs": 1455,
+   "counts": {
+    "skills": 5,
+    "mcps": 1
+   },
+   "lastAdded": "2026-01-25"
   },
   {
    "slug": "firecrawl",
@@ -275,7 +275,7 @@
    "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)",
    "components": 3,
    "official": 2,
-   "installs": 1148,
+   "installs": 1169,
    "counts": {
     "skills": 2,
     "mcps": 1
