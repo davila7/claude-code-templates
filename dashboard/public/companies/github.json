@@ -10,7 +10,7 @@
  "listedBy": null,
  "components": 10,
  "official": 1,
- "installs": 7018,
+ "installs": 7131,
  "counts": {
   "skills": 5,
   "commands": 2,
@@ -24,7 +24,7 @@
    "path": "devtools/github-official",
    "name": "github-official",
    "description": "GitHub's official MCP Server. Interact with GitHub repositories, issues, pull requests, and more directly from Claude.",
-   "installs": 286,
+   "installs": 300,
    "official": true,
    "signal": "upstream https://github.com/github/github-mcp-server",
    "addedAt": "2026-04-05"
@@ -34,7 +34,7 @@
    "path": "integration/github-integration",
    "name": "github-integration",
    "description": "Direct GitHub API integration for repository management, issue tracking, pull requests, and collaborative development workflows.",
-   "installs": 4642,
+   "installs": 4707,
    "official": false,
    "signal": null,
    "addedAt": "2025-08-03"
@@ -44,7 +44,7 @@
    "path": "security/github-actions-expert",
    "name": "github-actions-expert",
    "description": "GitHub Actions specialist focused on secure CI/CD workflows, action pinning, OIDC authentication, permissions least privilege, and supply-chain security",
-   "installs": 580,
+   "installs": 591,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-17"
@@ -54,7 +54,7 @@
    "path": "git-workflow/fix-github-issue",
    "name": "fix-github-issue",
    "description": "Analyze and fix a GitHub issue by number, with tests and a commit",
-   "installs": 446,
+   "installs": 457,
    "official": false,
    "signal": null,
    "addedAt": "2025-08-03"
@@ -64,7 +64,7 @@
    "path": "development/github-actions-creator",
    "name": "github-actions-creator",
    "description": "Use when the user wants to create, generate, or set up a GitHub Actions workflow. Handles CI/CD pipelines, testing, deployment, linting, security scanning, release automation, Docker builds, scheduled tasks, and any custom workflow for any language or framework.",
-   "installs": 376,
+   "installs": 378,
    "official": false,
    "signal": null,
    "addedAt": "2026-02-09"
@@ -74,7 +74,7 @@
    "path": "workflow-automation/github-workflow-automation",
    "name": "github-workflow-automation",
    "description": "Automate GitHub workflows with AI assistance. Includes PR reviews, issue triage, CI/CD integration, and Git operations. Use when automating GitHub workflows, setting up PR review automation, creating GitHub Actions, or triaging issues.",
-   "installs": 206,
+   "installs": 207,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-25"
@@ -84,7 +84,7 @@
    "path": "project-management/github-issues",
    "name": "github-issues",
    "description": "Create, update, and manage GitHub issues using MCP tools. Use this skill when users want to create bug reports, feature requests, or task issues, update existing issues, add labels/assignees/milestones, or manage issue workflows. Triggers on requests like \"create an issue\", \"file a bug\", \"request a feature\", \"update issue X\", or any GitHub issue management task.",
-   "installs": 190,
+   "installs": 199,
    "official": false,
    "signal": null,
    "addedAt": "2026-01-17"
