@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "giddh": {
+      "description": "Giddh is a cloud-based accounting and financial management platform that helps businesses manage invoicing, GST compliance, inventory, banking, expenses, and financial reporting from one place. Remote MCP server (Streamable HTTP, OAuth sign-in). Tools: documentation search and authenticated Giddh API calls (including write access to your Giddh account). Needs a Giddh account.",
+      "type": "http",
+      "url": "https://mcp.giddh.com/mcp"
+    }
+  }
+}
