@@ -56,7 +56,7 @@
       {
         "name": "ddic_plan",
         "title": "Prepare dictionary objects (NW 7.50)",
-        "description": "Where ADT cannot create or change tables, structures, domains, data elements or table types: validates a specification of new objects and changes against the system and returns the instruction file a person runs in…",
+        "description": "Where ADT cannot create or change dictionary objects, validates a specification against the system and returns the instruction file a person runs in SE38. Read-only: it never modifies SAP.",
         "readOnly": true
       },
       {
@@ -98,7 +98,7 @@
       {
         "name": "enhancements",
         "title": "Enhancements and BAdIs",
-        "description": "Implementations of a BAdI (new and classic, active or not), source code enhancements implemented inside a program, class or function group (flagging those that overwrite standard code), or all enhancement…",
+        "description": "Lists BAdI implementations, source code enhancements inside a program, class or function group (flagging those that overwrite standard code), or all enhancement implementations of a namespace.",
         "readOnly": true
       },
       {
@@ -206,7 +206,7 @@
       {
         "name": "source_search",
         "title": "Search text in source code",
-        "description": "Searches a text or regex in the source of a package (with subpackages), a transport or a list of objects, and returns object, include, line and the matching line; reaches what where-used misses (dynamic calls,…",
+        "description": "Searches a text or regex in the source of a package, a transport or a list of objects, and returns object, include and matching line. It finds what where-used misses, such as dynamic calls and literals.",
         "readOnly": true
       },
       {
@@ -290,13 +290,13 @@
       {
         "name": "change_package",
         "title": "Change an object's package",
-        "description": "Moves an existing object to another package and records it in the given transport (typically out of $TMP), like Eclipse's “Change Package Assignment”; the preview includes SAP's own validation and nothing is changed…",
+        "description": "Moves an existing object to another package and records it in the given transport, like Eclipse's Change Package Assignment. The preview includes SAP's own validation, and nothing changes until confirmed.",
         "readOnly": false
       },
       {
         "name": "create_object",
         "title": "Create ABAP object",
-        "description": "Creates a new program, include, class, interface, function group, function module, CDS view or access control and, on S/4 or NW ≥ 7.51, dictionary objects (table, structure, table type, data element, domain) and RAP…",
+        "description": "Creates a new program, include, class, interface, function group, function module, CDS view or access control in a development system, and dictionary and RAP objects on S/4 or NW 7.51 and later. Package and transport are explicit, with preview and human confirmation.",
         "readOnly": false
       },
       {
@@ -344,19 +344,19 @@
       {
         "name": "push_sources",
         "title": "Save several sources in one operation",
-        "description": "Full sources of up to 20 existing objects (class includes included) in the same transport, with one consolidated preview (syntax and diff per object), one confirmation and a joint activation; failures reported per…",
+        "description": "Saves the full sources of up to 20 existing objects in the same transport, with one consolidated preview (syntax and diff per object), one confirmation and a joint activation. Failures are reported per object.",
         "readOnly": false
       },
       {
         "name": "release_transport",
         "title": "Release task or transport",
-        "description": "Releases a task or request (workbench, customizing or transport of copies) of the connection user, only on request: the preview shows what is released, its tasks and target queue, and what blocks it (unreleased…",
+        "description": "Releases a task or request of the connection user, only on request. The preview shows what is released, its tasks and target queue, and what blocks it; it never ignores locks or the release ATC and imports nothing.",
         "readOnly": false
       },
       {
         "name": "revert_source",
         "title": "Revert to an earlier version",
-        "description": "Writes back an earlier version of an object (the last active one, the one before it, or a numbered one from object_versions) through the same preview, fingerprint, lock and transport as write_source; never reverts on…",
+        "description": "Writes back an earlier version of an object through the same preview, fingerprint, lock and transport as write_source. It never reverts on its own.",
         "readOnly": false
       },
       {
@@ -368,7 +368,7 @@
       {
         "name": "write_ddic_properties",
         "title": "Write domain or data element properties",
-        "description": "Changes the properties of an existing domain (type, length, output, fixed values) or data element (domain or predefined type, labels, search help) through ADT on S/4 or NW ≥ 7.51, with a property diff preview,…",
+        "description": "Changes the properties of an existing domain or data element through ADT on S/4 or NW 7.51 and later, with a property diff preview, confirmation, explicit transport and activation.",
         "readOnly": false
       },
       {
@@ -392,7 +392,7 @@
       {
         "name": "report_gap",
         "title": "Record a missing tool",
-        "description": "Records a need no tool covers (e.g.",
+        "description": "Records a need that no tool covers, such as something you had to do by hand in a transaction, to decide what to build next.",
         "readOnly": true
       },
       {
