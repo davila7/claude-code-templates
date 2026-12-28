@@ -72,6 +72,7 @@ REPOS = [
     ("fainir/frugal", None),
     ("OAI-Labs/vibe-flow", "https://oai-labs.github.io/vibe-flow/"),
     ("serpapi/serpapi-claude-plugin", "https://serpapi.com"),
+    ("Leonxlnx/cinetic", None),
 ]
 
 DESCRIPTION_OVERRIDES = {
