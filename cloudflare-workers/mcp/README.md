@@ -133,6 +133,19 @@ node test/smoke.mjs https://mcp.aitmpl.com/mcp
 `mcp.aitmpl.com` is a Workers Custom Domain on the `aitmpl.com` zone (`routes` in `wrangler.toml`).
 Logs: Workers observability (`npx wrangler tail aitmpl-mcp`). No secrets.
 
+## MCP Registry
+
+`server.json` is the listing on the official registry (`com.aitmpl/aitmpl`). Published versions are immutable, so publish after deploying a new `SERVER_VERSION` and bump `version` here to match (a test compares it with the Server Card).
+
+The `com.aitmpl` namespace uses DNS authentication: a TXT record on the apex of `aitmpl.com` with the public half of a new Ed25519 key, needed only while publishing.
+
+```bash
+openssl genpkey -algorithm Ed25519 -out key.pem
+echo "v=MCPv1; k=ed25519; p=$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64)"   # TXT value
+MCP_PRIVATE_KEY="$(openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" mcp-publisher login dns --domain aitmpl.com
+mcp-publisher publish
+```
+
 ## Privacy
 
 The server stores nothing. Tool arguments (search words, component ids) are used to answer the call
