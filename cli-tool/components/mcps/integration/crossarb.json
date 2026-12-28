@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "crossarb": {
+      "description": "Cross-venue Polymarket vs Kalshi (+ Limitless Base) prediction market arbitrage and spread scanner with strict entity/date matching and exact Kalshi taker-fee math. Exposes free get_cross_venue_arbs and search_matched_markets tools. Public endpoint, no API key required for free tier.",
+      "type": "http",
+      "url": "https://arb.monis.dpdns.org/mcp"
+    }
+  }
+}

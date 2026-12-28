@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "loopguard": {
+      "description": "Pendle v2 fixed-yield PT (Ethereum, Base, Arbitrum) and Morpho Blue lending utilization & 3x/5x leveraged loop-APR risk monitor. Exposes free yield and loop-safety tools. Public endpoint, no API key required for free tier.",
+      "type": "http",
+      "url": "https://yield.monis.dpdns.org/mcp"
+    }
+  }
+}
