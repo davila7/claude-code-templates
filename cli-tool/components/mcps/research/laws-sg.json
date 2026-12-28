@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "laws-sg": {
+      "description": "Laws.sg remote MCP server (Streamable HTTP, OAuth 2.1 sign-in with a free account via /mcp; no local runtime needed). Search Singapore Acts, subsidiary legislation, and court judgments, verify section citations, define statutory terms, and inspect recorded amendment history with official source links. Legal search queries, citation references, and any user-approved corrections or suggestions explicitly submitted via send_feedback are sent to laws.sg; nothing on your machine is read. Official MCP Registry: io.github.Aturio/laws-sg. Docs: https://laws.sg/legal-ai | Source: https://github.com/Aturio/aturio-readers/tree/main/laws-sg",
+      "type": "http",
+      "url": "https://laws.sg/mcp"
+    }
+  },
+  "mcpTools": {
+    "laws-sg": [
+      {
+        "name": "search_law",
+        "title": "Search Singapore legislation",
+        "description": "Searches Singapore legislation by title, citation, or topic keywords, optionally scoped to a single law by work slug, and returns matching snippets and expanded legal terms.",
+        "readOnly": true
+      },
+      {
+        "name": "get_section",
+        "title": "Read Singapore law or judgment section",
+        "description": "Retrieves full text and official sources for a Singapore statutory provision, schedule, table of contents (reference \"contents\"), or judgment paragraph by slug and reference, with pagination cursors (next) for continuing long passages.",
+        "readOnly": true
+      },
+      {
+        "name": "list_changes",
+        "title": "List Singapore statutory changes",
+        "description": "Lists recorded amendments, repeals, and commencement history for one Singapore statute by slug, or returns the latest available weekly update when no slug is supplied. Recorded change histories can be incomplete.",
+        "readOnly": true
+      },
+      {
+        "name": "find_judgments",
+        "title": "Search Singapore court judgments",
+        "description": "Searches Singapore court judgments by case name, citation, or keywords (optionally scoped to one judgment by work slug), returning case slugs, citations, dates, and matching paragraph references.",
+        "readOnly": true
+      },
+      {
+        "name": "define_term",
+        "title": "Look up Singapore statutory definitions",
+        "description": "Returns verbatim statutory definitions of a legal term from Singapore interpretation provisions—either for one law by slug or across all indexed laws.",
+        "readOnly": true
+      },
+      {
+        "name": "get_guide",
+        "title": "Get Singapore legal guide",
+        "description": "Returns plain-English topical legal guides on Singapore life situations—listing matching guides when no slug is supplied, or returning a guide's short answer, cited laws, and sections by slug.",
+        "readOnly": true
+      },
+      {
+        "name": "resolve_law",
+        "title": "Resolve Singapore statute citation",
+        "description": "Identifies Singapore legislation by title, citation, abbreviation, or slug, returning an exact match, uncertain candidates, or no match. Only an exact match identifies a single law with confidence.",
+        "readOnly": true
+      },
+      {
+        "name": "get_law_context",
+        "title": "Get Singapore statute overview",
+        "description": "Returns the recorded legal status, available change history, related legislation, and a short outline for one Singapore statute.",
+        "readOnly": true
+      },
+      {
+        "name": "send_feedback",
+        "title": "Submit Singapore corpus feedback",
+        "description": "Submits a correction or suggestion (such as current and suggested provision text) to the Singapore reader maintainers. Requires an explicit user request and prior user review of the title and description; provision corrections are anonymous, and takedown requests return a form link without submitting a report.",
+        "readOnly": false
+      }
+    ]
+  }
+}
