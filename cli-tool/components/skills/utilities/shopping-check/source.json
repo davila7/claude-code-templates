@@ -1,0 +1,14 @@
+{
+  "repo": "Suvun/shopping-check",
+  "path": "",
+  "commit": "7b53c1848d35cf97fffc1b203ce4c6c9485149bf",
+  "license": "MIT",
+  "author": "Suvun",
+  "include": [
+    "SKILL.md",
+    "scripts",
+    "references",
+    "agents",
+    "LICENSE"
+  ]
+}
