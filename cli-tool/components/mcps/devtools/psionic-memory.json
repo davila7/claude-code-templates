@@ -1,11 +1,11 @@
 {
   "mcpServers": {
     "psionic": {
-      "description": "Persistent long-term memory engine for Claude Code, Cursor, and Codex backed by 5-lane hybrid search (FTS5 BM25, rare-term IDF, trigram, entity graph, and int8 vectors) in one SQLite WAL file or free hosted Cloud MCP (10,000 memories free at https://cloud.psionic.sh). 99.20% LongMemEval-S SHA-256 sealed. Docs: https://psionic.sh/docs/",
+      "description": "Persistent long-term memory engine for Claude Code, Cursor, and Codex backed by 5-lane hybrid search (FTS5 BM25, rare-term IDF, trigram, entity graph, and int8 vectors). By default, memories are sent to the hosted service at https://cloud.psionic.sh unless --local is passed (which runs 100% locally in a single SQLite WAL file). Free Starter tier includes 10,000 memories, 5,000 recalls/month, and 1 vault; beyond the free tier, Pay As You Go is $10/month base plus $0.15/1K recalls, $0.10/1K writes, and $2.00/1K reflects (unlimited vaults and storage included). Docs: https://psionic.sh/docs/",
       "command": "npx",
       "args": ["-y", "psionic-mcp@0.2.0"],
       "env": {
-        "PSIONIC_API_KEY": "<YOUR_PSIONIC_API_KEY>"
+        "PSIONIC_API_KEY": "${PSIONIC_API_KEY}"
       }
     }
   },
