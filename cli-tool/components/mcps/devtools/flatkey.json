@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "flatkey": {
+      "description": "Official Flatkey remote MCP server (Streamable HTTP): generate and edit images and make short videos from Claude Code with one API key. Image models include Seedream and the Gemini image models; video models include Seedance, Kling, Wan, MiniMax H3 and Grok Imagine. Nothing runs locally: your prompt and the public image or video URLs you pass go to console.flatkey.ai, and results come back as temporary URLs, so save what you want to keep. generate_image and generate_video spend prepaid Flatkey credit; list_models, get_video and get_credits do not. The model id is optional; list_models shows the ids your key can use. Create a key at https://console.flatkey.ai/keys and set it as the FLATKEY_API_KEY environment variable before connecting. Guide: https://docs.flatkey.ai/guides/flatkey-mcp",
+      "type": "http",
+      "url": "https://console.flatkey.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLATKEY_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "flatkey": [
+      {
+        "name": "generate_image",
+        "title": "Generate image",
+        "description": "Generates an image from a prompt, or edits and restyles the reference images you pass as public URLs. Returns image URLs and spends Flatkey credit.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_video",
+        "title": "Generate video",
+        "description": "Starts a video from a prompt, optionally with reference images, reference videos, or first and last frames. Returns the video URL, or a task id while the video is still rendering. Spends Flatkey credit.",
+        "readOnly": false
+      },
+      {
+        "name": "get_video",
+        "title": "Get video result",
+        "description": "Checks a video started with generate_video and returns processing, completed with the video URL, or failed. Spends no credit.",
+        "readOnly": true
+      },
+      {
+        "name": "list_models",
+        "title": "List models",
+        "description": "Lists the model ids the key can use, optionally only image, video, audio or text models. Spends no credit.",
+        "readOnly": true
+      },
+      {
+        "name": "get_credits",
+        "title": "Get credit balance",
+        "description": "Shows the Flatkey credit balance for the key. Spends no credit.",
+        "readOnly": true
+      }
+    ]
+  }
+}
