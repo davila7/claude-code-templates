@@ -3,7 +3,7 @@
     "bitpont": {
       "description": "Connects Claude Code to Bitpont over HTTPS to inspect token addresses and request swap and bridge quotes. Public discovery needs no API key. Tool inputs go to Bitpont. The dispatcher can also submit transactions with the required permissions and wallet authorization. Docs: https://www.bitpont.com/developers/agent-connections/",
       "type": "http",
-      "url": "https://www.bitpont.com/api/v1/mcp"
+      "url": "https://www.bitpont.com/api/v1/mcp?catalog=compact"
     }
   },
   "mcpTools": {
