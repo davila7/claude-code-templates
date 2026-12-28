@@ -10,7 +10,7 @@
  "listedBy": null,
  "components": 6,
  "official": 1,
- "installs": 1439,
+ "installs": 1455,
  "counts": {
   "skills": 5,
   "mcps": 1
@@ -22,7 +22,7 @@
    "path": "productivity/notion",
    "name": "notion",
    "description": "Official MCP server for Notion API",
-   "installs": 896,
+   "installs": 912,
    "official": true,
    "signal": "package @notionhq/notion-mcp-server",
    "addedAt": "2025-09-18"
