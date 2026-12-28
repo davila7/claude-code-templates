@@ -142,8 +142,14 @@ The `com.aitmpl` namespace uses DNS authentication: a TXT record on the apex of 
 ```bash
 openssl genpkey -algorithm Ed25519 -out key.pem
 echo "v=MCPv1; k=ed25519; p=$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64)"   # TXT value
-MCP_PRIVATE_KEY="$(openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" mcp-publisher login dns --domain aitmpl.com
-mcp-publisher publish
+```
+
+Add the TXT record and wait until `dig +short TXT aitmpl.com` shows it. Then log in and publish as one command, so a failed login never publishes with a session saved earlier:
+
+```bash
+mcp-publisher logout
+MCP_PRIVATE_KEY="$(openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" mcp-publisher login dns --domain aitmpl.com &&
+  mcp-publisher publish
 ```
 
 ## Privacy
