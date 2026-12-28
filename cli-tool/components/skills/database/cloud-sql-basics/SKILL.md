@@ -38,12 +38,16 @@ access to Cloud SQL resources.
 3.  **Set a password for the default user:**
 
     Because this is a Cloud SQL for PostgreSQL instance, the default admin user
-    is `postgres`:
+    is `postgres`. Run this in your own terminal: it asks for the password
+    without showing it, so the value stays out of the shell history and the
+    process list:
     ```bash
     gcloud sql users set-password postgres \
-      --instance=INSTANCE_NAME --password=PASSWORD \
-      --quiet
+      --instance=INSTANCE_NAME --prompt-for-password
     ```
+
+    Do not add `--quiet` here. It skips the prompt, and the request is sent
+    without a password.
 
 4.  **Create a database:**
     ```bash
@@ -71,10 +75,16 @@ access to Cloud SQL resources.
     ./cloud-sql-proxy INSTANCE_CONNECTION_NAME
     ```
 
-    With the proxy running, connect using `psql` in another terminal:
+    With the proxy running, connect using `psql` in another terminal. Leave the
+    password out of the connection string and `psql` asks for it:
     ```bash
-    psql "host=127.0.0.1 port=5432 user=postgres dbname=DATABASE_NAME password=PASSWORD sslmode=disable"
+    psql "host=127.0.0.1 port=5432 user=postgres dbname=DATABASE_NAME sslmode=disable"
     ```
+
+    For scripts, store the password in a
+    [`~/.pgpass`](https://www.postgresql.org/docs/current/libpq-pgpass.html)
+    file with `0600` permissions, or use
+    [IAM database authentication](references/iam-security.md).
 
 ## Reference Directory
 
