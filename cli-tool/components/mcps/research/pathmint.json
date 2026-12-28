@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "pathmint": {
+      "description": "Pathmint remote MCP server (Streamable HTTP) that checks an x402 seller before an agent pays: live vs ghost ping, listing-check, seller-payments, x402 pay clearance, Messari gate, plus token risk and graded token verdicts. No API key or account: connecting and listing tools is free; tool calls are paid per call with x402 USDC on Base (the client needs an x402-capable wallet). Read-only checks. Docs: https://pathmint.edge.report/install.md",
+      "type": "http",
+      "url": "https://pathmint.edge.report/mcp"
+    }
+  },
+  "mcpTools": {
+    "pathmint": [
+      {
+        "name": "token_verdict_graded",
+        "title": "Graded token verdict",
+        "description": "Use when you need graded ERC20 due-diligence ($0.01: A–F, SAFE|CAUTION|AVOID) proxied via Edge Signals. Instead of token_risk_before_buy (honeypot flags) or x402 pay probes (ping/clearance).",
+        "readOnly": true
+      },
+      {
+        "name": "ping_x402_before_pay",
+        "title": "Ping x402 before pay",
+        "description": "BEFORE YOU PAY an x402 402: get the paid URL to ping live vs dead/ghost. One cent. Use when holding Payment-Required, before sending USDC to a payTo. Ghost x402, is this endpoint live, verify before pay.",
+        "readOnly": true
+      },
+      {
+        "name": "token_risk_before_buy",
+        "title": "Token risk before buy",
+        "description": "Use when you need a honeypot / token-risk scan before buy or approve. Instead of token_verdict_graded (graded scorecard) or ping_x402_before_pay (endpoint liveness).",
+        "readOnly": true
+      },
+      {
+        "name": "x402_pay_clearance",
+        "title": "x402 pay clearance",
+        "description": "Use when stake is ≥ $0.50 USDC and you need CLEAR / CAUTION / ABORT for a payTo before settling x402. Instead of ping_x402_before_pay (1¢ live/dead only) or listing_check_before_pay (price mismatch).",
+        "readOnly": true
+      },
+      {
+        "name": "messari_gate_before_pay",
+        "title": "Messari gate before pay",
+        "description": "BEFORE YOU PAY Messari (about $0.15–$0.75+ per request; quotes the live 402 price when reachable): get the paid URL that returns SKIP_MESSARI (use cheaper Pathmint/Signals), PAY_MESSARI (exact official endpoint + live 402 price), or ABORT (spoof/ghost). Two cents. Not Messari data.",
+        "readOnly": true
+      },
+      {
+        "name": "listing_check_before_pay",
+        "title": "Listing check before pay",
+        "description": "Use when a bazaar-listed x402 URL needs listed vs live 402 price and payee wallet checks (PAY|MISMATCH|SINGLE|UNLISTED|DEAD). Instead of ping_x402_before_pay (live/dead only) or x402_pay_clearance (stake compile).",
+        "readOnly": true
+      },
+      {
+        "name": "seller_payments",
+        "title": "Seller payments",
+        "description": "x402 seller payments: outside USDC to one payTo, the last outside payment, self-traffic removed, and live price vs the listing. Two cents. Pass url or payTo. No stake minimum.",
+        "readOnly": true
+      }
+    ]
+  }
+}
