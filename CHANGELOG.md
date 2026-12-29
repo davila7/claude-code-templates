@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   install fails, as every `--skill` install did in 1.33.0.
   `prod-smoke-test.mjs` takes `--cli-tarball <path>` for this.
 
+## [1.35.2] - 2026-12-29
+
+### Fixed
+- `--ade` printed the large banner box above the install; it now shows the same
+  one-line header as every other component type.
+
 ## [1.35.1] - 2026-12-29
 
 ### Added
