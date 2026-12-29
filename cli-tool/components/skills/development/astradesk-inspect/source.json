@@ -1,0 +1,10 @@
+{
+  "repo": "Moresyl/AstraDesk",
+  "path": "skills/astradesk-inspect",
+  "commit": "df85571c0d4ab7b1a0f485d89fcbae74242f34d3",
+  "license": "MIT",
+  "author": "Moresyl",
+  "include": [
+    "SKILL.md"
+  ]
+}
