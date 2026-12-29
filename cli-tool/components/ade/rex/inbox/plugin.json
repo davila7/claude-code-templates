@@ -1,6 +1,6 @@
 {
   "name": "inbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Rex block that collects every desktop notification and every \"waiting on you\" status from the session's terminals, on every host, in one list that survives restarts. Enter jumps to the terminal and marks it read.",
   "ade": "rex",
   "module": "inbox",

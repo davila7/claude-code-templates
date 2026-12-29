@@ -30,7 +30,7 @@ Claude Code reports its status once Rex's agent skill is set up (`rex skill setu
 | Key | Action |
 | --- | --- |
 | `j` / `k`, arrows | Move |
-| `enter` | Focus the agent's terminal |
+| `enter` | Focus the agent's terminal. If its pane was closed and the agent kept running, it comes back beside the board |
 | `a` | Approve: press Enter in the agent's terminal. Only for a `permission` prompt, which takes its highlighted (default) choice. The board checks the prompt again first and does nothing if it changed |
 | `r` | Type a reply and send it to the agent's terminal, followed by Enter. Never for a permission prompt, and nothing is sent if the agent changed to one or stopped reporting while you typed |
 | `g` | Refresh now |
