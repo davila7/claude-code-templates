@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Info+ for Claude">
+  <rect width="512" height="512" rx="112" fill="#2d2d2b"/>
+  <g fill="none" stroke-width="56" stroke-linecap="round">
+    <path d="M141.1 372.4A150 150 0 1 1 370.9 372.4" stroke="#4d4d4b"/>
+    <path d="M141.1 372.4A150 150 0 1 1 374.2 183.7" stroke="#6aabf1"/>
+  </g>
+  <path d="M256 216V336M196 276H316" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/>
+</svg>
