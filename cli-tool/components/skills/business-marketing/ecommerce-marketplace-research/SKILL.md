@@ -30,7 +30,7 @@ If the user wants live public marketplace data and has the `web-data/apify` MCP 
 2. **Preview-first confirmation gate:** Before running any Actor, display the exact Actor ID, search queries or store/category URLs, marketplace/country, item cap (default 25 to 50 listings per query, plus the total for the run), and `maxTotalChargeUsd` spend ceiling (default `USD 1` to `USD 2`). Wait for explicit user approval.
    **Pass the cap outside the Actor input:** start the run with the generic `call-actor` tool and set the approved amount as a number in `callOptions.maxTotalChargeUsd`. Do not use a per-Actor tool for a paid run, and do not put the cap in the input JSON. If the connected server offers no way to set it, do not run. The cap covers the Actor's event charges; platform usage that an Actor bills separately comes on top.
 3. Keep `scrapeContactInfo` set to `false` by default on Shopify runs unless the user explicitly asks for public store contact details.
-4. **Token setup:** the catalog entry installs with a placeholder token, and an exported `APIFY_TOKEN` does not replace it. Ask the user to set `APIFY_TOKEN` in the `apify` entry of `.mcp.json` to `${APIFY_TOKEN}` (or confirm they already have), with the variable exported before Claude Code starts. Never ask for, print, log, or commit the token.
+4. **Token setup:** the catalog entry installs with a placeholder token, and an exported `APIFY_TOKEN` does not replace it. Ask the user to replace the placeholder in the `apify` server entry with `${APIFY_TOKEN}` (or confirm they already have), with the variable exported before Claude Code starts. The user makes this edit, not the skill. Never ask for, print, log, or commit the token.
 
 ## Workflow
 

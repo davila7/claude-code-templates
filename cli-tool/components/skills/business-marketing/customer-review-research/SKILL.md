@@ -29,7 +29,7 @@ If the user wants live public reviews and has the `web-data/apify` MCP configure
 1. Pick the matching public Actor from `references/apify-sources.md`. Live collection does not cover G2 or TrustRadius; use exports or pasted reviews for those.
 2. **Preview-first confirmation gate:** Before calling any Actor, display the exact Actor ID, target URLs/identifiers, item cap (default 50 reviews per target, max 100; Amazon gives at most 13 per product), date or star filters, and a `maxTotalChargeUsd` spend ceiling (default `USD 1` to `USD 2`). Wait for explicit user confirmation before running.
    **Pass the cap outside the Actor input:** start the run with the generic `call-actor` tool and set the approved amount as a number in `callOptions.maxTotalChargeUsd`. Do not use a per-Actor tool for a paid run, and do not put the cap in the input JSON. If the connected server offers no way to set it, do not run. The cap covers the Actor's event charges; platform usage that an Actor bills separately comes on top.
-3. **Token setup:** the catalog entry installs with a placeholder token, and an exported `APIFY_TOKEN` does not replace it. Ask the user to set `APIFY_TOKEN` in the `apify` entry of `.mcp.json` to `${APIFY_TOKEN}` (or confirm they already have), with the variable exported before Claude Code starts. Never ask for, print, log, or commit the token.
+3. **Token setup:** the catalog entry installs with a placeholder token, and an exported `APIFY_TOKEN` does not replace it. Ask the user to replace the placeholder in the `apify` server entry with `${APIFY_TOKEN}` (or confirm they already have), with the variable exported before Claude Code starts. The user makes this edit, not the skill. Never ask for, print, log, or commit the token.
 
 ## Workflow
 

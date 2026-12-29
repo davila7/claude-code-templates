@@ -1,6 +1,6 @@
 # Optional Live Review Sources (via `web-data/apify` MCP)
 
-These public Apify Actors are optional data sources when the user asks for live public reviews instead of offline exports. Install the Apify MCP server from this catalog (`web-data/apify`), export `APIFY_TOKEN`, and set the entry's `APIFY_TOKEN` value in `.mcp.json` to `${APIFY_TOKEN}`. Always preview the Actor ID, input JSON, item cap, and `maxTotalChargeUsd` ceiling (for example, `USD 1` to `USD 2`) and wait for user approval before running. Pass the approved ceiling as `callOptions.maxTotalChargeUsd` on the `call-actor` tool, never inside the input JSON.
+These public Apify Actors are optional data sources when the user asks for live public reviews instead of offline exports. Install the Apify MCP server from this catalog (`web-data/apify`), and have the user export `APIFY_TOKEN` and replace the placeholder in the `apify` server entry with `${APIFY_TOKEN}`. Always preview the Actor ID, input JSON, item cap, and `maxTotalChargeUsd` ceiling (for example, `USD 1` to `USD 2`) and wait for user approval before running. Pass the approved ceiling as `callOptions.maxTotalChargeUsd` on the `call-actor` tool, never inside the input JSON.
 
 | Platform | Actor ID | Key Input Fields | Bounded Default Example |
 | --- | --- | --- | --- |
