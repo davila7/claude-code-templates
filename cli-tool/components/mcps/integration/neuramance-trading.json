@@ -1,12 +1,19 @@
 {
   "mcpServers": {
-    "neuramance-trading": {
-      "description": "Zero-dependency read-only MCP stdio bridge unifying 17 live market-intelligence tools across EdgeTape (Polymarket depth, Kalshi LIP pools, cash merger/SPAC/bond arb), FilingPulse (SEC EDGAR 8-K, FINRA short volume, Brier calibration), and InsiderTape (SEC Form 4 cluster buys, 13D/13G whales). Works on free tier with zero API key; optional Pro keys via env vars. Free Access Pass: https://whop.com/checkout/plan_HQ1oq4wOs8yhe",
-      "command": "npx",
-      "args": [
-        "-y",
-        "github:NeuramanceHQ/neuramance-trading-mcp"
-      ]
+    "neuramance-edgetape": {
+      "description": "Neuramance EdgeTape read-only Streamable HTTP MCP server (8 tools): Polymarket markets & depth, Kalshi movers & LIP pools, whale flows, cash merger arb, SPAC trust arb, bond call arb, structural yield rails. Free tier requires no API key; local stdio bridge at https://github.com/NeuramanceHQ/neuramance-trading-mcp and $0 Free Access Pass at https://whop.com/checkout/plan_HQ1oq4wOs8yhe.",
+      "type": "http",
+      "url": "https://edgetape.neuramance.com/mcp"
+    },
+    "neuramance-filingpulse": {
+      "description": "Neuramance FilingPulse read-only Streamable HTTP MCP server (5 tools): SEC EDGAR 8-K catalysts, FINRA off-exchange short volume, calibrated intel signals, forward Brier leaderboard, and cybernetics state. Free tier requires no API key; 7-day free trial at https://filingpulse.neuramance.com/go/trial.",
+      "type": "http",
+      "url": "https://filingpulse.neuramance.com/mcp"
+    },
+    "neuramance-insidertape": {
+      "description": "Neuramance InsiderTape read-only Streamable HTTP MCP server (3 tools): SEC Form 4 insider cluster buys, open-market insider filings, and Schedule 13D/13G whale stakes. Free tier requires no API key; 7-day free trial at https://insidertape.neuramance.com/go/trial.",
+      "type": "http",
+      "url": "https://insidertape.neuramance.com/mcp"
     }
   }
 }
