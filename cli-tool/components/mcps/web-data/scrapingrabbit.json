@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "scrapingrabbit": {
+      "description": "ScrapingRabbit MCP server: read-only tools that return public web data as JSON, one tool per API endpoint. YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Walmart, Google, App Store and SEO data. Runs locally with npx (Node 18 or newer) and calls only the ScrapingRabbit API with your key. Paid service: 1,000 free credits on signup, no card needed, then plans or credit packs; failed calls are free. Get a key at https://scrapingrabbit.com/login and set it as the SCRAPINGRABBIT_API_KEY environment variable before connecting. Docs: https://scrapingrabbit.com/docs",
+      "command": "npx",
+      "args": ["-y", "scrapingrabbit-mcp@0.7.1"],
+      "env": {
+        "SCRAPINGRABBIT_API_KEY": "${SCRAPINGRABBIT_API_KEY}"
+      }
+    }
+  }
+}
