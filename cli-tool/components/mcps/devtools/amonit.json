@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "amonit": {
+      "description": "Amonit on-call alerting for small dev and ops teams: see who is on call, read open alerts with their timeline, acknowledge or resolve them, add notes and create overrides. Free for up to 5 users (20 phone calls in total); $9 per user a month for bigger teams. Hosted Streamable HTTP server with OAuth 2.1 sign-in in the browser, so the config holds no API key.",
+      "type": "http",
+      "url": "https://mcp.amonit.dev/mcp"
+    }
+  }
+}
