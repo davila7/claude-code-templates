@@ -26688,6 +26688,39 @@
       }
     },
     {
+      "name": "kaizen",
+      "path": "database/kaizen.json",
+      "category": "database",
+      "type": "mcp",
+      "description": "Official Kaizen MCP server (MIT, multi-arch OCI image ghcr.io/kaizen-ai-systems/mcp-server:0.27.1, Official MCP Registry: io.github.kaizen-ai-systems/mcp-server) for tenant-isolated PostgreSQL and MySQL reporting with short-lived tenant-only tokens (kzt_v1.) and VPC SQL-only mode. Requires a Kaizen account (free Builder tier available; paid Pro and VPC plans).",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "dde6a49958b09366",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T15:18:45Z"
+      }
+    },
+    {
       "name": "mongodb-official",
       "path": "database/mongodb-official.json",
       "category": "database",
@@ -27183,7 +27216,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27297,7 +27330,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28199,7 +28232,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28393,12 +28426,12 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "co.huggingface/mcp",
-        "version": "0.5.9",
+        "version": "0.5.10",
         "title": "Hugging Face",
         "websiteUrl": "https://huggingface.co/mcp",
         "repository": null,
@@ -29538,6 +29571,39 @@
       }
     },
     {
+      "name": "psionic-memory",
+      "path": "devtools/psionic-memory.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Persistent long-term memory engine for Claude Code, Cursor, and Codex backed by 5-lane hybrid search (FTS5 BM25, rare-term IDF, trigram, entity graph, and int8 vectors). By default, memories are sent to the hosted service at https://cloud.psionic.sh unless --local is passed (which runs 100% locally in a single SQLite WAL file). Free Starter tier includes 10,000 memories, 5,000 recalls/month, and 1 vault; beyond the free tier, Pay As You Go is $10/month base plus $0.15/1K recalls, $0.10/1K writes, and $2.00/1K reflects (unlimited vaults and storage included). Docs: https://psionic.sh/docs/",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "7a66a352fa8dacfa",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T15:18:45Z"
+      }
+    },
+    {
       "name": "pulumi",
       "path": "devtools/pulumi.json",
       "category": "devtools",
@@ -30099,7 +30165,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30448,7 +30514,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30531,7 +30597,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30643,7 +30709,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -31002,7 +31068,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31017,6 +31083,52 @@
           "2025-06-18",
           "2025-03-26"
         ]
+      }
+    },
+    {
+      "name": "plinda",
+      "path": "integration/plinda.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "Official Plinda remote MCP server for AI Visibility (GEO/AEO) monitoring across 9 AI engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Meta AI, Google AI Overviews, Google AI Mode). 59 tools + 3 open-source skills. Uses OAuth 2.0/2.1 with DCR and PKCE S256; free tier available ($0/mo, no credit card). Docs: https://app.plinda.com/docs/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "32b1baa439ffeede",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T15:18:45Z"
+      },
+      "serverCard": {
+        "url": "https://app.plinda.com/mcp/server-card",
+        "checkedAt": "2026-12-29T15:19:01Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "com.plinda/plinda",
+        "version": "0.8.0",
+        "title": "Plinda",
+        "websiteUrl": "https://plinda.com",
+        "repository": null,
+        "protocolVersions": []
       }
     },
     {
@@ -31197,7 +31309,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31328,12 +31440,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "8ee066a",
+        "version": "1729e65",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -31864,7 +31976,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32023,7 +32135,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32072,6 +32184,21 @@
         "hash": "bcc00700e964388c",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      },
+      "serverCard": {
+        "url": "https://seoaeogeo.app/mcp/server-card",
+        "checkedAt": "2026-12-29T15:19:01Z",
+        "valid": true,
+        "errors": [],
+        "endpointMatches": true,
+        "name": "app.seoaeogeo/seo-aeo-geo",
+        "version": "1.0.0",
+        "title": "SEO·AEO·GEO",
+        "websiteUrl": "https://seoaeogeo.app/agents",
+        "repository": null,
+        "protocolVersions": [
+          "2025-06-18"
+        ]
       }
     },
     {
@@ -32384,7 +32511,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32796,7 +32923,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32908,7 +33035,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -33145,7 +33272,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33191,7 +33318,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33237,7 +33364,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-29T04:57:15Z",
+        "checkedAt": "2026-12-29T15:19:01Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -85307,6 +85434,116 @@
       }
     },
     {
+      "name": "mcp-signin-doctor",
+      "path": "development/mcp-signin-doctor",
+      "category": "development",
+      "type": "skill",
+      "description": "Finds out why signing in to a remote MCP server fails, or does not last, in Claude Code, Codex and other MCP clients, and fixes it on the right side. Use for \"Needs authentication\" that keeps coming back, \"SDK auth failed\", \"Metadata error\", \"Issuer mismatch\", \"without issuer-bound callbacks\", invalid_grant, \"does not support dynamic client registration\", a sign-in that works in one client and fails in another, or before releasing an MCP server with OAuth.",
+      "author": "Matteo Manzoni",
+      "repo": "https://github.com/Matteo-Manzoni/mcp-signin-doctor",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/messages.md"
+      ],
+      "source": {
+        "repo": "Matteo-Manzoni/mcp-signin-doctor",
+        "path": "plugin/skills/mcp-signin-doctor",
+        "commit": "45c451f9a1b591e52e3f96836ca9f281cd6e5cc9",
+        "license": "MIT",
+        "url": "https://github.com/Matteo-Manzoni/mcp-signin-doctor/tree/45c451f9a1b591e52e3f96836ca9f281cd6e5cc9/plugin/skills/mcp-signin-doctor",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 35,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 4,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "SKILL.md",
+            "line": 12,
+            "count": 2
+          },
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "SKILL.md",
+            "line": 32,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 2,
+          "Privilege Escalation": 2
+        },
+        "hash": "f70fce8343383acf",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T15:18:45Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T15:19:00Z",
+        "hash": "f70fce8343383acf"
+      }
+    },
+    {
       "name": "mermaid-diagram-specialist",
       "path": "development/mermaid-diagram-specialist",
       "category": "development",
@@ -109040,7 +109277,7 @@
       "path": "productivity/devil",
       "category": "productivity",
       "type": "skill",
-      "description": "Reviews a product document (PRD, spec, design brief) BEFORE implementation to surface holes — undefined edge cases, missing states, policy gaps — by attacking what the document is SILENT about (things unwritten, and things written only for the happy path). Acts as a strict \"sign-off manager,\" ruling Approve / Conditional / Reject and producing a polite, forwardable question list. Works for planners/PMs (self-review before sharing), engineers (blocking questions before coding), and designers (screen states with no mockup). Use whenever the user wants a spec/PRD/plan/brief checked for readiness or gaps, or says \"review this spec\", \"find holes in this PRD\", \"poke holes in this\", \"is this plan good to build?\", \"can I start implementing this?\", \"what states/edge cases am I missing?\", \"what should I ask the PM before coding?\", \"run devil\", or pastes/links a planning document and asks whether it's ready to act on. Do NOT use it to: write or draft a new spec, summarize or translate a document, estimate/break down tickets, generate test cases, review or debug code, or compare already-built code against a doc — this skill runs on the DOCUMENT stage, before code exists.",
+      "description": "Reviews a product document (PRD, spec, design brief) BEFORE implementation to surface holes — undefined edge cases, missing states, policy gaps — by attacking what the document is SILENT about. Acts as a strict \"sign-off manager,\" ruling Approve / Conditional / Reject with a polite, forwardable question list. For planners/PMs, engineers, and designers. Use whenever the user wants a spec/PRD/plan/brief checked for readiness or gaps, or says \"review this spec\", \"find holes in this PRD\", \"poke holes in this\", \"is this plan good to build?\", \"can I start implementing this?\", \"what states/edge cases am I missing?\", \"what should I ask the PM before coding?\", \"run devil\", or pastes/links a planning document and asks whether it's ready to act on. Do NOT use it to: write/draft a new spec, summarize/translate a document, estimate/break down tickets, generate test cases, review/debug code, or compare built code against a doc — this skill runs on the DOCUMENT stage, before code exists.",
       "author": "dhha22",
       "repo": "",
       "version": "1.0",
@@ -109072,16 +109309,16 @@
             "severity": "HIGH",
             "title": "Direct Prompt Extraction",
             "file": "SKILL.md",
-            "line": 199,
+            "line": 197,
             "count": 1
           }
         ],
         "categories": {
           "System Prompt Leakage": 1
         },
-        "hash": "6edad35b9183b77e",
+        "hash": "3ff9a2f21ffa71e0",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T15:18:45Z"
       },
       "harness": {
         "agents": [
@@ -109093,29 +109330,15 @@
           },
           {
             "id": "codex",
-            "status": "degraded",
+            "status": "loads",
             "verified": "0.166.0",
-            "notes": [
-              {
-                "id": "CX-DESC-CUT",
-                "effect": "degraded",
-                "message": "Description cut to 1,021 chars + '...' in the skill list (1,178 chars, 154 over 1,024).",
-                "fix": "Cut the description by at least 154 characters."
-              }
-            ]
+            "notes": []
           },
           {
             "id": "copilot-cli",
-            "status": "not_loaded",
+            "status": "loads",
             "verified": "1.0.105",
-            "notes": [
-              {
-                "id": "CP-DESC-LIMIT",
-                "effect": "not_loaded",
-                "message": "Skill dropped: description is 1,178 UTF-16 units, 154 over the 1,024 limit (an emoji counts as 2).",
-                "fix": "Cut the description by at least 154 UTF-16 units."
-              }
-            ]
+            "notes": []
           },
           {
             "id": "opencode",
@@ -109137,15 +109360,15 @@
               {
                 "id": "OW-READ-BUDGET",
                 "effect": "degraded",
-                "message": "SKILL.md reads as 19,027 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
+                "message": "SKILL.md reads as 18,833 characters (OpenClaw counts each CJK character as 4 or more), over the read cap for this setup: the read is refused or returns a cut prefix with a truncation notice. The cap depends on the model context (16,000 under 100K tokens, 32,000 under 200K, 64,000 above; custom providers default to 128K). Pass --context-tokens to check your setup.",
                 "fix": "Keep SKILL.md under about 15,000 characters (about 3,700 CJK characters); move detail into references/ files."
               }
             ]
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "6edad35b9183b77e"
+        "checkedAt": "2026-12-29T15:19:00Z",
+        "hash": "3ff9a2f21ffa71e0"
       }
     },
     {
@@ -118710,9 +118933,9 @@
         "categories": {
           "MCP Least Privilege": 1
         },
-        "hash": "0dcd5d002695268e",
+        "hash": "05931d2bf551f1d7",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T15:18:45Z"
       },
       "harness": {
         "agents": [
@@ -118754,8 +118977,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "0dcd5d002695268e"
+        "checkedAt": "2026-12-29T15:19:00Z",
+        "hash": "05931d2bf551f1d7"
       }
     },
     {
