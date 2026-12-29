@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "seele": {
+      "description": "Seele is a hosted MCP for creating and revising browser-playable games, generating game assets, and checking project or generation status in Claude Code. Requires a Seele API key; generation and revisions consume Koin.",
+      "type": "http",
+      "url": "https://openapi.seeles.ai/mcp",
+      "headers": {
+        "x-api-key": "${SEELE_API_KEY}"
+      }
+    }
+  }
+}
