@@ -1,6 +1,6 @@
 {
   "name": "dev-servers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Rex block with the ports that programs in the session's terminals listen on and an HTTP check of each. Jump to the terminal, open it in the browser, or add a Rex tunnel to reach it from your phone.",
   "ade": "rex",
   "module": "dev-servers",

@@ -257,3 +257,12 @@ test('inside a Rex terminal the install opens the block with the action', async 
   assert.equal(ade.displayName('deploys-ci'), 'Deploys CI');
   assert.equal(ade.displayName('aitmpl-catalog'), 'aitmpl Catalog');
 });
+
+test('no install flag prints the banner box', () => {
+  // Read from the source: this suite also runs in a CI job without the CLI's dependencies.
+  const source = fs.readFileSync(path.join(__dirname, '..', '..', 'bin', 'create-claude-config.js'), 'utf8');
+  const flags = [...source.matchAll(/\.option\('--([a-z-]+) <\w+>', 'install (?:a|specific) /g)].map(m => m[1]);
+  assert.ok(flags.includes('ade') && flags.includes('skill') && flags.includes('plugin'), `flags: ${flags}`);
+  const listed = /const isComponentInstall = Boolean\(([\s\S]*?)\);/.exec(source)[1];
+  for (const flag of flags) assert.ok(new RegExp(`options\\.${flag}\\b`).test(listed), `--${flag} is missing from isComponentInstall`);
+});

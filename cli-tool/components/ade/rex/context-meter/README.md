@@ -26,7 +26,7 @@ It reads the transcripts Claude Code keeps under `~/.claude/projects` (or `$CLAU
 | Key | Action |
 | --- | --- |
 | `j` / `k`, arrows | Move |
-| `enter` | Focus the session's terminal |
+| `enter` | Focus the session's terminal. If its pane was closed, it comes back beside the meter |
 | `c` | Type `/compact` in that terminal without pressing Enter: you send it. Refused when the match is a guess (several sessions in one folder, or no `claude` process) |
 | `g` | Refresh now |
 

@@ -116,11 +116,26 @@ Servers.keys.down = Servers.keys.j
 Servers.keys.up = Servers.keys.k
 function Servers.keys:g() scan(self) end
 
+-- Focus a terminal of this session. One without a pane (detached: its pane was
+-- closed and the program kept running) is first placed beside this block.
+local function focus_terminal(self, block_id)
+  local session = rex.block(self.id).session_id
+  local listed = rex.session.list_blocks{ session_id = session }
+  for _, b in ipairs(listed and listed.blocks or {}) do
+    if b.block_id == block_id and b.placement == "detached" then
+      local moved, err = rex.session.move_block{
+        session_id = session, block_id = block_id, anchor_block_id = self.id, side = "before",
+      }
+      if not moved then return nil, err end
+    end
+  end
+  return rex.session.focus_block{ session_id = session, block_id = block_id }
+end
+
 Servers.keys.enter = function(self)
   local row = self.rows[self.sel]
   if not row then return end
-  local me = rex.block(self.id)
-  local ok, err = rex.session.focus_block{ session_id = me.session_id, block_id = row.block_id }
+  local ok, err = focus_terminal(self, row.block_id)
   if not ok then flash(self, "Could not focus: " .. tostring(err)) end
 end
 

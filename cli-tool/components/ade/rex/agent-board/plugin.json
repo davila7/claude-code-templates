@@ -1,6 +1,6 @@
 {
   "name": "agent-board",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A Rex block that lists every coding agent in the session that reports its status (Claude Code, Codex and others), blocked ones first. Jump to one, approve its permission prompt or type a reply without leaving the board.",
   "ade": "rex",
   "module": "agent-board",
