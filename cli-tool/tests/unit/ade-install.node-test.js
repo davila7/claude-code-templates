@@ -141,6 +141,25 @@ test('installAdePlugin refuses a file path that leaves the plugin folder', async
   await assert.rejects(ade.installAdePlugin(ade.parseRef('rex/agent-board'), files, { env, rex: null }), /outside the plugin directory/);
 });
 
+test('compareRexBuilds orders previews before the release', () => {
+  const order = ['rex 1.0.1', 'rex 1.1.0-preview.2', 'rex 1.1.0-preview.4', 'rex 1.1.0-preview.10', 'rex 1.1.0', 'rex 1.1.1-preview.1'];
+  for (let i = 0; i < order.length; i++) {
+    for (let j = 0; j < order.length; j++) {
+      assert.equal(Math.sign(ade.compareRexBuilds(order[i], order[j])), Math.sign(i - j), `${order[i]} vs ${order[j]}`);
+    }
+  }
+});
+
+test('findRex picks the newer preview even when the older one is first on PATH', async () => {
+  const runCmd = async (bin, args) => {
+    if (args[0] !== 'version') return { code: 1, stdout: '' };
+    return { code: 0, stdout: bin === 'rex' ? 'rex 1.1.0-preview.2\n' : 'rex 1.1.0-preview.4\n' };
+  };
+  const found = await ade.findRex({}, { platform: 'darwin', runCmd });
+  assert.notEqual(found.bin, 'rex');
+  assert.equal(found.raw, 'rex 1.1.0-preview.4');
+});
+
 test('parseRexVersion reads preview versions', () => {
   assert.deepEqual(ade.parseRexVersion('rex 1.1.0-preview.2 (api 64)'), [1, 1, 0]);
   assert.equal(ade.isOlder([1, 0, 9], [1, 1, 0]), true);

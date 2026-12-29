@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block that shows every coding agent in
 
 ```bash
 npx claude-code-templates@latest --ade rex/agent-board
-rex block new com.aitmpl.agent-board.board
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Agent Board", or `rex block new com.aitmpl.agent-board.board`.
 
 Needs **Rex Server 1.1 or later**. Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 

@@ -229,6 +229,32 @@ function compareVersions(a, b) {
 }
 
 /**
+ * Order two `rex version` lines, previews included: 1.1.0-preview.2 <
+ * 1.1.0-preview.4 < 1.1.0. Only used to pick a command: minServer compares the
+ * plain numbers, so a 1.1.0 preview still satisfies 1.1.0.
+ */
+function compareRexBuilds(a, b) {
+  const byNumber = compareVersions(parseRexVersion(a), parseRexVersion(b));
+  if (byNumber !== 0) return byNumber;
+  const pre = text => {
+    const m = /\d+\.\d+\.\d+-([0-9A-Za-z.-]+)/.exec(String(text || ''));
+    return m ? m[1].split('.') : null;
+  };
+  const [x, y] = [pre(a), pre(b)];
+  if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if (x[i] === undefined) return -1;
+    if (y[i] === undefined) return 1;
+    if (x[i] === y[i]) continue;
+    const [nx, ny] = [/^\d+$/.test(x[i]), /^\d+$/.test(y[i])];
+    if (nx && ny) return Number(x[i]) - Number(y[i]);
+    if (nx !== ny) return nx ? -1 : 1;
+    return x[i] < y[i] ? -1 : 1;
+  }
+  return 0;
+}
+
+/**
  * The rex command to use, and the Rex server it reaches.
  *
  * REX_BIN, when set, is the only candidate. Otherwise every rex that answers
@@ -253,7 +279,7 @@ async function findRex(env = process.env, { platform = process.platform, runCmd 
     }
   }
   if (!found.length) return null;
-  const pick = found.reduce((best, c) => (compareVersions(c.version, best.version) > 0 ? c : best));
+  const pick = found.reduce((best, c) => (compareRexBuilds(c.raw, best.raw) > 0 ? c : best));
 
   let server = null;
   const status = await runCmd(pick.bin, ['server', 'status', '--json'], VERSION_TIMEOUT_MS);
@@ -384,6 +410,7 @@ module.exports = {
   parseRexVersion,
   isOlder,
   compareVersions,
+  compareRexBuilds,
   findRex,
   rexTooOld,
   installAdePlugin,

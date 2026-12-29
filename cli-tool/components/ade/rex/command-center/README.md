@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block with your pull requests and toda
 
 ```bash
 npx claude-code-templates@latest --ade rex/command-center
-rex block new com.aitmpl.command-center.board
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Command Center", or `rex block new com.aitmpl.command-center.board`.
 
 Needs **Rex Server 1.1 or later** (Lua blocks are in the preview channel until 1.1 ships), the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) and, for tasks, a Todoist API token.
 
