@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "constructable": {
+      "description": "Official Constructable remote MCP server (streamable HTTP, OAuth 2.1 sign-in at constructable.ai). Reads and updates a commercial general contractor's project records, such as RFIs, submittals, drawings, specs and daily logs, as the signed-in user with that user's permissions. Write tools only appear when the user's role allows them. Needs a Constructable account. Guide: https://constructable.ai/api-docs/mcp",
+      "type": "http",
+      "url": "https://api.constructable.ai/mcp"
+    }
+  }
+}
