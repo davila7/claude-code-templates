@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27264,7 +27264,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27281,6 +27281,51 @@
           "2024-11-05",
           "2024-10-07"
         ]
+      }
+    },
+    {
+      "name": "amonit",
+      "path": "devtools/amonit.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Amonit on-call alerting for small dev and ops teams: see who is on call, read open alerts with their timeline, acknowledge or resolve them, add notes and create overrides. Free for up to 5 users (20 phone calls in total); $9 per user a month for bigger teams. Hosted Streamable HTTP server with OAuth 2.1 sign-in in the browser, so the config holds no API key.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "TR2",
+            "category": "Trigger Abuse",
+            "severity": "MEDIUM",
+            "title": "Shadow Command Trigger",
+            "file": "SKILL.md",
+            "line": 1,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Trigger Abuse": 1
+        },
+        "hash": "ac22476ce462fd48",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:36:38Z"
       }
     },
     {
@@ -28055,7 +28100,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28204,7 +28249,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29811,7 +29856,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30160,7 +30205,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30243,7 +30288,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30322,7 +30367,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30681,7 +30726,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30876,7 +30921,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31007,7 +31052,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31489,7 +31534,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31648,7 +31693,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31922,7 +31967,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32301,7 +32346,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32413,7 +32458,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32617,7 +32662,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32663,7 +32708,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32709,7 +32754,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-29T04:30:37Z",
+        "checkedAt": "2026-12-29T04:36:52Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -80203,6 +80248,93 @@
       }
     },
     {
+      "name": "first-node-csv-worker",
+      "path": "development/first-node-csv-worker",
+      "category": "development",
+      "type": "skill",
+      "description": "Build a first local CSV export worker for a Node.js app. Persist a request in SQLite, finish it in a separate process, and test replay before adapting the calculation or considering a managed TypeScript job.",
+      "author": "",
+      "repo": "https://github.com/primitivesystemsdev/examples",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "primitivesystemsdev/examples",
+        "path": "skills/first-node-csv-worker",
+        "commit": "62572852697e19db534033b6ee9f2287aa2b74f0",
+        "license": "MIT",
+        "url": "https://github.com/primitivesystemsdev/examples/tree/62572852697e19db534033b6ee9f2287aa2b74f0/skills/first-node-csv-worker",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "478202ccb75dd823",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:36:38Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:36:52Z",
+        "hash": "478202ccb75dd823"
+      }
+    },
+    {
       "name": "fix-it-for-real",
       "path": "development/fix-it-for-real",
       "category": "development",
@@ -99152,6 +99284,109 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "729c584fb2599066"
+      }
+    },
+    {
+      "name": "write-competition-application",
+      "path": "document-processing/write-competition-application",
+      "category": "document-processing",
+      "type": "skill",
+      "description": "Match a student's competition idea to past entries and prepare an editable evidence checklist in Markdown. Use for an offline project review, a report and slide comparison, a pitch outline or a check of what the team still needs to substantiate. Supports English and Chinese, including 挑战杯, 国创赛, 数学建模 and CFA Research Challenge.",
+      "author": "2011185725jk-ctrl",
+      "repo": "https://github.com/2011185725jk-ctrl/write-competition-application",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "README.md",
+        "references/climb.md",
+        "references/essay.md",
+        "references/examples.md",
+        "references/field.md",
+        "references/finance.md",
+        "references/hardware.md",
+        "references/heat.md",
+        "references/model.md",
+        "references/publishing.md",
+        "references/review.md",
+        "references/software.md",
+        "references/speed.md",
+        "references/survey.md",
+        "references/topics.md",
+        "references/vision.md"
+      ],
+      "source": {
+        "repo": "2011185725jk-ctrl/write-competition-application",
+        "path": "",
+        "commit": "711dbce7ae7569d54a7008779a4b03a9baa44330",
+        "license": "MIT",
+        "url": "https://github.com/2011185725jk-ctrl/write-competition-application/tree/711dbce7ae7569d54a7008779a4b03a9baa44330",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "0a363460b2dd9649",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:36:38Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:36:52Z",
+        "hash": "0a363460b2dd9649"
       }
     },
     {
