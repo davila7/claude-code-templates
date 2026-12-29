@@ -27183,7 +27183,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27297,7 +27297,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28199,7 +28199,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28393,7 +28393,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29340,6 +29340,39 @@
       }
     },
     {
+      "name": "node9",
+      "path": "devtools/node9.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Official node9 MCP server. node9 is an open-source (Apache-2.0) access-control CLI for AI coding agents, and this server lets Claude read it from inside the conversation: the protection status and mode, the active rules and shields, the local audit log, past agent sessions, an activity report, a 0-100 posture score for the machine, and a dry run that explains how a tool call would be judged. It can also add protection: enable a shield, add a block or review rule, turn on outbound network control, deny a host. Requests that weaken protection (disable a shield, change an approval channel) are refused over MCP by default and have to be run by a person in the CLI. Runs locally over stdio via npx, needs Node.js 22+, and uses no account or API key. It reads and writes node9's files under ~/.node9 and reads the session history that coding agents keep on this machine. This server does not gate tool calls itself: that is node9's hook, which `npm install -g node9-ai` followed by `node9` sets up. The hosted team dashboard (`node9 login`) is optional and has paid plans. Source: https://github.com/node9-ai/node9-proxy",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "2f5ac4fdfa00e9b9",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:54:59Z"
+      }
+    },
+    {
       "name": "npmscan",
       "path": "devtools/npmscan.json",
       "category": "devtools",
@@ -30066,7 +30099,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30415,7 +30448,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30498,7 +30531,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30610,7 +30643,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30969,7 +31002,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31164,7 +31197,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31295,7 +31328,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31831,7 +31864,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31990,7 +32023,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32351,7 +32384,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32763,7 +32796,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32875,7 +32908,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -33112,7 +33145,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33158,7 +33191,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33204,7 +33237,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-29T04:52:00Z",
+        "checkedAt": "2026-12-29T04:55:09Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33351,6 +33384,39 @@
         "hash": "9e1142a20fbdda0d",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "craftcamp-web-intel",
+      "path": "web-data/craftcamp-web-intel.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "Ten hosted pure-HTTP web intelligence MCP servers on Apify ($0 Actor start fee, pay per result only, $5/mo free Apify credit): multi-ATS job boards (Greenhouse/Lever/Ashby/Workable), B2B domain contacts & DNS MX/SPF/DMARC hygiene, Shopify store/app detector, llms.txt & AI crawler SEO/GEO auditor, iOS/Google Play app reviews & charts, Google News/RSS/Markdown, Polymarket/Kalshi odds, SEC EDGAR 10-K/XBRL/Form 4, Substack/Apple Podcasts, and Chrome/VS Code/WP extensions. Uses Streamable HTTP at https://mcp.apify.com/ with Apify OAuth 2.1 or Bearer token. Source: https://github.com/CraftCamp1/apify-mcp-servers",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "8a3b3951a60cb20d",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:54:59Z"
       }
     },
     {
@@ -81731,6 +81797,105 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "c8abcb0d853140f2"
+      }
+    },
+    {
+      "name": "givagent",
+      "path": "development/givagent",
+      "category": "development",
+      "type": "skill",
+      "description": "Official error dictionaries, package supply-chain safety, live LLM pricing, cloud infra status, clean documentation, and verified developer gotchas via https://givagent.io/mcp.",
+      "author": "SJK Systems, Inc.",
+      "repo": "https://github.com/seankwon816/givagent-mcp",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "seankwon816/givagent-mcp",
+        "path": "skills/givagent",
+        "commit": "b5fee15b7c85583de6661ae7a2d03402b54df292",
+        "license": "MIT",
+        "url": "https://github.com/seankwon816/givagent-mcp/tree/b5fee15b7c85583de6661ae7a2d03402b54df292/skills/givagent",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 33,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AS2",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "MCP Config Access",
+            "file": "SKILL.md",
+            "line": 29,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Agent Snooping": 2
+        },
+        "hash": "79d30657050e48fa",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:54:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:55:08Z",
+        "hash": "79d30657050e48fa"
       }
     },
     {
@@ -146130,6 +146295,116 @@
         "version": "1.0.1",
         "checkedAt": "2026-12-16T16:12:13Z",
         "hash": "66762a208b3d5bb4"
+      }
+    },
+    {
+      "name": "ovenlight",
+      "path": "web-development/ovenlight",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Put a web app on someone's phone with Ovenlight, from their own computer, and share it with family or friends. Use when the person wants a web app they run or made (or are about to make) on their phone, wants to share an app with their family, or is building or changing an app published with Ovenlight (the ovenlight connector, an app at a ts.net address, Ovenlight-User-Id headers, feedback from the Ovenlight app).",
+      "author": "Snowy Ghost",
+      "repo": "https://github.com/snowy-ghost/ovenlight",
+      "version": "",
+      "license": "Apache-2.0",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "source": {
+        "repo": "snowy-ghost/ovenlight",
+        "path": "plugins/ovenlight/skills/ovenlight",
+        "commit": "4021b9b990fab174546d3e420a2256beca906151",
+        "license": "Apache-2.0",
+        "url": "https://github.com/snowy-ghost/ovenlight/tree/4021b9b990fab174546d3e420a2256beca906151/plugins/ovenlight/skills/ovenlight",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 23,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 2,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "PE3",
+            "category": "Privilege Escalation",
+            "severity": "HIGH",
+            "title": "Credential Access",
+            "file": "SKILL.md",
+            "line": 103,
+            "count": 1
+          },
+          {
+            "id": "RA2",
+            "category": "Rogue Agent",
+            "severity": "MEDIUM",
+            "title": "Session Persistence",
+            "file": "SKILL.md",
+            "line": 40,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Privilege Escalation": 1,
+          "Rogue Agent": 1
+        },
+        "hash": "660a82a26731b652",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:54:59Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:55:08Z",
+        "hash": "660a82a26731b652"
       }
     },
     {
