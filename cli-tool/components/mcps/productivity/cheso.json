@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cheso": {
+      "description": "Turn prompts and documents into presentations (PPT), images, posters, and videos with Cheso. Search templates, translate files, and export results. Run /mcp to sign in with a Cheso account. Requests and selected files are sent to Cheso. Creation, translation, and export may use credits or quotas. https://cheso.ai",
+      "type": "http",
+      "url": "https://mcp.cheso.ai/mcp"
+    }
+  }
+}
