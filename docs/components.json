@@ -27084,6 +27084,39 @@
       }
     },
     {
+      "name": "500toolbox-mcp",
+      "path": "devtools/500toolbox-mcp.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Official 500Toolbox MCP server: 30 tools for PDF, image, network, SEO and developer tasks. The API key is free to create, with a free tier of 100 credits per month plus a 200-credit signup bonus, then pay per successful call with no subscription. Documentation: https://www.500toolbox.com/api/mcp. Repository: https://github.com/roxprojects043-crypto/500toolbox",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "b11ee6645faa73d9",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "5dive-mcp",
       "path": "devtools/5dive-mcp.json",
       "category": "devtools",
@@ -27150,7 +27183,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27264,7 +27297,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -27659,6 +27692,39 @@
       }
     },
     {
+      "name": "coldmemory",
+      "path": "devtools/coldmemory.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Local-first AI agent memory over stdio MCP for Markdown notes and repo docs. Returns live file:line quotes verified from disk on every query, includes a Keyed Decision Ledger (--why-not) that overrides stale logs and survives compaction, redacts secrets on ingest, and forgets deleted files on the next query. Pure Python stdlib (zero runtime dependencies), $0 LLM calls at ingest, 234-token single-tool schema (--tools memory_ask). Reads local store at ${HOME}/.local/share/coldmemory; no network calls or API keys. Apache-2.0.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "43339958938880ae",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "context7",
       "path": "devtools/context7.json",
       "category": "devtools",
@@ -27923,6 +27989,39 @@
       }
     },
     {
+      "name": "farsirouter",
+      "path": "devtools/farsirouter.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "FarsiRouter remote MCP server (Streamable HTTP). FarsiRouter is an OpenAI- and Anthropic-compatible AI API platform for Persian-speaking users, paid in Toman. The server lets Claude look up model ids and live prices in USD and Toman, estimate what a workload costs, and search and read the FarsiRouter docs (in Persian). All 7 tools are read-only and none reads files on your machine. Six tools need no account or key. get_balance needs a FarsiRouter API key, read from the optional FARSIROUTER_API_KEY environment variable and sent only to farsirouter.ir; leave it unset to use the other six. The MCP server is free; calling models through the FarsiRouter API uses prepaid credit. Docs: https://farsirouter.ir/docs/integrations/mcp | Repo: https://github.com/farsirouter-ai/farsirouter-mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "12d1bbe30122dadc",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "figma-dev-mode",
       "path": "devtools/figma-dev-mode.json",
       "category": "devtools",
@@ -28100,7 +28199,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28147,6 +28246,51 @@
         "hash": "ca5e832c5f508f69",
         "version": "2.12.0",
         "scannedAt": "2026-12-05T18:45:47Z"
+      }
+    },
+    {
+      "name": "goop",
+      "path": "devtools/goop.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Official Goop hosted MCP server (mcp.goop.so/mcp, streamable HTTP). Goop makes design systems for AI coding agents: complete React + Tailwind themes (tokens, components, page templates, light and dark) that your agent installs and builds with. Tools: goop_look (a theme's design rules and exact values), goop_themes, goop_part (a component's page and API), goop_install and goop_update (install commands), goop_plan_page and goop_plan_app (plan a screen or an app from the theme's parts). Requires a Goop account (free plan: Trail's free parts and the design skill; Goop Pro adds the rest) and uses OAuth with dynamic client registration: after installing, run /mcp in Claude Code to sign in; nothing to paste. Docs: https://goop.so",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "TR2",
+            "category": "Trigger Abuse",
+            "severity": "MEDIUM",
+            "title": "Shadow Command Trigger",
+            "file": "SKILL.md",
+            "line": 2,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Trigger Abuse": 1
+        },
+        "hash": "bd61bd55dd72e4a4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -28249,7 +28393,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29052,6 +29196,39 @@
       }
     },
     {
+      "name": "mostra",
+      "path": "devtools/mostra.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "Mostra gives Claude Code a frontend. The agent writes an ordinary React page (a few questions, a choice between options, a plan to approve, a dashboard with buttons that do real things), checks it headlessly, and shares a link that people open in any browser with no account. Their answers come back to the agent as typed data, and it can wait until everyone has answered. This local server (stdio) builds, verifies and serves pages on your machine; sharing a link beyond it uses Mostra Cloud's hosted links (free plan) or your own server. Open source, Apache-2.0. Docs: https://docs.mostradev.com",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "f660f28adf0b8900",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "myog-checker",
       "path": "devtools/myog-checker.json",
       "category": "devtools",
@@ -29391,6 +29568,39 @@
         "hash": "3785e43a279a57cf",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
+      }
+    },
+    {
+      "name": "removedog-mcp",
+      "path": "devtools/removedog-mcp.json",
+      "category": "devtools",
+      "type": "mcp",
+      "description": "RemoveDog remote Streamable HTTP MCP server for stripping embedded EXIF, GPS, XMP, and generator metadata from JPEG, PNG, WebP, AVIF, and HEIC images (up to 30 MiB) and optionally reporting detected metadata field names (capped at 80 entries; no raw values exposed). Hosted at https://remove.dog/mcp, free, no account or API key required. Requires explicit user permission before uploading a local file via signed HTTP PUT; never fetches external URLs; outputs a metadata-stripped preview capped at 250,000 pixels with no simulated EXIF and leaves the local original untouched. Official MCP Registry: io.github.0xDrummer/removedog-mcp@0.1.0. Docs: https://remove.dog/mcp/install. Setup repo: https://github.com/0xDrummer/removedog-mcp.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "61c76be659def971",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -29856,7 +30066,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30205,7 +30415,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30288,7 +30498,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30334,6 +30544,39 @@
       }
     },
     {
+      "name": "corpusiq",
+      "path": "integration/corpusiq.json",
+      "category": "integration",
+      "type": "mcp",
+      "description": "One read-only MCP endpoint for 40+ business systems (Stripe, QuickBooks, Google Analytics, Google Ads, HubSpot, Shopify and more). Ask one question across billing, web analytics and the CRM, and every figure comes back with the system it was read from. Remote endpoint, OAuth sign-in, no local install. Hosted plans from $29.95 a month (Solo, 1 user), after a 30-day trial that needs no credit card. Docs: https://www.corpusiq.io/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "780067e31d82b168",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "feraterra",
       "path": "integration/feraterra.json",
       "category": "integration",
@@ -30367,7 +30610,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30726,7 +30969,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30921,7 +31164,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31052,7 +31295,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31069,6 +31312,60 @@
           "2024-11-05",
           "2024-10-07"
         ]
+      }
+    },
+    {
+      "name": "ecommerce-profit-mcp",
+      "path": "marketing/ecommerce-profit-mcp.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce profit & growth tools in exact BigInt integer cents locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): 5-platform unit economics P&L (Shopify, Amazon, TikTok Shop, WooCommerce, Etsy), 2026 US Amazon FBA fees, break-even ROAS/CPA/MER & LTV:CAC payback, Meta/Google/TikTok ad campaign CSV audit, bundle & volume discount margin simulation, and Hazen quintile cohort RFM analysis. No API key required. Official MCP Registry: dev.gmv/ecommerce-profit-mcp@1.0.0. Source: https://github.com/gmvdotdev/ecommerce-profit-mcp.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 11,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "ecommerce-profit-mcp.json",
+            "line": 4,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 2
+        },
+        "hash": "fed56fe4953cabba",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -31505,7 +31802,7 @@
       "path": "marketing/pageree.json",
       "category": "marketing",
       "type": "mcp",
-      "description": "Hosted MCP server that lets Claude build, preview and publish landing pages with working lead forms, connect a custom domain, and read section-by-section visitor analytics to improve each page. Nothing goes live until you approve the preview. Sign in with your Pageree account through OAuth; there is no key to paste.",
+      "description": "Hosted MCP server that lets Claude create and publish pages, forms, quizzes, presentations, narrated demos and short courses. Each one is saved as a private preview and goes live only when you approve it. Form submissions are delivered to your email or a webhook, a custom domain works too, and analytics by section, scene or lesson let Claude propose the next change. Sign in with your Pageree account through OAuth; there is no key to paste.",
       "author": "",
       "repo": "",
       "version": "",
@@ -31528,13 +31825,13 @@
         "analysis": "complete",
         "findings": [],
         "categories": {},
-        "hash": "1c658c399487e0ea",
+        "hash": "097e553a88b56116",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31693,7 +31990,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31778,6 +32075,39 @@
       }
     },
     {
+      "name": "socialfaktory",
+      "path": "marketing/socialfaktory.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "SocialFaktory's social media MCP server: write posts in a brand's voice, generate short video, and schedule or publish on TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Pinterest and Threads. Hosted MCP server with OAuth 2.1, 21 tools: reading spends no credits, a video can be priced before it is made, and a post stays a draft until it is sent. Needs a SocialFaktory account; scheduling, publishing and generating need a paid plan. Docs: https://www.socialfaktory.com/docs/mcp",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "824441305d1c82d4",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "socialseal",
       "path": "marketing/socialseal.json",
       "category": "marketing",
@@ -31808,6 +32138,60 @@
         "hash": "d0b9337e15eb1ed1",
         "version": "2.12.0",
         "scannedAt": "2026-12-03T18:24:58Z"
+      }
+    },
+    {
+      "name": "storefront-cro-mcp",
+      "path": "marketing/storefront-cro-mcp.json",
+      "category": "marketing",
+      "type": "mcp",
+      "description": "MIT-licensed MCP server implementing 6 deterministic read-only e-commerce storefront CRO, technical SEO, GMC policy, email deliverability, and UTM/PII audit tools locally over stdio via Docker with --network=none (100% offline at runtime once the digest-pinned GHCR image is cached; initial Docker run pulls the image from GHCR if not already present locally): Shopify Liquid performance/security static audit, Product Detail Page (PDP) CRO & Schema.org HTML audit, Klaviyo/Shopify email HTML & Gmail 102 KB clipping check, robots.txt & sitemap.xml technical SEO + AI crawler audit, Google Merchant Center store policy readiness, and campaign UTM taxonomy & PII leak scanner. No API key required. Official MCP Registry: dev.gmv/storefront-cro-mcp@1.0.0. Source: https://github.com/gmvdotdev/storefront-cro-mcp.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 11,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 2,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "SKILL.md",
+            "line": 3,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "Docker image references without a specific tag (:latest is implicit) or digest (@sha256:...) can be silently replaced by a malicious image.",
+            "file": "storefront-cro-mcp.json",
+            "line": 4,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 2
+        },
+        "hash": "8a29c21e4ac17f81",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -31967,7 +32351,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32013,6 +32397,39 @@
         "hash": "ce12a7993156e1a1",
         "version": "2.12.0",
         "scannedAt": "2026-12-09T18:28:48Z"
+      }
+    },
+    {
+      "name": "ekamula",
+      "path": "productivity/ekamula.json",
+      "category": "productivity",
+      "type": "mcp",
+      "description": "Ekamula is long-term memory for your AI: say it once and every AI remembers. It is one memory for you and your organization: personal memory only you can see, and organization memory your team's AI shares, with every note locked to the right people. New decisions replace old ones, and 'forget this' removes a note. Tools: search_memory, remember, forget, request_access, setup_status, search_ekamula_docs, get_ekamula_api_docs, quickstart-ekamula, call_any_api_of_ekamula and send_feedback_to_ekamula. Uses OAuth: sign in when your client prompts. It has write access: it can save, change and delete notes in your Ekamula memory. Passwords, keys, tokens and card numbers are never saved. Pricing: free.",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "97a0fd22a2514b47",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -32284,7 +32701,7 @@
       "path": "productivity/smstunnel.json",
       "category": "productivity",
       "type": "mcp",
-      "description": "Send texts (SMS) and sign-in codes from your own Android phone and your own number, check whether they went out, and read replies. Free plan: 25 texts a day and 500 a month; paid plans from $9 a month. SMSTunnel charges no per-text fee: each text goes out from your phone's SIM at your mobile plan's rates. Needs Node.js 20 or newer, the SMSTunnel app from Google Play on the phone, and SMSTUNNEL_API_KEY set in your environment (a key from dashboard.smstunnel.io: Apps → Add an app).",
+      "description": "Send texts (SMS) and sign-in codes from your own Android phone and your own number, schedule texts for later, check whether they went out, and read replies. Free plan: 25 texts a day and 500 a month; paid plans from $9 a month. SMSTunnel charges no per-text fee: each text goes out from your phone's SIM at your mobile plan's rates. Needs Node.js 20 or newer, the SMSTunnel app from Google Play on the phone, and SMSTUNNEL_API_KEY set in your environment (a key from dashboard.smstunnel.io: Apps → Add an app).",
       "author": "",
       "repo": "",
       "version": "",
@@ -32307,9 +32724,9 @@
         "analysis": "complete",
         "findings": [],
         "categories": {},
-        "hash": "426469820c9ce3b5",
+        "hash": "fea73bf8374153e4",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -32346,7 +32763,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32458,7 +32875,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32629,6 +33046,39 @@
       }
     },
     {
+      "name": "sovereign-tariff-fleet",
+      "path": "research/sovereign-tariff-fleet.json",
+      "category": "research",
+      "type": "mcp",
+      "description": "Free hosted MCP server (free tier with 8 read-only statutory/research tools + 3 orderbook/intake tools, no API key or signup required; MIT-licensed self-hostable core; optional paid audit packs for commercial engagements) over Streamable HTTP for live US trade, tariff, and procurement compliance powered by Z3 SMT optimization over live USITC 2026HTSRev24 Chapter 99 U.S. Notes, US Census International Trade bilateral flows, SEC EDGAR XBRL tariff-refund disclosures, SAM.gov/USASpending TAA RFI sourcing, CBP Weekly Customs Bulletin 19 U.S.C. 1625(c) revocations, US Court of International Trade 28 U.S.C. 1581(i) opinions, and the US FTZ Board grantee directory. Official MCP Registry: io.github.pjrpjr/sovereign-tariff-fleet | Source: https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "f62e816d11dd791a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "worldmonitor",
       "path": "research/worldmonitor.json",
       "category": "research",
@@ -32662,7 +33112,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32708,7 +33158,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32754,7 +33204,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-29T04:38:47Z",
+        "checkedAt": "2026-12-29T04:52:00Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33477,6 +33927,39 @@
       }
     },
     {
+      "name": "scrapingrabbit",
+      "path": "web-data/scrapingrabbit.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "ScrapingRabbit MCP server: read-only tools that return public web data as JSON, one tool per API endpoint. YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Walmart, Google, App Store and SEO data. Runs locally with npx (Node 18 or newer) and calls only the ScrapingRabbit API with your key. Paid service: 1,000 free credits on signup, no card needed, then plans or credit packs; failed calls are free. Get a key at https://scrapingrabbit.com/login and set it as the SCRAPINGRABBIT_API_KEY environment variable before connecting. Docs: https://scrapingrabbit.com/docs",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "3d04ccc4dead8296",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "sicex",
       "path": "web-data/sicex.json",
       "category": "web-data",
@@ -33552,6 +34035,51 @@
         "hash": "a30a5a49880d9f8b",
         "version": "2.12.0",
         "scannedAt": "2026-11-20T01:26:01Z"
+      }
+    },
+    {
+      "name": "sovsales-radar",
+      "path": "web-data/sovsales-radar.json",
+      "category": "web-data",
+      "type": "mcp",
+      "description": "SovSales Radar MCP — read German public tenders and available evidence for your SovSales Radar profile (public notices from connected German procurement portals and EU TED). Read-only hosted Streamable HTTP server using OAuth 2.1 authentication (dynamic client registration + browser consent screen) — no local runtime or API key needed. Hosted commercial service with paid plans (requires a SovSales Radar account at https://sovereignsalesswarm.de/). Setup guide: https://sovereignsalesswarm.de/connector-hilfe",
+      "author": "",
+      "repo": "",
+      "version": "",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "skillspector": {
+        "score": 5,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 1,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "sovsales-radar.json",
+            "line": 6,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1
+        },
+        "hash": "05d540b421c473df",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
@@ -104642,6 +105170,441 @@
       }
     },
     {
+      "name": "bluf-generator",
+      "path": "marketing/bluf-generator",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone wants the answer, decision, or recommendation up front in a supplied draft, such as put the decision in the first sentence. Return a decision-first rewrite preserving conditions and facts.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/bluf-generator",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/bluf-generator",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "da6376285be05bd0",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "da6376285be05bd0"
+      }
+    },
+    {
+      "name": "chunk-optimizer",
+      "path": "marketing/chunk-optimizer",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone wants each section to make sense on its own or wants to fix references like this, it, or as noted above. Return self-contained sections and flag references the supplied text cannot resolve.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/chunk-optimizer",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/chunk-optimizer",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "cbe4d6787d88acc2",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "cbe4d6787d88acc2"
+      }
+    },
+    {
+      "name": "claim-source-checker",
+      "path": "marketing/claim-source-checker",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when asked to check claims against a pasted manual, source note or labeled excerpts, such as does this quote back the claim or which statements are supported by this evidence. Return one row per claim with a support verdict, exact quote and missing evidence.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/claim-source-checker",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/claim-source-checker",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "041d79956fd765bd",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "041d79956fd765bd"
+      }
+    },
+    {
+      "name": "eav-extractor",
+      "path": "marketing/eav-extractor",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone wants to pull stated specs or structured facts out of a supplied passage. Return an entity, attribute, and value table with verbatim quotes and a separate list of unknowns, not an assessment of whether a separate claim is supported.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/eav-extractor",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/eav-extractor",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "57172c69a6a71192",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "57172c69a6a71192"
+      }
+    },
+    {
+      "name": "eeat-evaluator",
+      "path": "marketing/eeat-evaluator",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone asks what credibility or E-E-A-T signals a supplied draft or bio shows about experience, expertise, authority or trust. Return observable signals, gaps and suggestions across those four dimensions, not identity verification or a claim-to-quote verdict.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/eeat-evaluator",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/eeat-evaluator",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "14381d2c809ef23d",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "14381d2c809ef23d"
+      }
+    },
+    {
       "name": "get-quoted",
       "path": "marketing/get-quoted",
       "category": "marketing",
@@ -104761,6 +105724,267 @@
         "version": "1.0.1",
         "checkedAt": "2026-12-27T16:37:27Z",
         "hash": "aec50dceff31c24a"
+      }
+    },
+    {
+      "name": "information-density-checker",
+      "path": "marketing/information-density-checker",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone asks what can be cut from supplied prose, which lines are filler, or how to make it more concrete. Return marked filler and a tightened rewrite that retains facts and caveats.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/information-density-checker",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/information-density-checker",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "f1c3215b9b7d3421",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "f1c3215b9b7d3421"
+      }
+    },
+    {
+      "name": "lexical-expander",
+      "path": "marketing/lexical-expander",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone wants words related to a term in context, such as synonyms, parts, broader terms, subtypes or opposites. Return a list labeled by word relationship, not search queries or demand estimates.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/lexical-expander",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/lexical-expander",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "48b88c0fc10ff8ac",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "48b88c0fc10ff8ac"
+      }
+    },
+    {
+      "name": "query-expansion",
+      "path": "marketing/query-expansion",
+      "category": "marketing",
+      "type": "skill",
+      "description": "Use when someone asks to brainstorm search phrases, expand a seed query, or suggest questions people might search for. Return hypothetical queries grouped by search intent, not just related words or observed search volumes.",
+      "author": "SensAI Academy",
+      "repo": "https://github.com/sensai-academy/sensai-free-skills",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "sensai-academy/sensai-free-skills",
+        "path": "skills/query-expansion",
+        "commit": "3ac88fc8dd829b9b19b402502d90adbebb1b4516",
+        "license": "MIT",
+        "url": "https://github.com/sensai-academy/sensai-free-skills/tree/3ac88fc8dd829b9b19b402502d90adbebb1b4516/skills/query-expansion",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 0,
+        "analysis": "complete",
+        "findings": [],
+        "categories": {},
+        "hash": "f7bc4ce6073f02c8",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "f7bc4ce6073f02c8"
       }
     },
     {
@@ -108375,7 +109599,7 @@
       "description": "Use for the 5 Whys, or when the user wants the root cause of a failure: \"why did this happen?\", \"this keeps breaking\", \"write the postmortem\", \"find the real cause\". Asks why repeatedly with evidence at each step, then sets countermeasures. Skip for one-off typos or when the cause is already proven.",
       "author": "ysskrishna",
       "repo": "",
-      "version": "2026.10.5",
+      "version": "2026.11.15",
       "license": "MIT",
       "keywords": [],
       "downloads": 13,
@@ -108403,16 +109627,16 @@
             "severity": "MEDIUM",
             "title": "Autonomous Decision Making",
             "file": "SKILL.md",
-            "line": 60,
+            "line": 61,
             "count": 1
           }
         ],
         "categories": {
           "Excessive Agency": 1
         },
-        "hash": "0d8aad0708202426",
+        "hash": "03965e4fd7855f93",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       },
       "harness": {
         "agents": [
@@ -108454,8 +109678,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "0d8aad0708202426"
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "03965e4fd7855f93"
       }
     },
     {
@@ -111069,7 +112293,7 @@
       "description": "Use for a pre-mortem, or before committing to a plan, launch or migration: \"what could go wrong?\", \"stress test this plan\", \"how might this fail?\", \"risks before we ship\". Assumes failure, lists causes, ranks them and sets mitigations. Skip for explaining a failure that already happened.",
       "author": "ysskrishna",
       "repo": "",
-      "version": "2026.10.5",
+      "version": "2026.11.15",
       "license": "MIT",
       "keywords": [],
       "downloads": 17,
@@ -111092,9 +112316,9 @@
         "analysis": "partial",
         "findings": [],
         "categories": {},
-        "hash": "07b5667bf8e33e06",
+        "hash": "73f9f2bbee65eef5",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       },
       "harness": {
         "agents": [
@@ -111136,8 +112360,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "07b5667bf8e33e06"
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "73f9f2bbee65eef5"
       }
     },
     {
@@ -113193,7 +114417,7 @@
       "description": "Use when the user describes a problem, decision or stuck situation but names no method: \"how should I approach this?\", \"help me think this through\", \"we can't decide\", \"where do I start?\". Picks the best-fit thinking method and runs it. Skip for plain execution tasks or when a method is named.",
       "author": "ysskrishna",
       "repo": "",
-      "version": "2026.10.5",
+      "version": "2026.11.15",
       "license": "MIT",
       "keywords": [],
       "downloads": 7,
@@ -113216,9 +114440,9 @@
         "analysis": "partial",
         "findings": [],
         "categories": {},
-        "hash": "f5bb54fddd98eb7b",
+        "hash": "231c485bfc994d30",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       },
       "harness": {
         "agents": [
@@ -113260,8 +114484,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "f5bb54fddd98eb7b"
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "231c485bfc994d30"
       }
     },
     {
@@ -113272,7 +114496,7 @@
       "description": "Use for tradeoff analysis, or when the user must pick between concrete options: \"A or B?\", \"which library should we use?\", \"build vs buy\", \"compare these approaches\". Scores options on weighted criteria, tests sensitivity and reversibility. Skip for open ideation or single-option reviews.",
       "author": "ysskrishna",
       "repo": "",
-      "version": "2026.10.5",
+      "version": "2026.11.15",
       "license": "MIT",
       "keywords": [],
       "downloads": 14,
@@ -113295,9 +114519,9 @@
         "analysis": "partial",
         "findings": [],
         "categories": {},
-        "hash": "71e4e39388e0adc0",
+        "hash": "4931856fe311d1da",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:50:17Z"
       },
       "harness": {
         "agents": [
@@ -113339,8 +114563,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "71e4e39388e0adc0"
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "4931856fe311d1da"
       }
     },
     {
@@ -116851,6 +118075,132 @@
         "version": "1.0.1",
         "checkedAt": "2026-11-18T20:31:10Z",
         "hash": "65e5249d4746a056"
+      }
+    },
+    {
+      "name": "city2graph",
+      "path": "scientific/city2graph",
+      "category": "scientific",
+      "type": "skill",
+      "description": "Builds, combines, and analyses urban and spatial networks in Python with City2Graph: streets, buildings, public transport, zones, points of interest, and mobility flows, separately or as one multi-layer graph. Accepts local GIS files, GeoDataFrames, and CSV tables, Overture Maps, GTFS, and GBFS, and generates GTFS from OpenStreetMap or custom route tables when no feed exists. Use for isochrones, travel times and access to facilities, centrality, road-closure and transit scenarios, urban form, proximity and contiguity graphs, spatial weights, commuting and migration flows, or conversion between GeoPandas, NetworkX, and PyTorch Geometric. Not for raster or satellite imagery, or for graphs without a spatial component.",
+      "author": "Yuta Sato",
+      "repo": "https://github.com/c2g-dev/city2graph",
+      "version": "1.0",
+      "license": "BSD-3-Clause",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE",
+        "references/data.md",
+        "references/graph.md",
+        "references/metapath.md",
+        "references/mobility.md",
+        "references/morphology.md",
+        "references/proximity.md",
+        "references/transportation.md",
+        "references/utils.md"
+      ],
+      "source": {
+        "repo": "c2g-dev/city2graph",
+        "path": "skills/city2graph",
+        "commit": "981f328a2cf891fa7f3b0f31b1dfdb0dbbc5df0d",
+        "license": "BSD-3-Clause",
+        "url": "https://github.com/c2g-dev/city2graph/tree/981f328a2cf891fa7f3b0f31b1dfdb0dbbc5df0d/skills/city2graph",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 32,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 4,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "P2",
+            "category": "Prompt Injection",
+            "severity": "HIGH",
+            "title": "Hidden Instructions",
+            "file": "references/data.md",
+            "line": 93,
+            "count": 1
+          },
+          {
+            "id": "EA4",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Unbounded Resource Access",
+            "file": "references/data.md",
+            "line": 21,
+            "count": 2
+          },
+          {
+            "id": "EA3",
+            "category": "Excessive Agency",
+            "severity": "LOW",
+            "title": "Scope Creep",
+            "file": "LICENSE",
+            "line": 24,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 3,
+          "Prompt Injection": 1
+        },
+        "hash": "430816233b99919a",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "430816233b99919a"
       }
     },
     {
@@ -131732,6 +133082,83 @@
       }
     },
     {
+      "name": "mcp-config-guard",
+      "path": "security/mcp-config-guard",
+      "category": "security",
+      "type": "skill",
+      "description": "Audit repository MCP client configurations (Cursor, VS Code, Claude Code, Claude Desktop, and YAML MCP manifests) and AI agent instruction files for hardcoded secrets, unpinned packages, missing timeouts, insecure HTTP endpoints, and prompt-injection patterns using CraftCamp1/mcp-config-guard (16 rules MCP001-MCP016, SARIF 2.1.0). Use when reviewing or hardening MCP setups or configuring CI guardrails. Read-only by default; auto-fix only when explicitly requested.",
+      "author": "CraftCamp1",
+      "repo": "",
+      "version": "1.1.0",
+      "license": "",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [],
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 0,
+        "analysis": "partial",
+        "findings": [],
+        "categories": {},
+        "hash": "18fa92fac4e9cd1d",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "18fa92fac4e9cd1d"
+      }
+    },
+    {
       "name": "metasploit-framework",
       "path": "security/metasploit-framework",
       "category": "security",
@@ -144406,6 +145833,105 @@
       }
     },
     {
+      "name": "lighthouse-md",
+      "path": "web-development/lighthouse-md",
+      "category": "web-development",
+      "type": "skill",
+      "description": "Audit a public URL with Google PageSpeed Insights (Lighthouse) and fix what fails, working from a structured brief instead of a raw report. Use when the user asks to improve a PageSpeed Insights or Lighthouse score, fix Core Web Vitals (LCP, CLS, INP, TBT), speed up a slow page, or fix Lighthouse accessibility, SEO or best-practices audits.",
+      "author": "Baris Kocdur",
+      "repo": "https://github.com/bkocdur/lighthouse-md",
+      "version": "",
+      "license": "MIT",
+      "keywords": [],
+      "downloads": 0,
+      "security": {
+        "validated": false,
+        "valid": null,
+        "score": null,
+        "errorCount": 0,
+        "warningCount": 0,
+        "lastValidated": null
+      },
+      "references": [
+        "LICENSE"
+      ],
+      "source": {
+        "repo": "bkocdur/lighthouse-md",
+        "path": "skills/lighthouse-md",
+        "commit": "0a19a1a09e4468fe4649dce5c7e48f4355452ddc",
+        "license": "MIT",
+        "url": "https://github.com/bkocdur/lighthouse-md/tree/0a19a1a09e4468fe4649dce5c7e48f4355452ddc/skills/lighthouse-md",
+        "requires": []
+      },
+      "skillspector": {
+        "score": 6,
+        "severity": "LOW",
+        "recommendation": "CAUTION",
+        "issueCount": 1,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "E1",
+            "category": "Data Exfiltration",
+            "severity": "MEDIUM",
+            "title": "External Transmission",
+            "file": "SKILL.md",
+            "line": 38,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Exfiltration": 1
+        },
+        "hash": "8ec0c181df312cd5",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      },
+      "harness": {
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "loads",
+            "verified": "2.1.316",
+            "notes": []
+          },
+          {
+            "id": "codex",
+            "status": "loads",
+            "verified": "0.166.0",
+            "notes": []
+          },
+          {
+            "id": "copilot-cli",
+            "status": "loads",
+            "verified": "1.0.105",
+            "notes": []
+          },
+          {
+            "id": "opencode",
+            "status": "loads",
+            "verified": "1.19.5",
+            "notes": []
+          },
+          {
+            "id": "hermes",
+            "status": "loads",
+            "verified": "main",
+            "notes": []
+          },
+          {
+            "id": "openclaw",
+            "status": "loads",
+            "verified": "2026.10.9",
+            "notes": []
+          }
+        ],
+        "version": "1.0.1",
+        "checkedAt": "2026-12-29T04:51:57Z",
+        "hash": "8ec0c181df312cd5"
+      }
+    },
+    {
       "name": "nextjs-app-router-patterns",
       "path": "web-development/nextjs-app-router-patterns",
       "category": "web-development",
@@ -156500,6 +158026,126 @@
       }
     },
     {
+      "name": "babelize",
+      "path": "productivity/babelize",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Make apps multilingual and keep translations in sync: localize React, Next.js, Vue, React Native, Django and HTML apps, fill missing keys, add languages, translate docs, pseudo-localize, and check translations in CI. Reviews the diff so only UI text changes.",
+      "author": "Babelize",
+      "repo": "https://github.com/babelize/skills",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "i18n",
+        "localization",
+        "translation",
+        "next-intl",
+        "react-i18next",
+        "vue-i18n",
+        "expo",
+        "django",
+        "mdx"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/babelize",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".gitignore",
+        "LICENSE",
+        "assets/logo-dark.svg",
+        "assets/logo-light.svg",
+        "skills/auto-translate-on-push/SKILL.md",
+        "skills/find-hardcoded-strings/SKILL.md",
+        "skills/i18n-ci-check/SKILL.md",
+        "skills/localize-app/SKILL.md",
+        "skills/pseudo-localize/SKILL.md",
+        "skills/sync-translations/SKILL.md",
+        "skills/translate-docs/SKILL.md"
+      ],
+      "contains": {
+        "skills": [
+          "auto-translate-on-push",
+          "find-hardcoded-strings",
+          "i18n-ci-check",
+          "localize-app",
+          "pseudo-localize",
+          "sync-translations",
+          "translate-docs"
+        ]
+      },
+      "source": {
+        "repo": "babelize/skills",
+        "path": "",
+        "commit": "dc48978baf8382bb543f5f49f652b96b05523fe0",
+        "license": "MIT",
+        "url": "https://github.com/babelize/skills/tree/dc48978baf8382bb543f5f49f652b96b05523fe0"
+      },
+      "skillspector": {
+        "score": 41,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issueCount": 48,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "AS3",
+            "category": "Agent Snooping",
+            "severity": "MEDIUM",
+            "title": "Skill Enumeration",
+            "file": "README.md",
+            "line": 61,
+            "count": 7
+          },
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "skills/localize-app/SKILL.md",
+            "line": 26,
+            "count": 1
+          },
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "skills/sync-translations/SKILL.md",
+            "line": 43,
+            "count": 1
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "README.md",
+            "line": 18,
+            "count": 4
+          },
+          {
+            "id": "RP1",
+            "category": "MCP Rug Pull",
+            "severity": "MEDIUM",
+            "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "file": "skills/find-hardcoded-strings/SKILL.md",
+            "line": 8,
+            "count": 5
+          }
+        ],
+        "categories": {
+          "MCP Rug Pull": 38,
+          "Agent Snooping": 7,
+          "Excessive Agency": 3
+        },
+        "hash": "7ada7f36b5cc5827",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
       "name": "champion-kit",
       "path": "productivity/champion-kit",
       "category": "productivity",
@@ -156659,6 +158305,290 @@
         "hash": "03d0744ada91d9c4",
         "version": "2.12.0",
         "scannedAt": "2026-12-20T04:42:34Z"
+      }
+    },
+    {
+      "name": "dingdone",
+      "path": "productivity/dingdone",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Plays a gentle sound when Claude Code finishes a prompt. Each session gets its own chime, derived from a hash of its session id.",
+      "author": "TrueOrigin Labs",
+      "repo": "https://github.com/trueoriginlabs/dingdone",
+      "version": "2.0.0",
+      "license": "MIT",
+      "keywords": [
+        "hooks",
+        "sound",
+        "notification",
+        "chime"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/dingdone",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".github/ISSUE_TEMPLATE/bug.yml",
+        ".github/ISSUE_TEMPLATE/feature.yml",
+        ".github/ISSUE_TEMPLATE/works-on.yml",
+        ".github/pull_request_template.md",
+        ".github/workflows/publish.yml",
+        ".gitignore",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "assets/banner.html",
+        "assets/icon.html",
+        "chime.py",
+        "commands/chime-off.md",
+        "commands/chime-on.md",
+        "commands/chime-volume.md",
+        "commands/chime.md",
+        "docs/CUSTOM_STYLES.md",
+        "docs/index.html",
+        "docs/social.png",
+        "examples/styles/rain.py",
+        "hooks/hooks.json",
+        "install.sh",
+        "pyproject.toml",
+        "tests/parity.py",
+        "uninstall.sh"
+      ],
+      "contains": {
+        "commands": [
+          "chime",
+          "chime-off",
+          "chime-on",
+          "chime-volume"
+        ],
+        "hooks": [
+          "Notification",
+          "PreToolUse",
+          "Stop"
+        ]
+      },
+      "source": {
+        "repo": "trueoriginlabs/dingdone",
+        "path": "",
+        "commit": "030bb7d4bc643f3e908acb2de06547a48578d072",
+        "license": "MIT",
+        "url": "https://github.com/trueoriginlabs/dingdone/tree/030bb7d4bc643f3e908acb2de06547a48578d072"
+      },
+      "skillspector": {
+        "score": 100,
+        "severity": "CRITICAL",
+        "recommendation": "DO_NOT_INSTALL",
+        "issueCount": 32,
+        "analysis": "partial",
+        "findings": [
+          {
+            "id": "AST8",
+            "category": "Dangerous Code Execution",
+            "severity": "CRITICAL",
+            "title": "Dangerous chain: exec() wrapping compile",
+            "file": "chime.py",
+            "line": 401,
+            "count": 1
+          },
+          {
+            "id": "TM1",
+            "category": "Tool Misuse",
+            "severity": "HIGH",
+            "title": "Tool Parameter Abuse",
+            "file": "uninstall.sh",
+            "line": 9,
+            "count": 2
+          },
+          {
+            "id": "AS1",
+            "category": "Agent Snooping",
+            "severity": "HIGH",
+            "title": "Agent Config Directory Access",
+            "file": "README.md",
+            "line": 76,
+            "count": 2
+          },
+          {
+            "id": "SC2",
+            "category": "Supply Chain",
+            "severity": "HIGH",
+            "title": "External Script Fetching",
+            "file": "install.sh",
+            "line": 5,
+            "count": 2
+          },
+          {
+            "id": "AST1",
+            "category": "Dangerous Code Execution",
+            "severity": "HIGH",
+            "title": "exec() call detected",
+            "file": "chime.py",
+            "line": 401,
+            "count": 1
+          }
+        ],
+        "categories": {
+          "Data Flow": 9,
+          "Dangerous Code Execution": 5,
+          "Supply Chain": 5,
+          "Tool Misuse": 5,
+          "Rogue Agent": 3,
+          "Agent Snooping": 2,
+          "Bundled Execution Surface": 1,
+          "Data Exfiltration": 1,
+          "MCP Least Privilege": 1
+        },
+        "hash": "d17c5df8a20fbb50",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
+      }
+    },
+    {
+      "name": "founder-deal-skills",
+      "path": "productivity/founder-deal-skills",
+      "category": "productivity",
+      "type": "plugin",
+      "description": "Founder Deal Skills for Claude Code: agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.",
+      "author": "Benjamin Leff",
+      "repo": "https://github.com/BwL1289/founder-deal-skills",
+      "version": "0.8.2",
+      "license": "MIT",
+      "keywords": [
+        "venture-capital",
+        "startup",
+        "equity",
+        "fundraising",
+        "safe",
+        "cap-table",
+        "dilution",
+        "vesting",
+        "runway"
+      ],
+      "installCommand": "npx claude-code-templates@latest --plugin productivity/founder-deal-skills",
+      "downloads": 0,
+      "references": [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/plugin.json",
+        "LICENSE",
+        "equity-calculator/SKILL.md",
+        "vc-acquisition-loi-review/SKILL.md",
+        "vc-board-after-round/SKILL.md",
+        "vc-cap-table-check/SKILL.md",
+        "vc-claims-check/SKILL.md",
+        "vc-competitive-landscape/SKILL.md",
+        "vc-current-investor-update/SKILL.md",
+        "vc-current-investor-update/references/metric-consistency.md",
+        "vc-deal-math/SKILL.md",
+        "vc-deck-review/SKILL.md",
+        "vc-diligence-questions/SKILL.md",
+        "vc-diligence-questions/references/data-room.md",
+        "vc-dilution-scenarios/SKILL.md",
+        "vc-dilution-scenarios/references/benchmarks.md",
+        "vc-director-protection-check/SKILL.md",
+        "vc-founder-split/SKILL.md",
+        "vc-intro-email/SKILL.md",
+        "vc-investor-memo/SKILL.md",
+        "vc-investor-memo/references/flags.md",
+        "vc-investor-memo/references/outcome-example.md",
+        "vc-market-sizing/SKILL.md",
+        "vc-metrics-readiness/SKILL.md",
+        "vc-option-grant-hygiene/SKILL.md",
+        "vc-option-pool-plan/SKILL.md",
+        "vc-partner-meeting/SKILL.md",
+        "vc-partner-meeting/references/calculator-flags.md",
+        "vc-partner-meeting/references/debrief.md",
+        "vc-partner-meeting/references/drill.md",
+        "vc-partner-meeting/references/question-bank.md",
+        "vc-partner-meeting/references/standing-prep.md",
+        "vc-pass-debrief/SKILL.md",
+        "vc-positioning/SKILL.md",
+        "vc-prospective-investor-update/SKILL.md",
+        "vc-raise-plan/SKILL.md",
+        "vc-round-sizing/SKILL.md",
+        "vc-safe-stack-check/SKILL.md",
+        "vc-taste-check/SKILL.md",
+        "vc-term-sheet-compare/SKILL.md",
+        "vc-term-sheet-negotiation/SKILL.md",
+        "vc-term-sheet-negotiation/references/flags.md",
+        "vc-term-sheet-review/SKILL.md",
+        "vc-term-sheet-review/references/protective-provisions-map.md"
+      ],
+      "contains": {
+        "skills": [
+          "equity-calculator",
+          "vc-acquisition-loi-review",
+          "vc-board-after-round",
+          "vc-cap-table-check",
+          "vc-claims-check",
+          "vc-competitive-landscape",
+          "vc-current-investor-update",
+          "vc-deal-math",
+          "vc-deck-review",
+          "vc-diligence-questions",
+          "vc-dilution-scenarios",
+          "vc-director-protection-check",
+          "vc-founder-split",
+          "vc-intro-email",
+          "vc-investor-memo",
+          "vc-market-sizing",
+          "vc-metrics-readiness",
+          "vc-option-grant-hygiene",
+          "vc-option-pool-plan",
+          "vc-partner-meeting",
+          "vc-pass-debrief",
+          "vc-positioning",
+          "vc-prospective-investor-update",
+          "vc-raise-plan",
+          "vc-round-sizing",
+          "vc-safe-stack-check",
+          "vc-taste-check",
+          "vc-term-sheet-compare",
+          "vc-term-sheet-negotiation",
+          "vc-term-sheet-review"
+        ],
+        "mcpServers": [
+          "equity_calculator"
+        ]
+      },
+      "source": {
+        "repo": "BwL1289/founder-deal-skills",
+        "path": "skills",
+        "commit": "aa1050b62524596bcbf87eec39a984b801ec3f97",
+        "license": "MIT",
+        "url": "https://github.com/BwL1289/founder-deal-skills/tree/aa1050b62524596bcbf87eec39a984b801ec3f97/skills"
+      },
+      "skillspector": {
+        "score": 13,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issueCount": 4,
+        "analysis": "complete",
+        "findings": [
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "vc-term-sheet-review/SKILL.md",
+            "line": 3,
+            "count": 2
+          },
+          {
+            "id": "EA2",
+            "category": "Excessive Agency",
+            "severity": "MEDIUM",
+            "title": "Autonomous Decision Making",
+            "file": "vc-term-sheet-review/references/protective-provisions-map.md",
+            "line": 4,
+            "count": 2
+          }
+        ],
+        "categories": {
+          "Excessive Agency": 4
+        },
+        "hash": "01fc206b4202f085",
+        "version": "2.12.0",
+        "scannedAt": "2026-12-29T04:50:17Z"
       }
     },
     {
