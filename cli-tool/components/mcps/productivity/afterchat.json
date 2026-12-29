@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "afterchat": {
+      "description": "Official Afterchat hosted MCP server (afterchat.chat/mcp, streamable HTTP). Afterchat is a support chat for software teams: the chat on your site answers from a knowledge vault and hands the rest to your team, and your coding agent works what was handed over with the code open. Tools: list_conversations and get_conversation (the inbox), reply (by default each reply waits for a person's approval), add_note, close_conversation, search_vault, list_entries, propose_entry and check_impact (keep the vault in step with the code), list_gaps (what the vault could not answer), list_requests, get_brief and ship (what customers asked for), and status. Requires an Afterchat account (free while in early access; signing in creates one) and uses OAuth with dynamic client registration: after installing, run /mcp in Claude Code to sign in; nothing to paste. Docs: https://afterchat.chat/customer-support-mcp",
+      "type": "http",
+      "url": "https://afterchat.chat/mcp"
+    }
+  }
+}
