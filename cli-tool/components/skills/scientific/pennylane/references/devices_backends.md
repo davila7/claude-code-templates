@@ -213,31 +213,8 @@ dev = qml.device('rigetti.qpu', device='Aspen-M-3', shots=1000)
 
 ### Microsoft Azure Quantum
 
-```bash
-# Install plugin
-uv pip install pennylane-azure
-```
-
-```python
-# Use Azure simulators
-dev = qml.device(
-    'azure.simulator',
-    wires=4,
-    workspace='your-workspace',
-    resource_group='your-resource-group',
-    subscription_id='your-subscription-id'
-)
-
-# Use IonQ on Azure
-dev = qml.device(
-    'azure.ionq',
-    wires=11,
-    workspace='your-workspace',
-    resource_group='your-resource-group',
-    subscription_id='your-subscription-id',
-    shots=500
-)
-```
+There is no `pennylane-azure` package on PyPI, so do not install that name.
+To run on IonQ hardware, use the IonQ plugin below.
 
 ### IonQ
 
