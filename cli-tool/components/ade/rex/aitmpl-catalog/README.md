@@ -29,8 +29,8 @@ It downloads the public [Catalog API v1](https://www.aitmpl.com/developers/catal
 | `/` or `i` | Search |
 | `tab` / `shift+tab` | Filter by type |
 | `j` / `k`, arrows | Move |
-| `enter` | Type `npx claude-code-templates@latest --<type> <path> --yes` into the target terminal (no Enter) |
-| `t` | Change the target terminal |
+| `enter` | Type `npx claude-code-templates@latest --<type> <path> --yes` into the target terminal (no Enter) and focus it |
+| `t` | Change the target terminal (by default, the first one at a shell prompt) |
 | `o` | Open the component's page |
 | `r` | Download the catalog again |
 

@@ -163,23 +163,48 @@ local function install_command(it)
   return "npx claude-code-templates@latest " .. FLAGS[it.type] .. " " .. it.path .. " --yes"
 end
 
--- Terminals of this session that can take the command, first one by default.
+-- A terminal's own shell is a login shell ("-zsh", "-bash"). A plain sh or bash is usually a
+-- running script, such as the Test Watch runner, that would swallow the command.
+local function at_prompt(program, argv0)
+  return tostring(argv0 or ""):sub(1, 1) == "-" or program == "zsh" or program == "fish"
+end
+
+-- Terminals of this session that can take the command. A closed pane leaves its terminal
+-- running without a place on screen ("detached"): typing there would go unseen.
 local function terminals(self)
   local me = rex.block(self.id)
   local out = {}
   local listed = rex.session.list_blocks{ session_id = me.session_id }
   for _, b in ipairs(listed and listed.blocks or {}) do
-    if (b.flavor or ""):find("^com%.superlogical%.terminal") then out[#out + 1] = b end
+    if (b.flavor or ""):find("^com%.superlogical%.terminal") and b.placement ~= "detached" then
+      local handle = rex.block(b.block_id)
+      local p = handle and handle:process{}
+      local fg = p and p.foreground or {}
+      local program = tostring(fg.name or fg.argv0 or ""):gsub("^.*/", ""):gsub("^%-", "")
+      -- Rex labels every terminal "shell", so an unnamed one goes by its folder.
+      local label = b.label
+      if not label or label == "" or label == "shell" then
+        label = fg.cwd and fg.cwd:match("([^/\\]+)[/\\]*$") or "the terminal"
+      end
+      if program ~= "" then label = label .. " (" .. program .. ")" end
+      out[#out + 1] = { block_id = b.block_id, label = one_line(label), at_prompt = at_prompt(program, fg.argv0) }
+    end
   end
   return out
 end
 
+-- The terminal picked with t, else the first one at a shell prompt, so the command does not
+-- land in an agent or a dev server. draw cannot call the API: it shows self.target_label.
 local function target(self)
   local list = terminals(self)
-  if #list == 0 then return nil end
-  for _, b in ipairs(list) do if b.block_id == self.target then return b end end
-  self.target = list[1].block_id
-  return list[1]
+  local pick
+  for _, t in ipairs(list) do if t.block_id == self.target then pick = t break end end
+  if not pick then
+    self.target = nil
+    for _, t in ipairs(list) do if t.at_prompt then pick = t break end end
+  end
+  self.target_label = pick and pick.label or nil
+  return pick
 end
 
 local function flash(self, text)
@@ -218,24 +243,25 @@ Catalog.keys.up = Catalog.keys.k
 -- t: the next terminal to type into.
 function Catalog.keys:t()
   local list = terminals(self)
-  if #list == 0 then flash(self, "No terminal in this session") return end
+  if #list == 0 then flash(self, "No terminal on screen in this session") return end
+  local now = target(self)
   local idx = 0
-  for i, b in ipairs(list) do if b.block_id == self.target then idx = i break end end
-  local b = list[(idx % #list) + 1]
-  self.target = b.block_id
-  flash(self, "Commands go to " .. (b.label or b.block_id))
+  for i, t in ipairs(list) do if now and t.block_id == now.block_id then idx = i break end end
+  local t = list[(idx % #list) + 1]
+  self.target, self.target_label = t.block_id, t.label
+  flash(self, "Commands go to " .. t.label)
 end
 
--- Enter: type the install command into the target terminal (no Enter pressed).
+-- Enter: type the install command into the target terminal (no Enter pressed) and go there.
 Catalog.keys.enter = function(self)
   local it = self.results[self.sel]
   if not it then return end
-  local b = target(self)
-  if not b then flash(self, "No terminal in this session: open one and press enter again") return end
-  local cmd = install_command(it)
-  local ok, err = rex.block(b.block_id):input{ parts = { { paste = cmd } } }
-  if ok then flash(self, "Typed in " .. (b.label or "the terminal") .. ": check the folder there and press Enter to install")
-  else flash(self, "Could not type: " .. tostring(err)) end
+  local t = target(self)
+  if not t then flash(self, "No terminal at a shell prompt: open one, or pick one with t") return end
+  local ok, err = rex.block(t.block_id):input{ parts = { { paste = install_command(it) } } }
+  if not ok then flash(self, "Could not type: " .. tostring(err)) return end
+  flash(self, "Typed in " .. t.label .. ": check the folder there and press Enter to install")
+  rex.session.focus_block{ session_id = rex.block(self.id).session_id, block_id = t.block_id }
 end
 
 -- o: the component's page on aitmpl.com.
@@ -287,7 +313,6 @@ function Catalog:draw(screen)
   local y = 3
   if self.error then frame:print(1, y, dim(rex.text.truncate(self.error, frame.width))) y = y + 1 end
   if not self.loaded_at and not self.error then frame:print(1, y, dim("Loading the catalog...")) return end
-  local b = self.target and target(self) or nil
   local hint_rows = 1
   local visible = math.max(1, frame.height - y - hint_rows)
   self.top = self.top or 1
@@ -302,7 +327,7 @@ function Catalog:draw(screen)
     else frame:print(1, y, dim(pad(SHORT[it.type] or it.type, 7)), " ", bold(pad(it.path, 40)), "  ", dim(desc)) end
     y = y + 1
   end
-  local where = b and (b.label or "terminal") or "the first terminal"
+  local where = self.target_label or "the first terminal at a prompt"
   frame:print(1, frame.height, dim(self.flash and "" or ("enter types the command into " .. where .. " (t to change)")))
   if self.flash then frame:print(1, frame.height, bold(self.flash)) end
 end

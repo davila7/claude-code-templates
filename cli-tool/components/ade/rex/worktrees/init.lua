@@ -186,7 +186,8 @@ function Trees.keys:g() scan(self) end
 local function open_split(self, command, cwd)
   local me = rex.block(self.id)
   local options = { cwd = cwd }
-  if command then options.command = command end
+  -- interactive: read ~/.zshrc too, where nvm and most installers put the program's folder on PATH.
+  if command then options.command, options.interactive = command, true end
   return rex.session.new_split{
     session_id = me.session_id, anchor_id = self.id, direction = "horizontal", side = "after",
     ratio = 0.55, focus = true,

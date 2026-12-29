@@ -236,7 +236,7 @@ function Meter.keys:c()
   end
   local handle = rex.block(row.block_id)
   local ok, err = handle:input{ parts = { { paste = "/compact" } } }
-  if ok then flash(self, "Typed /compact in " .. row.label .. ": press Enter there to send it")
+  if ok then flash(self, "Typed /compact in " .. row.project .. ": press Enter there to send it")
   else flash(self, "Could not type: " .. tostring(err)) end
 end
 
