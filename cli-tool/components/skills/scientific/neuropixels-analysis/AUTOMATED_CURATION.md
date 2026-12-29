@@ -197,8 +197,12 @@ git clone https://github.com/EnnyvanBeest/UnitMatch.git
 
 ### Usage
 
+UnitMatchPy needs the extracted raw waveforms of each unit, in a `RawWaveforms` folder
+inside each Kilosort folder (or its `qMetrics` or `bombcell` subfolder). Bombcell can extract them, or use the
+[extraction notebook](https://github.com/EnnyvanBeest/UnitMatch/blob/main/UnitMatchPy/Demo%20Notebooks/extract_raw_data_demo.ipynb).
+
 ```python
-# After running Bombcell on multiple sessions
+# After extracting the raw waveforms of each session
 import UnitMatchPy.default_params as default_params
 import UnitMatchPy.utils as util
 
@@ -232,8 +236,8 @@ labels1 = bc.run_bombcell('session1/ks4/', raw1_path)
 sorting2 = si.run_sorter('kilosort4', rec2, output_folder='session2/ks4/')
 labels2 = bc.run_bombcell('session2/ks4/', raw2_path)
 
-# Track units across sessions: run UnitMatchPy on
-# ['session1/ks4/', 'session2/ks4/'] as shown under Usage
+# Track units across sessions: make sure the raw waveforms were extracted,
+# then run UnitMatchPy on ['session1/ks4/', 'session2/ks4/'] as shown under Usage
 ```
 
 ## Semi-Automated Workflow

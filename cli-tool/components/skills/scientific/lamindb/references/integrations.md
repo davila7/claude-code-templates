@@ -460,6 +460,8 @@ Registries for perturbations and their targets, formerly the wetlab module:
 
 ```bash
 pip install pertdb
+# Importing pertdb fails unless the instance has the module enabled
+lamin init --storage ./mydata --modules bionty,pertdb
 ```
 
 ```python
