@@ -15,7 +15,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   install fails, as every `--skill` install did in 1.33.0.
   `prod-smoke-test.mjs` takes `--cli-tarball <path>` for this.
 
-## [1.35.0] - Unreleased
+## [1.35.1] - 2026-12-29
+
+### Added
+- **`--ade` opens the block for you.** Run in a Rex terminal, the install now
+  opens the plugin's block beside it. It also adds an "Open <Plugin>" action to
+  `init.lua`, so Shift+Cmd+P in Rex opens it again without typing a block type.
+  The CLI never restarts the Rex server (#2274).
+
+### Fixed
+- **`--ade` said Rex was too old after an update.** It now uses the newest `rex`
+  it finds (PATH and Rex.app, previews included), asks the running server for
+  its version, and says to quit and reopen Rex when only the old server is still
+  running. `REX_BIN` still picks one `rex` (#2274).
+- A long install error is shown in full instead of cut to one line (#2274).
+
+## [1.35.0] - 2026-12-22
 
 ### Added
 - **`--ade <ade>/<name>`** installs a plugin for an agentic development
