@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "pageree": {
-      "description": "Hosted MCP server that lets Claude build, preview and publish landing pages with working lead forms, connect a custom domain, and read section-by-section visitor analytics to improve each page. Nothing goes live until you approve the preview. Sign in with your Pageree account through OAuth; there is no key to paste.",
+      "description": "Hosted MCP server that lets Claude create and publish pages, forms, quizzes, presentations, narrated demos and short courses. Each one is saved as a private preview and goes live only when you approve it. Form submissions are delivered to your email or a webhook, a custom domain works too, and analytics by section, scene or lesson let Claude propose the next change. Sign in with your Pageree account through OAuth; there is no key to paste.",
       "type": "http",
       "url": "https://mcp.pageree.com"
     }

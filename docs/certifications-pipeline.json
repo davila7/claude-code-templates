@@ -69,7 +69,9 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Foundations"
+          "Foundations",
+          "Large Language Models",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -87,7 +89,8 @@
         "eligibility": "public",
         "topics": [
           "Applied AI",
-          "Foundations"
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -105,7 +108,8 @@
         "eligibility": "public",
         "topics": [
           "Agents",
-          "Workflows"
+          "Workflows",
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -158,7 +162,7 @@
         ],
         "eligibility": "public",
         "topics": [
-          "Design",
+          "AI",
           "Agentic Systems"
         ],
         "source": "openai-academy",
@@ -176,7 +180,6 @@
         ],
         "eligibility": "public",
         "topics": [
-          "AI",
           "Retrieval-Augmented Generation"
         ],
         "source": "openai-academy",
@@ -195,7 +198,7 @@
         "eligibility": "public",
         "topics": [
           "AI",
-          "Performance"
+          "Application Performance"
         ],
         "source": "openai-academy",
         "price": null,
@@ -285,7 +288,7 @@
         "topics": [
           "AI",
           "Education",
-          "Educators"
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,
@@ -304,7 +307,7 @@
         "topics": [
           "AI",
           "Education",
-          "College Students"
+          "ChatGPT"
         ],
         "source": "openai-academy",
         "price": null,

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Down Tech Debt with Claude Code: Agent, Command and Hook</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YWW6FV2SGN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-YWW6FV2SGN');
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../static/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../static/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../static/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../static/favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../../static/favicon/android-chrome-512x512.png">
+
+    <meta name="description" content="Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.aitmpl.com/blog/tech-debt-paydown-workflow/">
+    <meta property="og:title" content="Pay Down Tech Debt with Claude Code: Agent, Command and Hook">
+    <meta property="og:description" content="Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.">
+    <meta property="og:image" content="https://www.aitmpl.com/blog/assets/tech-debt-paydown-workflow-cover.png">
+    <meta property="og:image:width" content="1344">
+    <meta property="og:image:height" content="756">
+    <meta property="article:author" content="Claude Code Templates">
+    <meta property="article:section" content="Workflows">
+    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Agents">
+    <meta property="article:tag" content="Commands">
+    <meta property="article:tag" content="Hooks">
+    <meta property="article:tag" content="Refactoring">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.aitmpl.com/blog/tech-debt-paydown-workflow/">
+    <meta name="twitter:title" content="Pay Down Tech Debt with Claude Code: Agent, Command and Hook">
+    <meta name="twitter:description" content="Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.">
+    <meta name="twitter:image" content="https://www.aitmpl.com/blog/assets/tech-debt-paydown-workflow-cover.png">
+
+    <!-- Additional SEO -->
+    <meta name="keywords" content="Claude Code workflow, technical debt, Claude Code refactoring, Claude Code subagent, refactor code command, Conventional Commits hook, Claude Code hooks, PreToolUse hook, code quality, tech debt audit">
+    <meta name="author" content="Claude Code Templates">
+    <link rel="canonical" href="https://www.aitmpl.com/blog/tech-debt-paydown-workflow/">
+
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/blog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Pay Down Tech Debt with Claude Code: Agent, Command and Hook",
+        "description": "Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.",
+        "image": "https://www.aitmpl.com/blog/assets/tech-debt-paydown-workflow-cover.png",
+        "author": {
+            "@type": "Organization",
+            "name": "Claude Code Templates"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Claude Code Templates",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.aitmpl.com/static/img/logo.svg"
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.aitmpl.com/blog/tech-debt-paydown-workflow/"
+        },
+        "keywords": "Claude Code workflow, technical debt, Claude Code refactoring, Claude Code subagent, refactor code command, Conventional Commits hook, Claude Code hooks, PreToolUse hook, code quality, tech debt audit",
+        "wordCount": "1150",
+        "articleSection": "Claude Code Workflows",
+        "about": [
+            {
+                "@type": "Thing",
+                "name": "Claude Code"
+            },
+            {
+                "@type": "Thing",
+                "name": "Technical Debt"
+            },
+            {
+                "@type": "Thing",
+                "name": "Code Refactoring"
+            },
+            {
+                "@type": "Thing",
+                "name": "Conventional Commits"
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Claude Code",
+                "applicationCategory": "DeveloperApplication"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="terminal-header">
+                    <div class="ascii-title">
+                        <pre class="ascii-art">
+██████╗ ██╗      ██████╗  ██████╗
+██╔══██╗██║     ██╔═══██╗██╔════╝
+██████╔╝██║     ██║   ██║██║  ███╗
+██╔══██╗██║     ██║   ██║██║   ██║
+██████╔╝███████╗╚██████╔╝╚██████╔╝
+╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝</pre>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="../../index.html" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="../index.html" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Blog
+                    </a>
+                    <a href="https://github.com/davila7/claude-code-templates" target="_blank" class="header-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.30 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="terminal">
+        <header class="article-header">
+            <div class="container">
+                <!-- Copy Markdown Button -->
+                <button id="copy-markdown-btn" class="copy-markdown-button" title="Copy post as Markdown">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    Copy as Markdown
+                </button>
+
+                <h1 class="article-title">Pay Down Tech Debt with Claude Code: Agent, Command and Hook</h1>
+                <p class="article-subtitle">Learn how to install three Claude Code components together: the agent ranks the debt in your repository, the command refactors one item in small tested steps, and the hook keeps every commit message in Conventional Commits format.</p>
+                <div class="article-meta-full">
+                    <span class="read-time">7 min read</span>
+                    <div class="article-tags">
+                        <span class="tag">Claude Code</span>
+                        <span class="tag">Agent</span>
+                        <span class="tag">Command</span>
+                        <span class="tag">Hook</span>
+                        <span class="tag">Refactoring</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="article-body">
+            <img src="../assets/tech-debt-paydown-workflow-cover.png" alt="Pay Down Tech Debt with Claude Code: Agent, Command and Hook" class="article-cover" loading="lazy">
+
+            <div class="article-content-full">
+                <h2>What is the Tech Debt Paydown Workflow?</h2>
+
+                <p>This Claude Code workflow combines three components from the library to turn "we should clean this up someday" into small, reviewable pull requests: the <strong>Technical Debt Manager agent</strong> audits the repository and ranks what to fix first, the <strong>Refactor Code command</strong> pays down one item at a time with tests as the safety net, and the <strong>Conventional Commits hook</strong> makes sure every commit Claude writes is labelled, so the cleanup is easy to find in the history. You pick the item and you merge.</p>
+
+                <!-- Mermaid Diagram -->
+                <div class="mermaid-diagram" style="background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 2rem; margin: 2rem 0; text-align: center;">
+                    <pre class="mermaid">
+graph LR
+    A[🔎 Agent audits the repo] --> B[📋 You pick one debt item]
+    B --> C[🛠️ /refactor-code in small steps]
+    C --> D[🚦 Hook checks each commit message]
+    D --> E[📬 One focused pull request]
+    style C fill:#F97316,stroke:#fff,color:#000
+                    </pre>
+                </div>
+
+                <h2>The Three Components</h2>
+
+                <ul>
+                    <li><strong><a href="/component/agents/development-tools/technical-debt-manager">Technical Debt Manager</a></strong> (agent, <code>development-tools/technical-debt-manager</code>): a subagent that scans the codebase for seven kinds of debt (code quality, tests, documentation, dependencies, design, infrastructure and performance), scores each item as Critical, High, Medium or Low, and returns a prioritized list with effort estimates.</li>
+                    <li><strong><a href="/component/commands/utilities/refactor-code">Refactor Code</a></strong> (command, <code>utilities/refactor-code</code>): a slash command with a 17-step refactoring routine. It checks test coverage before touching anything, creates a <code>refactor/</code> branch, changes the code in small steps and runs the tests after each one.</li>
+                    <li><strong><a href="/component/hooks/git/conventional-commits">Conventional Commits</a></strong> (hook, <code>git/conventional-commits</code>): a <code>PreToolUse</code> hook that reads every <code>git commit -m</code> Claude is about to run and denies it unless the message follows <code>type(scope): description</code>.</li>
+                </ul>
+
+                <h2>Installation</h2>
+
+                <p>Install all three with one command from your project root:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --agent development-tools/technical-debt-manager --command utilities/refactor-code --hook git/conventional-commits</code></pre>
+
+                <p>The CLI asks where the hook should go. The default is <code>.claude/settings.local.json</code>, which is personal and not committed; pick the project settings if the whole team should get it. The hook script needs <code>python3</code> on your PATH.</p>
+
+                <p><strong>Where are the components installed?</strong></p>
+
+                <pre><code class="language-bash">your-project/
+└── .claude/
+    ├── agents/
+    │   └── technical-debt-manager.md   # ← the agent
+    ├── commands/
+    │   └── refactor-code.md            # ← the /refactor-code command
+    ├── hooks/
+    │   └── conventional-commits.py     # ← the hook script
+    └── settings.local.json             # ← the hook registration</code></pre>
+
+                <h2>How They Connect</h2>
+
+                <p><strong>The agent decides what is worth fixing.</strong> A subagent works in its own context window and hands back only its report, so a long scan of the repository does not fill your main conversation. This one starts from <code>git log</code> to find the files that change most often, runs whatever tooling the project already has (<code>npm audit</code>, ESLint, coverage, <code>pip-audit</code> and similar), then reads the busiest files by hand. Its tools are <code>Read</code>, <code>Grep</code>, <code>Bash</code>, <code>TodoWrite</code> and <code>WebFetch</code>: it has no edit tool, so its job is to report, not to change code.</p>
+
+                <p><strong>The command pays down one item.</strong> <code>/refactor-code</code> takes whatever you type after it as the target. The order of its steps is the point: understand the current behaviour, make sure tests cover it (and write them first when they are missing), create a branch, then refactor in small increments with a test run and a commit after each. It ends with linting, the full test suite and a summary of what changed and why.</p>
+
+                <p><strong>The hook keeps the history readable.</strong> "Commit frequently" produces a lot of commits. Before each Bash call, Claude Code passes the command to the hook as JSON. If it is a <code>git commit -m</code> whose message does not start with one of <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>chore</code>, <code>ci</code>, <code>build</code> or <code>revert</code>, the hook answers with a deny decision and the reason. Claude reads the reason and writes the message again. Hooks from your settings also run inside subagents, so the rule holds wherever the commit comes from.</p>
+
+                <p>The result is a pull request where the safety-net tests are <code>test:</code> commits, the restructuring is <code>refactor:</code> commits and nothing else is mixed in. Later, <code>git log --grep "^refactor"</code> shows how much debt work actually shipped.</p>
+
+                <h2>Step-by-Step Workflow</h2>
+
+                <h3>Step 1: Run the audit</h3>
+
+                <p>Start Claude Code in the project and ask for the agent by name:</p>
+
+                <pre><code class="language-text">Use the technical-debt-manager agent to audit this repository. Focus on src/, skip generated files, and give me the top 10 items with file paths, severity and effort.</code></pre>
+
+                <p>Claude asks before running the scan commands unless your permission rules already allow them. The agent is written for a broad audit; telling it which folders matter keeps the run short.</p>
+
+                <h3>Step 2: Pick one item</h3>
+
+                <p>The report ranks items by how much they cost you: code that is complex, changes often and has little test coverage comes first, and security findings in dependencies are marked Critical. Choose a single item that one pull request can hold. If you want to keep the list, ask Claude to save it:</p>
+
+                <pre><code class="language-text">Save that report as docs/tech-debt.md.</code></pre>
+
+                <h3>Step 3: Refactor it</h3>
+
+                <p>The command builds its branch name from what you type after it (<code>refactor/</code> plus the argument), so first say what you want in a normal message:</p>
+
+                <pre><code class="language-text">Next I want to refactor src/billing/invoice.js: split calculateInvoice into pure functions for line totals, discounts and tax. Behaviour must not change.</code></pre>
+
+                <p>Then run the command with a short name that is valid in a branch, without spaces or colons:</p>
+
+                <pre><code class="language-bash">/refactor-code invoice-totals</code></pre>
+
+                <p>Claude works on the branch <code>refactor/invoice-totals</code>. It reads the code and its callers, checks the tests and establishes a passing baseline before the first change. If coverage is missing, it writes tests that pin down today's behaviour first.</p>
+
+                <h3>Step 4: Let the hook check the commits</h3>
+
+                <p>You do nothing in this step. When Claude tries a commit like this one:</p>
+
+                <pre><code class="language-bash">git commit -m "cleaned up invoice code"</code></pre>
+
+                <p>the hook denies it with a message that starts:</p>
+
+                <pre><code class="language-text">❌ Invalid commit message format
+
+Your message: cleaned up invoice code
+
+Commit messages must follow Conventional Commits:
+  type(scope): description</code></pre>
+
+                <p>Claude then retries with a valid message, for example <code>refactor(billing): extract line total calculation</code>.</p>
+
+                <h3>Step 5: Review and open the pull request</h3>
+
+                <pre><code class="language-bash">! git log --oneline main..HEAD</code></pre>
+
+                <p>A command typed with <code>!</code> runs directly in your shell. Read the diff, run the full test suite once more, and open the pull request yourself or ask Claude to do it.</p>
+
+                <h3>Step 6: Repeat</h3>
+
+                <p>Go back to the list and take the next item. One item per branch keeps each review short.</p>
+
+                <h2>A Practical Use Case</h2>
+
+                <p>Your team has one sprint day reserved for cleanup and nobody agrees on where to spend it.</p>
+
+                <ol>
+                    <li>You run the audit. The agent finds that <code>src/billing/invoice.js</code> was touched by 23 commits in the last 90 days, holds a 240-line function and has almost no tests. It ranks it High, ahead of a dozen cosmetic issues.</li>
+                    <li>You run <code>/refactor-code</code> on that file. Claude first adds tests for the current invoice totals, including the rounding cases, and commits them as <code>test(billing): cover invoice totals</code>.</li>
+                    <li>It extracts the line total, discount and tax calculations one at a time, running the tests after each step. One of its commit messages is rejected by the hook and rewritten.</li>
+                    <li>The branch ends with five commits: one <code>test</code> and four <code>refactor</code>. The reviewer reads them in order and sees that no behaviour changed.</li>
+                    <li>At the next planning meeting you bring the saved report and the merged pull request, and choose the second item.</li>
+                </ol>
+
+                <h2>Tips</h2>
+
+                <ul>
+                    <li>The hook checks only what Claude runs, and only commits written as <code>git commit -m "..."</code> or with a heredoc. Commits you make in your own terminal, <code>git commit -am</code> and <code>git commit -F</code> pass through. If the rule must hold for everyone, add a commit lint check in CI as well.</li>
+                    <li>The command names its branch <code>refactor/</code> plus everything you typed, and git rejects branch names with spaces or colons. Keep the argument short, like <code>invoice-totals</code>, and put the details in the message before it.</li>
+                    <li>The agent has <code>Bash</code>, so it can still write files through the shell. If you want a strictly read-only audit, remove <code>Bash</code> from the <code>tools</code> line in <code>.claude/agents/technical-debt-manager.md</code>; it will then rely on reading and searching only.</li>
+                    <li>The numbers in the report (effort in days, severity scores) are estimates from a single scan. Use them to order the list, not as a commitment.</li>
+                    <li>A hook script runs with your user's permissions. Read <code>.claude/hooks/conventional-commits.py</code> before you commit it for a team; it is about 80 lines.</li>
+                    <li>Files in <code>.claude/commands/</code> still work, and Claude Code now treats them as the older format of skills. You call both the same way, with <code>/name</code>.</li>
+                </ul>
+
+                <h2>Related Components</h2>
+
+                <p>For larger restructurings, the <a href="/component/agents/development-tools/refactoring-specialist">Refactoring Specialist</a> agent can take over the editing. To keep checking code as it changes, see the <a href="/blog/automated-testing-workflow/">automated testing workflow</a>.</p>
+
+                <h2>Official Documentation</h2>
+
+                <p>For more information, see the official Claude Code documentation for <a href="https://code.claude.com/docs/en/sub-agents?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">subagents</a>, <a href="https://code.claude.com/docs/en/slash-commands?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">slash commands</a> and <a href="https://code.claude.com/docs/en/hooks?utm_source=aitmpl&utm_medium=referral&utm_campaign=blog" target="_blank">hooks</a>, and the <a href="https://www.conventionalcommits.org/" target="_blank" rel="noopener">Conventional Commits</a> specification.</p>
+
+                <p><strong>Created by <a href="https://x.com/dani_avila7" target="_blank" rel="noopener">Daniel Ávila</a></strong></p>
+
+                <!-- Explore Components Banner -->
+                <div class="explore-components-banner">
+                    <h3>Explore 800+ Claude Code Components</h3>
+                    <p>Discover agents, commands, MCPs, settings, hooks, skills and templates to supercharge your Claude Code workflow</p>
+                    <a href="../../index.html">Browse All Components</a>
+                </div>
+
+            </div>
+
+            <div class="article-nav">
+                <a href="../index.html" class="back-to-blog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                    Back to Blog
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-ascii">
+                        <pre class="footer-ascii-art"> █████╗ ██╗████████╗███╗   ███╗██████╗ ██╗
+██╔══██╗██║╚══██╔══╝████╗ ████║██╔══██╗██║
+███████║██║   ██║   ██╔████╔██║██████╔╝██║
+██╔══██║██║   ██║   ██║╚██╔╝██║██╔═══╝ ██║
+██║  ██║██║   ██║   ██║ ╚═╝ ██║██║     ███████╗
+╚═╝  ╚═╝╚═╝   ╚═╝   ╚═╝     ╚═╝╚═╝     ╚══════╝</pre>
+                        <p class="footer-tagline">Supercharge Anthropic's Claude Code</p>
+                    </div>
+                </div>
+
+                <div class="footer-right">
+                    <p class="footer-copyright">&copy; 2026 Claude Code Templates. Open source project.</p>
+                    <div class="footer-links">
+                        <a href="../../trending.html" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                            </svg>
+                            Trending
+                        </a>
+                        <a href="https://docs.aitmpl.com/" target="_blank" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                            Documentation
+                        </a>
+                        <a href="https://github.com/davila7/claude-code-templates" target="_blank" class="footer-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.30 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Code Copy Functionality -->
+    <script>
+        // Code Copy Functionality for Blog Articles
+class CodeCopy {
+    constructor() {
+        this.initCodeBlocks();
+        this.setupCopyFunctionality();
+    }
+
+    initCodeBlocks() {
+        // Convert existing pre elements to new code-block structure
+        const preElements = document.querySelectorAll('.article-content-full pre:not(.converted)');
+
+        preElements.forEach(pre => {
+            const code = pre.querySelector('code');
+            if (!code) return;
+
+            // Detect language from class or content
+            const language = this.detectLanguage(code);
+            const isTerminal = language === 'bash' || language === 'terminal';
+
+            // Create new code block structure
+            const codeBlock = document.createElement('div');
+            codeBlock.className = isTerminal ? 'code-block terminal-block' : 'code-block';
+
+            // Create header
+            const header = document.createElement('div');
+            header.className = 'code-header';
+
+            const languageSpan = document.createElement('span');
+            languageSpan.className = 'code-language';
+            languageSpan.textContent = language;
+
+            const copyButton = document.createElement('button');
+            copyButton.className = 'copy-button';
+            copyButton.innerHTML = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                Copy
+            `;
+
+            header.appendChild(languageSpan);
+            header.appendChild(copyButton);
+
+            // Clone and prepare the pre element
+            const newPre = pre.cloneNode(true);
+            newPre.classList.add('converted');
+
+            // Assemble new structure
+            codeBlock.appendChild(header);
+            codeBlock.appendChild(newPre);
+
+            // Replace original pre
+            pre.parentNode.replaceChild(codeBlock, pre);
+        });
+    }
+
+    detectLanguage(codeElement) {
+        // Check for class-based language detection
+        const className = codeElement.className;
+        if (className.includes('language-')) {
+            return className.match(/language-(\w+)/)[1];
+        }
+
+        // Check content patterns
+        const content = codeElement.textContent;
+
+        if (content.includes('npm ') || content.includes('$ ') || content.includes('claude-code ')) {
+            return 'bash';
+        }
+        if (content.includes('import ') && content.includes('from ')) {
+            return 'javascript';
+        }
+        if (content.includes('CREATE TABLE') || content.includes('SELECT ')) {
+            return 'sql';
+        }
+        if (content.includes('{') && content.includes('"')) {
+            return 'json';
+        }
+        if (content.includes('def ') || content.includes('import ')) {
+            return 'python';
+        }
+
+        return 'text';
+    }
+
+    setupCopyFunctionality() {
+        document.addEventListener('click', async (e) => {
+            if (!e.target.closest('.copy-button')) return;
+
+            const button = e.target.closest('.copy-button');
+            const codeBlock = button.closest('.code-block');
+            const pre = codeBlock.querySelector('pre');
+            const code = pre.querySelector('code');
+
+            if (!code) return;
+
+            try {
+                // Get clean text content
+                let textToCopy = code.textContent;
+
+                // Clean up terminal prompts if it's a terminal block
+                if (codeBlock.classList.contains('terminal-block')) {
+                    textToCopy = this.cleanTerminalOutput(textToCopy);
+                }
+
+                await navigator.clipboard.writeText(textToCopy);
+
+                // Update button state
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    Copied!
+                `;
+                button.classList.add('copied');
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy code:', err);
+
+                // Fallback: select text
+                const selection = window.getSelection();
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+        });
+    }
+
+    cleanTerminalOutput(text) {
+        // Remove common terminal prompts and clean output
+        return text
+            .split('\n')
+            .map(line => {
+                // Remove prompts like "$ ", "❯ ", "claude-code> "
+                line = line.replace(/^[\$❯]\s*/, '').replace(/^claude-code>\s*/, '');
+
+                // Remove output/result comments (lines starting with # ✓)
+                if (line.trim().startsWith('# ✓') ||
+                    line.trim().startsWith('# Start using') ||
+                    line.trim().startsWith('# Your .claude') ||
+                    line.trim().startsWith('# This will') ||
+                    line.includes('Components will be installed') ||
+                    line.includes('directory now contains')) {
+                    return '';
+                }
+
+                return line;
+            })
+            .filter(line => line.trim() !== '') // Remove empty lines
+            .join('\n')
+            .trim();
+    }
+}
+
+// Initialize when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new CodeCopy());
+} else {
+    new CodeCopy();
+}
+
+// Explore components banner hover effect
+document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.querySelector('.explore-components-banner a');
+    if (banner) {
+        banner.addEventListener('mouseenter', () => {
+            banner.style.background = '#00cc33';
+            banner.style.transform = 'translateY(-2px)';
+        });
+        banner.addEventListener('mouseleave', () => {
+            banner.style.background = '#00ff41';
+            banner.style.transform = 'translateY(0)';
+        });
+    }
+});
+
+// Copy Markdown functionality
+class MarkdownCopier {
+    constructor() {
+        this.setupButton();
+    }
+
+    setupButton() {
+        const button = document.getElementById('copy-markdown-btn');
+        if (!button) return;
+
+        button.addEventListener('click', async () => {
+            const markdown = this.extractMarkdown();
+
+            try {
+                await navigator.clipboard.writeText(markdown);
+
+                // Update button state
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    ✓
+                `;
+                button.classList.add('copied');
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy markdown:', err);
+            }
+        });
+    }
+
+    extractMarkdown() {
+        const title = document.querySelector('.article-title')?.textContent || '';
+        const subtitle = document.querySelector('.article-subtitle')?.textContent || '';
+        const date = document.querySelector('time')?.textContent || '';
+        const content = document.querySelector('.article-content-full');
+
+        let markdown = `# ${title}\n\n`;
+
+        if (subtitle) {
+            markdown += `${subtitle}\n\n`;
+        }
+
+        if (date) {
+            markdown += `*${date}*\n\n`;
+        }
+
+        if (!content) return markdown;
+
+        // Process content elements
+        const elements = content.children;
+
+        for (const element of elements) {
+            markdown += this.processElement(element) + '\n\n';
+        }
+
+        return markdown.trim();
+    }
+
+    processElement(element) {
+        const tagName = element.tagName.toLowerCase();
+
+        switch (tagName) {
+            case 'h2':
+                return `## ${element.textContent}`;
+            case 'h3':
+                return `### ${element.textContent}`;
+            case 'h4':
+                return `#### ${element.textContent}`;
+            case 'p':
+                return element.textContent;
+            case 'ul':
+                return this.processList(element, '-');
+            case 'ol':
+                return this.processList(element, '1.');
+            case 'table':
+                return this.processTable(element);
+            case 'pre':
+                return this.processCodeBlock(element);
+            case 'div':
+                if (element.classList.contains('code-block')) {
+                    return this.processCodeBlock(element.querySelector('pre'));
+                }
+                // Skip newsletter CTAs and other divs
+                if (element.classList.contains('newsletter-cta')) {
+                    return '';
+                }
+                return element.textContent || '';
+            case 'img':
+                const alt = element.getAttribute('alt') || '';
+                const src = element.getAttribute('src') || '';
+                return `![${alt}](${src})`;
+            default:
+                return element.textContent || '';
+        }
+    }
+
+    processList(listElement, marker) {
+        const items = listElement.querySelectorAll('li');
+        return Array.from(items)
+            .map(item => `${marker} ${item.textContent}`)
+            .join('\n');
+    }
+
+    processTable(table) {
+        const rows = table.querySelectorAll('tr');
+        if (rows.length === 0) return '';
+
+        let markdown = '';
+
+        // Process header
+        const headerRow = rows[0];
+        const headers = headerRow.querySelectorAll('th, td');
+        const headerText = Array.from(headers).map(h => h.textContent.trim()).join(' | ');
+        markdown += `| ${headerText} |\n`;
+
+        // Add separator
+        const separator = Array.from(headers).map(() => '---').join(' | ');
+        markdown += `| ${separator} |\n`;
+
+        // Process body rows
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const cells = row.querySelectorAll('td, th');
+            const cellText = Array.from(cells).map(c => c.textContent.trim()).join(' | ');
+            markdown += `| ${cellText} |\n`;
+        }
+
+        return markdown;
+    }
+
+    processCodeBlock(preElement) {
+        if (!preElement) return '';
+
+        const code = preElement.querySelector('code');
+        const codeText = code ? code.textContent : preElement.textContent;
+
+        // Detect language from parent code-block or code element classes
+        const codeBlock = preElement.closest('.code-block');
+        let language = '';
+
+        if (codeBlock) {
+            const languageSpan = codeBlock.querySelector('.code-language');
+            if (languageSpan) {
+                language = languageSpan.textContent.toLowerCase();
+            }
+        } else if (code && code.className.includes('language-')) {
+            language = code.className.match(/language-(\w+)/)?.[1] || '';
+        }
+
+        return `\`\`\`${language}\n${codeText}\n\`\`\``;
+    }
+}
+
+// Initialize markdown copier
+document.addEventListener('DOMContentLoaded', () => {
+    new MarkdownCopier();
+});
+    </script>
+
+    <!-- Mermaid Diagram Support -->
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'dark',
+        themeVariables: {
+          primaryColor: '#F97316',
+          primaryTextColor: '#fff',
+          primaryBorderColor: '#F97316',
+          lineColor: '#00ff41',
+          secondaryColor: '#1a1a1a',
+          tertiaryColor: '#2d2d2d'
+        }
+      });
+    </script>
+</body>
+</html>
