@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block that shows a Claude Code session
 
 ```bash
 npx claude-code-templates@latest --ade rex/session-timeline
-rex block new com.aitmpl.session-timeline.timeline
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Session Timeline", or `rex block new com.aitmpl.session-timeline.timeline`.
 
 Needs **Rex Server 1.1 or later** on macOS or Linux (the boards call `sh`, `find`, `curl`, `git` or `gh`). Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 

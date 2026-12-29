@@ -1,6 +1,6 @@
 {
   "name": "command-center",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A Rex block with your pull requests (to review, yours, failing CI) and today's Todoist tasks. Enter opens Claude Code beside it with the PR or task already in the prompt.",
   "ade": "rex",
   "module": "command-center",

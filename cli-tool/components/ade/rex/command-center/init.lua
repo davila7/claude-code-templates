@@ -148,7 +148,8 @@ local function load_tasks(cfg)
     return rows
   end
   local token = todoist_token()
-  if not token then return nil, "no Todoist token (see the plugin's README)" end
+  -- No token is not an error: Todoist is optional, and the Tasks tab says how to add one.
+  if not token then return nil, nil, true end
   local url = "https://api.todoist.com/api/v1/tasks/filter?query=" .. urlencode(cfg.tasksFilter)
   -- The token goes through standard input, so it never shows in the process list.
   local r, err = rex.exec({ "curl", "-q", "-sS", "--fail", "-H", "@-", url },
@@ -167,6 +168,15 @@ local function load_tasks(cfg)
   return rows
 end
 
+local is_mac_cached
+local function is_mac()
+  if is_mac_cached == nil then
+    local r = rex.exec({ "uname", "-s" }, exec_opts({ timeout = 5 }))
+    is_mac_cached = (r and r.ok and r.stdout:match("^Darwin")) and true or false
+  end
+  return is_mac_cached
+end
+
 local function refresh(self)
   local cfg = load_settings()
   self.cfg = cfg
@@ -174,7 +184,10 @@ local function refresh(self)
   local review, e1 = search_prs(cfg, "review-requested:@me")
   local mine, e2 = search_prs(cfg, "author:@me")
   local failing, e3 = search_prs(cfg, "author:@me status:failure")
-  local tasks, e4 = load_tasks(cfg)
+  local tasks, e4, needs_token = load_tasks(cfg)
+  self.needs_token = needs_token and true or false
+  -- draw cannot run commands, so the platform is read here.
+  if needs_token then self.mac = is_mac() end
   for _, e in ipairs({ e1, e2, e3 }) do
     if e then self.errors[#self.errors + 1] = "GitHub: " .. tostring(e) break end
   end
@@ -203,6 +216,8 @@ local function flash(self, text)
   self.flash = text
   self:after(4, function() self.flash = nil end)
 end
+
+local KEYCHAIN_ADD = { "security", "add-generic-password", "-U", "-s", "rex-command-center-todoist", "-a", "todoist", "-w" }
 
 function Center:create()
   self.tab = 1
@@ -277,6 +292,25 @@ function Center.keys:j() if self.sel < #rows(self) then self.sel = self.sel + 1 
 function Center.keys:k() if self.sel > 1 then self.sel = self.sel - 1 end end
 Center.keys.down = Center.keys.j
 Center.keys.up = Center.keys.k
+-- t on the Tasks tab without a token: on macOS, open a terminal beside the board
+-- that asks for the token and keeps it in the Keychain (security prompts for it,
+-- so it never lands in shell history). Then r loads the tasks.
+function Center.keys:t()
+  if self.tab ~= 4 or not self.needs_token then return end
+  if not is_mac() then
+    flash(self, "Set TODOIST_API_TOKEN in the environment Rex Server starts with, then press r.")
+    return
+  end
+  local me = rex.block(self.id)
+  local res, err = rex.session.new_split{
+    session_id = me.session_id, anchor_id = self.id, direction = "vertical", side = "after",
+    ratio = 0.3, focus = true,
+    layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = { command = KEYCHAIN_ADD } },
+  }
+  if not res then flash(self, "Could not open a terminal: " .. tostring(err)) return end
+  flash(self, "Paste your Todoist token in the terminal below, then press r here.")
+end
+
 function Center.keys:r()
   self.loading = true
   self:after(0.1, function() refresh(self) end)
@@ -385,7 +419,16 @@ function Center:draw(screen)
     frame:print(1, y, red("! "), rex.text.truncate(e, frame.width - 2))
     y = y + 1
   end
-  if #list == 0 and not self.loading then
+  if self.tab == 4 and self.needs_token and #list == 0 and not self.loading then
+    frame:print(1, y, "Todoist is optional: connect it to list today's tasks here.")
+    frame:print(1, y + 1, dim("Your token: todoist.com > Settings > Integrations > Developer."))
+    if self.mac then
+      frame:print(1, y + 2, accent("t"), dim(" adds it to the Keychain, then "), accent("r"), dim(" refreshes."))
+    else
+      frame:print(1, y + 2, dim("Set TODOIST_API_TOKEN where Rex Server starts, then press r."))
+    end
+    y = y + 3
+  elseif #list == 0 and not self.loading then
     frame:print(1, y, dim(self.tab == 4 and "No tasks for this filter." or "Nothing here."))
   end
   -- Scroll so the selected row is always drawn.

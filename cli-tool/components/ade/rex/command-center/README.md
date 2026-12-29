@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block with your pull requests and toda
 
 ```bash
 npx claude-code-templates@latest --ade rex/command-center
-rex block new com.aitmpl.command-center.board
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Command Center", or `rex block new com.aitmpl.command-center.board`.
 
 Needs **Rex Server 1.1 or later** (Lua blocks are in the preview channel until 1.1 ships), the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) and, for tasks, a Todoist API token.
 
@@ -73,11 +74,15 @@ Lists show at most 30 PRs each and the first page of Todoist results.
 
 ## Todoist token
 
-Set `TODOIST_API_TOKEN` in the environment Rex Server starts with, or on macOS keep it in the Keychain:
+Todoist is optional: without a token the Tasks tab explains how to connect it, and the PR lists work as usual. Get a token at todoist.com, Settings > Integrations > Developer.
+
+On macOS, press `t` on the Tasks tab: a terminal opens beside the board and asks for the token, which goes to the Keychain (it never lands in shell history). Then press `r`. That runs:
 
 ```bash
-security add-generic-password -s rex-command-center-todoist -a todoist -w
+security add-generic-password -U -s rex-command-center-todoist -a todoist -w
 ```
+
+Elsewhere, set `TODOIST_API_TOKEN` in the environment Rex Server starts with.
 
 The block sends the token to `curl` on standard input, so it never appears in the process list. The prompt the agent starts with (PR title or task text) is a command-line argument, so it does show there.
 
