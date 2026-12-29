@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "liebreich-eu-compliance": {
+      "description": "Official Liebreich Software remote Streamable HTTP MCP server with 15 deterministic EU compliance, security, and B2B verification tools: German XRechnung 3.0.2 / ZUGFeRD 2.3 / EN 16931 e-invoice validation, EU VIES VAT & GLEIF LEI checks, NIS2/DORA supplier risk audits, WCAG 2.2 / BFSG accessibility, GDPR/TDDDG tracker audits, EU CRA / CISA KEV / EPSS CVE triage, DACH Impressum extraction, and B2B enrichment. Free keyless rate-limited tier; also on npm (liebreich-mcp-compliance) and Official MCP Registry (com.liebreichsoftware/compliance). Docs: https://liebreichsoftware.com/agents/",
+      "type": "http",
+      "url": "https://liebreichsoftware.com/mcp"
+    }
+  }
+}
