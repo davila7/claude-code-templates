@@ -1,0 +1,91 @@
+{
+  "mcpServers": {
+    "altworthy": {
+      "description": "Find alternatives to Big Tech apps and check who owns them. Compare up to four products with dated sources for pricing, licensing and ownership. This remote server sends tool arguments to Altworthy. Ten lookup tools are free without an account or API key. Submitting a product, suggesting a correction or checking submission status requires OAuth. Setup and examples at https://altworthy.com/agents",
+      "type": "http",
+      "url": "https://altworthy.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "altworthy": [
+      {
+        "name": "find_alternatives",
+        "title": "Find alternatives to a Big Tech app",
+        "description": "Find substitutes for an app such as Gmail or Google Drive, with optional filters for free plans, country or self-hosting.",
+        "readOnly": true
+      },
+      {
+        "name": "search_products",
+        "title": "Search all products",
+        "description": "Search for software by keyword, category, location, platform and licensing preferences.",
+        "readOnly": true
+      },
+      {
+        "name": "get_product",
+        "title": "Get one product with sources",
+        "description": "Look up one product with dated sources for ownership, pricing, licensing and platform support.",
+        "readOnly": true
+      },
+      {
+        "name": "compare_products",
+        "title": "Compare products",
+        "description": "Compare two to four products side by side.",
+        "readOnly": true
+      },
+      {
+        "name": "get_owner",
+        "title": "Who owns this software?",
+        "description": "Check who owns a product, where the parent company is based and what else it makes.",
+        "readOnly": true
+      },
+      {
+        "name": "list_options",
+        "title": "List apps, categories and countries",
+        "description": "Look up available apps, categories, regions, countries, platforms and acquisition filters.",
+        "readOnly": true
+      },
+      {
+        "name": "list_products",
+        "title": "Go through a list of products",
+        "description": "Page through products in a category, country or company, or find recently changed entries.",
+        "readOnly": true
+      },
+      {
+        "name": "list_companies",
+        "title": "Go through a list of companies",
+        "description": "Browse companies by name or country and see how many products each offers.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company",
+        "title": "Get one company and all its products",
+        "description": "Read a company profile and list its products in the directory.",
+        "readOnly": true
+      },
+      {
+        "name": "submit_product",
+        "title": "Submit a product",
+        "description": "Submit a product for checks and review. Requires OAuth and sends the result to the submitter by email.",
+        "readOnly": false
+      },
+      {
+        "name": "get_submission",
+        "title": "Follow a submission",
+        "description": "Check the status and individual review results for a submission made by the signed-in user. Requires OAuth.",
+        "readOnly": true
+      },
+      {
+        "name": "list_work",
+        "title": "List what needs checking",
+        "description": "Find products with incomplete or outdated facts.",
+        "readOnly": true
+      },
+      {
+        "name": "propose_change",
+        "title": "Add or correct a fact",
+        "description": "Send a proposed correction and source for human review. Requires OAuth.",
+        "readOnly": false
+      }
+    ]
+  }
+}
