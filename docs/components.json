@@ -27150,7 +27150,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27264,7 +27264,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28055,7 +28055,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28204,7 +28204,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -29811,7 +29811,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30160,7 +30160,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30243,7 +30243,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30322,7 +30322,7 @@
       },
       "serverCard": {
         "url": "https://mcp.feraterra.app/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30681,7 +30681,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30876,7 +30876,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31007,7 +31007,7 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31489,7 +31489,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31648,7 +31648,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31922,7 +31922,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32301,7 +32301,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32413,7 +32413,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -32617,7 +32617,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32663,7 +32663,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32709,7 +32709,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-29T03:13:32Z",
+        "checkedAt": "2026-12-29T04:30:37Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -114959,9 +114959,9 @@
           "Privilege Escalation": 2,
           "analysis-evasion": 1
         },
-        "hash": "bca899970cfeed69",
+        "hash": "9aac7195e73468eb",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-29T04:30:23Z"
       },
       "harness": {
         "agents": [
@@ -115003,8 +115003,8 @@
           }
         ],
         "version": "1.0.1",
-        "checkedAt": "2026-11-18T20:31:10Z",
-        "hash": "bca899970cfeed69"
+        "checkedAt": "2026-12-29T04:30:36Z",
+        "hash": "9aac7195e73468eb"
       }
     },
     {
