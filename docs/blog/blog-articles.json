@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "tech-debt-paydown-workflow",
+      "title": "Pay Down Tech Debt with Claude Code: Agent, Command and Hook",
+      "description": "Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.",
+      "url": "tech-debt-paydown-workflow/",
+      "image": "assets/tech-debt-paydown-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-28",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Commands",
+        "Hooks",
+        "Refactoring"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 35
+    },
+    {
       "id": "pac-create-ticket-command",
       "title": "PAC Create Ticket Command for Claude Code: Tickets as YAML in Your Repo",
       "description": "Install the PAC Create Ticket command for Claude Code to create Product as Code tickets as YAML files in your repository, linked to an epic, with type, priority, acceptance criteria and an optional git branch.",
@@ -689,11 +709,11 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-21",
-    "totalArticles": 36,
+    "lastUpdated": "2026-12-28",
+    "totalArticles": 37,
     "difficultyLevels": {
       "basic": 17,
-      "intermediate": 14,
+      "intermediate": 15,
       "advanced": 5
     }
   }
