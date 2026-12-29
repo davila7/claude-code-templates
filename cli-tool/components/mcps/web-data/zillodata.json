@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "zillodata": {
+      "description": "Zillow property data for AI agents: U.S. home records by street address, Zillow URL or zpid, Zestimates and rent Zestimates, and for-sale, rental and sold listing search. OAuth sign-in in the browser, no API key. 100 free credits. Independent service, not affiliated with Zillow Group.",
+      "type": "http",
+      "url": "https://api.zillodata.com/mcp"
+    }
+  }
+}
