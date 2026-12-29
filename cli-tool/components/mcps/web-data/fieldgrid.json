@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fieldgrid": {
+      "description": "Key-free remote MCP server with 18 live read-only public web data tools: Apple App Store & Google Play reviews/search, Shopify stores & Shopify App Store reviews, Greenhouse/Lever/Ashby ATS jobs, Y Combinator companies, Hacker News Who-is-Hiring & stories, Chrome Web Store extensions/reviews, and Bluesky search, plus native Skills over MCP (SEP-2640). Free 50 calls/day with no API key; optional Pro $19/mo (10,000 calls/mo) via Authorization: Bearer.",
+      "type": "http",
+      "url": "https://fg-api.viewcourier.com/mcp"
+    }
+  }
+}
