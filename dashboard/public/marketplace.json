@@ -93,6 +93,34 @@
       "category": "devops"
     },
     {
+      "name": "babelize",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/babelize/skills.git",
+        "sha": "dc48978baf8382bb543f5f49f652b96b05523fe0"
+      },
+      "description": "Make apps multilingual and keep translations in sync: localize React, Next.js, Vue, React Native, Django and HTML apps, fill missing keys, add languages, translate docs, pseudo-localize, and check translations in CI. Reviews the diff so only UI text changes.",
+      "author": {
+        "name": "Babelize",
+        "url": "https://babelize.co"
+      },
+      "homepage": "https://github.com/babelize/skills",
+      "repository": "https://github.com/babelize/skills",
+      "keywords": [
+        "i18n",
+        "localization",
+        "translation",
+        "next-intl",
+        "react-i18next",
+        "vue-i18n",
+        "expo",
+        "django",
+        "mdx"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "champion-kit",
       "source": {
         "source": "git-subdir",
@@ -145,6 +173,28 @@
       "category": "productivity"
     },
     {
+      "name": "dingdone",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/trueoriginlabs/dingdone.git",
+        "sha": "030bb7d4bc643f3e908acb2de06547a48578d072"
+      },
+      "description": "Plays a gentle sound when Claude Code finishes a prompt. Each session gets its own chime, derived from a hash of its session id.",
+      "author": {
+        "name": "TrueOrigin Labs"
+      },
+      "homepage": "https://trueoriginlabs.github.io/dingdone/",
+      "repository": "https://github.com/trueoriginlabs/dingdone",
+      "keywords": [
+        "hooks",
+        "sound",
+        "notification",
+        "chime"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "egm",
       "source": {
         "source": "git-subdir",
@@ -166,6 +216,35 @@
       ],
       "license": "Apache-2.0",
       "category": "documentation"
+    },
+    {
+      "name": "founder-deal-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/BwL1289/founder-deal-skills.git",
+        "path": "skills",
+        "sha": "aa1050b62524596bcbf87eec39a984b801ec3f97"
+      },
+      "description": "Founder Deal Skills for Claude Code: agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.",
+      "author": {
+        "name": "Benjamin Leff",
+        "url": "https://github.com/BwL1289"
+      },
+      "homepage": "https://github.com/BwL1289/founder-deal-skills",
+      "repository": "https://github.com/BwL1289/founder-deal-skills",
+      "keywords": [
+        "venture-capital",
+        "startup",
+        "equity",
+        "fundraising",
+        "safe",
+        "cap-table",
+        "dilution",
+        "vesting",
+        "runway"
+      ],
+      "license": "MIT",
+      "category": "productivity"
     },
     {
       "name": "household-quality-advisor",
