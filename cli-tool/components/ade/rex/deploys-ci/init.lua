@@ -129,6 +129,7 @@ local function load_runs(repo, limit, rows)
     rows[#rows + 1] = {
       kind = "run", repo = repo, id = r.id, name = one_line(r.name or r.display_title or "run"),
       branch = r.head_branch, sha = (r.head_sha or ""):sub(1, 7), state = state, conclusion = r.conclusion,
+      finished = r.status == "completed",
       path = nonempty(r.path), event = r.event, url = r.html_url, at = r.run_started_at or r.created_at,
       seconds = r.status == "completed" and seconds_between(r.run_started_at, r.updated_at) or nil,
       title = one_line(r.display_title),
@@ -265,7 +266,7 @@ function Deploys.keys:l()
   local r = self.rows[self.sel]
   if not r or r.kind ~= "run" then flash(self, "Logs are for Actions runs: o opens the deployment") return end
   if r.conclusion == "startup_failure" then flash(self, "GitHub never started this run, so it has no logs: o opens it") return end
-  if r.state == "running" or r.state == "waiting" then flash(self, "No logs until the run finishes: o opens it") return end
+  if not r.finished then flash(self, "No logs until the run finishes: o opens it") return end
   if r.state == "skipped" then flash(self, "This run was skipped, so it has no logs") return end
   local which = r.state == "failed" and "--log-failed" or "--log"
   local res, err = open_split(self, { "sh", "-c", LOGS, "sh", tostring(r.id), r.repo, which }, "vertical")
@@ -363,7 +364,7 @@ function Deploys:draw(screen)
   end
   local multi = #self.repos > 1
   -- Mark, name, duration, state and age always fit; commit and branch take what is left.
-  local name_width = math.max(22, math.min(34, frame.width - 54))
+  local name_width = math.max(10, math.min(34, math.max(22, frame.width - 54), frame.width - 24))
   local where_width = math.min(30, frame.width - 24 - name_width)
   local visible = math.max(1, frame.height - y)
   self.top = self.top or 1
@@ -372,7 +373,10 @@ function Deploys:draw(screen)
   for i = self.top, math.min(#self.rows, self.top + visible - 1) do
     local r = self.rows[i]
     local mark = MARK[r.state] or "?"
-    local name = pad((r.kind == "deploy" and "deploy " or "") .. r.name, name_width)
+    local name = (r.kind == "deploy" and "deploy " or "") .. r.name
+    -- With several repositories and no room for the column that names them, the name does.
+    if multi and where_width < 20 then name = rex.text.truncate(r.repo:match("/(.+)$") or r.repo, math.floor(name_width / 2)) .. " " .. name end
+    name = pad(name, name_width)
     local where = pad(r.sha .. " " .. (multi and ((r.repo:match("/(.+)$") or r.repo) .. " ") or "") .. tostring(r.branch or ""), math.max(0, where_width))
     if where_width < 7 then where = "" else where = where .. " " end
     local tail = pad(dur(r.seconds), 5) .. " " .. pad(r.state, 9) .. " " .. ago(r.at)
