@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "biomee-b2b-data": {
+      "description": "Pure-HTTP B2B domain lead enricher and ATS hiring jobs MCP server on Apify (biomee/b2b-domain-lead-enricher and biomee/ats-expansion-jobs-api). Enrich company domains with deduplicated emails, live DNS MX/SPF/DMARC verification, 40+ tech stack signals, and careers/pricing/llms.txt flags in 1-3s ($0 on 404/parked domains), or query active jobs across Greenhouse, Lever, Ashby, and SmartRecruiters. Pay-per-event pricing ($0.003/enriched domain + $0.001/MX-verified email; $0.003/job). Requires APIFY_TOKEN from https://console.apify.com/settings/integrations (Apify Free tier includes $5 monthly credits). Docs and n8n/Make templates: https://github.com/biome-venture/apify-b2b-workflows",
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=biomee/b2b-domain-lead-enricher,biomee/ats-expansion-jobs-api",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}
