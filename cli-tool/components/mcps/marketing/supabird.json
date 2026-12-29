@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "supabird": {
+      "description": "SupaBird's hosted MCP server for social posting: find post ideas, write drafts in your own style, check your calendar, and schedule to X, LinkedIn, Threads, Bluesky, Instagram and TikTok. Sign-in is OAuth in the browser, no API key. Drafts stay drafts: ask before anything is scheduled or published. Post text and media you hand to the tools are sent to SupaBird. Needs a SupaBird account (paid app with a free trial). Docs: https://github.com/Farid18baku/supabird-mcp",
+      "type": "http",
+      "url": "https://api.supabird.io/mcp"
+    }
+  }
+}
