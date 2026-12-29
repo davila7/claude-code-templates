@@ -1,6 +1,6 @@
 {
   "name": "aitmpl-catalog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Rex block to search the aitmpl.com catalog of Claude Code components. Enter types the install command into a terminal of the session, without running it.",
   "ade": "rex",
   "module": "aitmpl-catalog",

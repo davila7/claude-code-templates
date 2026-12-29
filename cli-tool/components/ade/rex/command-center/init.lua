@@ -343,7 +343,8 @@ Center.keys.enter = function(self)
   local argv = {}
   for _, a in ipairs(self.cfg.agent) do argv[#argv + 1] = a end
   argv[#argv + 1] = prompt_for(self, row)
-  local options = { command = argv }
+  -- interactive: read ~/.zshrc too, where nvm and most installers put the program's folder on PATH.
+  local options = { command = argv, interactive = true }
   local dir = row.repo and expand(self.cfg.repoDirs[row.repo])
   if dir then options.cwd = dir end
   local me = rex.block(self.id)

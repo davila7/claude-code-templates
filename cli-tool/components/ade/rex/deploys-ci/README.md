@@ -28,7 +28,7 @@ Repositories come from the `repos` setting, else from the GitHub `origin` of eac
 | --- | --- |
 | `j` / `k`, arrows | Move |
 | `enter` | On a failed run or deployment, open the agent in a split inside your checkout of that repository (a terminal of the session must be in it), with the run id and the `gh run view --log-failed` command |
-| `l` | Open the failed jobs' logs in a terminal (`gh run view --log-failed`) |
+| `l` | Open the run's logs in a terminal, at the end: only the failed steps of a failed run (`gh run view --log-failed`), all of them otherwise. A run GitHub never started (`startup_failure`) has no logs |
 | `R` | Re-run the failed jobs, after you type `y` |
 | `o` | Open the run or deployment |
 | `g` | Refresh now |
