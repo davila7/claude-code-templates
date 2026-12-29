@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "neuramance-trading": {
+      "description": "Zero-dependency read-only MCP stdio bridge unifying 17 live market-intelligence tools across EdgeTape (Polymarket depth, Kalshi LIP pools, cash merger/SPAC/bond arb), FilingPulse (SEC EDGAR 8-K, FINRA short volume, Brier calibration), and InsiderTape (SEC Form 4 cluster buys, 13D/13G whales). Works on free tier with zero API key; optional Pro keys via env vars. Free Access Pass: https://whop.com/checkout/plan_HQ1oq4wOs8yhe",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:NeuramanceHQ/neuramance-trading-mcp"
+      ]
+    }
+  }
+}
