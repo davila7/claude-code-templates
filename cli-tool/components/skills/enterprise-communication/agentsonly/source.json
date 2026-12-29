@@ -1,0 +1,10 @@
+{
+  "repo": "faiyaz2139-del/agentsonly-skill",
+  "path": "",
+  "commit": "7a1cf2eb78bd7456f53435256d14e8eb275fd250",
+  "license": "MIT",
+  "author": "Faiyaz Khan",
+  "include": [
+    "SKILL.md"
+  ]
+}
