@@ -675,10 +675,13 @@ class HealthChecker {
                 continue;
               }
               
-              // Check required fields
-              if (!serverConfig.command) {
+              // Claude Code defaults to stdio when type is omitted. Remote
+              // transports use a URL, which may use environment variables.
+              const remote = ['http', 'streamable-http', 'sse', 'ws'].includes(serverConfig.type);
+              const field = remote ? 'url' : 'command';
+              if (typeof serverConfig[field] !== 'string' || !serverConfig[field].trim()) {
                 invalidServers++;
-                issues.push(`Missing command for ${serverName} in ${path.basename(configPath)}`);
+                issues.push(`Missing ${field} for ${serverName} in ${path.basename(configPath)}`);
                 continue;
               }
               
