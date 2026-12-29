@@ -34,7 +34,7 @@ Search for clinical trials using various query parameters and filters.
 | `query.term` | string | General full-text search | `breast cancer treatment` |
 | `filter.overallStatus` | string | Status-based filtering (comma-separated) | `RECRUITING,NOT_YET_RECRUITING` |
 | `filter.ids` | string | NCT ID intersection filtering (comma-separated) | `NCT04852770,NCT01728545` |
-| `filter.phase` | string | Study phase filtering | `PHASE1,PHASE2` |
+| `filter.advanced` | string | Advanced filter expression, used for study phase | `AREA[Phase](PHASE1 OR PHASE2)` |
 | `sort` | string | Result ordering | `LastUpdatePostDate:desc` |
 | `pageSize` | integer | Results per page (max 1000) | `100` |
 | `pageToken` | string | Pagination token from previous response | `<token>` |
@@ -182,7 +182,7 @@ Find trials testing a specific intervention or drug:
 ```python
 params = {
     "query.intr": "Pembrolizumab",
-    "filter.phase": "PHASE3",
+    "filter.advanced": "AREA[Phase]PHASE3",
     "pageSize": 50
 }
 
