@@ -253,9 +253,15 @@ graph LR
 
                 <h3>Step 3: Refactor it</h3>
 
-                <pre><code class="language-bash">/refactor-code src/billing/invoice.js: split calculateInvoice into pure functions for line totals, discounts and tax</code></pre>
+                <p>The command builds its branch name from what you type after it (<code>refactor/</code> plus the argument), so first say what you want in a normal message:</p>
 
-                <p>Claude reads the code and its callers, checks the tests and establishes a passing baseline before the first change. If coverage is missing, it writes tests that pin down today's behaviour first.</p>
+                <pre><code class="language-text">Next I want to refactor src/billing/invoice.js: split calculateInvoice into pure functions for line totals, discounts and tax. Behaviour must not change.</code></pre>
+
+                <p>Then run the command with a short name that is valid in a branch, without spaces or colons:</p>
+
+                <pre><code class="language-bash">/refactor-code invoice-totals</code></pre>
+
+                <p>Claude works on the branch <code>refactor/invoice-totals</code>. It reads the code and its callers, checks the tests and establishes a passing baseline before the first change. If coverage is missing, it writes tests that pin down today's behaviour first.</p>
 
                 <h3>Step 4: Let the hook check the commits</h3>
 
@@ -300,7 +306,7 @@ Commit messages must follow Conventional Commits:
 
                 <ul>
                     <li>The hook checks only what Claude runs, and only commits written as <code>git commit -m "..."</code> or with a heredoc. Commits you make in your own terminal, <code>git commit -am</code> and <code>git commit -F</code> pass through. If the rule must hold for everyone, add a commit lint check in CI as well.</li>
-                    <li>The command names its branch <code>refactor/</code> plus everything you typed. Say the branch name you want in the argument if you care about it.</li>
+                    <li>The command names its branch <code>refactor/</code> plus everything you typed, and git rejects branch names with spaces or colons. Keep the argument short, like <code>invoice-totals</code>, and put the details in the message before it.</li>
                     <li>The agent has <code>Bash</code>, so it can still write files through the shell. If you want a strictly read-only audit, remove <code>Bash</code> from the <code>tools</code> line in <code>.claude/agents/technical-debt-manager.md</code>; it will then rely on reading and searching only.</li>
                     <li>The numbers in the report (effort in days, severity scores) are estimates from a single scan. Use them to order the list, not as a commitment.</li>
                     <li>A hook script runs with your user's permissions. Read <code>.claude/hooks/conventional-commits.py</code> before you commit it for a team; it is about 80 lines.</li>
