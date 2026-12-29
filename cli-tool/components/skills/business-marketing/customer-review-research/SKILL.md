@@ -25,10 +25,11 @@ Accept reviews directly from the user:
 Proceed directly to analysis without requiring any external MCP or API token.
 
 ### Mode B: Optional Live Collection (via `web-data/apify` MCP)
-If the user wants live public reviews and has the `web-data/apify` MCP configured (`npx claude-code-templates@latest --mcp web-data/apify` with `APIFY_TOKEN`):
-1. Pick the matching public Actor from `references/apify-sources.md`.
-2. **Preview-first confirmation gate:** Before calling any Actor, display the exact Actor ID, target URLs/identifiers, item cap (default 50 reviews per target, max 100), date or star filters, and a `maxTotalChargeUsd` spend ceiling (default `USD 1` to `USD 2`). Wait for explicit user confirmation before running.
-3. Never print, log, or commit `APIFY_TOKEN`.
+If the user wants live public reviews and has the `web-data/apify` MCP configured (installed from this catalog, with `APIFY_TOKEN` set):
+1. Pick the matching public Actor from `references/apify-sources.md`. Live collection does not cover G2 or TrustRadius; use exports or pasted reviews for those.
+2. **Preview-first confirmation gate:** Before calling any Actor, display the exact Actor ID, target URLs/identifiers, item cap (default 50 reviews per target, max 100; Amazon gives at most 13 per product), date or star filters, and a `maxTotalChargeUsd` spend ceiling (default `USD 1` to `USD 2`). Wait for explicit user confirmation before running.
+   **Pass the cap outside the Actor input:** start the run with the generic `call-actor` tool and set the approved amount as a number in `callOptions.maxTotalChargeUsd`. Do not use a per-Actor tool for a paid run, and do not put the cap in the input JSON. If the connected server offers no way to set it, do not run. The cap covers the Actor's event charges; platform usage that an Actor bills separately comes on top.
+3. **Token setup:** the catalog entry installs with a placeholder token, and an exported `APIFY_TOKEN` does not replace it. Ask the user to set `APIFY_TOKEN` in the `apify` entry of `.mcp.json` to `${APIFY_TOKEN}` (or confirm they already have), with the variable exported before Claude Code starts. Never ask for, print, log, or commit the token.
 
 ## Workflow
 
@@ -55,5 +56,5 @@ If the user wants live public reviews and has the `web-data/apify` MCP configure
 ## Guardrails
 
 - Cite sample size and date window on every claim; do not present a 50-review sample as a full-market census.
-- Keep live collection bounded (default 50 reviews per target) and always confirm input parameters and `maxTotalChargeUsd` before calling any MCP tool.
+- Keep live collection bounded (default 50 reviews per target, or the Actor's lower limit) and always confirm input parameters and `maxTotalChargeUsd` before calling any MCP tool.
 - Exclude personally identifiable reviewer information (full names, emails, phone numbers) from the final brief.
