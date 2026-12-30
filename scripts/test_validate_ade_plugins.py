@@ -123,6 +123,7 @@ class ValidateAdePluginTest(unittest.TestCase):
         os.symlink('/etc/passwd', folder / 'link.lua')
         r = self.check(folder)
         self.assertTrue(any('run.sh' in e for e in r.errors))
+        self.assertTrue(any('only .lua, .json, .md, .txt, LICENSE and NOTICE files are allowed' in e for e in r.errors))
         self.assertTrue(any('symlinks' in e for e in r.errors))
 
     def test_readme_needs_install_line(self):
@@ -131,7 +132,7 @@ class ValidateAdePluginTest(unittest.TestCase):
         self.assertTrue(any('rex block new' in e for e in r.errors))
 
     def test_unknown_ade(self):
-        tmp = Path(tempfile.mkdtemp()) / 'orca' / 'demo'
+        tmp = Path(tempfile.mkdtemp()) / 'nope' / 'demo'
         tmp.mkdir(parents=True)
         r = self.check(tmp)
         self.assertTrue(any('unknown ADE' in e for e in r.errors))
@@ -141,6 +142,61 @@ class ValidateAdePluginTest(unittest.TestCase):
         self.assertTrue(folders)
         for f in folders:
             self.assertEqual(v.check_plugin(f, {}).errors, [], f.name)
+
+    def make_orca(self, manifest=None, catalog=None, readme=None, extra=None):
+        folder = Path(tempfile.mkdtemp()) / 'orca' / 'demo-theme'
+        (folder / 'themes').mkdir(parents=True)
+        base = {'name': 'demo-theme', 'version': '0.1.0', 'description': 'A small dark theme for the Orca app.', 'ade': 'orca',
+                'author': {'name': 'A Person'}, 'license': 'MIT'}
+        (folder / 'plugin.json').write_text(json.dumps(manifest or base))
+        om = {'manifestVersion': 2, 'id': 'demo-theme', 'version': '0.1.0', 'engines': {'orca': '>=1.4.246'},
+              'execution': 'data', 'contributes': {'themes': [{'id': 'demo', 'title': 'Demo', 'path': 'themes/dark.json'}]}}
+        (folder / 'orca-plugin.json').write_text(json.dumps(catalog or om))
+        (folder / 'themes' / 'dark.json').write_text('{"base":"dark","tokens":{"--background":"#000","--foreground":"#fff"}}')
+        (folder / 'README.md').write_text(readme if readme is not None else 'Install: npx claude-code-templates@latest --ade orca/demo-theme\n')
+        for name, content in (extra or {}).items():
+            (folder / name).write_text(content)
+        return folder
+
+    def test_orca_plugin_passes(self):
+        self.assertEqual(self.check(self.make_orca()).errors, [])
+
+    def test_orca_manifest_requirements(self):
+        folder = self.make_orca()
+        (folder / 'orca-plugin.json').unlink()
+        self.assertTrue(any('orca-plugin.json missing' in e for e in self.check(folder).errors))
+        om = {'manifestVersion': 2, 'id': 'other', 'version': '0.1.0', 'publisher': 'bad', 'execution': 'trusted-worker'}
+        errors = self.check(self.make_orca(catalog=om)).errors
+        self.assertTrue(any('id must equal' in e for e in errors), errors)
+        self.assertTrue(any('publisher must be omitted' in e for e in errors), errors)
+        self.assertTrue(any('run code yet' in e for e in errors), errors)
+
+    def test_orca_manifest_version_and_reserved_id_rules(self):
+        om = {'manifestVersion': 1, 'id': 'orca-demo', 'version': '9.9.9', 'publisher': 'bad', 'execution': 'data'}
+        errors = self.check(self.make_orca(catalog=om)).errors
+        self.assertTrue(any('manifestVersion must be 2' in e for e in errors), errors)
+        self.assertTrue(any('version must equal' in e for e in errors), errors)
+        self.assertTrue(any('must not start with "orca-"' in e for e in errors), errors)
+
+    def test_orca_contribution_paths_and_readme(self):
+        om = {'manifestVersion': 2, 'id': 'demo-theme', 'version': '0.1.0', 'execution': 'data',
+              'contributes': {'themes': [{'path': '../outside.json'}]}}
+        errors = self.check(self.make_orca(catalog=om, readme='no command')).errors
+        self.assertTrue(any('escapes plugin folder' in e for e in errors), errors)
+        self.assertTrue(any('install command' in e for e in errors), errors)
+
+    def test_orca_theme_contribution_must_be_json_and_under_16_kib(self):
+        om = {'manifestVersion': 2, 'id': 'demo-theme', 'version': '0.1.0', 'execution': 'data',
+              'contributes': {'themes': [{'path': 'themes/dark.json'}]}}
+        folder = self.make_orca(catalog=om)
+        (folder / 'themes' / 'dark.json').write_text('x' * (16 * 1024 + 1))
+        errors = self.check(folder).errors
+        self.assertTrue(any('not valid JSON' in e for e in errors), errors)
+        self.assertTrue(any('over 16 KiB' in e for e in errors), errors)
+
+    def test_orca_rejects_lua(self):
+        errors = self.check(self.make_orca(extra={'run.lua': 'return 1'})).errors
+        self.assertTrue(any('only .json, .md, .txt, LICENSE and NOTICE files are allowed' in e for e in errors))
 
 
 if __name__ == '__main__':

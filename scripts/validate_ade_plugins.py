@@ -41,11 +41,12 @@ ROOT = Path(__file__).resolve().parent.parent
 ADE_DIR = ROOT / 'cli-tool' / 'components' / 'ade'
 LUACHECKRC = ADE_DIR / '.luacheckrc'
 
-ADES = {'rex'}
+ADES = {'rex', 'orca'}
 NAME_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 SEMVER_RE = re.compile(r'^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$')
 LICENSES = {'MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'MPL-2.0', '0BSD', 'Unlicense'}
-REQUIRED = ('name', 'version', 'description', 'ade', 'module', 'minServer', 'blockTypes', 'author', 'license')
+COMMON_REQUIRED = ('name', 'version', 'description', 'ade', 'author', 'license')
+REX_REQUIRED = ('module', 'minServer', 'blockTypes')
 ALLOWED_SUFFIXES = {'.lua', '.json', '.md', '.txt'}
 ALLOWED_NAMES = {'LICENSE', 'NOTICE'}
 MAX_FILE = 200 * 1024
@@ -188,6 +189,66 @@ def plain_data(v, depth=0) -> bool:
     return False
 
 
+def check_orca_plugin(folder: Path, name: str, m: dict, res: Result) -> None:
+    manifest_path = folder / 'orca-plugin.json'
+    try:
+        om = json.loads(manifest_path.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        res.errors.append('orca-plugin.json missing')
+        om = {}
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        res.errors.append(f'orca-plugin.json does not parse: {e}')
+        om = {}
+    if not isinstance(om, dict):
+        res.errors.append('orca-plugin.json must be an object')
+        om = {}
+    if om.get('manifestVersion') != 2:
+        res.errors.append('orca-plugin.json: manifestVersion must be 2')
+    if om.get('id') != name:
+        res.errors.append(f'orca-plugin.json: id must equal plugin.json name "{name}"')
+    if om.get('version') != m.get('version'):
+        res.errors.append('orca-plugin.json: version must equal plugin.json version')
+    if 'publisher' in om:
+        res.errors.append('orca-plugin.json: publisher must be omitted')
+    if str(om.get('id', '')).startswith('orca-'):
+        res.errors.append('orca-plugin.json: id must not start with "orca-"')
+    if om.get('execution') != 'data':
+        res.errors.append('orca-plugin.json: catalog does not accept Orca plugins that run code yet; execution must be "data"')
+    contributes = om.get('contributes', {})
+    if isinstance(contributes, dict):
+        for kind, entries in contributes.items():
+            if not isinstance(entries, list):
+                res.errors.append(f'orca-plugin.json: contributes.{kind} must be a list')
+                continue
+            for entry in entries:
+                raw = entry.get('path') if isinstance(entry, dict) else None
+                if not isinstance(raw, str) or not raw:
+                    res.errors.append(f'orca-plugin.json: contributes.{kind} entry needs a path')
+                    continue
+                target = (folder / raw).resolve()
+                try:
+                    target.relative_to(folder.resolve())
+                except ValueError:
+                    res.errors.append(f'orca-plugin.json: contributes path escapes plugin folder: {raw}')
+                    continue
+                if not target.is_file():
+                    res.errors.append(f'orca-plugin.json: contributes path is missing: {raw}')
+                else:
+                    try:
+                        json.loads(target.read_text(encoding='utf-8'))
+                    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+                        res.errors.append(f'orca-plugin.json: contributes path is not valid JSON: {raw}: {e}')
+                    if kind == 'themes' and target.stat().st_size > 16 * 1024:
+                        res.errors.append(f'orca-plugin.json: theme file {raw} is over 16 KiB')
+    else:
+        res.errors.append('orca-plugin.json: contributes must be an object')
+    readme = folder / 'README.md'
+    if not readme.exists():
+        res.errors.append('README.md missing: the site shows it as the plugin page')
+    elif f'npx claude-code-templates@latest --ade orca/{name}' not in readme.read_text(encoding='utf-8', errors='replace'):
+        res.errors.append(f'README.md: show the install command "npx claude-code-templates@latest --ade orca/{name}"')
+
+
 def check_plugin(folder: Path, luacheck: dict) -> Result:
     res = Result(folder)
     ade, name = folder.parent.name, folder.name
@@ -208,8 +269,10 @@ def check_plugin(folder: Path, luacheck: dict) -> Result:
         files.append(p)
         size = p.stat().st_size
         total += size
-        if p.suffix not in ALLOWED_SUFFIXES and p.name not in ALLOWED_NAMES:
-            res.errors.append(f'{rel(p)}: only .lua, .json, .md, .txt, LICENSE and NOTICE files are allowed')
+        allowed_suffixes = ALLOWED_SUFFIXES if ade == 'rex' else {'.json', '.md', '.txt'}
+        if p.suffix not in allowed_suffixes and p.name not in ALLOWED_NAMES:
+            message = 'only .lua, .json, .md, .txt, LICENSE and NOTICE files are allowed' if ade == 'rex' else 'only .json, .md, .txt, LICENSE and NOTICE files are allowed'
+            res.errors.append(f'{rel(p)}: {message}')
         elif size > MAX_FILE:
             res.errors.append(f'{rel(p)}: {size} bytes, over the {MAX_FILE} byte limit')
         else:
@@ -235,7 +298,8 @@ def check_plugin(folder: Path, luacheck: dict) -> Result:
     if not isinstance(m, dict):
         res.errors.append('plugin.json must be an object')
         return res
-    for key in REQUIRED:
+    required = COMMON_REQUIRED + (REX_REQUIRED if ade == 'rex' else ())
+    for key in required:
         if key not in m or m[key] in (None, '', [], {}):
             res.errors.append(f'plugin.json: "{key}" is required')
     if m.get('name') and m['name'] != name:
@@ -259,6 +323,10 @@ def check_plugin(folder: Path, luacheck: dict) -> Result:
     author = m.get('author')
     if author and not (isinstance(author, str) or (isinstance(author, dict) and author.get('name'))):
         res.errors.append('plugin.json: author must be a name or { "name": ..., "url": ... }')
+
+    if ade == 'orca':
+        check_orca_plugin(folder, name, m, res)
+        return res
 
     block_types = m.get('blockTypes') or []
     if not isinstance(block_types, list) or not all(isinstance(b, str) for b in block_types):
