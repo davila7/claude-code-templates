@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "health-vietnam": {
+      "description": "Health Vietnam zero-auth Remote Streamable HTTP MCP server providing 12 read-only tools: 8-language medical guide search (vi, en, zh, th, id, lo, km, my), 2-level medical knowledge graph, ICD-10/WHO ATC hubs, 60 validated clinical calculators & methodology dossiers (WHO Asia-Pacific BMI/TDEE, AHA PREVENT 2024, CKD-EPI 2021 eGFR, FIB-4/FLI, HbA1c, Sampson-NIH 2020 lipids, blood pressure, pediatric dosing), 52 health quiz methodologies, and 134,700+ Vietnam medical/BHYT facilities. Free, educational reference only, Zero-PHI. Repo: https://github.com/healthvietnam/healthvietnam.com",
+      "type": "http",
+      "url": "https://healthvietnam.com/mcp"
+    }
+  }
+}
