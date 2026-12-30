@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "askpull": {
+      "description": "AskPull remote MCP server for checking what AI assistants say about a brand. Asks Doubao, DeepSeek, Yuanbao, Qwen, Kimi, ERNIE, ChatGPT, Gemini, Perplexity, Google AI Overviews and other AI platforms a question, returns the answers with their cited sources, and works out mention and citation rates. Hosted at https://mcp.askpull.app/mcp (nothing runs locally); questions are sent to AskPull and reach the platforms you choose through third-party service providers or official APIs. Sign in with OAuth from /mcp in Claude Code. Listing platforms and prices is free and needs no account; collected answers are charged per valid answer from a prepaid balance and need a price limit. Quotes, reports and failed captures are free.",
+      "type": "http",
+      "url": "https://mcp.askpull.app/mcp"
+    }
+  }
+}
