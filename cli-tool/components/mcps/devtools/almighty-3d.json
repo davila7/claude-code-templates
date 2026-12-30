@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "almighty-3d": {
+      "description": "Keyless remote Streamable HTTP MCP server for 3D game asset pipelines (GLB, FBX, USDZ, VRM, Mixamo), verified Godot 4/Unity/Unreal Engine 5/Babylon.js/three.js animation import code, 25+ local zero-upload browser 3D tools, public 3D model search, and Almighty Studio prompt preparation. Read-only, no API key or sign-in required.",
+      "type": "http",
+      "url": "https://almighty.you/api/mcp"
+    }
+  }
+}
