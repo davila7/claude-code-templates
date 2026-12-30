@@ -307,8 +307,7 @@ function buildScript(props: ComponentTerminalProps): Step[] {
         { kind: 'out', text: `   Added rex.plugin { name = "${name}" } to init.lua; rex config reload`, tone: 'gray' },
       );
       run.push(
-        { kind: 'cmd', text: `rex block new com.aitmpl.${name}.board` },
-        { kind: 'out', text: `⏺ ${title} opens as a block in your Rex window`, tone: 'green' },
+        { kind: 'out', text: `⏺ ${title} opens next to this terminal`, tone: 'green' },
       );
       break;
 
