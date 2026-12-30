@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "aitmpl-theme",
+  "name": "aitmpl Theme",
+  "version": "0.1.0",
+  "description": "A dark Orca app theme using the aitmpl.com palette.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "aitmpl-dark",
+        "title": "aitmpl Dark",
+        "path": "themes/dark.json"
+      }
+    ]
+  }
+}
