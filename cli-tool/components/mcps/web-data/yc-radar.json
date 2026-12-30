@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "yc-radar": {
+      "description": "YC-Radar remote Streamable HTTP MCP server for sub-3ms search across 6,425+ Y Combinator startups through W26/W27, cohort-level batch analytics, live founder LinkedIn/X profiles & bios, and salary/equity-banded open jobs. Hosted at https://r7ai.xyz/yc/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/yc-radar. MIT open-source CLI & Docker stdio MCP: https://github.com/R7lab/yc-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/yc/api/mcp"
+    }
+  }
+}
