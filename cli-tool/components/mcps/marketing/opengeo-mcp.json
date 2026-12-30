@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "opengeo": {
+      "description": "Check what AI answer bots can read on a public web page: robots.txt rules, noindex, server-rendered copy and pricing, canonical, and JSON-LD. Compare two pages side by side. Read-only, no API key. Docs: https://getopengeo.com/mcp",
+      "type": "http",
+      "url": "https://mcp.getopengeo.com/mcp"
+    }
+  }
+}
