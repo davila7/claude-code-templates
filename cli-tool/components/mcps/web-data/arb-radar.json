@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "arb-radar": {
+      "description": "ARB-Radar remote Streamable HTTP MCP server for sub-5ms normalized prediction market quotes across Kalshi v2, Polymarket Gamma, and Manifold Markets, semantically matched cross-venue YES probability arbitrage spreads, and live Kalshi v2 L2 binary orderbook depth & spread bps. Hosted at https://r7ai.xyz/arb/api/mcp (nothing runs locally), read-only, free up to 30 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/arb-radar. MIT open-source CLI & Docker stdio MCP: https://github.com/R7lab/arb-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/arb/api/mcp"
+    }
+  }
+}
