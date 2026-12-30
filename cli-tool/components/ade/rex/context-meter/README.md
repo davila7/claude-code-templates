@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block with every Claude Code session a
 
 ```bash
 npx claude-code-templates@latest --ade rex/context-meter
-rex block new com.aitmpl.context-meter.meter
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Context Meter", or `rex block new com.aitmpl.context-meter.meter`.
 
 Needs **Rex Server 1.1 or later** on macOS or Linux (the boards call `sh`, `find`, `curl`, `git` or `gh`). Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 
@@ -25,7 +26,7 @@ It reads the transcripts Claude Code keeps under `~/.claude/projects` (or `$CLAU
 | Key | Action |
 | --- | --- |
 | `j` / `k`, arrows | Move |
-| `enter` | Focus the session's terminal |
+| `enter` | Focus the session's terminal. If its pane was closed, it comes back beside the meter |
 | `c` | Type `/compact` in that terminal without pressing Enter: you send it. Refused when the match is a guess (several sessions in one folder, or no `claude` process) |
 | `g` | Refresh now |
 

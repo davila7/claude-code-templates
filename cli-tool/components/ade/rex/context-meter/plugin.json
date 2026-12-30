@@ -1,6 +1,6 @@
 {
   "name": "context-meter",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "A Rex block with every Claude Code session active on this machine: how full its context window is, the share of the prompt served from cache, the model and the terminal that runs it. Enter jumps to that terminal.",
   "ade": "rex",
   "module": "context-meter",
