@@ -164,8 +164,14 @@ async function resolveItems(items, options = {}) {
   return rewritten;
 }
 
+// Normalize both sides for matching, leaving the displayed text and install paths intact.
+function searchText(value) {
+  return String(value ?? '').toLowerCase().normalize('NFC');
+}
+
 function queryWords(query) {
-  return String(query || '').toLowerCase().split(/[^a-z0-9.+#-]+/).filter(Boolean);
+  // Keep combining marks and the punctuation in names like C++, C# and .NET.
+  return searchText(query).split(/[^\p{L}\p{M}\p{N}.+#-]+/u).filter(Boolean);
 }
 
 /**
@@ -174,11 +180,11 @@ function queryWords(query) {
  * description hit. Returns 0 for no match.
  */
 function scoreComponent(component, words) {
-  const name = component.name.toLowerCase();
+  const name = searchText(component.name);
   const nameWords = name.split('-');
-  const path = installPath(component).toLowerCase();
-  const keywords = (component.keywords || []).map(k => String(k).toLowerCase());
-  const description = String(component.description || '').toLowerCase();
+  const path = searchText(installPath(component));
+  const keywords = (component.keywords || []).map(searchText);
+  const description = searchText(component.description);
   let score = 0;
   for (const word of words) {
     let best = 0;
