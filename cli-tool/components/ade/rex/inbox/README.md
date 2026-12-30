@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block that collects the desktop notifi
 
 ```bash
 npx claude-code-templates@latest --ade rex/inbox
-rex block new com.aitmpl.inbox.inbox
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Inbox", or `rex block new com.aitmpl.inbox.inbox`.
 
 Needs **Rex Server 1.1 or later** on macOS or Linux (the boards call `sh`, `find`, `curl`, `git` or `gh`). Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 

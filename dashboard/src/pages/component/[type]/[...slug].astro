@@ -828,7 +828,7 @@ const componentSchema = component
                 <div data-ade-note class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-4 py-2.5 text-[12px] text-[var(--color-text-secondary)]">
                   <strong class="text-[var(--color-text-primary)]">Rex plugin.</strong> A Lua block for <a href="https://www.superlogical.com/rex" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-[var(--color-text-primary)]">Rex</a>, the terminal from Superlogical, not a Claude Code component. It needs Rex Server {adeMeta?.minServer ?? '1.1.0'} or later (preview channel until 1.1 ships). The CLI writes it to Rex's config folder, adds one <code>rex.plugin</code> line to <code>init.lua</code> and reloads the config.
                   {adeMeta?.blockTypes?.length > 0 && (
-                    <span> Open it with <code>rex block new {adeMeta.blockTypes[0]}</code>.</span>
+                    <span> Run it in a Rex terminal and the block opens beside it; to open it again, use Shift+Cmd+P in Rex or <code>rex block new {adeMeta.blockTypes[0]}</code>.</span>
                   )}
                 </div>
               )}

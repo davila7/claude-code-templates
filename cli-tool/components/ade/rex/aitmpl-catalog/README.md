@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block to search the [aitmpl.com](https
 
 ```bash
 npx claude-code-templates@latest --ade rex/aitmpl-catalog
-rex block new com.aitmpl.aitmpl-catalog.search
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open aitmpl Catalog", or `rex block new com.aitmpl.aitmpl-catalog.search`.
 
 Needs **Rex Server 1.1 or later** on macOS or Linux (the boards call `sh`, `find`, `curl`, `git` or `gh`). Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 
@@ -28,8 +29,8 @@ It downloads the public [Catalog API v1](https://www.aitmpl.com/developers/catal
 | `/` or `i` | Search |
 | `tab` / `shift+tab` | Filter by type |
 | `j` / `k`, arrows | Move |
-| `enter` | Type `npx claude-code-templates@latest --<type> <path> --yes` into the target terminal (no Enter) |
-| `t` | Change the target terminal |
+| `enter` | Type `npx claude-code-templates@latest --<type> <path> --yes` into the target terminal (no Enter) and focus it |
+| `t` | Change the target terminal (by default, the first one at a shell prompt) |
 | `o` | Open the component's page |
 | `r` | Download the catalog again |
 

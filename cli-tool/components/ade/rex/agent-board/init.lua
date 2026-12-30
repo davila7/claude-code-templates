@@ -40,6 +40,15 @@ local function age(updated_at)
   return math.floor(s / 3600) .. "h"
 end
 
+-- Rex labels every new terminal "shell", so a terminal without a label of its own
+-- goes by the folder its program runs in.
+local function name_of(b, handle)
+  if b.label and b.label ~= "" and b.label ~= "shell" then return b.label end
+  local p = handle:process{}
+  local cwd = p and p.foreground and p.foreground.cwd
+  return cwd and cwd:match("([^/\\]+)[/\\]*$") or b.label or ""
+end
+
 -- Reads the session's terminals and their Program Status records.
 local function scan(self)
   local me = rex.block(self.id)
@@ -51,13 +60,16 @@ local function scan(self)
     if b.block_id ~= self.id and flavor:find("^com%.superlogical%.terminal") then
       local handle = rex.block(b.block_id)
       local status = handle and handle:program_status{}
-      for _, r in ipairs(status and status.records or {}) do
+      local records = status and status.records or {}
+      local name = records[1] and name_of(b, handle)
+      for _, r in ipairs(records) do
         if ORDER[r.state] then
           rows[#rows + 1] = {
             key = b.block_id .. "|" .. tostring(r.id or "") .. "|" .. tostring(r.app or ""),
             record_id = r.id,
             block_id = b.block_id,
-            label = b.label or "",
+            label = name,
+            detached = b.placement == "detached",
             app = r.effective_app or r.app or "?",
             state = r.state,
             kind = r.kind,
@@ -164,12 +176,27 @@ function Board.keys:k() if self.sel > 1 then self.sel = self.sel - 1 end end
 Board.keys.down = Board.keys.j
 Board.keys.up = Board.keys.k
 
+-- Focus a terminal of this session. One without a pane (detached: its pane was
+-- closed and the program kept running) is first placed beside this block.
+local function focus_terminal(self, block_id)
+  local session = rex.block(self.id).session_id
+  local listed = rex.session.list_blocks{ session_id = session }
+  for _, b in ipairs(listed and listed.blocks or {}) do
+    if b.block_id == block_id and b.placement == "detached" then
+      local moved, err = rex.session.move_block{
+        session_id = session, block_id = block_id, anchor_block_id = self.id, side = "before",
+      }
+      if not moved then return nil, err end
+    end
+  end
+  return rex.session.focus_block{ session_id = session, block_id = block_id }
+end
+
 -- Enter: focus the agent's terminal.
 Board.keys.enter = function(self)
   local row = current(self)
   if not row then return end
-  local me = rex.block(self.id)
-  local ok, err = rex.session.focus_block{ session_id = me.session_id, block_id = row.block_id }
+  local ok, err = focus_terminal(self, row.block_id)
   if not ok then flash(self, "Could not focus: " .. tostring(err)) end
 end
 
@@ -259,13 +286,15 @@ function Board:draw(screen)
   for i = self.top, math.min(#self.rows, self.top + visible - 1) do
     local row = self.rows[i]
     local style = STATE_STYLE[row.state]
-    local head = string.format("%s %-10s %-14s %-8s", MARK[row.state], rex.text.truncate(row.app, 10),
-      rex.text.truncate(row.label, 14), row.state)
+    local head = string.format("%s %s  %s  %-8s", MARK[row.state], pad(rex.text.truncate(row.app, 11), 11),
+      pad(rex.text.truncate(row.label, 22), 22), row.state)
     local when = age(row.updated_at)
     local room = math.max(0, width - rex.text.width(head) - #when - 4)
-    local msg = rex.text.truncate(row.msg, room)
+    local note = row.msg
+    if note == "" and row.detached then note = "no pane: enter brings it back" end
+    local msg = rex.text.truncate(note, room)
     if i == self.sel then
-      frame:print(1, y, selected(pad(head .. "  " .. msg, width - #when - 1)), " ", dim(when))
+      frame:print(1, y, selected(pad(head .. "  " .. msg, width - #when) .. when))
     else
       frame:print(1, y, style(head), "  ", msg)
       frame:print_right(y, dim(when))

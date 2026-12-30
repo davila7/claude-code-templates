@@ -65,10 +65,10 @@ local function label_of(self, block_id)
   return self.labels[block_id] or "?"
 end
 
--- Terminals are muted by label; one with no label by its block id, so muting
+-- Terminals are muted by label; one with no label of its own ("shell" is Rex's default) by its block id, so muting
 -- one unlabeled terminal does not mute all of them.
 local function mute_key(it)
-  if it.label and it.label ~= "" and it.label ~= "?" then return it.label end
+  if it.label and it.label ~= "" and it.label ~= "?" and it.label ~= "shell" then return it.label end
   return "block:" .. tostring(it.block_id)
 end
 
@@ -165,13 +165,28 @@ function Inbox.keys:k() move(self, -1) end
 Inbox.keys.down = Inbox.keys.j
 Inbox.keys.up = Inbox.keys.k
 
+-- Focus a terminal of this session. One without a pane (detached: its pane was
+-- closed and the program kept running) is first placed beside this block.
+local function focus_terminal(self, block_id)
+  local session = rex.block(self.id).session_id
+  local listed = rex.session.list_blocks{ session_id = session }
+  for _, b in ipairs(listed and listed.blocks or {}) do
+    if b.block_id == block_id and b.placement == "detached" then
+      local moved, err = rex.session.move_block{
+        session_id = session, block_id = block_id, anchor_block_id = self.id, side = "before",
+      }
+      if not moved then return nil, err end
+    end
+  end
+  return rex.session.focus_block{ session_id = session, block_id = block_id }
+end
+
 Inbox.keys.enter = function(self)
   local it = current(self)
   if not it then return end
   it.read = true
   save(self)
-  local me = rex.block(self.id)
-  local ok, err = rex.session.focus_block{ session_id = me.session_id, block_id = it.block_id }
+  local ok, err = focus_terminal(self, it.block_id)
   if not ok then flash(self, "That terminal is gone: " .. tostring(err)) end
 end
 
