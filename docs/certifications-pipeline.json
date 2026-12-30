@@ -67,12 +67,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Foundations",
-          "Large Language Models",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-foundations-dnq5w",
@@ -87,11 +82,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Applied AI",
-          "Workflows",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-applied-ai-foundations-szsmv",
@@ -106,11 +97,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Agents",
-          "Workflows",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-agents-and-workflows-y0qoc",
@@ -125,10 +112,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Solutions"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scope-ai-solutions-kjplw",
@@ -143,10 +127,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Applications"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-evaluate-ai-applications-pxds7",
@@ -161,10 +142,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Agentic Systems"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-design-and-build-agentic-systems-k5uke",
@@ -179,9 +157,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Retrieval-Augmented Generation"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-build-with-retrieval-augmented-generation-2v6xg",
@@ -196,10 +172,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Application Performance"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-optimize-ai-application-performance-1k50h",
@@ -214,9 +187,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-get-started-with-codex-jkhsq",
@@ -231,10 +202,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex",
-          "Workflows"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-extend-codex-workflows-4e61p",
@@ -249,10 +217,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex",
-          "Governed Teams"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-scale-codex-across-teams-and-systems-jr83a",
@@ -267,10 +232,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Leadership"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-leadership-kaf7k",
@@ -285,11 +247,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-educators-lc8j1",
@@ -304,11 +262,7 @@
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "ChatGPT"
-        ],
+        "topics": [],
         "source": "openai-academy",
         "price": null,
         "id": "openai-ai-for-college-students-gxgmr",
