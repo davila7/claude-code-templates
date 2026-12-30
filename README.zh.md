@@ -174,6 +174,10 @@ CLI 还内置三款本地工具。其中两款仪表盘默认仅监听 `127.0.0.
 
 ### 赞助商
 
+![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_f4aee50d7a50b72f154f21d1d4c4a317>)
+
 <p align="center">
   <a href="https://z.ai/subscribe?ic=8JVLJQFSKB&utm_source=github&utm_medium=badge&utm_campaign=readme"><img src="https://img.shields.io/badge/Z.AI-sponsor-2563eb?style=for-the-badge" alt="Z.AI" /></a>
   &nbsp;
