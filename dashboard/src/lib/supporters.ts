@@ -38,16 +38,6 @@ export const SUPPORT_PROGRAMS: SupportProgram[] = [
     icon: '/supporters/zai.svg',
   },
   {
-    org: 'Exa',
-    program: 'Exa for Open Source',
-    kind: 'Open source program',
-    description: 'Search API credits for open source projects from Exa, the search engine for AI.',
-    url: 'https://exa.ai',
-    linkLabel: 'exa.ai',
-    // Official mark from Exa's program email (exa.imgix.net/site/brand/exa-mark-email.png), vendored so the page doesn't hotlink it.
-    icon: '/supporters/exa.png',
-  },
-  {
     org: 'Anthropic',
     program: 'Claude for Open Source',
     kind: 'Open source program',
@@ -88,5 +78,17 @@ export const SUPPORT_PROGRAMS: SupportProgram[] = [
     linkLabel: 'neon.tech',
     icon: 'https://neon.tech/favicon/favicon.svg',
     footerLabel: 'Neon',
+  },
+  {
+    org: 'Exa',
+    program: 'Exa for Open Source',
+    kind: 'Open source program',
+    description: 'Search API credits for open source projects from Exa, the search engine for AI.',
+    url: 'https://exa.ai',
+    linkLabel: 'exa.ai',
+    // Official mark from exa.ai's header, vendored so the page doesn't hotlink it.
+    icon: '/supporters/exa.svg',
+    monochrome: true,
+    footerLabel: 'Exa',
   },
 ];
