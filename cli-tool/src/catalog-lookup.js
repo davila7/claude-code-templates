@@ -170,8 +170,9 @@ function searchText(value) {
 }
 
 function queryWords(query) {
-  // Keep combining marks and the punctuation in names like C++, C# and .NET.
-  return searchText(query).split(/[^\p{L}\p{M}\p{N}.+#-]+/u).filter(Boolean);
+  // Keep marks attached to letters or numbers, never an emoji's orphaned
+  // variation selector. Preserve the punctuation in C++, C# and .NET.
+  return searchText(query).match(/(?:[\p{L}\p{N}]\p{M}*|[.+#-])+/gu) || [];
 }
 
 /**

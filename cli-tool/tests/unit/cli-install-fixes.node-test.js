@@ -231,6 +231,20 @@ test('runSearch keeps non-Latin terms on their own and alongside ASCII terms', a
   assert.equal(searchCatalog('PDF 不存在', catalog).total, 0);
 });
 
+test('runSearch ignores detached marks left behind by emoji', async () => {
+  const catalog = { skills: [component('skills', 'documents/pdf')] };
+  const lines = [];
+  let loads = 0;
+  const options = {
+    load: async () => { loads++; return catalog; },
+    log: line => lines.push(line)
+  };
+  assert.equal(await runSearch('PDF ✍\uFE0F', options), 1);
+  assert.equal(await runSearch('✍\uFE0F', options), 0);
+  assert.equal(loads, 1);
+  assert.match(lines.at(-1), /^Usage:/);
+});
+
 test('searchCatalog compares canonically equivalent Unicode without changing install paths', () => {
   const catalog = { skills: [
     component('skills', 'docs/café', { keywords: ['re\u0301sume\u0301'] }),
