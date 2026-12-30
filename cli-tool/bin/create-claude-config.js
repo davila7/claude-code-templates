@@ -56,7 +56,7 @@ program.action(async (options) => {
     // Component installs print their own one-line header (src/install-ui.js),
     // and a removed flag prints only its replacement.
     const isComponentInstall = Boolean(options.agent || options.command || options.mcp || options.setting ||
-                                       options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin);
+                                       options.hook || options.skill || options.loop || options.mod || options.functionHook || options.plugin || options.ade);
     const isQuietCommand = isComponentInstall || options.try || options.search !== undefined || findRemovedCommands(options).length > 0;
 
     // No arguments opens the catalog browser, which prints its own header

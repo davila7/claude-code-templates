@@ -156,12 +156,13 @@ local function start_runner(self)
     return false
   end
   local before = block_set(self)
+  -- interactive: read ~/.zshrc too, where nvm and most installers put the program's folder on PATH.
   local me = rex.block(self.id)
   local res, err = rex.session.new_split{
     session_id = me.session_id, anchor_id = self.id, direction = "horizontal", side = "after",
     ratio = 0.55, focus = false,
     layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell",
-      options = { command = { "sh", "-c", runner_script(self.command) }, cwd = self.dir } },
+      options = { command = { "sh", "-c", runner_script(self.command) }, cwd = self.dir, interactive = true } },
   }
   if not res then self.error = "Could not open the test terminal: " .. tostring(err) return false end
   self.state.runner = (type(res) == "table" and (res.block_id or (res.block and res.block.block_id))) or find_new_block(before, block_set(self))
@@ -315,7 +316,7 @@ Tests.keys.enter = function(self)
   local me = rex.block(self.id)
   local res, err = rex.session.new_split{
     session_id = me.session_id, anchor_id = self.id, direction = "vertical", side = "after", ratio = 0.6, focus = true,
-    layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = { command = argv, cwd = self.dir } },
+    layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = { command = argv, cwd = self.dir, interactive = true } },
   }
   if not res then flash(self, "Could not open the agent: " .. tostring(err)) end
 end
