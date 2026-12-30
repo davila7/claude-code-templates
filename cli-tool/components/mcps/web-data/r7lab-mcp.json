@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "r7lab-mcp": {
+      "description": "R7Lab remote Streamable HTTP MCP server providing 8 read-only web and market intelligence tools: App/Play/Chrome Web Store search & MV3 manifest audits, 6,425+ Y Combinator startups, Korean Kimchi Premium & perp funding, Musinsa rankings, Naver Blog & KRX equities, TrustMRR verified SaaS revenue, Kalshi/Polymarket/Manifold spreads, and GEO/AEO & Post-Quantum TLS audits. Hosted at https://r7ai.xyz/mcp (nothing runs locally); free up to 15 calls/hour without an API key, with optional x402 pay-per-call overflow. Official MCP Registry: io.github.R7lab/r7lab-mcp-actors. Docs: https://github.com/R7lab/r7lab-mcp-actors",
+      "type": "http",
+      "url": "https://r7ai.xyz/mcp"
+    }
+  }
+}
