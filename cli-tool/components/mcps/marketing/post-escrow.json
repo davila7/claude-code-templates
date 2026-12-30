@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "post-escrow": {
+      "description": "PostEscrow: Direct-publisher guest posts backed by 12-month live escrow. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://postescrow.com/connect",
+      "type": "http",
+      "url": "https://postescrow.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "post-escrow": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your PostEscrow workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "search_publishers",
+        "title": "Search Direct Publishers",
+        "description": "Filter PostEscrow's vetted direct-publisher roster by niche, minimum Domain Rating (DR), and maximum price in USD.",
+        "readOnly": true
+      },
+      {
+        "name": "order_guest_post",
+        "title": "Order Editorial Guest Post (12-Month Escrow)",
+        "description": "Charges the publisher fee into 12-month takedown escrow, creates a tracked placement order, and dispatches direct-publisher editorial fulfillment.",
+        "readOnly": false
+      },
+      {
+        "name": "verify_placement_live",
+        "title": "Verify Placement Live (HTTP & Dofollow Check)",
+        "description": "Fetches the live guest post URL to verify HTTP 200 status, presence of the target URL and anchor text, and that the link is dofollow (not rel=\"nofollow\"). In sandbox mode, simulates verification and supports simulate_takedown to test takedown detection.",
+        "readOnly": false
+      },
+      {
+        "name": "claim_takedown_protection",
+        "title": "Claim 12-Month Escrow Takedown Protection",
+        "description": "Requires a confirmed takedown from verify_placement_live within the past 24 hours and active 12-month escrow. Refunds credits or queues a replacement placement.",
+        "readOnly": false
+      },
+      {
+        "name": "get_placement_status",
+        "title": "Get Placement Status",
+        "description": "Returns detailed status, live URL, 12-month escrow window, verification results, and claim status for a guest post placement.",
+        "readOnly": true
+      },
+      {
+        "name": "list_placements",
+        "title": "List Placements",
+        "description": "Lists recent PostEscrow guest post placements in the current workspace.",
+        "readOnly": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "share-my-report": {
+      "description": "ShareMyReport: Turn HTML reports, proposals, and styled Markdown documents into live tracked web pages. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://sharemyreport.com/connect",
+      "type": "http",
+      "url": "https://sharemyreport.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "share-my-report": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your ShareMyReport workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "publish_page",
+        "title": "Publish Hosted Page",
+        "description": "Publishes an HTML report, proposal, or styled Markdown document to a live hosted URL with optional password gate, expiration window, view tracking, and optional lead capture ($1.00 workspace credit).",
+        "readOnly": false
+      },
+      {
+        "name": "get_page_analytics",
+        "title": "Get Page Analytics",
+        "description": "Returns total view count, last viewed timestamp, recent view events, captured leads, and live URL for a published page.",
+        "readOnly": true
+      },
+      {
+        "name": "update_page",
+        "title": "Update Hosted Page",
+        "description": "Updates the title, HTML or Markdown content, password gate, expiration, or lead capture settings of an existing hosted page.",
+        "readOnly": false
+      },
+      {
+        "name": "list_pages",
+        "title": "List Hosted Pages",
+        "description": "Lists published pages in your workspace with live URLs, view counts, and last viewed timestamps.",
+        "readOnly": true
+      },
+      {
+        "name": "delete_page",
+        "title": "Delete Hosted Page",
+        "description": "Permanently deletes a hosted page and takes its live URL offline.",
+        "readOnly": false
+      }
+    ]
+  }
+}

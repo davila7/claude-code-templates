@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "print-drop": {
+      "description": "PrintDropHQ: Preflight, print, and ship menus, flyers, posters, stickers, business cards, and booklets. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://printdrophq.com/connect",
+      "type": "http",
+      "url": "https://printdrophq.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "print-drop": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your PrintDropHQ workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_print_products",
+        "title": "List Commercial Print Products",
+        "description": "Returns all PrintDropHQ commercial print products (laminated menus, flyers, posters, vinyl stickers, business cards, bound booklets) with trim sizes, bleed requirements, paper stock, and sample delivered pricing.",
+        "readOnly": true
+      },
+      {
+        "name": "preflight_print_file",
+        "title": "Preflight Print File & Quote",
+        "description": "Runs real 300 DPI and bleed preflight validation on artwork pixel dimensions for a selected print product and returns an exact delivered price quote.",
+        "readOnly": true
+      },
+      {
+        "name": "create_print_order",
+        "title": "Create Commercial Print Order",
+        "description": "Runs real 300 DPI / bleed preflight on your artwork, charges the exact delivered quote in credits, and queues the job in PrintDropHQ's direct print-shop fulfillment desk.",
+        "readOnly": false
+      },
+      {
+        "name": "get_print_order",
+        "title": "Get Print Order",
+        "description": "Returns preflight results, production status, shipping details, and tracking proof for a print order.",
+        "readOnly": true
+      },
+      {
+        "name": "list_print_orders",
+        "title": "List Print Orders",
+        "description": "Lists recent commercial print orders placed in your PrintDropHQ workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_print_order",
+        "title": "Cancel Print Order",
+        "description": "Cancels a print order before the press run starts and refunds the full credit charge back to your workspace balance.",
+        "readOnly": false
+      }
+    ]
+  }
+}

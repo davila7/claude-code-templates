@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "book-with-human": {
+      "description": "BookWithHuman: Real human assistants call venues that do not offer online booking and lock in your slot. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://bookwithhuman.com/connect",
+      "type": "http",
+      "url": "https://bookwithhuman.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "book-with-human": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your BookWithHuman workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "request_appointment_booking",
+        "title": "Request Human Appointment Booking",
+        "description": "Dispatches a BookWithHuman Desk booking specialist to phone a dentist, doctor, mechanic, veterinarian, salon, or non-OpenTable restaurant to reserve your appointment and deliver an .ics calendar invite. Costs $5 in workspace credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_booking_status",
+        "title": "Get Booking Status",
+        "description": "Returns the current status, preferred windows, confirmed appointment slot, and RFC 5545 .ics calendar string once confirmed.",
+        "readOnly": true
+      },
+      {
+        "name": "list_bookings",
+        "title": "List Appointment Bookings",
+        "description": "Lists your workspace's recent appointment booking requests.",
+        "readOnly": true
+      },
+      {
+        "name": "update_time_windows",
+        "title": "Update Preferred Time Windows",
+        "description": "Replaces the preferred date/time windows on an open booking request before confirmation.",
+        "readOnly": false
+      },
+      {
+        "name": "cancel_booking_request",
+        "title": "Cancel Booking Request",
+        "description": "Cancels a pending appointment booking request. Automatically refunds $5 credit if the slot has not yet been confirmed.",
+        "readOnly": false
+      }
+    ]
+  }
+}

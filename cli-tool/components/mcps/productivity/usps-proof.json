@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "usps-proof": {
+      "description": "MailProof: Send physical USPS First-Class and Certified Mail with Return Receipt directly from chat. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://mailproofhq.com/connect",
+      "type": "http",
+      "url": "https://mailproofhq.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "usps-proof": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your MailProof workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_letter_pdf",
+        "title": "Preview USPS Letter PDF Proof",
+        "description": "Validates sender and recipient US addresses, generates a real USPS #10 double-window envelope PDF proof, and returns page count, proof PDF URL, and exact credit cost ($3.99 First-Class or $16.99 Certified w/ Return Receipt).",
+        "readOnly": false
+      },
+      {
+        "name": "send_physical_mail",
+        "title": "Send Physical USPS Mail",
+        "description": "Generates a USPS #10 double-window letter PDF and dispatches it via USPS First-Class Mail ($3.99) or USPS Certified Mail with Electronic Return Receipt ($16.99) through the MailProof Mailroom.",
+        "readOnly": false
+      },
+      {
+        "name": "get_mail_status",
+        "title": "Get Physical Mail Status",
+        "description": "Returns current mailroom/USPS tracking status, USPS tracking number, proof PDF URL, return receipt status, and delivery proof for a mailing.",
+        "readOnly": true
+      },
+      {
+        "name": "list_mailings",
+        "title": "List Physical Mailings",
+        "description": "Lists physical USPS mailings submitted from your workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_mailing",
+        "title": "Cancel Pending Mailing",
+        "description": "Cancels a physical mailing before mailroom dispatch and refunds the exact workspace credits charged.",
+        "readOnly": false
+      }
+    ]
+  }
+}

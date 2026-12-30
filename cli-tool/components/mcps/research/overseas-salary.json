@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "overseas-salary": {
+      "description": "OverseasSalary: Global 2026 offshore salary benchmark estimates and hiring plans. Remote Streamable HTTP MCP server with OAuth 2.1 + PKCE and RFC 7591 dynamic client registration. After installing, run /mcp and sign in via browser. Docs: https://overseassalary.com/connect",
+      "type": "http",
+      "url": "https://overseassalary.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "overseas-salary": [
+      {
+        "name": "get_account",
+        "title": "Get Account & Credit Balance",
+        "description": "Returns your OverseasSalary workspace status, remaining credit balance, sandbox status, and dashboard link.",
+        "readOnly": true
+      },
+      {
+        "name": "list_roles_and_regions",
+        "title": "List Benchmarked Roles & Regions",
+        "description": "Returns all 18 AI-native roles and 4 global offshore hiring regions (Philippines, Latin America, South Africa, Eastern Europe) in the independent 2026 global compensation benchmark dataset.",
+        "readOnly": true
+      },
+      {
+        "name": "get_salary_benchmark",
+        "title": "Get Offshore Salary Benchmark",
+        "description": "Returns monthly USD compensation bands (p25, p50, p75), typical US equivalent compensation, estimated annual savings, hiring turnaround days, and timezone overlap notes for a specific role, region, and seniority.",
+        "readOnly": true
+      },
+      {
+        "name": "compare_regions",
+        "title": "Compare Regions Side-by-Side",
+        "description": "Compares monthly USD compensation (p25/p50/p75), annual savings vs US, English proficiency, timezone overlap, and hiring turnaround days across Philippines, Latin America, South Africa, and Eastern Europe for a role.",
+        "readOnly": true
+      },
+      {
+        "name": "estimate_team_savings",
+        "title": "Estimate Offshore Team Savings",
+        "description": "Calculates total monthly and annual US vs offshore compensation and net annual savings for a planned multi-role team.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_hiring_plan_report",
+        "title": "Generate Full Multi-Role Hiring Plan Report",
+        "description": "Generates a hiring plan with regional recommendations, p25/p50/p75 budgets, a phased timeline, and screening criteria for each role ($2.00 workspace credit).",
+        "readOnly": false
+      }
+    ]
+  }
+}
