@@ -1,6 +1,6 @@
 {
   "name": "test-watch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Rex block that runs your tests in a terminal beside it, again on every file change, and lists the failures. Enter opens Claude Code with the test output to fix the selected failure.",
   "ade": "rex",
   "module": "test-watch",

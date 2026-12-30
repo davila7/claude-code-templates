@@ -4,8 +4,9 @@ A [Rex](https://www.superlogical.com/rex) block with the latest GitHub Actions r
 
 ```bash
 npx claude-code-templates@latest --ade rex/deploys-ci
-rex block new com.aitmpl.deploys-ci.board
 ```
+
+Run it in a Rex terminal and the block opens beside it. To open it again: Shift+Cmd+P in Rex, "Open Deploys CI", or `rex block new com.aitmpl.deploys-ci.board`.
 
 Needs **Rex Server 1.1 or later** on macOS or Linux (the boards call `sh`, `find`, `curl`, `git` or `gh`). Lua blocks are only in the preview channel until 1.1 ships, so select the preview channel in your package manager or client.
 
@@ -27,7 +28,7 @@ Repositories come from the `repos` setting, else from the GitHub `origin` of eac
 | --- | --- |
 | `j` / `k`, arrows | Move |
 | `enter` | On a failed run or deployment, open the agent in a split inside your checkout of that repository (a terminal of the session must be in it), with the run id and the `gh run view --log-failed` command |
-| `l` | Open the failed jobs' logs in a terminal (`gh run view --log-failed`) |
+| `l` | Open the run's logs in a terminal, at the end: only the failed steps of a failed run (`gh run view --log-failed`), all of them otherwise. A run GitHub never started (`startup_failure`) has no logs |
 | `R` | Re-run the failed jobs, after you type `y` |
 | `o` | Open the run or deployment |
 | `g` | Refresh now |
