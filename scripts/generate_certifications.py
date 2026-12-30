@@ -12,6 +12,9 @@ Source types:
   is kept only if its URL is on the source's own host and matches
   `urlPattern`, and its title appears in the page's markdown (extraction can
   invent entries that are not on the page).
+- claude-academy: Anthropic's course catalog (academy.claude.com/courses, plain
+  HTML, no key). Title, description and free/paid come from the schema.org
+  Course block of each course's own page.
 - google-cloud: the public Google Cloud certification list
   (cloud.google.com/learn/certification, plain HTML, no key). Keeps the
   certifications whose name matches `match`; the level comes from the list's
@@ -319,6 +322,54 @@ def fetch_firecrawl(source, api_key):
     return items
 
 
+ACADEMY_COURSE_RE = re.compile(r'href="(?:https://academy\.claude\.com)?/courses/([a-z0-9-]+)/?"')
+JSON_LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def parse_course_json_ld(html):
+    """The schema.org Course block of a page, or None."""
+    for block in JSON_LD_RE.findall(html):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        if isinstance(data, dict) and data.get("@type") == "Course":
+            return data
+    return None
+
+
+def fetch_claude_academy(source, fetch=http_text):
+    slugs = list(dict.fromkeys(ACADEMY_COURSE_RE.findall(fetch(source["url"]))))
+    if not slugs:
+        raise RuntimeError("no course in the catalog (page layout changed?)")
+    items = []
+    for slug in slugs:
+        url = f"{source['url'].rstrip('/')}/{slug}"
+        try:
+            course = parse_course_json_ld(fetch(url))
+        except OSError as e:  # one broken page must not drop the other courses
+            print(f"  [warn] {source['id']}: {url} failed: {getattr(e, 'code', e)}")
+            continue
+        title = strip_html((course or {}).get("name"))
+        if not title:
+            print(f"  [warn] {source['id']}: {url} has no course data")
+            continue
+        # null = free; absent = "See price" rather than a guess
+        fields = {"price": None} if course.get("isAccessibleForFree") is True else {}
+        item = base_item(
+            source,
+            **title_rules(source, title),
+            id=item_id(source["provider"], slug),
+            kind="course",
+            title=title,
+            description=first_sentences(strip_html(course.get("description")) or title),
+            url=url,
+        )
+        item.update(fields)  # base_item drops None values
+        items.append(item)
+    return items
+
+
 GOOGLE_LEVELS = {"foundational": "Entry", "associate": "Intermediate", "professional": "Advanced"}
 GOOGLE_ORIGIN = "https://cloud.google.com"
 # A section heading ("Professional certification") or a certification link in the list.
@@ -398,6 +449,7 @@ def fetch_google_cloud(source, fetch=http_text):
 FETCHERS = {
     "microsoft-learn": lambda source, _key: fetch_microsoft_learn(source),
     "firecrawl": fetch_firecrawl,
+    "claude-academy": lambda source, _key: fetch_claude_academy(source),
     "google-cloud": lambda source, _key: fetch_google_cloud(source),
 }
 # A source that answers with fewer than this share of its previous entries is

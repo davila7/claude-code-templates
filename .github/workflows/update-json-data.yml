@@ -115,9 +115,11 @@ jobs:
           # Optional: Firecrawl Search discovers more job boards (~24
           # credits a run). Without it the step still scans every known board.
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          # Optional too: Exa finds boards Firecrawl misses (~USD 0.19 a run).
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
 
       - name: Refresh certifications.json
-        # Microsoft Learn needs no key; the Firecrawl sources (~10 credits a
+        # Microsoft Learn, Claude Academy and Google Cloud need no key; the Firecrawl sources (~10 credits a
         # run) are skipped without FIRECRAWL_API_KEY and keep their entries.
         # A failing source never fails the run: its previous entries stay.
         run: python scripts/generate_certifications.py

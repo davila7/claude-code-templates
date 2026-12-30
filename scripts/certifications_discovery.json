@@ -1,0 +1,18 @@
+{
+  "_doc": "Read by scripts/discover_certifications.py. searches: what to ask Exa each week. ignore: hosts (example.com, subdomains included) or full URLs already rejected or not worth listing; add one here so it stops coming back in the weekly issue.",
+  "searches": [
+    "Prefer a specific primary or official answer page. Recent official certification exam for building AI agents and generative AI applications, from the vendor that issues it",
+    "Prefer a specific primary or official answer page. Recent official certification exam for AI-assisted software development or AI coding tools, from the vendor that issues it",
+    "Prefer a specific primary or official answer page. Recent official free course on building AI agents, MCP servers or LLM applications, from the company that makes the tool"
+  ],
+  "ignore": [
+    "aitmpl.com",
+    "learning.oreilly.com",
+    "linkedin.com",
+    "medium.com",
+    "reddit.com",
+    "udemy.com",
+    "whizlabs.com",
+    "youtube.com"
+  ]
+}

@@ -165,6 +165,42 @@ class GoogleCloudTest(unittest.TestCase):
             g.fetch_google_cloud(self.SOURCE, fetch=lambda url: "<html></html>")
 
 
+class ClaudeAcademyTest(unittest.TestCase):
+    SOURCE = {"id": "ca", "label": "Ca", "provider": "Anthropic", "categories": ["AI & Agents"],
+              "url": "https://academy.claude.com/courses"}
+    LIST = ('<a href="/courses/claude-101">x</a><a href="/courses/claude-101">again</a>'
+            '<a href="/courses/claude-101/a-lesson">lesson</a><a href="/courses/paid">y</a>'
+            '<a href="/courses/broken">z</a><a href="/courses/down">d</a>')
+
+    @staticmethod
+    def course(name, free):
+        block = {"@type": "Course", "name": name, "description": "Learn &amp; build.", "isAccessibleForFree": free}
+        return ('<script type="application/ld+json">{"@type":"BreadcrumbList"}</script>'
+                f'<script type="application/ld+json">{json.dumps(block)}</script>')
+
+    def fetch(self, url):
+        if url.endswith("/down"):
+            raise OSError("HTTP 500")
+        return {
+            self.SOURCE["url"]: self.LIST,
+            self.SOURCE["url"] + "/claude-101": self.course("Claude 101", True),
+            self.SOURCE["url"] + "/paid": self.course("Paid", False),
+            self.SOURCE["url"] + "/broken": '<script type="application/ld+json">{oops</script>',
+        }[url]
+
+    def test_reads_each_course_page_and_skips_broken_ones(self):
+        items = g.fetch_claude_academy(self.SOURCE, fetch=self.fetch)
+        self.assertEqual([i["id"] for i in items], ["anthropic-claude-101", "anthropic-paid"])
+        self.assertEqual(items[0]["description"], "Learn & build.")
+        self.assertIsNone(items[0]["price"])  # free
+        self.assertNotIn("price", items[1])  # "See price"
+        self.assertTrue(all(g.is_valid_fetched(i, VOCAB) for i in items))
+
+    def test_layout_change_fails_the_source(self):
+        with self.assertRaises(RuntimeError):
+            g.fetch_claude_academy(self.SOURCE, fetch=lambda url: "<html></html>")
+
+
 class MainRetentionTest(unittest.TestCase):
     """main() keeps a source's previous entries when a fetch shrinks, fails or is skipped."""
 

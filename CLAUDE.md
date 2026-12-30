@@ -830,7 +830,11 @@ Docs page `/developers/catalog-api`; audit and design in
 
 ### Jobs board
 
-`scripts/generate_claude_jobs.py` runs in `update-json-data.yml` (daily) and writes `claude-jobs.json` to `docs/` and `dashboard/public/` (read by `JobsView.tsx`). Company boards are listed in `scripts/jobs_ats_boards.json`; Firecrawl discovery runs only when the `FIRECRAWL_API_KEY` Actions secret is set and persists `docs/claude-jobs-discovered-boards.json`. Only postings that say "Claude Code" are kept.
+`scripts/generate_claude_jobs.py` runs in `update-json-data.yml` (daily) and writes `claude-jobs.json` to `docs/` and `dashboard/public/` (read by `JobsView.tsx`). Company boards are listed in `scripts/jobs_ats_boards.json`; new boards are discovered with Firecrawl (`FIRECRAWL_API_KEY`) and Exa (`EXA_API_KEY`), each only when its Actions secret is set, and persisted in `docs/claude-jobs-discovered-boards.json`. Only postings that say "Claude Code" are kept.
+
+### Certifications
+
+`scripts/generate_certifications.py` (same daily workflow) refreshes `dashboard/public/certifications.json` from `scripts/certifications_sources.json`; entries with `source: "manual"` are never touched. `certifications-discovery.yml` (Mondays, `EXA_API_KEY`) runs `scripts/discover_certifications.py` and keeps one issue, "AI certifications and courses to review", with candidates that are not listed. It never edits the catalog: a maintainer adds what is worth listing and puts the rest in `ignore` of `scripts/certifications_discovery.json`.
 
 ### Plugins & Marketplaces Catalog
 
