@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "traceroot": {
+      "description": "Official remote MCP server of traceroot, the open-source platform for tracing and evaluating AI agents. Lets Claude read one traceroot project: list and read traces, sessions, detector results, detectors, alerts, dashboards and widgets, datasets and their versions, and evaluation runs, and run read-only SQL against the project's data. 25 tools; all are read-only for project data except submit_feedback, which sends feedback to the traceroot team. Run /mcp to sign in to traceroot in the browser and pick the project (OAuth, no API key needed); for CI or a machine without a browser, add the header Authorization: Bearer <project API key> instead. The hosted service needs a traceroot account and has a free plan and paid plans; the MCP server works on every plan, including Free. Self-hosted deployments use their own MCP_RESOURCE_URL. Docs: https://traceroot.ai/docs/mcp/get-started",
+      "type": "http",
+      "url": "https://mcp.traceroot.ai/mcp"
+    }
+  }
+}
