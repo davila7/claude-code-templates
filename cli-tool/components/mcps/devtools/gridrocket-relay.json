@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "gridrocket-relay": {
+      "description": "GridRocket Relay remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR) or Bearer token auth. Connect AI coding assistants to a paired local Windows Delphi or Free Pascal compiler: list paired relays, check compiler info and platforms, upload project source zips, trigger builds, inspect diagnostics, cancel jobs, and retrieve artifacts. Write/execution actions upload source zips and trigger builds on the paired Windows machine. Requires your own Delphi/FPC license and local connector. Pricing: $9.99/mo standalone (1 Windows relay, 1,000 compiles/mo, 25 GB transfer/mo, up to 20 compiles/hr) or included with paid GridRocket servers. Docs: https://gridrocket.dev/relay",
+      "type": "http",
+      "url": "https://gridrocket.dev/mcp/relay"
+    }
+  },
+  "mcpTools": {
+    "gridrocket-relay": [
+      {
+        "name": "list_relays",
+        "title": "List relays",
+        "description": "Lists relays available for compilation with ID, name, and online status. Scoped to the single relay when authenticated with a relay tool token.",
+        "readOnly": true
+      },
+      {
+        "name": "compiler_info",
+        "title": "Compiler info",
+        "description": "Inspects paired relay connectivity status (online, offline, or never_connected), last_seen_at, connector_version, and reported Delphi/FPC compiler versions and target platforms.",
+        "readOnly": true
+      },
+      {
+        "name": "create_upload",
+        "title": "Create upload",
+        "description": "Creates an upload_id and short-lived upload_url for a single project source zip (max 50 MB zipped, 250 MB unzipped, 5,000 files; source and .rc-embedded non-executable assets only).",
+        "readOnly": false
+      },
+      {
+        "name": "compile",
+        "title": "Compile",
+        "description": "Compiles an uploaded source zip on the paired local machine, validating archive and .dproj build-event rules. Waits up to wait_seconds (0-50, default 30) or returns a job_id; fails immediately if offline.",
+        "readOnly": false
+      },
+      {
+        "name": "get_job",
+        "title": "Get job",
+        "description": "Returns compile job status, exit code, error and warning counts, up to 200 diagnostic lines, and a short-lived result_zip_url containing build.log, result.json, and output/.",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_job",
+        "title": "Cancel job",
+        "description": "Cancels a queued or running compile job; finished jobs are returned unchanged.",
+        "readOnly": false
+      }
+    ]
+  }
+}
