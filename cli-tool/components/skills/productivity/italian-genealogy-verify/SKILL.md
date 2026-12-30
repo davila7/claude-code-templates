@@ -4,7 +4,7 @@ description: "Verify Italian genealogy against original civil and parish acts. U
 license: MIT
 metadata:
   author: Claudio Barone
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Italian genealogy verification
@@ -27,12 +27,12 @@ This file is the whole skill. It does not include a program, a sign-in step, or 
 1. Read paternità (the father's name) and maternità (the mother's maiden surname) side by side on the act.
 2. Do not reject an ancestor on a date mismatch alone. Read the marginal notes (annotazioni marginali) on the birth or baptism act.
 3. Check historical comune renames and Comuni Soppressi at https://youratto.com/atlas/ (years 1563-2026).
-4. Check the regional Stato Civile start year before a civil-register search. 1809 on the mainland South. 1820 in Sicily. 1866 in the North and Center. Later for territories annexed after World War I: Veneto and Lazio from 1870-1871, Trentino and Trieste from 1919-1924. Parish books before those years: https://youratto.com/parrocchie/
-5. Liste di Leva: the call-up class is the birth year plus 20. https://youratto.com/caduti/
+4. Check the regional Stato Civile start year before a civil-register search. 1809 on the mainland South. 1820 in Sicily. 1866 in the North and Center. Veneto joined the Kingdom of Italy in 1866, and Lazio joined in 1870. Continuous civil registers in Veneto and Lazio often start in 1870-1871. Only Trentino-Alto Adige and Trieste / Venezia Giulia were annexed after World War I, in 1919-1924. Parish books before those years: https://youratto.com/parrocchie/
+5. Liste di Leva: the Classe di Leva is labeled by birth year. A man born in 1885 is in Classe 1885. His call-up or examination year was typically around birth year + 20 (1905 in that example), or +18 or +19 during wartime. Search by the birth-year class first. Check the call-up year only when an archive indexes by conscription session year. https://youratto.com/caduti/
 6. PEC and Stato Civile requests: https://youratto.com/ansc/ A person sends the request.
-7. Log every negative search: the exact register, the town, and the year range. Do not search that range again.
+7. Log every negative search: archive, comune, register type, year range, name and spelling variants tested, filters used, and search method (index, full-text, or image-browse). Do not repeat the exact same query and search method on that range; a new spelling variant or browsing the original scanned images after an index-only miss is allowed.
 
-The years in checklist item 4 are the continuous civil-registration series. An earlier Napoleonic civil window often survives on Portale Antenati: 1806-1815 in the Kingdom of Italy, and roughly 1802-1814 in French-annexed Piedmont, Liguria, Parma, and Tuscany. Restoration governments suspended civil registers between 1815 and 1866 or 1871 in much of the North. Search the Napoleonic volumes, then the parish books, then the continuous series.
+The years in checklist item 4 are the continuous civil-registration series. An earlier Napoleonic civil window often survives on Portale Antenati: 1806-1815 in the Kingdom of Italy, and roughly 1802-1814 in French-annexed Piedmont, Liguria, Parma, and Tuscany. Before parish books, check the Restoration-era civil registers that survive for that comune. Tuscany keeps Stato civile della Restaurazione from 1817 to 1865. Modena and Parma also keep some Restoration civil series. Search the Napoleonic volumes, then those Restoration civil series, then the parish books, then the continuous series.
 
 Valtellina, Chiavenna, and Bormio (modern Province of Sondrio) were subject territories of the Three Leagues (Grisons) from 1512 to 1797. Do not assign those years to the Duchy of Milan.
 
@@ -89,7 +89,7 @@ For each claim, state:
 - Place: the comune name now, and the historical name when it differs.
 - Index: the index text, "No Results Found", "blocked / not searchable", or a transient error.
 - Still to read: paternità, maternità, and marginal notes.
-- Negative searches: register, town, and year range.
+- Negative searches: archive, comune, register type, year range, name and spelling variants tested, filters used, and search method (index, full-text, or image-browse).
 - Story label: Documented or Family lore, and only after the core acts are verified.
 
 ## References
