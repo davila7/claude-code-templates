@@ -120,7 +120,7 @@ export function getStaticPaths() {
   </div>
   
 
-  <ComponentGrid client:load initialType={activeType} />
+  <ComponentGrid client:load initialType={activeType} initialCategory={activeType === 'ade' ? 'rex' : undefined} />
   <SearchModal client:idle />
   <CartSidebar client:idle />
 </DashboardLayout>

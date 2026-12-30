@@ -4,6 +4,7 @@ import { TYPE_CONFIG, ICONS } from '../lib/icons';
 import AuthButton from './AuthButton';
 import MyComponentsSidebarItem from './MyComponentsSidebarItem';
 import { ADES, adeIconSvg } from '../lib/ades';
+import adeComponents from '../../public/components/ade.json';
 
 const currentPath = Astro.url.pathname;
 
@@ -16,7 +17,7 @@ function isActive(path: string): boolean {
 function isAdeActive(slug: string, href: string): boolean {
   const path = currentPath.replace(/\/$/, '');
   if (slug === 'rex') return path === '/ade' || currentPath.startsWith('/component/ade/rex/');
-  return path === href;
+  return path === href || currentPath.startsWith(`/component/ade/${slug}/`);
 }
 ---
 
@@ -108,7 +109,7 @@ function isAdeActive(slug: string, href: string): boolean {
         </span>
         <span class="sidebar-text truncate transition-all duration-300">{ade.name}</span>
         {ade.status === 'live' ? (
-          <span class="sidebar-nav-count font-ui-mono ml-auto text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="ade"></span>
+          <span class="sidebar-nav-count font-ui-mono ml-auto text-[0.75rem] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]">{adeComponents.filter((component) => component.category === ade.slug).length}</span>
         ) : (
           <span class="sidebar-text ml-auto font-ui-mono text-[0.7rem] text-[var(--color-text-tertiary)] transition-all duration-300">Soon</span>
         )}

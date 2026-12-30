@@ -28,7 +28,7 @@ export const ADES: AdeEntry[] = [
     slug: 'orca',
     name: 'Orca',
     href: '/ade/orca',
-    status: 'soon',
+    status: 'live',
     site: 'https://www.onorca.dev',
     summary: 'Open-source agent IDE that runs Claude Code, Codex and other CLI agents in parallel, each in its own git worktree.',
     extensions: 'Plugins: themes, editors, languages and panels, installed from Orca.',

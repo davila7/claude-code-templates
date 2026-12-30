@@ -16,6 +16,7 @@ const ADS_FIRST_PAINT_WAIT_MS = 1500;
 
 interface Props {
   initialType: string;
+  initialCategory?: string;
 }
 
 interface CartState {
@@ -38,14 +39,14 @@ function formatName(name: string): string {
 
 import TypeIcon from './TypeIcon';
 
-export default function ComponentGrid({ initialType }: Props) {
+export default function ComponentGrid({ initialType, initialCategory = 'all' }: Props) {
   // Only the active type's components are loaded, from /components/{type}.json,
   // instead of downloading the whole ~1.9MB index up front.
   const [typeComponents, setTypeComponents] = useState<Component[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeType, setActiveType] = useState<string>(initialType);
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState(initialCategory);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<'downloads' | 'name'>('downloads');
   const [page, setPage] = useState(1);
@@ -56,8 +57,11 @@ export default function ComponentGrid({ initialType }: Props) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [ads, setAds] = useState<ActiveAd[]>([]);
 
+  const previousInitialType = useRef(initialType);
   // Sync activeType when initialType changes (e.g. sidebar navigation)
   useEffect(() => {
+    if (previousInitialType.current === initialType) return;
+    previousInitialType.current = initialType;
     setActiveType(initialType);
     setCategory('all');
     setPage(1);
