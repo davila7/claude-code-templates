@@ -56,7 +56,7 @@ On PostgreSQL, always bind tenant identity inside an explicit read-only transact
 
 Customer-facing reporting should run against a read replica with:
 
-- A least-privilege `SELECT`-only, non-superuser, `NOBYPASSRLS` database role.
+- A least-privilege `SELECT`-only database role (on PostgreSQL, also make it a non-superuser `NOBYPASSRLS` role).
 - On PostgreSQL, `ENABLE ROW LEVEL SECURITY` plus `FORCE ROW LEVEL SECURITY` and an effective tenant policy applied to the execution role on every tenant-scoped table.
 - Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB) and deterministic row limits.
 
@@ -70,8 +70,8 @@ When reviewing a repository, inspect every query path and report findings with f
 
 1. **Tenant identity source:** Is `tenant_id` (or tenant schema) injected strictly on the server from verified session state (never passed as an LLM tool parameter)?
 2. **Caller-bound AST verification:** Is generated SQL parsed into a dialect-specific AST that binds every tenant-scoped table (across joins, CTEs, subqueries, and `UNION` branches, exempting only allowlisted global reference tables) specifically to the **authenticated caller's** tenant identity (via server-bound predicates or trusted schema resolution), failing closed on any unknown construct?
-3. **Database-layer defense:** Are queries executed inside a read-only transaction on a read replica using a non-superuser, `NOBYPASSRLS`, `SELECT`-only login, server-side timeouts (with all MySQL optimizer hints rejected), and on PostgreSQL, enabled + forced RLS with an effective tenant policy covering every tenant-scoped table?
-4. **Pool teardown safety:** Does the backend bind `SET LOCAL` inside the transaction while blocking `SET`/`RESET`/`set_config` in generated SQL, and are cancelled or errored transactions guaranteed to roll back or physically close the underlying connection before returning to the pool?
+3. **Database-layer defense:** Are queries executed inside a read-only transaction on a read replica using a least-privilege `SELECT`-only login and server-side timeouts (on MySQL, with all optimizer hints rejected), plus on PostgreSQL specifically: a non-superuser, `NOBYPASSRLS` role with enabled and forced RLS and an effective tenant policy covering every tenant-scoped table?
+4. **Pool teardown safety:** When using PostgreSQL session-variable RLS, does the backend bind `SET LOCAL` or `set_config(..., true)` inside the transaction while blocking `SET`/`RESET`/`set_config` in generated SQL, and across all pooled engines are cancelled or errored transactions guaranteed to roll back or physically close the underlying connection before returning to the pool?
 5. **Read-only guard:** Are stacked statements, writes, DDL, comments, `SELECT INTO`, and side-effecting functions (`pg_read_file`, `dblink`, `LOAD_FILE`, `set_config`) blocked?
 
 ## Turnkey Behind-your-VPC option
