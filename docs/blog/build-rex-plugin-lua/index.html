@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your First Rex Plugin in 66 Lines of Lua</title>
+    <meta name="description" content="A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <meta property="og:title" content="Build Your First Rex Plugin in 66 Lines of Lua">
+    <meta property="og:description" content="A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.">
+    <meta property="og:image" content="https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png">
+    <meta property="article:author" content="Claude Code Templates">
+    <meta property="article:section" content="Tutorials">
+    <meta property="article:tag" content="Rex">
+    <meta property="article:tag" content="Lua">
+    <meta property="article:tag" content="Terminal">
+    <meta property="article:tag" content="Skills">
+    <meta property="article:tag" content="Tutorial">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <meta name="twitter:title" content="Build Your First Rex Plugin in 66 Lines of Lua">
+    <meta name="twitter:description" content="A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.">
+    <meta name="twitter:image" content="https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png">
+
+    <meta name="keywords" content="Rex terminal, Rex plugin, Superlogical Rex, Lua terminal plugin, rex.block_type, terminal dashboard, Claude Code skill, ADE plugin">
+    <meta name="author" content="Claude Code Templates">
+    <link rel="canonical" href="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/blog.css">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Build Your First Rex Plugin in 66 Lines of Lua",
+    "description": "A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.",
+    "image": "https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png",
+    "datePublished": "2026-12-30",
+    "author": {
+        "@type": "Organization",
+        "name": "Claude Code Templates"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Claude Code Templates",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.aitmpl.com/static/img/logo.svg"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.aitmpl.com/blog/build-rex-plugin-lua/"
+    },
+    "keywords": "Rex terminal, Rex plugin, Superlogical Rex, Lua terminal plugin, rex.block_type, terminal dashboard, Claude Code skill, ADE plugin",
+    "wordCount": "1766",
+    "articleSection": "Tutorials"
+}
+    </script>
+</head>
+<body>
+    <main>
+        <header class="article-header">
+            <div class="container">
+                <h1 class="article-title">Build Your First Rex Plugin in 66 Lines of Lua</h1>
+                <p class="article-subtitle">Sketch the panel, draw it in Lua, save its data, and let your coding agent read it. Four steps, one file.</p>
+                <div class="article-meta-full">
+                    <span class="read-time">8 min read</span>
+                    <div class="article-tags">
+                        <span class="tag">Rex</span>
+                        <span class="tag">Lua</span>
+                        <span class="tag">Terminal</span>
+                        <span class="tag">Skills</span>
+                        <span class="tag">Tutorial</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="article-body">
+            <div class="article-content-full">
+                <p><a href="https://www.superlogical.com/rex" target="_blank" rel="noopener">Rex</a> is a terminal from Superlogical. Its preview version runs plugins written in Lua: a plugin draws its own panel, called a block, next to your terminals. This is the one you will build:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-my-tasks.png" alt="The My tasks panel in Rex: three tasks, one of them done and selected, and the keys on the last row" loading="lazy">
+
+                <p>It is a task list that lives in your terminal. You add, finish and delete tasks with one key each, the list survives a restart, and your coding agent can ask it what is left. The whole plugin is one file with 66 lines.</p>
+
+                <h2>What you need</h2>
+
+                <ul><li><strong>Rex Server 1.1 or later.</strong> Today that is the preview channel: stable is 1.0.1 and has no Lua blocks. On a Mac, change it in Settings, General, App Version, Update Channel. On Linux, see <a href="https://www.superlogical.com/rex/docs/linux/installation.md#channels" target="_blank" rel="noopener">the install docs</a>.</li><li><strong>The <code>rex</code> command.</strong> Run <code>rex version</code> and <code>rex server status</code>: both should say 1.1. If the server is older, quit Rex and open it again. That ends the programs running in it.</li></ul>
+
+                <p>On a Mac, <code>rex</code> may not be on your <code>PATH</code>. It is inside the app, so you can add an alias:</p>
+
+                <pre><code class="language-bash">alias rex="'/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex'"</code></pre>
+
+                <div class="info-box"><strong>This API is in preview.</strong> Rex has not documented Lua blocks yet, so it can change. Everything here was run on Rex 1.1.0-preview.4 on Linux.</div>
+
+                <h2>Draw it before you code it</h2>
+
+                <p>A block is a grid of text. That makes design cheap: draw the panel in any text editor, and the drawing is already to scale.</p>
+
+                <pre><code>My tasks
+
+[ ] ship the release
+[x] update the docs
+[ ] reply to ana
+
+a add · x done · d delete · j/k move</code></pre>
+
+                <p>Four rules are enough to get a clear panel:</p>
+
+                <ul><li><strong>One question per panel.</strong> This one answers "what do I have left?". A second question is a second plugin.</li><li><strong>What needs you goes at the top.</strong> Counts and times go on the right, dimmed.</li><li><strong>One accent color.</strong> The rest is plain, dimmed, or reversed for the selected row.</li><li><strong>Keys go on the last row</strong>, so nobody has to remember them.</li></ul>
+
+                <p>Draw the empty panel too. It is the first thing people see.</p>
+
+                <h2>Step 1: put a panel on screen</h2>
+
+                <p>Create <code>~/.config/rex/my-tasks/init.lua</code>:</p>
+
+                <pre><code class="language-lua">local Tasks = rex.block_type{ name = "com.example.my-tasks.list", title = "My tasks" }
+
+function Tasks:draw(frame)
+  frame:print(1, 1, "Hello from Lua")
+end</code></pre>
+
+                <p><code>rex.block_type</code> names the block. The name needs at least three parts separated by dots. <code>draw</code> receives a frame, and <code>print</code> takes a column, a row and the text, both counted from 1.</p>
+
+                <p>Now tell Rex about it. Add this line to <code>~/.config/rex/init.lua</code>:</p>
+
+                <pre><code class="language-lua">if rex.plugin then rex.plugin { name = "my-tasks", module = "my-tasks" } end</code></pre>
+
+                <p>Load it and open the block from a Rex terminal:</p>
+
+                <pre><code class="language-bash">rex config reload
+rex block new com.example.my-tasks.list</code></pre>
+
+                <p>You should see "Hello from Lua" beside your terminal. Leave it open: it updates in place from here on.</p>
+
+                <h2>Step 2: keys and a list</h2>
+
+                <p>Replace the file with this, then run <code>rex config reload</code>:</p>
+
+                <pre><code class="language-lua">local Tasks = rex.block_type{ name = "com.example.my-tasks.list", title = "My tasks" }
+
+local accent = rex.tui.style{ fg = "#d57455", bold = true }
+local dim = rex.tui.style{ fg = "bright_black" }
+local selected = rex.tui.style{ reverse = true }
+
+function Tasks:create()
+  self.sel = 1
+  self.tasks = {}
+end
+
+function Tasks.keys:j() self.sel = math.min(self.sel + 1, math.max(1, #self.tasks)) end
+function Tasks.keys:k() self.sel = math.max(1, self.sel - 1) end
+
+function Tasks.keys:a()
+  local text = self:input{ title = "New task" }
+  if not text or text == "" then return end
+  self.tasks[#self.tasks + 1] = { text = text, done = false }
+end
+
+function Tasks.keys:x()
+  local task = self.tasks[self.sel]
+  if task then task.done = not task.done end
+end
+
+function Tasks.keys:d()
+  table.remove(self.tasks, self.sel)
+  self.sel = math.max(1, math.min(self.sel, #self.tasks))
+end
+
+function Tasks:draw(screen)
+  local frame, footer = screen:cut_bottom(1)
+  footer:hints{
+    { key = "a", label = "add" },
+    { key = "x", label = "done" },
+    { key = "d", label = "delete" },
+    { key = "j/k", label = "move" },
+  }
+
+  frame:print(1, 1, accent("My tasks"))
+  if #self.tasks == 0 then
+    frame:print(1, 3, dim("Nothing yet. Press a to add a task."))
+    return
+  end
+
+  for i, task in ipairs(self.tasks) do
+    local line = (task.done and "[x] " or "[ ] ") .. task.text
+    if i == self.sel then line = selected(line)
+    elseif task.done then line = dim(line) end
+    frame:print(1, i + 2, line)
+  end
+end</code></pre>
+
+                <p>There are three parts:</p>
+
+                <ul><li><strong><code>create</code> runs once</strong> when the block opens, and again when the plugin reloads. It sets up the data.</li><li><strong>Each function in <code>Tasks.keys</code> is a key.</strong> It changes the data and does nothing else. Rex draws again after it. <code>self:input</code> asks for a line of text and returns nothing if you press escape.</li><li><strong><code>draw</code> turns the data into text.</strong> <code>cut_bottom(1)</code> splits off the last row, and <code>footer:hints</code> writes the keys there.</li></ul>
+
+                <p>Keep that split. Keys change data, <code>draw</code> shows it. A command or a session call inside <code>draw</code> fails, because <code>draw</code> cannot wait.</p>
+
+                <h2>Step 3: keep the data</h2>
+
+                <p>Reload the plugin now and your tasks are gone, because <code>create</code> starts with an empty list. <code>self.state</code> is the table that Rex saves for you. In <code>create</code>, replace the line that empties the list:</p>
+
+                <pre><code class="language-diff">function Tasks:create()
+  self.sel = 1
+-  self.tasks = {}
++  self.state.tasks = self.state.tasks or {}
++  self.tasks = self.state.tasks
+end</code></pre>
+
+                <p>That is all the storage you need. In our tests the list came back after a reload, after restarting the server, and after killing the server process a few seconds after the last change.</p>
+
+                <h2>Step 4: let your agent read it</h2>
+
+                <p>A block can offer methods: functions that other programs call. Add this one above <code>draw</code>:</p>
+
+                <pre><code class="language-lua">Tasks.methods = {
+  open = {
+    description = "List the tasks that are not done yet.",
+    run = function(self)
+      local open = {}
+      for _, task in ipairs(self.tasks) do
+        if not task.done then open[#open + 1] = task.text end
+      end
+      return { count = #open, tasks = open }
+    end,
+  },
+}</code></pre>
+
+                <p>Reload, then <strong>close the block and open it again</strong>. An open block does not see methods added after it opened. Now call it with the ID that <code>rex block new</code> printed:</p>
+
+                <pre><code class="language-bash">rex block call -b &lt;block&gt; open '{}'</code></pre>
+
+                <pre><code class="language-json">{"count":2,"tasks":["ship the release","reply to ana"]}</code></pre>
+
+                <p>Run <code>rex skill setup</code> once to install Rex's own skill for coding agents. It teaches them to find these methods with <code>rex api list</code> and call them, so you can ask "what do I have left in My tasks?".</p>
+
+                <p>Keep methods read-only. An agent calls them while nobody is watching, so anything that changes a file or types into a terminal should be a key that you press.</p>
+
+                <h2>The loop: save, reload, look</h2>
+
+                <p>Rex restarts only the plugins whose files changed, and open blocks keep their state. When something is wrong, Rex tells you where:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-error.png" alt="A draw error shown inside the panel, with the file name and line number" loading="lazy">
+
+                <table><thead><tr><th>What you see</th><th>What it means</th></tr></thead><tbody><tr><td>An error in the panel, with a file and line</td><td><code>draw</code> failed on that line. Fix it and reload.</td></tr><tr><td>Nothing changed after a reload</td><td>The file has a syntax error, so Rex kept the last version that worked. <code>rex config check</code> shows it.</td></tr><tr><td>A key does nothing</td><td>The error is outside <code>draw</code>, so it goes to the server log, in <code>~/.local/state/rex</code> by default.</td></tr><tr><td>"has no method"</td><td>The block opened before you added the method. Close it and open it again.</td></tr></tbody></table>
+
+                <p><code>rex capture -b &lt;block&gt; --trim</code> prints the panel as text. That is handy for you, and it is what lets an agent see what it built.</p>
+
+                <h2>Go from a sketch to a plugin with Claude Code</h2>
+
+                <p>Since the design is text and the result can be read back as text, a coding agent can do the whole loop. We packed what we learned into a skill:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --skill development/rex-plugin-builder</code></pre>
+
+                <p>Give Claude Code a sketch and say what each key does:</p>
+
+                <pre><code>Build a Rex plugin from this sketch. It reads git status in my terminal's folder.
+t opens a terminal there.
+
+Git glance  main                 2 changed
+
+ M src/app.ts
+?? new.txt
+
+g refresh · t terminal · j/k move</code></pre>
+
+                <p>The skill has Claude Code agree on the sketch with you, start from a working template, load the plugin, capture the panel to compare it with your drawing, and press each key. It includes the API we have tested and two templates: the task list from this tutorial and the git panel above, which adds a command, a timer, scrolling and a terminal opened from a key.</p>
+
+                <h2>Share your plugin</h2>
+
+                <p>The <a href="/ade">ADE section of aitmpl.com</a> already has ten Rex plugins, all open source. They are good examples to read, and each one installs with one command:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --ade rex/agent-board</code></pre>
+
+                <p>To add yours, open a pull request with three files in <code>cli-tool/components/ade/rex/&lt;name&gt;/</code>: your <code>init.lua</code>, a <code>plugin.json</code> and a <code>README.md</code>. Rename the block from <code>com.example</code> to <code>com.aitmpl</code>. The <a href="https://docs.aitmpl.com/components/ade" target="_blank" rel="noopener">ADE docs</a> have the format, and the checks load your plugin in a real Rex server before a maintainer reads it.</p>
+
+                <h2>The complete file</h2>
+
+                <p>All four steps together, 66 lines:</p>
+
+                <pre><code class="language-lua">local Tasks = rex.block_type{ name = "com.example.my-tasks.list", title = "My tasks" }
+
+local accent = rex.tui.style{ fg = "#d57455", bold = true }
+local dim = rex.tui.style{ fg = "bright_black" }
+local selected = rex.tui.style{ reverse = true }
+
+function Tasks:create()
+  self.sel = 1
+  self.state.tasks = self.state.tasks or {}
+  self.tasks = self.state.tasks
+end
+
+function Tasks.keys:j() self.sel = math.min(self.sel + 1, math.max(1, #self.tasks)) end
+function Tasks.keys:k() self.sel = math.max(1, self.sel - 1) end
+
+function Tasks.keys:a()
+  local text = self:input{ title = "New task" }
+  if not text or text == "" then return end
+  self.tasks[#self.tasks + 1] = { text = text, done = false }
+end
+
+function Tasks.keys:x()
+  local task = self.tasks[self.sel]
+  if task then task.done = not task.done end
+end
+
+function Tasks.keys:d()
+  table.remove(self.tasks, self.sel)
+  self.sel = math.max(1, math.min(self.sel, #self.tasks))
+end
+
+Tasks.methods = {
+  open = {
+    description = "List the tasks that are not done yet.",
+    run = function(self)
+      local open = {}
+      for _, task in ipairs(self.tasks) do
+        if not task.done then open[#open + 1] = task.text end
+      end
+      return { count = #open, tasks = open }
+    end,
+  },
+}
+
+function Tasks:draw(screen)
+  local frame, footer = screen:cut_bottom(1)
+  footer:hints{
+    { key = "a", label = "add" },
+    { key = "x", label = "done" },
+    { key = "d", label = "delete" },
+    { key = "j/k", label = "move" },
+  }
+
+  frame:print(1, 1, accent("My tasks"))
+  if #self.tasks == 0 then
+    frame:print(1, 3, dim("Nothing yet. Press a to add a task."))
+    return
+  end
+
+  for i, task in ipairs(self.tasks) do
+    local line = (task.done and "[x] " or "[ ] ") .. task.text
+    if i == self.sel then line = selected(line)
+    elseif task.done then line = dim(line) end
+    frame:print(1, i + 2, line)
+  end
+end</code></pre>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

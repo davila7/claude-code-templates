@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "build-rex-plugin-lua",
+      "title": "Build Your First Rex Plugin in 66 Lines of Lua",
+      "description": "A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.",
+      "url": "build-rex-plugin-lua/",
+      "image": "assets/build-rex-plugin-lua-my-tasks.png",
+      "category": "Tutorials",
+      "publishDate": "2026-12-30",
+      "readTime": "8 min read",
+      "tags": [
+        "Rex",
+        "Lua",
+        "Terminal",
+        "Skills",
+        "Tutorial"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 36
+    },
+    {
       "id": "tech-debt-paydown-workflow",
       "title": "Pay Down Tech Debt with Claude Code: Agent, Command and Hook",
       "description": "Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.",
@@ -709,10 +729,10 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-28",
-    "totalArticles": 37,
+    "lastUpdated": "2026-12-30",
+    "totalArticles": 38,
     "difficultyLevels": {
-      "basic": 17,
+      "basic": 18,
       "intermediate": 15,
       "advanced": 5
     }
