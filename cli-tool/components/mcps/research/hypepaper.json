@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hypepaper": {
+      "description": "HypePaper remote MCP server for machine learning papers: search papers, see which method leads a benchmark and what has beaten it since, read results from papers' tables, find code, and follow citations. Hosted at https://api.hypepaper.app/api/v1/mcp/oauth (nothing runs locally). Needs a HypePaper account: your browser opens to sign in (OAuth), no API key. The free plan has 100 credits a month and most tool calls use credits; paid plans have more. Most tools only read; a few save to your own HypePaper account, such as benchmark watches.",
+      "type": "http",
+      "url": "https://api.hypepaper.app/api/v1/mcp/oauth"
+    }
+  }
+}
