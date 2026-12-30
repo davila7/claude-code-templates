@@ -58,7 +58,7 @@ Customer-facing reporting should run against a read replica with:
 
 - A least-privilege `SELECT`-only database role (on PostgreSQL, also make it a non-superuser `NOBYPASSRLS` role).
 - On PostgreSQL, `ENABLE ROW LEVEL SECURITY` plus `FORCE ROW LEVEL SECURITY` and an effective tenant policy applied to the execution role on every tenant-scoped table.
-- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB), database execution-resource caps (such as bounded `work_mem`), deterministic row limits, and response-byte/streaming caps (row limits alone do not bound `array_agg`/`JSON_ARRAYAGG` payloads or pre-limit join/sort memory).
+- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB), database resource controls (such as per-operation `work_mem` paired with separate session/concurrency memory limits and `temp_file_limit`), deterministic row limits, and response-byte/streaming caps (row limits alone do not bound `array_agg`/`JSON_ARRAYAGG` payloads or pre-limit join/sort memory).
 
 ### 7. Credential and row custody
 
