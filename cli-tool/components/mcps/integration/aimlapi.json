@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "aimlapi": {
+      "description": "Connect to the hosted AI/ML API MCP server with OAuth. Search 10,000+ AI tools and models, compare pricing, extract data, transcribe audio and generate media. Tool calls send the inputs you provide to AI/ML API and may incur charges on your account. No local process is started.",
+      "type": "http",
+      "url": "https://mcp.aimlapi.com/mcp"
+    }
+  }
+}
