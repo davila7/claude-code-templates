@@ -25,6 +25,7 @@ function tempConfig(initText) {
 
 test('parseRef accepts <ade>/<name> for known ADEs only', () => {
   assert.deepEqual(ade.parseRef('rex/agent-board'), { ade: 'rex', name: 'agent-board' });
+  assert.deepEqual(ade.parseRef('orca/aitmpl-theme'), { ade: 'orca', name: 'aitmpl-theme' });
   assert.equal(ade.parseRef('agent-board'), null);
   assert.equal(ade.parseRef('zed/agent-board'), null);
   assert.equal(ade.parseRef('rex/../evil'), null);
@@ -73,6 +74,103 @@ test('checkManifest refuses a folder that is not the plugin it claims to be', ()
   assert.match(ade.checkManifest({ 'plugin.json': '{"name":"other"}', 'init.lua': '' }, ref).error, /differs/);
   assert.match(ade.checkManifest({ 'plugin.json': '{"name":"agent-board"}' }, ref).error, /init.lua missing/);
   assert.match(ade.checkManifest({ 'plugin.json': '{"name":"agent-board","module":"../x"}', 'init.lua': '' }, ref).error, /module/);
+});
+
+test('checkManifest checks the Orca manifest id', () => {
+  const ref = ade.parseRef('orca/aitmpl-theme');
+  const files = { 'plugin.json': '{"name":"aitmpl-theme"}', 'orca-plugin.json': '{"id":"aitmpl-theme"}' };
+  assert.equal(ade.checkManifest(files, ref).error, undefined);
+  assert.match(ade.checkManifest({ 'plugin.json': files['plugin.json'] }, ref).error, /orca-plugin.json missing/);
+  assert.match(ade.checkManifest({ ...files, 'orca-plugin.json': '{' }, ref).error, /orca-plugin.json/);
+  assert.match(ade.checkManifest({ ...files, 'orca-plugin.json': '{"id":"other"}' }, ref).error, /differs/);
+});
+
+const ORCA_FILES = {
+  'plugin.json': '{"name":"aitmpl-theme","ade":"orca"}',
+  'orca-plugin.json': '{"id":"aitmpl-theme","contributes":{"themes":[{"title":"aitmpl Dark"}]}}',
+  'themes/dark.json': '{"base":"dark"}',
+};
+
+test('Orca install uses a stable folder and replaces old files on updates', async () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ade-orca-home-'));
+  let pluginDir;
+  let installs = 0;
+  const res = await ade.installAdePlugin(ade.parseRef('orca/aitmpl-theme'), ORCA_FILES, {
+    env: {}, home, orcaFind: async () => '/fake/orca',
+    orcaRun: async (bin, args, timeout) => {
+      assert.equal(bin, '/fake/orca');
+      if (args[0] === '--version') return { code: 0, stdout: 'orca 1.4.324' };
+      assert.deepEqual(args.slice(0, 2), ['plugin', 'install']);
+      assert.equal(args[3], '--json');
+      assert.equal(timeout, 60000);
+      pluginDir = args[2];
+      assert.equal(pluginDir, path.join(home, '.claude-code-templates', 'ade', 'orca', 'aitmpl-theme'));
+      assert.equal(fs.readFileSync(path.join(pluginDir, 'themes/dark.json'), 'utf8'), ORCA_FILES['themes/dark.json']);
+      installs++;
+      return { code: 0, stdout: '{"ok":true,"result":{"pluginKey":"local.aitmpl-theme","approval":"content-only"}}' };
+    },
+  });
+  assert.equal(res.pluginKey, 'local.aitmpl-theme');
+  assert.equal(res.approval, 'content-only');
+  assert.deepEqual(res.notes, ['Choose "aitmpl Dark" in the theme settings of Orca.']);
+  fs.writeFileSync(path.join(pluginDir, 'stale.txt'), 'old version');
+  const update = await ade.installAdePlugin(ade.parseRef('orca/aitmpl-theme'), ORCA_FILES, {
+    env: {}, home, orcaFind: async () => '/fake/orca',
+    orcaRun: async (_bin, args) => {
+      if (args[0] === '--version') return { code: 0, stdout: 'orca 1.4.324' };
+      assert.equal(args[2], pluginDir); installs++;
+      return { code: 0, stdout: '{"ok":true,"result":{"pluginKey":"local.aitmpl-theme","approval":"kept"}}' };
+    },
+  });
+  assert.equal(update.approval, 'kept');
+  assert.equal(installs, 2);
+  assert.equal(fs.existsSync(pluginDir), true);
+  assert.equal(fs.existsSync(path.join(pluginDir, 'stale.txt')), false);
+});
+
+test('Orca plugins without a theme do not get a theme selection note', async () => {
+  const files = { ...ORCA_FILES, 'orca-plugin.json': '{"id":"aitmpl-theme","contributes":{}}' };
+  const res = await ade.installAdePlugin(ade.parseRef('orca/aitmpl-theme'), files, {
+    env: {}, home: fs.mkdtempSync(path.join(os.tmpdir(), 'ade-orca-home-')), orcaFind: async () => '/fake/orca',
+    orcaRun: async (_bin, args) => args[0] === '--version' ? { code: 0 } : { code: 0, stdout: '{"ok":true,"result":{"pluginKey":"local.aitmpl-theme","approval":"content-only"}}' },
+  });
+  assert.deepEqual(res.notes, []);
+});
+
+test('Orca install returns Orca errors with the exact approval command', async () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ade-orca-home-'));
+  const pluginDir = path.join(home, '.claude-code-templates', 'ade', 'orca', 'aitmpl-theme');
+  await assert.rejects(ade.installAdePlugin(ade.parseRef('orca/aitmpl-theme'), ORCA_FILES, {
+    env: {}, home, orcaFind: async () => '/fake/orca',
+    orcaRun: async (_bin, args) => args[0] === '--version'
+      ? { code: 0, stdout: 'orca 1.4.324' }
+      : { code: 3, stdout: JSON.stringify({ error: { message: 'approval required', data: { approvalFingerprint: 'ap1-test' } } }) },
+  }), /approval required\nRun: \/fake\/orca plugin install ".*aitmpl-theme" --approve ap1-test/);
+  assert.equal(fs.existsSync(pluginDir), true);
+});
+
+test('Orca install reports a missing CLI and Linux never tries bare orca', async () => {
+  const tried = [];
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ade-orca-home-'));
+  await assert.rejects(ade.installAdePlugin(ade.parseRef('orca/aitmpl-theme'), ORCA_FILES, {
+    env: {}, home, platform: 'linux',
+    orcaFind: async (env, platform) => ade.findOrca(env, { platform, runCmd: async bin => { tried.push(bin); return { code: 127 }; } }),
+  }), /Orca CLI not found/);
+  assert.deepEqual(tried, ['orca-ide']);
+  assert.equal(fs.existsSync(path.join(home, '.claude-code-templates', 'ade', 'orca')), false);
+});
+
+test('findOrca probes candidates with --version in order', async () => {
+  const tried = [];
+  const bin = await ade.findOrca({ ORCA_BIN: 'first', ORCA_CLI_COMMAND: 'second' }, {
+    platform: 'darwin',
+    runCmd: async (candidate, args) => {
+      tried.push([candidate, args]);
+      return { code: candidate === 'second' ? 0 : 1 };
+    },
+  });
+  assert.equal(bin, 'second');
+  assert.deepEqual(tried, [['first', ['--version']], ['second', ['--version']]]);
 });
 
 for (const name of fs.readdirSync(path.join(COMPONENTS, 'rex'))) {
