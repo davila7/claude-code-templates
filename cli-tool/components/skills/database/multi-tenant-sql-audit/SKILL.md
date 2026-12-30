@@ -30,7 +30,7 @@ LEFT JOIN invoice_line_items AS li
   AND li.tenant_id = 'org_a'
 ```
 
-Both tables mention `tenant_id`, yet putting `i.tenant_id = 'org_a'` inside `ON` still returns every other tenant's `invoices` rows with `NULL` line items. Keep the preserved (left) side's tenant filter in `WHERE` (or a pre-filtered subquery), and keep the nullable (right) side's tenant filter in `ON` (or a pre-filtered subquery) so unmatched left-side rows are not silently dropped. Apply this rule to every tenant-scoped table (including shared-schema tables with a `tenant_id` column), exempting only explicitly allowlisted global reference tables.
+Both tables mention `tenant_id`, yet putting `i.tenant_id = 'org_a'` inside `ON` still returns every other tenant's `invoices` rows with `NULL` line items. For `LEFT JOIN`, keep the preserved left table's tenant filter in `WHERE` (or a pre-filtered subquery) and the nullable right table's filter in `ON` (or a pre-filtered subquery) so unmatched left-side rows are not dropped. For `RIGHT JOIN`, apply the symmetric rule (preserved right table in `WHERE` or subquery, nullable left table in `ON` or subquery). For `FULL JOIN`, pre-filter both tables before joining. Apply this rule to every tenant-scoped table (including shared-schema tables with a `tenant_id` column), exempting only explicitly allowlisted global reference tables.
 
 ### 3. `HAVING`-only filters, unscoped CTEs, and `UNION` branches
 
@@ -41,7 +41,7 @@ Both tables mention `tenant_id`, yet putting `i.tenant_id = 'org_a'` inside `ON`
 ### 4. MySQL and MariaDB dialect traps
 
 - MySQL and MariaDB have no native PostgreSQL RLS equivalent, so string-based or regex checks become the sole boundary if you rely on them.
-- Reject version-specific executable comments (`/*!50000 OR 1=1 */`), optimizer hints that can override timeouts (such as `/*+ MAX_EXECUTION_TIME(...) */`, unless strictly bounded below the server limit), stacked statements, and read-only enforcement gaps.
+- Reject version-specific executable comments (`/*!50000 OR 1=1 */`), all optimizer hints (including `/*+ MAX_EXECUTION_TIME(...) */` and `/*+ SET_VAR(...) */` which can override timeouts or session variables), stacked statements, and read-only enforcement gaps.
 - Always parse with a real dialect-aware SQL AST parser and fail closed on unparseable SQL.
 
 ### 5. Mutable session variables and connection-pool state bleed
@@ -58,7 +58,7 @@ Customer-facing reporting should run against a read replica with:
 
 - A least-privilege `SELECT`-only, non-superuser, `NOBYPASSRLS` database role.
 - On PostgreSQL, `ENABLE ROW LEVEL SECURITY` plus `FORCE ROW LEVEL SECURITY` and an effective tenant policy applied to the execution role on every tenant-scoped table.
-- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with optimizer hints rejected or bounded, `max_statement_time` on MariaDB) and deterministic row limits.
+- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB) and deterministic row limits.
 
 ### 7. Credential and row custody
 
@@ -70,7 +70,7 @@ When reviewing a repository, inspect every query path and report findings with f
 
 1. **Tenant identity source:** Is `tenant_id` (or tenant schema) injected strictly on the server from verified session state (never passed as an LLM tool parameter)?
 2. **Caller-bound AST verification:** Is generated SQL parsed into a dialect-specific AST that binds every tenant-scoped table (across joins, CTEs, subqueries, and `UNION` branches, exempting only allowlisted global reference tables) specifically to the **authenticated caller's** tenant identity (via server-bound predicates or trusted schema resolution), failing closed on any unknown construct?
-3. **Database-layer defense:** Are queries executed inside a read-only transaction on a read replica using a non-superuser, `NOBYPASSRLS`, `SELECT`-only login, server-side timeouts (with MySQL `MAX_EXECUTION_TIME` hints blocked or bounded), and on PostgreSQL, enabled + forced RLS with an effective tenant policy covering every tenant-scoped table?
+3. **Database-layer defense:** Are queries executed inside a read-only transaction on a read replica using a non-superuser, `NOBYPASSRLS`, `SELECT`-only login, server-side timeouts (with all MySQL optimizer hints rejected), and on PostgreSQL, enabled + forced RLS with an effective tenant policy covering every tenant-scoped table?
 4. **Pool teardown safety:** Does the backend bind `SET LOCAL` inside the transaction while blocking `SET`/`RESET`/`set_config` in generated SQL, and are cancelled or errored transactions guaranteed to roll back or physically close the underlying connection before returning to the pool?
 5. **Read-only guard:** Are stacked statements, writes, DDL, comments, `SELECT INTO`, and side-effecting functions (`pg_read_file`, `dblink`, `LOAD_FILE`, `set_config`) blocked?
 
