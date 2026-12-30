@@ -1,0 +1,61 @@
+{
+  "mcpServers": {
+    "cyberstory-ai": {
+      "description": "CyberStory AI remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Browse published stories and reading adventures, inspect or revise drafts, choose cover/scene art styles, and submit stories for review. Write actions create or revise drafts, update image styles, and submit for review. Pricing: free browsing and daily-limited drafts; one-time credit top-ups from $2.99 (1,000 credits for $9.99) or monthly plans (Adventurer $49.99/mo, Pro $99.99/mo founding). Docs: https://cyberstory.ai/connect",
+      "type": "http",
+      "url": "https://cyberstory.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "cyberstory-ai": [
+      {
+        "name": "search_stories",
+        "title": "Search published stories",
+        "description": "Searches published CyberStory stories by title, description, or genre and returns book and free-opening links.",
+        "readOnly": true
+      },
+      {
+        "name": "list_my_stories",
+        "title": "List my authored stories",
+        "description": "Lists the signed-in user's story titles, descriptions, and publishing statuses without exposing private generation instructions.",
+        "readOnly": true
+      },
+      {
+        "name": "list_my_adventures",
+        "title": "List my reading adventures",
+        "description": "Lists the signed-in user's recent reading adventures and links to resume reading.",
+        "readOnly": true
+      },
+      {
+        "name": "create_story_draft",
+        "title": "Create story draft",
+        "description": "Creates a new interactive story draft from an idea. Free within the daily draft limit; drafts are not published until submitted for review.",
+        "readOnly": false
+      },
+      {
+        "name": "get_story_draft",
+        "title": "Get story draft",
+        "description": "Returns details for one of the signed-in user's story drafts and indicates whether publishing it is currently free.",
+        "readOnly": true
+      },
+      {
+        "name": "revise_story_draft",
+        "title": "Revise story draft",
+        "description": "Regenerates an existing story draft from an updated idea. Counts toward the daily draft limit.",
+        "readOnly": false
+      },
+      {
+        "name": "set_story_image_style",
+        "title": "Set story art style",
+        "description": "Sets the art style used for a story draft's cover and scene images.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_story_for_review",
+        "title": "Submit story for review",
+        "description": "Submits a story draft to the CyberStory review queue for publishing. May spend Usage credits unless publishing is free.",
+        "readOnly": false
+      }
+    ]
+  }
+}
