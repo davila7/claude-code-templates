@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "marsedge": {
+      "description": "MarsEdge remote Streamable HTTP MCP server for 1-second perpetual futures spread arbitrage, 8h-normalized bilateral funding-carry APR across 13 CEX & Perp DEX venues (Binance, OKX, Bybit, Hyperliquid, 0%-fee Lighter, Bitget, Gate, Aster), <=45m FUNDING_TRAP detection, 30-day ClickHouse order-book spread percentiles (p10-p99), 24/7 tokenized US stock/ETF & gold perps (NVDA, TSLA, AAPL, MSTR, QQQ, PAXG, XAUT), and 4-leg net PnL simulation. Hosted at https://marsedge.vip/mcp (nothing runs locally), read-only, free with no account or API key. Official MCP Registry: vip.marsedge/marsedge. MIT open-source stdio & HTTP server: https://github.com/akgod/marsedge-mcp",
+      "type": "http",
+      "url": "https://marsedge.vip/mcp"
+    }
+  }
+}
