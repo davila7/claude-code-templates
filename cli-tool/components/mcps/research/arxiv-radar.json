@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "arxiv-radar": {
+      "description": "arXiv-Radar remote Streamable HTTP MCP server for arXiv research paper search, automatic GitHub/HuggingFace/project link extraction, PDF/HTML5 links, venue/page comment parsing, daily category feeds, and live Crossref DOI citation counts. Hosted at https://r7ai.xyz/arxiv/api/mcp (nothing runs locally), read-only, free up to 15 calls/hour with no account or API key. Official MCP Registry: io.github.R7lab/arxiv-radar. MIT zero-dependency stdlib CLI & Docker stdio MCP: https://github.com/R7lab/arxiv-radar",
+      "type": "http",
+      "url": "https://r7ai.xyz/arxiv/api/mcp"
+    }
+  }
+}
