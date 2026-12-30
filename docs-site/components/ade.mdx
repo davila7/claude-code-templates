@@ -24,6 +24,20 @@ Run it in a Rex terminal and the block opens beside it. To open it again: Shift+
 | [rex/aitmpl-catalog](https://www.aitmpl.com/component/ade/rex/aitmpl-catalog) | Search the aitmpl catalog; Enter types the install command into a terminal without running it. |
 | [rex/deploys-ci](https://www.aitmpl.com/component/ade/rex/deploys-ci) | GitHub Actions runs and deployments (Vercel, Cloudflare Pages...). Enter on a failure opens Claude Code to fix it. |
 
+## Orca
+
+Install the aitmpl Dark theme for [Orca](https://www.onorca.dev) with:
+
+```bash
+npx claude-code-templates@latest --ade orca/aitmpl-theme
+```
+
+The CLI finds Orca's CLI, writes the catalog files to `~/.claude-code-templates/ade/orca/aitmpl-theme`, then runs `orca plugin install <folder> --json`. Orca copies the plugin into its own plugin folder. The stable source folder lets Orca recognize updates without asking again. Choose aitmpl Dark as your Dark theme in Orca's settings. Remove it with `orca plugin uninstall local.aitmpl-theme`, then delete the source folder.
+
+You need Orca installed with its CLI available as `orca` on macOS, `orca-ide` on Linux, or set `ORCA_BIN` or `ORCA_CLI_COMMAND`. Orca checks its own minimum version from `engines.orca`.
+
+An Orca catalog plugin lives in `cli-tool/components/ade/orca/<name>/` and has the catalog `plugin.json`, Orca's `orca-plugin.json`, contributed JSON files and a `README.md`. Keep `execution` set to `data`; the catalog does not accept plugins that run code. Run `orca plugin validate <folder> --json` locally. CI checks the manifests, contributed paths, JSON, file types, sizes and install command without calling Orca. Rex plugins also run Lua checks and a Rex Server load check.
+
 ## Requirements
 
 Lua blocks need **Rex Server 1.1 or later**. Until 1.1 is released it is only in the preview channel: select it in your package manager or Rex client. The CLI checks before writing anything, and refuses when Rex is too old:
@@ -65,8 +79,8 @@ Test it in a real Rex Server 1.1 before opening a pull request: link the folder 
 
 The **ADE Plugin Validate** workflow runs on every pull request that touches `cli-tool/components/ade/`, and comments the result:
 
-1. `scripts/validate_ade_plugins.py` checks `plugin.json`, the allowed files (`.lua`, `.json`, `.md`, `.txt`, LICENSE; no symlinks), Lua 5.1 syntax, [luacheck](https://github.com/lunarmodules/luacheck) (undefined globals and unreachable code fail), that the methods in `plugin.json` match the ones `init.lua` defines, and that the README shows the install command, `rex block new` and the `init.lua` line. It refuses code loaders and escapes (`loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`) and lists for the reviewer the commands the plugin runs, shell scripts, file writes and network tools.
-2. `scripts/ade_rex_smoke.py` loads the plugin in a real Rex Server with an empty home folder, opens every block type, presses `j`, `k` and `g`, calls every method and fails on any Lua error in the server log.
+1. `scripts/validate_ade_plugins.py` checks `plugin.json`, the allowed files (`.lua`, `.json`, `.md`, `.txt`, LICENSE; no symlinks), Lua 5.1 syntax, [luacheck](https://github.com/lunarmodules/luacheck) (undefined globals and unreachable code fail), that the methods in `plugin.json` match the ones `init.lua` defines, and that the README shows the install command, `rex block new` and the `init.lua` line. It refuses code loaders and escapes (`loadstring`, `load`, `dofile`, `debug.*`, `os.exit`, `package.loadlib`) and lists for the reviewer the commands the plugin runs, shell scripts, file writes and network tools. Orca content plugins skip these Lua checks.
+2. `scripts/ade_rex_smoke.py` loads the plugin in a real Rex Server with an empty home folder, opens every block type, presses `j`, `k` and `g`, calls every method and fails on any Lua error in the server log. Orca content plugins skip this Rex load test.
 
 Run both before you push:
 
