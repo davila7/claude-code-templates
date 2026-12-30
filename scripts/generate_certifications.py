@@ -45,6 +45,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from html import unescape
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -347,8 +348,12 @@ def fetch_claude_academy(source, fetch=http_text):
         url = f"{source['url'].rstrip('/')}/{slug}"
         try:
             course = parse_course_json_ld(fetch(url))
-        except OSError as e:  # one broken page must not drop the other courses
-            print(f"  [warn] {source['id']}: {url} failed: {getattr(e, 'code', e)}")
+        except HTTPError as e:
+            # Gone for good: skip it. Any other failure is temporary and fails the
+            # source, so main() retries and then keeps the previous entries.
+            if e.code not in (404, 410):
+                raise
+            print(f"  [warn] {source['id']}: {url} is listed but answers {e.code}")
             continue
         title = strip_html((course or {}).get("name"))
         if not title:

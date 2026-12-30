@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import unittest
+from urllib.error import HTTPError
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_certifications as g  # noqa: E402
@@ -170,7 +171,8 @@ class ClaudeAcademyTest(unittest.TestCase):
               "url": "https://academy.claude.com/courses"}
     LIST = ('<a href="/courses/claude-101">x</a><a href="/courses/claude-101">again</a>'
             '<a href="/courses/claude-101/a-lesson">lesson</a><a href="/courses/paid">y</a>'
-            '<a href="/courses/broken">z</a><a href="/courses/down">d</a>')
+            '<a href="/courses/broken">z</a><a href="/courses/gone">d</a>')
+    gone_status = 404
 
     @staticmethod
     def course(name, free):
@@ -179,8 +181,8 @@ class ClaudeAcademyTest(unittest.TestCase):
                 f'<script type="application/ld+json">{json.dumps(block)}</script>')
 
     def fetch(self, url):
-        if url.endswith("/down"):
-            raise OSError("HTTP 500")
+        if url.endswith("/gone"):
+            raise HTTPError(url, self.gone_status, "x", {}, None)
         return {
             self.SOURCE["url"]: self.LIST,
             self.SOURCE["url"] + "/claude-101": self.course("Claude 101", True),
@@ -195,6 +197,11 @@ class ClaudeAcademyTest(unittest.TestCase):
         self.assertIsNone(items[0]["price"])  # free
         self.assertNotIn("price", items[1])  # "See price"
         self.assertTrue(all(g.is_valid_fetched(i, VOCAB) for i in items))
+
+    def test_temporary_page_failure_fails_the_source(self):
+        self.gone_status = 503  # main() then keeps every previous entry
+        with self.assertRaises(HTTPError):
+            g.fetch_claude_academy(self.SOURCE, fetch=self.fetch)
 
     def test_layout_change_fails_the_source(self):
         with self.assertRaises(RuntimeError):
