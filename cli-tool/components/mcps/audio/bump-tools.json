@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bump-tools": {
+      "description": "Bump Tools remote Streamable HTTP MCP server exposing 36 deterministic non-AI audio mastering, LUFS loudness metering, Track Report, Cover Art Studio, Stem Prep, DistroKid royalty CSV auditing, Spotify bot forensics, smart-link CAPI, TagLock watermarking, MixTranslate acoustics, ZeroWUP STFT repair, DJ Rekordbox/Traktor XML migration, guitar RigPhysics, SerialBench, DAW PluginCapsule, BPM/Key, MIDI, and promo clip tools for independent musicians. Hosted at https://tools.bump.fm/api/mcp (nothing runs locally; OAuth 2.1 or Bearer token with a free Bump.fm Artist Account at https://tools.bump.fm/mcp; initialize and tools/list open without auth). Official MCP Registry: fm.bump.tools/bump-tools. MIT repo & 8 Agent Skills: https://github.com/BumpIntoPresent/bump-tools-mcp",
+      "type": "http",
+      "url": "https://tools.bump.fm/api/mcp"
+    }
+  }
+}
