@@ -1,0 +1,97 @@
+{
+  "mcpServers": {
+    "ion7": {
+      "description": "ion7 remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Build, preview, and deploy full-stack Object Pascal (Free Pascal + HTMX) and PHP web apps: inspect runtimes and projects, ask read-only codebase questions, check previews, create or duplicate apps, steer builds, approve plans, stop builds, and publish live URLs. Write/deploy actions create or modify apps and publish live URLs. Pricing: free to start (no card, lighter models); Basic $20/mo, Creator $49/mo, Pro $99/mo; subscriber top-ups $5-$150. Docs: https://ion7.com/connect",
+      "type": "http",
+      "url": "https://ion7.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "ion7": [
+      {
+        "name": "list_my_projects",
+        "title": "List my projects",
+        "description": "Lists the signed-in user's Ion7 projects with status and published address (up to 50 per page).",
+        "readOnly": true
+      },
+      {
+        "name": "get_my_project_summary",
+        "title": "Get my project summary",
+        "description": "Returns status and latest build phase for one owned project without starting or changing a build.",
+        "readOnly": true
+      },
+      {
+        "name": "list_runtimes",
+        "title": "List app types",
+        "description": "Lists supported app runtimes available for new Ion7 projects.",
+        "readOnly": true
+      },
+      {
+        "name": "create_project",
+        "title": "Create project",
+        "description": "Creates a new Ion7 project from a prompt and starts its first plan or build turn. Uses agent credits.",
+        "readOnly": false
+      },
+      {
+        "name": "send_message",
+        "title": "Send build message",
+        "description": "Sends a change request to one of the user's projects, starting or queueing a build or plan turn. Uses agent credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_build_progress",
+        "title": "Get build progress",
+        "description": "Returns a project's current turn status, recent steps, open agent question, and any plan waiting for approval.",
+        "readOnly": true
+      },
+      {
+        "name": "answer_question",
+        "title": "Answer agent question",
+        "description": "Answers an agent's open question on a project so the turn continues. Continuing responses may start a credit-using build turn.",
+        "readOnly": false
+      },
+      {
+        "name": "approve_plan",
+        "title": "Approve plan",
+        "description": "Approves a pending project plan (by plan_id) and starts building it. Uses agent credits.",
+        "readOnly": false
+      },
+      {
+        "name": "get_preview",
+        "title": "Get preview",
+        "description": "Returns a project's live preview link, build status, publish readiness, and published URL if available.",
+        "readOnly": true
+      },
+      {
+        "name": "publish_project",
+        "title": "Publish project",
+        "description": "Publishes or updates one of the user's projects live and returns its public URL. Refused during an active build or if the last build is not serving.",
+        "readOnly": false
+      },
+      {
+        "name": "stop_build",
+        "title": "Stop build",
+        "description": "Stops the running turn on one of the user's projects. Partial changes remain and already-spent credits are not refunded.",
+        "readOnly": false
+      },
+      {
+        "name": "get_turn_report",
+        "title": "Get turn report",
+        "description": "Returns a step-by-step build turn report with token counts, context composition, and tools called. Lists recent turns and defaults to the latest.",
+        "readOnly": true
+      },
+      {
+        "name": "duplicate_project",
+        "title": "Duplicate project",
+        "description": "Copies one of the user's projects (files and app type, with a fresh empty database if present) without starting a turn or spending credits.",
+        "readOnly": false
+      },
+      {
+        "name": "ask_project",
+        "title": "Ask about a project",
+        "description": "Answers a read-only question about one of the user's projects without modifying it. Free within a daily allowance, then uses a small credit charge per answer.",
+        "readOnly": true
+      }
+    ]
+  }
+}
