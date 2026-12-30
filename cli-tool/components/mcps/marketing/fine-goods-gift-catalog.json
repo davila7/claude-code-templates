@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fine-goods-gift-catalog": {
+      "description": "Free, read-only Fine Goods gift catalog: 10 tools for gift search, curated picks, guides, ideas, brands, gift sets, the 3D town, helper bots, and shipping deadlines. No API key. Hosted Streamable HTTP server at https://finegoods.io/api/mcp/ (trailing slash required). stdio bridge: npx -y @finegoods/mcp. Docs: https://finegoods.io/ai/. Source: https://github.com/enigma-1111/gift-catalog. MIT.",
+      "type": "http",
+      "url": "https://finegoods.io/api/mcp/"
+    }
+  }
+}
