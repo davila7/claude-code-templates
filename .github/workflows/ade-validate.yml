@@ -1,6 +1,6 @@
 name: ADE Plugin Validate
 
-# ADE plugins (cli-tool/components/ade/{ade}/{name}/): Rex blocks in Lua.
+# ADE plugins: Rex blocks are loaded in Rex Server; Orca content plugins are validated without a server.
 #
 # 1. validate (blocking): scripts/validate_ade_plugins.py checks plugin.json,
 #    the layout, Lua 5.1 syntax, luacheck (undefined globals, unreachable code),
@@ -44,6 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has_plugins: ${{ steps.changed.outputs.has_plugins }}
+      has_rex: ${{ steps.changed.outputs.has_rex }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,6 +85,7 @@ jobs:
           fi
           cat changed.txt
           if grep -qE '^cli-tool/components/ade/[^/]+/[^/]+/' changed.txt; then echo "has_plugins=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -qE '^cli-tool/components/ade/rex/[^/]+/' changed.txt; then echo "has_rex=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Validate
         run: python3 scripts/validate_ade_plugins.py --changed changed.txt --markdown ade-validate.md --report ade-validate.json
@@ -106,7 +108,7 @@ jobs:
   rex-load:
     name: Load in Rex Server
     needs: validate
-    if: needs.validate.outputs.has_plugins == 'true'
+    if: needs.validate.outputs.has_rex == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -171,7 +173,9 @@ jobs:
             const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
             const marker = '<!-- ade-plugin-validate -->';
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            let body = `${marker}\n${read('ade-validate.md')}\n${read('ade-load.md') || '_Rex load test did not run: fix the validation errors first._'}\n\n` +
+            const hasRex = '${{ needs.validate.outputs.has_rex }}' === 'true';
+            const load = read('ade-load.md') || (hasRex ? '_Rex load test did not run: fix the validation errors first._' : '');
+            let body = `${marker}\n${read('ade-validate.md')}\n${load}\n\n` +
               `How to fix and re-run locally: [CONTRIBUTING.md § ADE plugins](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/CONTRIBUTING.md#adding-ade-plugins). [Full run](${run}).`;
             if (body.length > 60000) body = body.slice(0, 60000) + `\n\n…cut, see the [run](${run}).`;
             const { owner, repo } = context.repo;
