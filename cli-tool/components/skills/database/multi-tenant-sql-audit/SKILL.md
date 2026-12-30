@@ -41,8 +41,8 @@ Both tables mention `tenant_id`, yet putting `i.tenant_id = 'org_a'` inside `ON`
 ### 4. MySQL and MariaDB dialect traps
 
 - MySQL and MariaDB have no native PostgreSQL RLS equivalent, so string-based or regex checks become the sole boundary if you rely on them.
-- Reject version-specific executable comments (`/*!50000 OR 1=1 */`), all optimizer hints (including `/*+ MAX_EXECUTION_TIME(...) */` and `/*+ SET_VAR(...) */` which can override timeouts or session variables), stacked statements, and read-only enforcement gaps.
-- Always parse with a real dialect-aware SQL AST parser and fail closed on unparseable SQL.
+- Reject all executable comments on both the original SQL text and the parsed AST — including unversioned `/*! ... */` (for example `/*! OR 1=1 */`), version-specific `/*!50000 OR 1=1 */`, and MariaDB `/*M! ... */` forms — plus all optimizer hints (including `/*+ MAX_EXECUTION_TIME(...) */` and `/*+ SET_VAR(...) */` which can override timeouts or session variables), stacked statements, and read-only enforcement gaps.
+- Always parse with a real dialect-aware SQL AST parser and fail closed on unparsable SQL.
 
 ### 5. Mutable session variables and connection-pool state bleed
 
@@ -58,7 +58,7 @@ Customer-facing reporting should run against a read replica with:
 
 - A least-privilege `SELECT`-only database role (on PostgreSQL, also make it a non-superuser `NOBYPASSRLS` role).
 - On PostgreSQL, `ENABLE ROW LEVEL SECURITY` plus `FORCE ROW LEVEL SECURITY` and an effective tenant policy applied to the execution role on every tenant-scoped table.
-- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB) and deterministic row limits.
+- Explicit server-side timeouts (`statement_timeout` on PostgreSQL, `max_execution_time` on MySQL with all optimizer hints rejected, `max_statement_time` on MariaDB), database execution-resource caps (such as bounded `work_mem`), deterministic row limits, and response-byte/streaming caps (row limits alone do not bound `array_agg`/`JSON_ARRAYAGG` payloads or pre-limit join/sort memory).
 
 ### 7. Credential and row custody
 
