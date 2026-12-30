@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "effectcraft": {
+      "description": "EffectCraft's MCP server (effectcraft-cli mcp, stdio). EffectCraft is an open-source motion graphics and compositing app written in Rust (alpha). Claude Code can run any engine command, read and edit the project and property tree, set keyframes and render frames. It drives the open EffectCraft window when the ArtCraft Launcher's Settings > AI agents switch lets agents in, and runs a headless session otherwise; agents open and save files only in the agent folders (Documents/ArtCraft/Agents/EffectCraft by default). Install EffectCraft from https://github.com/storytold/effectcraft/releases first: effectcraft-cli ships with it, and `brew install effectcraft-cli` (macOS, Linux) or the Linux deb/rpm put it on PATH. The Windows MSI (%LOCALAPPDATA%\\Programs\\ArtCraft\\EffectCraft\\effectcraft-cli.exe) and the macOS app (EffectCraft.app/Contents/MacOS/effectcraft-cli) do not, so replace the command with its full path there. Add \"--demo\" to args to start with the demo project, or \"--gpu\" to render on the GPU. Free and open source (MIT or Apache-2.0). Docs: https://github.com/storytold/effectcraft/blob/main/docs/agents.md",
+      "command": "effectcraft-cli",
+      "args": ["mcp"]
+    }
+  }
+}
