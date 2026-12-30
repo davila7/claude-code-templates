@@ -1,0 +1,223 @@
+{
+  "mcpServers": {
+    "pulado-arcade-studio": {
+      "description": "Pulado Arcade Studio remote MCP server (hosted service; server source is not in this repository). Streamable HTTP with OAuth 2.1 sign-in (PKCE, DCR; no API key). Design, customize, play-test, and publish HTML5 browser arcade games: browse games and templates, edit specs and gameplay mods, check drafts and sprites, generate AI art and music, and publish live pulado.app URLs. Write/billing actions create, edit, reset, and publish games and spend credits for AI art/music generation. Pricing: free tier (first game free, unlock more via real players, 5 free AI edits/day; BYO OpenAI key option); founding plans Starter $10/mo (500 credits), Creator $49/mo (4,000), Pro $99/mo (10,000). Docs: https://www.pulado.com/connect",
+      "type": "http",
+      "url": "https://www.pulado.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "pulado-arcade-studio": [
+      {
+        "name": "list_games",
+        "title": "List my games",
+        "description": "Lists arcade games owned by the signed-in Pulado user, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_game",
+        "title": "Get game details",
+        "description": "Returns one game's title, publish state, links, and current spec (levels, player, enemies, and art slots).",
+        "readOnly": true
+      },
+      {
+        "name": "create_game",
+        "title": "Start a new game",
+        "description": "Creates a new Pulado arcade game from a one-line idea and queues it as the first build prompt for the in-app AI builder.",
+        "readOnly": false
+      },
+      {
+        "name": "publish_game",
+        "title": "Publish a game",
+        "description": "Publishes one of the user's games to its pulado.app address with optional changelog notes.",
+        "readOnly": false
+      },
+      {
+        "name": "get_credit_balance",
+        "title": "Check credit balance",
+        "description": "Returns the signed-in user's remaining Pulado credits for AI turns and asset generation.",
+        "readOnly": true
+      },
+      {
+        "name": "describe_game",
+        "title": "Describe game",
+        "description": "Summarizes a game's current settings, player, enemies, level, mods, power-ups, art, sound, and cutscene slots.",
+        "readOnly": true
+      },
+      {
+        "name": "describe_mods",
+        "title": "Describe gameplay mods",
+        "description": "Lists engine-verified gameplay mods with type codes, value ranges, and partner fields.",
+        "readOnly": true
+      },
+      {
+        "name": "describe_scene",
+        "title": "Describe scene",
+        "description": "Describes a game's scene profile, including art style, palette, mood, and backgrounds.",
+        "readOnly": true
+      },
+      {
+        "name": "describe_mechanics",
+        "title": "Describe mechanics",
+        "description": "Describes a game's camera, scrolling, movement, and gravity mechanics.",
+        "readOnly": true
+      },
+      {
+        "name": "search_templates",
+        "title": "Search templates",
+        "description": "Searches starting game templates for a given game_id and returns template IDs.",
+        "readOnly": true
+      },
+      {
+        "name": "pick_asset",
+        "title": "Search asset library",
+        "description": "Searches built-in asset libraries (pfx, wfx, sfx, mfx, lfx, efx, pufx, gfx) for legacy asset IDs.",
+        "readOnly": true
+      },
+      {
+        "name": "apply_template",
+        "title": "Apply template",
+        "description": "Replaces a game's spec with a template's spec. Supports keepTitle and mechanicsOnly (retaining theme, text, tags, logo, and art).",
+        "readOnly": false
+      },
+      {
+        "name": "reset_game",
+        "title": "Reset to preset",
+        "description": "Resets a game's spec to a basic preset (shooter, invaders, swarm, or bullet_hell).",
+        "readOnly": false
+      },
+      {
+        "name": "update_settings",
+        "title": "Update game settings",
+        "description": "Merges a patch into game settings such as title, description, tags, logo, title-screen art, cutscene media, and UI color.",
+        "readOnly": false
+      },
+      {
+        "name": "update_player",
+        "title": "Update player",
+        "description": "Merges a patch into player properties including avatar, control code, speed, scale, angle, bounds, lives, and weapons.",
+        "readOnly": false
+      },
+      {
+        "name": "update_enemies",
+        "title": "Set enemies",
+        "description": "Replaces the full enemy list (avatar, control, speed, spawn delay, scale, weapons, pattern, and variants). Unkept fields are returned under ignored.",
+        "readOnly": false
+      },
+      {
+        "name": "update_enemy",
+        "title": "Update one enemy",
+        "description": "Merges a patch into a single enemy by ID (replacing arrays such as weapons or variants when supplied) and returns available IDs if not found.",
+        "readOnly": false
+      },
+      {
+        "name": "update_level",
+        "title": "Update level",
+        "description": "Merges a patch into level fields including name, banner description, background, timing, and win conditions.",
+        "readOnly": false
+      },
+      {
+        "name": "update_layer",
+        "title": "Update background layer",
+        "description": "Merges a patch into a background layer slot (background, overhead, surface, or collision), including optional repeating stage images.",
+        "readOnly": false
+      },
+      {
+        "name": "set_mod",
+        "title": "Set gameplay mod",
+        "description": "Adds or updates one gameplay mod by type code with a value and optional extra fields.",
+        "readOnly": false
+      },
+      {
+        "name": "update_powerups",
+        "title": "Set power-ups",
+        "description": "Replaces the power-up list (id, name, type, and value). Power-up visuals are drawn from the powerups graphic slot.",
+        "readOnly": false
+      },
+      {
+        "name": "set_sound",
+        "title": "Set sound",
+        "description": "Sets a sound slot (such as music, shoot, or explode) to an asset ID or /media URL.",
+        "readOnly": false
+      },
+      {
+        "name": "set_graphic",
+        "title": "Set graphic",
+        "description": "Sets a graphic slot (such as explosions, blocks, or powerups) to an asset ID or /media URL.",
+        "readOnly": false
+      },
+      {
+        "name": "set_cutscene",
+        "title": "Set cutscene",
+        "description": "Sets story text, style, color, and kind for a begin or end cutscene slot; text persists across media swaps.",
+        "readOnly": false
+      },
+      {
+        "name": "set_wardrobe",
+        "title": "Set dress-up wardrobe",
+        "description": "Configures the doll image and clothing pieces or sheets for dress-up games.",
+        "readOnly": false
+      },
+      {
+        "name": "set_scene_profile",
+        "title": "Set scene profile",
+        "description": "Switches a game's art scene profile by key.",
+        "readOnly": false
+      },
+      {
+        "name": "clear_slot",
+        "title": "Clear slot",
+        "description": "Clears an inherited art, sound, or cutscene slot to remove leftover template content.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_art",
+        "title": "Generate art",
+        "description": "Queues a paid AI generation job (charges credits) for title art, sprites, backgrounds, sounds, or animations. Optional target auto-wires the result.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_music",
+        "title": "Generate music",
+        "description": "Queues a paid AI music track (charges credits), wired into game music by default unless applyToGameMusic is false.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_art_set",
+        "title": "Generate a set of art",
+        "description": "Queues a batch of targeted art (and optional music) generation jobs (charges credits per asset) that auto-wire when complete.",
+        "readOnly": false
+      },
+      {
+        "name": "get_media_jobs",
+        "title": "Check art and music jobs",
+        "description": "Returns status for a game's art and music generation jobs, including wired target paths or /media URLs and sizing hints.",
+        "readOnly": false
+      },
+      {
+        "name": "check_game",
+        "title": "Play-test game",
+        "description": "Play-tests the current draft in a real browser and returns screenshots, an actor sprite sheet, engine measurements, and detected issues.",
+        "readOnly": false
+      },
+      {
+        "name": "check_sprites",
+        "title": "Check sprite facing",
+        "description": "Checks sprite facing and orientation against engine rendering, returning verdicts and a sprite sheet. When fix is true, applies recommended rotate/flip values before re-capturing.",
+        "readOnly": false
+      },
+      {
+        "name": "ask_agent",
+        "title": "Ask the builder agent",
+        "description": "Sends a message to the game's in-app builder agent (subject to the same credits, free-tier rules, and locking as chat) and starts a background turn.",
+        "readOnly": false
+      },
+      {
+        "name": "get_chat",
+        "title": "Read the game's chat",
+        "description": "Returns recent builder chat messages and status for any background turn started by ask_agent.",
+        "readOnly": true
+      }
+    ]
+  }
+}
