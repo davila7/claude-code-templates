@@ -1,105 +1,87 @@
 ---
 name: manifest
-description: Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys or endpoints, troubleshooting plugin connection issues, or verifying the observability pipeline is running.
+description: Set up Manifest, the open-source self-hosted LLM gateway, and point an agent or app at its OpenAI-compatible endpoint. Use when installing Manifest with Docker, connecting a provider, configuring a base URL and API key, or troubleshooting a connection to Manifest.
 ---
 
 # Manifest Setup
 
-Set up real-time observability for your AI agents with the Manifest plugin. Monitors costs, tokens, messages, and performance via OTLP telemetry.
+Set up [Manifest](https://manifest.build), the open-source LLM gateway, and point an agent or app at it. Manifest runs on your own machine or server and puts your API keys, subscriptions and local models behind one OpenAI-compatible endpoint, with routing, fallbacks, request logs and cost tracking.
 
 ## When to Use This Skill
 
 Use this skill when:
-- Setting up observability or telemetry for an AI agent
-- Connecting an agent to Manifest for cost and performance monitoring
-- Configuring a Manifest API key or custom endpoint
-- Troubleshooting Manifest plugin connection issues
-- Verifying the Manifest observability pipeline is running
+- Installing Manifest with Docker
+- Connecting a model provider to Manifest
+- Pointing an agent, SDK or app at the Manifest endpoint
+- Troubleshooting a connection to Manifest
 
 ## Setup Instructions
 
 Follow these steps **in order**. Do not skip ahead.
 
-### Step 1 — Stop the Gateway
+### Step 1: Install Manifest
 
-Stop the gateway first to avoid hot-reload issues during configuration.
-
-```bash
-claude gateway stop
-```
-
-### Step 2 — Install the Plugin
+Manifest ships as a Docker image. Check that Docker is running, then:
 
 ```bash
-claude plugins install manifest
+bash <(curl -sSL https://raw.githubusercontent.com/mnfst/manifest/main/docker/install.sh)
 ```
 
-If it fails, check that the CLI is installed and available in the PATH.
+If the user already runs Manifest, ask for its URL and skip this step.
 
-### Step 3 — Get an API Key
+### Step 2: Create the Admin Account
+
+Ask the user to open **http://localhost:2099** and sign up. The first account becomes the admin.
+
+### Step 3: Connect a Provider
+
+Ask the user to connect at least one provider in the dashboard: an API key, a subscription or a local model (Ollama, LM Studio, llama.cpp).
+
+### Step 4: Get the API Key
 
 Ask the user:
 
-> To connect your agent, you need a Manifest API key:
->
-> 1. Go to **https://app.manifest.build** and create an account (or sign in)
-> 2. Click **"Connect Agent"** to create a new agent
-> 3. Copy the API key that starts with `mnfst_`
-> 4. Paste it here
+> Open **Keys** in the Manifest dashboard, pick a key (a new install has one named `default`) and copy its API key. It starts with `mnfst_`. Paste it here.
 
 Wait for a key starting with `mnfst_`. If the key doesn't match, tell the user the format looks incorrect and ask them to try again.
 
-### Step 4 — Configure the Plugin
+### Step 5: Point the Agent at Manifest
+
+Manifest is an OpenAI-compatible endpoint. Configure the agent, SDK or app with:
+
+| Setting  | Value                                                    |
+|----------|----------------------------------------------------------|
+| Base URL | `http://localhost:2099/v1` (or the URL of the server)    |
+| API key  | the `mnfst_` key, read from an environment variable      |
+| Model    | `auto` (Manifest routes it), or a specific model id      |
+
+The Anthropic Messages API (`/v1/messages`) and the OpenAI Responses API (`/v1/responses`) are served on the same base URL.
+
+### Step 6: Verify
 
 ```bash
-claude config set plugins.entries.manifest.config.apiKey "USER_API_KEY"
+curl http://localhost:2099/v1/chat/completions \
+  -H "Authorization: Bearer $MANIFEST_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
 
-Replace `USER_API_KEY` with the actual key the user provided.
-
-If the user has a custom endpoint (self-hosted):
-
-```bash
-claude config set plugins.entries.manifest.config.endpoint "USER_ENDPOINT"
-```
-
-The default endpoint (`https://app.manifest.build/api/v1/otlp`) is used automatically if none is specified.
-
-### Step 5 — Start the Gateway
-
-```bash
-claude gateway install
-```
-
-### Step 6 — Verify
-
-Wait 3 seconds for the gateway to fully start, then check the logs:
-
-```bash
-grep "manifest" ~/.claude/logs/gateway.log | tail -5
-```
-
-Look for:
-
-```
-[manifest] Observability pipeline active
-```
-
-If it appears, tell the user setup is complete. If not, check the error messages and troubleshoot.
+A JSON completion means setup is complete. The request also shows up in the **Requests** page of the dashboard.
 
 ## Troubleshooting
 
 | Error | Fix |
 |-------|-----|
-| Missing apiKey | Re-run Step 4 with the correct key |
-| Invalid apiKey format | Key must start with `mnfst_` |
-| Connection refused | Endpoint is unreachable — check the URL or ask if self-hosting |
-| Duplicate OTel registration | Disable the conflicting built-in plugin: `claude plugins disable diagnostics-otel` |
+| Connection refused | Manifest is not running or the URL is wrong. Check `docker ps` and the port |
+| 401 with an `M0xx` code | The key is missing, mistyped, expired or deleted. Copy it again from **Keys** |
+| `M100` or `M101` | Connect a provider and pick a default model in the dashboard (Step 3) |
+| 404 on `/chat/completions` | The base URL must end with `/v1` |
+
+Every Manifest error code is documented at `https://manifest.build/docs/errors/<code>`.
 
 ## Best Practices
 
-- Always stop the gateway before making configuration changes
-- The default endpoint works for most users — only change it if self-hosting
-- API keys always start with `mnfst_` — any other format is invalid
-- Never log or echo the API key in plain text after configuration
-- Check gateway logs first when debugging any plugin issue
+- API keys always start with `mnfst_`. Any other format is invalid
+- Never log or echo the API key in plain text. Read it from an environment variable
+- Use one key per agent or app, so costs and limits stay separate
+- Full documentation: https://manifest.build/docs
