@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "goop": {
-      "description": "Official Goop hosted MCP server (mcp.goop.so/mcp, streamable HTTP). Goop makes design systems for AI coding agents: complete React + Tailwind themes (tokens, components, page templates, light and dark) that your agent installs and builds with. Tools: goop_look (a theme's design rules and exact values), goop_themes, goop_part (a component's page and API), goop_install and goop_update (install commands), goop_plan_page and goop_plan_app (plan a screen or an app from the theme's parts). Requires a Goop account (free plan: Trail's free parts and the design skill; Goop Pro adds the rest) and uses OAuth with dynamic client registration: after installing, run /mcp in Claude Code to sign in; nothing to paste. Docs: https://goop.so",
+      "description": "Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt as working code that your AI builds from. This is its hosted MCP server (streamable HTTP): it shows the designs, reads any part's page and gives the install commands for your project. The code is React and Tailwind CSS. Single components and website sections are free, within a daily limit; whole pages, whole designs and page plans come with the paid plans. Requires a Goop account and signs in with OAuth: after installing, run /mcp in Claude Code; nothing to paste. Goop is not affiliated with the companies whose designs it rebuilds. Docs: https://goop.so/docs/mcp",
       "type": "http",
       "url": "https://mcp.goop.so/mcp"
     }
@@ -9,45 +9,69 @@
   "mcpTools": {
     "goop": [
       {
-        "name": "goop_look",
-        "title": "Get the look",
-        "description": "The chosen Goop theme's design rules and its exact light and dark values, as one text, for a React + Tailwind screen or an HTML page.",
+        "name": "goop_show",
+        "title": "Show designs to pick from",
+        "description": "Shows website sections, components, effects and pages to pick from.",
         "readOnly": true
       },
       {
-        "name": "goop_themes",
-        "title": "List the themes",
-        "description": "The Goop themes, one line each, with the page to see each one, so the user can pick a look.",
+        "name": "goop_systems",
+        "title": "Goop design systems",
+        "description": "Lists the design systems, with a link to see each one.",
         "readOnly": true
       },
       {
         "name": "goop_part",
-        "title": "Read a part's page",
-        "description": "A component's page: its import, an example, every prop with its values and default; with full, how it composes, its states and keys.",
+        "title": "Read a part",
+        "description": "Reads one part's page: what it draws, its options, an example and its install name.",
+        "readOnly": true
+      },
+      {
+        "name": "goop_look",
+        "title": "Goop look for app screens",
+        "description": "The design rules and exact light and dark values for an app screen, as one text.",
         "readOnly": true
       },
       {
         "name": "goop_install",
-        "title": "Get install commands",
-        "description": "The commands that install the chosen parts into the app (a dry run, the install and an overwrite), plus the registry and stylesheet lines they need. Writes nothing itself.",
-        "readOnly": true
+        "title": "Install parts",
+        "description": "The commands that add the chosen parts to the project: a dry run, the install and an overwrite. Writes nothing itself, but counts toward the plan's limit.",
+        "readOnly": false
       },
       {
         "name": "goop_update",
-        "title": "Get update commands",
-        "description": "For parts the app already holds: a preview of every file an update would change, then the command that applies it. Writes nothing itself.",
+        "title": "Update installed parts",
+        "description": "Previews every file an update of the installed parts would change (Goop Pro). Writes nothing itself.",
+        "readOnly": false
+      },
+      {
+        "name": "goop_page",
+        "title": "Make a website page",
+        "description": "A finished page for your business in the design of a real website, for the designs that offer it (paid plans).",
+        "readOnly": false
+      },
+      {
+        "name": "goop_artwork",
+        "title": "Illustrations and UI animations",
+        "description": "The rules and files to make a new illustration or small UI animation in a website's style (Goop Pro).",
         "readOnly": true
       },
       {
         "name": "goop_plan_page",
-        "title": "Plan a screen",
-        "description": "One screen's plan: its layout, the theme's recipe for it and the parts it uses, picked from the page's product facts (Goop Pro).",
+        "title": "Plan an app screen",
+        "description": "One app screen's plan: its layout and the parts it uses (Goop Pro).",
         "readOnly": true
       },
       {
         "name": "goop_plan_app",
         "title": "Plan an app",
-        "description": "A whole app's plan: every page's arrangement, picked by its product facts and varied across the app (Goop Pro).",
+        "description": "A whole app's plan, page by page, with varied layouts (Goop Pro).",
+        "readOnly": true
+      },
+      {
+        "name": "goop_status",
+        "title": "Goop status",
+        "description": "Whether the connection works, the account's plan and what is left today.",
         "readOnly": true
       }
     ]
