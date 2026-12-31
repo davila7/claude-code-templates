@@ -13,25 +13,15 @@
 <p align="center"><sub>SUPPORTED BY</sub></p>
 
 <p align="center">
-  <a href="https://www.nvidia.com/en-us/startups/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/nvidia-dark.svg" />
-    <img src="docs/images/readme/supporters/nvidia-light.svg" alt="NVIDIA Inception" height="28" />
-  </picture></a>
+  <a href="https://www.nvidia.com/en-us/startups/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/nvidia-dark.svg" /><img src="docs/images/readme/supporters/nvidia-light.svg" alt="NVIDIA Inception" height="28" /></picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://claude.com/contact-sales/claude-for-oss"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/claude-dark.svg" />
-    <img src="docs/images/readme/supporters/claude-light.svg" alt="Claude for Open Source" height="28" />
-  </picture></a>
+  <a href="https://claude.com/contact-sales/claude-for-oss"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/claude-dark.svg" /><img src="docs/images/readme/supporters/claude-light.svg" alt="Claude for Open Source" height="28" /></picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://vercel.com/oss"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/vercel-dark.svg" />
-    <img src="docs/images/readme/supporters/vercel-light.svg" alt="Vercel OSS" height="28" />
-  </picture></a>
+  <a href="https://vercel.com/oss"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/vercel-dark.svg" /><img src="docs/images/readme/supporters/vercel-light.svg" alt="Vercel OSS" height="28" /></picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://get.neon.com/4eCjZDz"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/neon-dark.svg" />
-    <img src="docs/images/readme/supporters/neon-light.svg" alt="Neon Open Source" height="28" />
-  </picture></a>
+  <a href="https://get.neon.com/4eCjZDz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/neon-dark.svg" /><img src="docs/images/readme/supporters/neon-light.svg" alt="Neon Open Source" height="28" /></picture></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://exa.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=oss_builder_grant&amp;utm_content=oss_f4aee50d7a50b72f154f21d1d4c4a317"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/supporters/exa-dark.svg" /><img src="docs/images/readme/supporters/exa-light.svg" alt="Exa OSS" height="28" /></picture></a>
 </p>
 
 <p align="center">
@@ -175,7 +165,9 @@ Contributions are welcome. Read the [contributing guide](CONTRIBUTING.md) to add
 
 ### Sponsors
 
+![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
 
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_f4aee50d7a50b72f154f21d1d4c4a317>)
 
 <p align="center">
   <a href="https://z.ai/subscribe?ic=8JVLJQFSKB&utm_source=github&utm_medium=badge&utm_campaign=readme"><img src="https://img.shields.io/badge/Z.AI-sponsor-2563eb?style=for-the-badge" alt="Z.AI" /></a>
