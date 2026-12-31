@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hproxy": {
+      "description": "HProxy remote MCP server (Streamable HTTP, no key, no account; nothing runs locally): three read-only tools for agents. proxy_list returns live public proxies from HProxy's pool, re-checked around the clock, with protocol, anonymity, country, latency and 24h uptime; proxy_check runs a real live test on any proxy; ip_lookup returns the country, city, ASN and network of any public IP address. An HProxy API key, sent as a Bearer header, adds nine more tools for HProxy plans.",
+      "type": "http",
+      "url": "https://mcp.hproxy.com/mcp"
+    }
+  }
+}
