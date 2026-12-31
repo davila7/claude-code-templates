@@ -442,61 +442,61 @@ CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 claude --plugin-dir .claude/plugins/secret-r
                     </thead>
                     <tbody>
                         <tr>
-                            <td><a href="/component/mod/security/block-destructive-commands"><code>security/block-destructive-commands</code></a></td>
+                            <td><a href="/component/mods/security/block-destructive-commands"><code>security/block-destructive-commands</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>instead</td>
                             <td>Denies <code>rm -rf /</code>, force push, hard reset, destructive SQL, disk formatting</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/security/secret-redactor"><code>security/secret-redactor</code></a></td>
+                            <td><a href="/component/mods/security/secret-redactor"><code>security/secret-redactor</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>after</td>
                             <td>Replaces keys, tokens, JWTs and connection strings in tool output before the model reads them</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/security/protected-paths-guard"><code>security/protected-paths-guard</code></a></td>
+                            <td><a href="/component/mods/security/protected-paths-guard"><code>security/protected-paths-guard</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>instead</td>
                             <td>Denies edits to .env, lockfiles, CI workflows and private keys, with an allow list</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/security/large-edit-confirmation"><code>security/large-edit-confirmation</code></a></td>
+                            <td><a href="/component/mods/security/large-edit-confirmation"><code>security/large-edit-confirmation</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>before</td>
                             <td>Asks the user before editing a file over N lines, via the permissions primitive</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/productivity/npm-to-pnpm-rewriter"><code>productivity/npm-to-pnpm-rewriter</code></a></td>
+                            <td><a href="/component/mods/productivity/npm-to-pnpm-rewriter"><code>productivity/npm-to-pnpm-rewriter</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>modifying</td>
                             <td>Rewrites npm/npx to pnpm, yarn or bun</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/productivity/webfetch-cache"><code>productivity/webfetch-cache</code></a></td>
+                            <td><a href="/component/mods/productivity/webfetch-cache"><code>productivity/webfetch-cache</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>instead / after</td>
                             <td>Serves repeated WebFetch calls from a session cache with TTL</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/observability/universal-audit-log"><code>observability/universal-audit-log</code></a></td>
+                            <td><a href="/component/mods/observability/universal-audit-log"><code>observability/universal-audit-log</code></a></td>
                             <td><code>*</code></td>
                             <td>after</td>
                             <td>JSON line per event with origin, duration and outcome, including denials</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/ui/tool-timing-badge"><code>ui/tool-timing-badge</code></a></td>
+                            <td><a href="/component/mods/ui/tool-timing-badge"><code>ui/tool-timing-badge</code></a></td>
                             <td><code>tool.call</code>, <code>ui.render</code></td>
                             <td>after</td>
                             <td>Times every tool call and draws a colored badge next to the ToolUse row</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/integrations/websearch-to-exa"><code>integrations/websearch-to-exa</code></a></td>
+                            <td><a href="/component/mods/integrations/websearch-to-exa"><code>integrations/websearch-to-exa</code></a></td>
                             <td><code>tool.call</code></td>
                             <td>instead</td>
                             <td>Replaces the built-in WebSearch with Exa through <code>$.http</code>, with fallback</td>
                         </tr>
                         <tr>
-                            <td><a href="/component/mod/enterprise/admin-capability-lockdown"><code>enterprise/admin-capability-lockdown</code></a></td>
+                            <td><a href="/component/mods/enterprise/admin-capability-lockdown"><code>enterprise/admin-capability-lockdown</code></a></td>
                             <td><code>engine.create</code>, <code>plugin.register</code>, <code>tool.call</code></td>
                             <td>after / instead</td>
                             <td>Withholds <code>http</code> and <code>process</code> from <code>$</code>, allowlists plugins, denies shell network commands</td>
