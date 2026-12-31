@@ -219,7 +219,7 @@ Campaign: [Search-Solution-Keywords]
 │  ├─ Keywords:
 │  │  - "project management software" [Phrase]
 │  │  - "best project management tool" [Phrase]
-│  │  - +project +management +solution [Broad Match Modifier]
+│  │  - "project management solution" [Phrase]
 │  └─ Ads: [3 responsive search ads with 15 headlines, 4 descriptions]
 │
 ├─ Ad Group: [team collaboration tools]
