@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "nxtl-esim": {
+      "description": "NXTL eSIM - Official hosted Streamable HTTP MCP server for travel mobile data rates across 180+ countries, trip data budget estimates, phone and laptop eSIM compatibility checks, and optional OAuth 2.1 read-only access to connected NXTL balance and usage. Public tools require no account or API key; payments and activation codes are never exposed to the assistant. Official MCP Registry: com.nxtlsim/esim. Docs: https://nxtlsim.com/mcp/. Repo: https://github.com/nxtlsim/nxtl-esim-mcp.",
+      "type": "http",
+      "url": "https://nxtlsim.com/wp-json/nxtl-ai/v1/mcp"
+    }
+  },
+  "mcpTools": {
+    "nxtl-esim": [
+      {
+        "name": "nxtl_destination_rates",
+        "readOnly": true,
+        "description": "Look up NXTL per-GB data rates and partner networks for any destination across 180+ countries."
+      },
+      {
+        "name": "nxtl_trip_data_estimate",
+        "readOnly": true,
+        "description": "Estimate mobile data needed for a trip across one or more countries and calculate estimated cost."
+      },
+      {
+        "name": "nxtl_device_check",
+        "readOnly": true,
+        "description": "Check whether a phone, tablet, laptop or hotspot model supports eSIM, including regional model-code exceptions."
+      },
+      {
+        "name": "nxtl_knowledge",
+        "readOnly": true,
+        "description": "Answer eSIM installation, roaming, APN and hotspot setup questions from NXTL help documentation."
+      },
+      {
+        "name": "nxtl_account_summary",
+        "readOnly": true,
+        "description": "Read connected NXTL account prepaid balance and membership status after OAuth 2.1 sign-in."
+      },
+      {
+        "name": "nxtl_usage_history",
+        "readOnly": true,
+        "description": "Read mobile data usage per day, country and partner network (up to 31 days) after OAuth 2.1 sign-in."
+      }
+    ]
+  }
+}
