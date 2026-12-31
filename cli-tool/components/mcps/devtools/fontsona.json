@@ -1,0 +1,81 @@
+{
+  "mcpServers": {
+    "fontsona": {
+      "description": "Fontsona: your brand fonts and saved type presets in the pages, slides and documents Claude makes. Returns one stylesheet with a font and weight for each language (Latin, Chinese, Japanese, Korean and more), 24-hour links to your own font files, and warnings about missing characters or a licence that leaves out web use. Also searches open-source fonts by mood, script or use. Hosted remote server (Streamable HTTP, OAuth); after installing, run /mcp and authenticate in the browser. The server runs nothing on your machine. For PowerPoint files, its skill has Claude run one npm command there, npx fontsona embed, which puts the fonts into the file. Needs a Fontsona account (free plan available). It receives what a tool is given: languages, medium, a short brief, and any text or page you ask it to check. Two tools write to your own account (save a preset, log an output); the others only read. Also serves its skill over MCP (Claude Code 2.1.331 or later). Docs: https://fontsona.ai/docs/",
+      "type": "http",
+      "url": "https://fontsona.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "fontsona": [
+      {
+        "name": "get_profile",
+        "title": "Get Fontsona profile",
+        "description": "Returns the user's plan, saved presets with their numbers and, for a member of a team, the team's Brand Kits.",
+        "readOnly": true
+      },
+      {
+        "name": "resolve",
+        "title": "Resolve a type preset into CSS",
+        "description": "Turns the languages and medium of a job, plus a preset or Brand Kit, into a stylesheet with the font and weight for each role and script, the font files it uses and the risks.",
+        "readOnly": true
+      },
+      {
+        "name": "search",
+        "title": "Search fonts",
+        "description": "Finds families among the user's own fonts and open-source ones by mood, look, use, script or weight, and says why each one matched.",
+        "readOnly": true
+      },
+      {
+        "name": "similar",
+        "title": "Similar, substitute or companion fonts",
+        "description": "Finds look-alikes of a named font, a stand-in for it, or a matching family in another script.",
+        "readOnly": true
+      },
+      {
+        "name": "get_font_card",
+        "title": "Get a font's card",
+        "description": "Returns the measured facts of one font family, its mood and classification, the roles and sizes it suits, and its known issues.",
+        "readOnly": true
+      },
+      {
+        "name": "check",
+        "title": "Check fonts against a text",
+        "description": "Says whether a font has the characters and weights a text needs. On the Team plan it also compares a finished page with the team's Brand Kit.",
+        "readOnly": true
+      },
+      {
+        "name": "get_assets",
+        "title": "Get font files for a scheme or preset",
+        "description": "Returns 24-hour links to the user's own font files and the hosted stylesheet address of open-source ones.",
+        "readOnly": true
+      },
+      {
+        "name": "report_usage",
+        "title": "Add an output to the activity log",
+        "description": "Adds a finished output to the activity log in the user's own account: the scheme, the tool, the kind of output and, if given, its title and address.",
+        "readOnly": false
+      },
+      {
+        "name": "get_skill",
+        "title": "Get the Fontsona skill",
+        "description": "Returns the text of the Fontsona skill or one of its reference documents, for hosts that do not load skills over MCP.",
+        "readOnly": true
+      },
+      {
+        "name": "save_preset",
+        "title": "Save a new preset",
+        "description": "Adds a new type preset to the user's account. Existing presets and the default stay as they are.",
+        "readOnly": false
+      }
+    ]
+  },
+  "mcpSkills": {
+    "fontsona": [
+      {
+        "name": "fontsona",
+        "description": "Reads the user's licensed fonts and saved presets from Fontsona and applies the returned CSS to slides, web pages, posters, social images and documents."
+      }
+    ]
+  }
+}
