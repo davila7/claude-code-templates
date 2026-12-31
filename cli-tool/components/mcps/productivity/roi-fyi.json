@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "roi-fyi": {
+      "description": "ROI.fyi remote MCP server (streamable HTTP, read-only, no account or API key). Free. Runs 114 financial calculators: loan, car loan and mortgage payments, compound interest, savings, retirement (401(k), Roth IRA, RMDs, Social Security), taxes (capital gains, self-employment, Roth conversions), real estate (rent vs. buy, cap rate, rental property) and small business ROI. Each answer comes back as a sentence plus a link to the calculator on roi.fyi prefilled with the inputs. Results are hypothetical, not financial advice. Docs: https://github.com/Electric-Goat-Media/roi-fyi-agents",
+      "type": "http",
+      "url": "https://roi.fyi/mcp"
+    }
+  },
+  "mcpTools": {
+    "roi-fyi": [
+      {
+        "name": "list_calculators",
+        "title": "Find a calculator",
+        "description": "Lists ROI.fyi calculators, filtered by keyword or by section (Simple, Retirement, Loans, Real estate, Insurance, Crypto, Small business), with each one's name, path and link.",
+        "readOnly": true
+      },
+      {
+        "name": "get_calculator",
+        "title": "Get a calculator's inputs",
+        "description": "Shows one calculator's inputs (name, label, default and choices) and its answer with the default inputs.",
+        "readOnly": true
+      },
+      {
+        "name": "calculate",
+        "title": "Run a calculator",
+        "description": "Runs one calculator with the given inputs and returns the answer as a sentence plus a link to the calculator prefilled with them. Inputs left out keep their defaults.",
+        "readOnly": true
+      }
+    ]
+  }
+}
