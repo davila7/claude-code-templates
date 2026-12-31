@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "valuedge": {
+      "description": "ValuEdge MCP Server - investment research",
+      "type": "http",
+      "url": "https://valuedge.app/mcp"
+    }
+  }
+}
