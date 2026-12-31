@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "zipline": {
+      "description": "Read the logs of GitHub Actions jobs on Zipline's hosted Linux runners, rerun jobs, cancel runs, and check costs and caches. Remote server, sign-in with GitHub over OAuth. Needs a Zipline account: 12,000 vCPU-minutes a month are free, then $0.001 per vCPU-minute. Reruns, cancels and deleting caches or disks are allowed from the start; every other change is off until you turn it on in the app. Docs: https://zipline.fast/docs/mcp",
+      "type": "http",
+      "url": "https://zipline.fast/mcp"
+    }
+  }
+}
