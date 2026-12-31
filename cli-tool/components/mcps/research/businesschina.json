@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "businesschina": {
+      "description": "Search verified China sourcing, payment compliance, visa, customs, and business travel guides and glossary terms.",
+      "type": "http",
+      "url": "https://businesschina.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "businesschina": [
+      {
+        "name": "search_china_business_guides",
+        "title": "Search China Business Guides",
+        "description": "Search published BusinessChina.ai guides on China sourcing, factory vetting, Hong Kong and mainland payments, business visas, Canton Fair, Alipay and WeChat Pay, and customs or tariffs. Returns titles, summaries, dates, primary sources, and URLs.",
+        "readOnly": true
+      },
+      {
+        "name": "get_china_business_guide",
+        "title": "Get China Business Guide",
+        "description": "Return the structured content, primary-source citations, dates, FAQs, and canonical URL for one published BusinessChina.ai guide identified by slug or path.",
+        "readOnly": true
+      },
+      {
+        "name": "lookup_china_business_term",
+        "title": "Lookup China Business Term",
+        "description": "Look up China trade, payment, customs, and compliance terms published on BusinessChina.ai. Returns concise definitions, practical context, and official source links.",
+        "readOnly": true
+      }
+    ]
+  }
+}
