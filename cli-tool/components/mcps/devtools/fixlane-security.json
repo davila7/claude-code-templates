@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fixlane-security": {
+      "description": "Fixlane Security remote MCP server (Streamable HTTP, zero auth, strictly read-only). 5 tools checking installed developer software and CVEs against reviewed, actively exploited security incidents with verified fix procedures. Hosted at https://fixlane.poparecon.com/mcp - docs at https://fixlane.poparecon.com/docs.",
+      "type": "http",
+      "url": "https://fixlane.poparecon.com/mcp"
+    }
+  }
+}

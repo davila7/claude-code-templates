@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ygift": {
+      "description": "YGift (GiftChecker) remote MCP server (Streamable HTTP, zero auth, strictly read-only). 16 tools for Telegram collectible gift prices (Stars, TON, USD), trait rarity, floor price history, recent sales, market movers, cheapest live listings, and public @username gift portfolios. Hosted at https://ygift.app/mcp - docs at https://ygift.app/mcp-docs.",
+      "type": "http",
+      "url": "https://ygift.app/mcp"
+    }
+  }
+}

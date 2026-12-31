@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jobrona": {
+      "description": "Jobrona remote MCP server (Streamable HTTP, public read tools + OAuth 2.1 DCR). Search 8M+ live jobs across direct company ATS boards, match resumes, benchmark salaries, and queue applications (44 tools). Hosted at https://app.jobrona.com/mcp - docs at https://app.jobrona.com/chatgpt-claude.",
+      "type": "http",
+      "url": "https://app.jobrona.com/mcp"
+    }
+  }
+}
