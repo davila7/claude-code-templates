@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build a Rex Plugin Without Writing the Lua</title>
+    <meta name="description" content="What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <meta property="og:title" content="Build a Rex Plugin Without Writing the Lua">
+    <meta property="og:description" content="What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.">
+    <meta property="og:image" content="https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png">
+    <meta property="article:author" content="Claude Code Templates">
+    <meta property="article:section" content="Tutorials">
+    <meta property="article:tag" content="Rex">
+    <meta property="article:tag" content="Claude Code">
+    <meta property="article:tag" content="Terminal">
+    <meta property="article:tag" content="Agents">
+    <meta property="article:tag" content="Tutorial">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <meta name="twitter:title" content="Build a Rex Plugin Without Writing the Lua">
+    <meta name="twitter:description" content="What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.">
+    <meta name="twitter:image" content="https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png">
+
+    <meta name="keywords" content="Rex terminal, Rex plugin, Superlogical Rex, Lua terminal plugin, Claude Code status, coding agents, Claude Code skill, ADE plugin">
+    <meta name="author" content="Claude Code Templates">
+    <link rel="canonical" href="https://www.aitmpl.com/blog/build-rex-plugin-lua/">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/blog.css">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Build a Rex Plugin Without Writing the Lua",
+    "description": "What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.",
+    "image": "https://www.aitmpl.com/og/blog/build-rex-plugin-lua.png",
+    "datePublished": "2026-12-30",
+    "author": {
+        "@type": "Organization",
+        "name": "Claude Code Templates"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Claude Code Templates",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.aitmpl.com/static/img/logo.svg"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.aitmpl.com/blog/build-rex-plugin-lua/"
+    },
+    "keywords": "Rex terminal, Rex plugin, Superlogical Rex, Lua terminal plugin, Claude Code status, coding agents, Claude Code skill, ADE plugin",
+    "wordCount": "1123",
+    "articleSection": "Tutorials"
+}
+    </script>
+</head>
+<body>
+    <main>
+        <header class="article-header">
+            <div class="container">
+                <h1 class="article-title">Build a Rex Plugin Without Writing the Lua</h1>
+                <p class="article-subtitle">What a plugin can change, where it steps in, and how to check it before you trust it</p>
+                <div class="article-meta-full">
+                    <span class="read-time">7 min read</span>
+                    <div class="article-tags">
+                        <span class="tag">Rex</span>
+                        <span class="tag">Claude Code</span>
+                        <span class="tag">Terminal</span>
+                        <span class="tag">Agents</span>
+                        <span class="tag">Tutorial</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <article class="article-body">
+            <div class="article-content-full">
+                <p><a href="https://www.superlogical.com/rex" target="_blank" rel="noopener">Rex</a> is a terminal from Superlogical, and its preview version accepts plugins written in Lua, a small scripting language. You do not need to learn it. A coding agent writes the Lua in a few minutes.</p>
+
+                <p>What the agent cannot do for you is decide. This guide covers that part: what a plugin can change, where it steps in, and how to check one before you keep it. We follow one example from start to finish, a panel that shows which Claude Code session is waiting for you:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-panel.png" alt="The Needs you panel: the web session is waiting and goes first, api is working and docs is done" loading="lazy">
+
+                <h2>What a plugin can change</h2>
+
+                <p>This is a real Rex window with three panes: a terminal, a plugin, and Claude Code. The numbers mark what Lua controls.</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-surfaces.png" alt="A Rex window with a terminal, the Deploys &amp; CI plugin and Claude Code, with the parts Lua controls numbered from 1 to 4" loading="lazy">
+
+                <p>Each part has a function behind it. You will see these names if you open the file:</p>
+
+                <ul><li><strong>Panels.</strong> A pane that shows what you want instead of a terminal: <code>rex.block_type</code>.</li><li><strong>Names.</strong> The title of any pane: <code>set_block_label</code>.</li><li><strong>Keys.</strong> Inside your panel, or shortcuts for all of Rex: <code>rex.bind</code>.</li><li><strong>Panes.</strong> Open, move or focus one: <code>new_split</code>.</li><li><strong>The command palette.</strong> Your own entries in the menu that Shift+Cmd+P opens, which can also ask you a question: <code>rex.action</code>.</li></ul>
+
+                <p>Two things stay outside. Fonts, colors and themes live in the Rex settings. And Lua does not change the inside of Claude Code: that is what <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code hooks</a> are for.</p>
+
+                <h2>Design it as a drawing</h2>
+
+                <p>A panel is a grid of text, so a drawing in any text editor is already an exact design. This is ours:</p>
+
+                <pre><code>Needs you
+
+! web                needs you
+* api                working
++ docs               done
+
+enter go there · j/k move</code></pre>
+
+                <p>Give each panel one question to answer. Here it is "who needs me?". Put that answer first, and the keys on the last line.</p>
+
+                <h2>How a plugin changes behavior</h2>
+
+                <p>Every plugin follows the same pattern. Something happens, the plugin decides, and Rex does something about it.</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-whenthen.png" alt="A diagram: events such as Claude Code waiting, a key or a timer reach your plugin, which makes Rex redraw the panel, open a pane, run a command or type into a terminal" loading="lazy">
+
+                <p>So you can describe any behavior with one sentence: when this happens, then do that. Ours is: when Claude Code waits for me, rename its pane and list it first.</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-behavior.png" alt="The same moment without a plugin, where you find out when you look at the tab, and with the plugin, which renames the pane and lists it first" loading="lazy">
+
+                <p>Claude Code tells the terminal if it is working, waiting or done (since version 2.1.295). Rex turns each change into an event, a message that says "this just happened". The plugin listens to one of them: <code>terminal.program_status_changed</code>.</p>
+
+                <p>Notice where the plugin sits. It hears about things after they happen, so it can react, but it cannot stop Claude Code from running a tool. If you need to block something, use a hook.</p>
+
+                <p>It also works in the other direction. A plugin can offer <strong>methods</strong>, questions that an agent can ask it. Ours has one, <code>waiting</code>, so an agent can check which sessions are waiting without reading your screen.</p>
+
+                <h2>Hand it to your agent</h2>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-roles.png" alt="Who does what: you draw the panel and set limits, the agent writes and tests the Lua, Rex runs it, and you decide if it stays" loading="lazy">
+
+                <p>First, give Claude Code the knowledge it needs. Rex has not documented this kind of plugin yet, so we put the functions we tested in a skill, a folder of instructions that Claude Code reads when the task calls for it. Run this in your project:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --skill development/rex-plugin-builder</code></pre>
+
+                <p>Then write the brief. It has five parts: panel, when, then, keys and limits.</p>
+
+                <pre><code>Build a Rex plugin called needs-you.
+
+Panel: the sketch below. One row per Claude Code session open in this Rex session.
+When: a session starts waiting for me.
+Then: list it first and rename its pane to NEEDS YOU. Give the old name back when it continues.
+Keys: enter takes me to that pane. j and k move.
+Limits: no commands, no files, no network.
+
+Load it in Rex, look at the panel, press every key, and show me the result.</code></pre>
+
+                <p>Paste your sketch under it. The limits matter most, because they give you something to check the result against.</p>
+
+                <p>Our version is a single file of 101 lines, written by Claude. You do not have to read it line by line. Ask for the architecture instead: "What does it listen to, what does it do each time, and what does it keep?"</p>
+
+                <h2>Install it by hand</h2>
+
+                <p>Your agent does this for you, but it helps to know where things go. You need Rex 1.1, which is in the preview channel for now.</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-manual.png" alt="Four steps: put the folder in the Rex config folder, add one line to init.lua, reload, and open the panel" loading="lazy">
+
+                <p>The line in step 2 tells Rex that the plugin exists:</p>
+
+                <pre><code class="language-lua">if rex.plugin then rex.plugin { name = "needs-you", module = "needs-you" } end</code></pre>
+
+                <p>To remove a plugin, delete that line and its folder, then reload.</p>
+
+                <h2>Check that it works</h2>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-test.png" alt="Four checks: load, look, press every key, and provoke the real event. If something is off, the agent fixes it and you start again" loading="lazy">
+
+                <ul><li><strong>Load.</strong> <code>rex server status</code> lists your plugin as <code>running</code>, or shows its error.</li><li><strong>Look.</strong> Compare the panel with your drawing. The agent can do it too: <code>rex capture</code> gives it the panel as text.</li><li><strong>Press.</strong> Try every key, also when the list is empty.</li><li><strong>Provoke.</strong> Ask Claude Code for something that needs your approval, and do not answer. The pane should change its name. Approve it, and the old name should come back.</li></ul>
+
+                <p>The last check is easy to skip, and it is the only one that tests the behavior you asked for.</p>
+
+                <h2>Check that it is safe</h2>
+
+                <p>A plugin runs with your permissions. It can read your files and run commands, like any program you start. Ask these four questions, also when your own agent wrote it:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-safe.png" alt="Four questions: what does it run, what does it read and write, where does it connect, and who can trigger it" loading="lazy">
+
+                <p>You can ask another agent session, one that did not write the plugin:</p>
+
+                <pre><code>Review this Rex plugin. List every command it runs, every file it reads or writes,
+every address it connects to, and what an agent can trigger without me.
+Quote the line for each one. Tell me if anything goes beyond this brief.</code></pre>
+
+                <p>For our example the right answer is short: no commands, no files, no network, and agents can only read the list.</p>
+
+                <h2>Or install one from aitmpl.com</h2>
+
+                <p>Someone may have built your plugin already. <a href="https://www.aitmpl.com/ade" target="_blank" rel="noopener">aitmpl.com has a catalog of Rex plugins</a>, and each one installs with one command. This one shows your GitHub Actions runs and your deployments:</p>
+
+                <pre><code class="language-bash">npx claude-code-templates@latest --ade rex/deploys-ci</code></pre>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-npx.png" alt="What the command does: checks your Rex version, writes the folder and its line, reloads, and opens the panel" loading="lazy">
+
+                <p>Run it inside a Rex terminal and the panel opens beside it:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-installed.png" alt="Rex after the install: the terminal with the command on the left and the Deploys &amp; CI panel on the right" loading="lazy">
+
+                <p>The panel uses the same pattern as ours. When you press enter on a failed deployment, it opens Claude Code in a new pane with the details and asks it to find the cause:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-fix.png" alt="A failed deployment is selected in the panel, and Claude Code is open beside it with the details of the failure" loading="lazy">
+
+                <p>It needs the GitHub command line tool, <code>gh</code>, signed in to your account.</p>
+
+                <p>Before a plugin enters the catalog, it goes through three checks:</p>
+
+                <img src="https://www.aitmpl.com/blog/assets/build-rex-plugin-lua-catalog.png" alt="A static check, a run in a real Rex and a review by a person, before the plugin reaches aitmpl.com" loading="lazy">
+
+                <p>There are ten plugins today and we are adding more. If you liked the example in this guide, <code>rex/agent-board</code> is a fuller version of it: you can also approve a prompt or reply from the panel. Others show your context usage, your dev servers, your worktrees and your tests.</p>
+
+                <p>And if you build one that others could use, <a href="https://docs.aitmpl.com/components/ade" target="_blank" rel="noopener">the docs explain how to send it</a>.</p>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

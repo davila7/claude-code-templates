@@ -1,6 +1,26 @@
 {
   "articles": [
     {
+      "id": "build-rex-plugin-lua",
+      "title": "Build a Rex Plugin Without Writing the Lua",
+      "description": "What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.",
+      "url": "build-rex-plugin-lua/",
+      "image": "assets/build-rex-plugin-lua-surfaces.png",
+      "category": "Tutorials",
+      "publishDate": "2026-12-30",
+      "readTime": "7 min read",
+      "tags": [
+        "Rex",
+        "Claude Code",
+        "Terminal",
+        "Agents",
+        "Tutorial"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 36
+    },
+    {
       "id": "tech-debt-paydown-workflow",
       "title": "Pay Down Tech Debt with Claude Code: Agent, Command and Hook",
       "description": "Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.",
@@ -709,10 +729,10 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-12-28",
-    "totalArticles": 37,
+    "lastUpdated": "2026-12-30",
+    "totalArticles": 38,
     "difficultyLevels": {
-      "basic": 17,
+      "basic": 18,
       "intermediate": 15,
       "advanced": 5
     }
