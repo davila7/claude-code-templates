@@ -31,6 +31,18 @@
         "title": "This week's app opportunities",
         "description": "Returns a weekly issue: apps that just passed 12 months without an update, one niche with little competition and one real complaint about a popular app.",
         "readOnly": true
+      },
+      {
+        "name": "find_build_plans",
+        "title": "Find build plans",
+        "description": "Returns written build plans for apps one person could build, each with a verdict, the reason, the estimated weeks and whether its brief is open in full.",
+        "readOnly": true
+      },
+      {
+        "name": "get_build_plan",
+        "title": "Read a build plan",
+        "description": "Returns one build plan: what users of today's apps complain about and what the first version does. Plans that are open in full include the brief for a coding assistant.",
+        "readOnly": true
       }
     ]
   }
