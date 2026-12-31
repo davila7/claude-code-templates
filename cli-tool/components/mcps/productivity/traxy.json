@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "traxy": {
+      "description": "traxy remote MCP server (Streamable HTTP, OAuth) for B2B lead discovery, ICP prospecting, and LinkedIn and email outbound. Find buyers already talking about what you sell, research prospects, and prepare outreach with optional per-message approval and automatic opt-out handling.",
+      "type": "http",
+      "url": "https://api.traxy.ai/api/v1/mcp"
+    }
+  }
+}
