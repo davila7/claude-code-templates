@@ -62,6 +62,14 @@ describe('findComponent', () => {
   });
 });
 
+describe('buildCatalog', () => {
+  it('drops rows whose install path is not a plain category/name', () => {
+    const plugin = { name: 'x', path: 'kit;id;#/x', category: 'kit;id;#', description: '', author: null, license: null };
+    const built = buildCatalog('sha', null, ['.', '..', '-x', 'x\n', 'ok'].map((name) => v1('skills', 'notes', name)) as never, [plugin]);
+    expect(built.components.map((c) => c.id)).toEqual(['skills/notes/ok']);
+  });
+});
+
 describe('installCommand', () => {
   it('groups paths by flag in one command', () => {
     const items = ['agents/dev/code-reviewer', 'agents/dev/reviewer-helper', 'plugins/productivity/champion-kit']

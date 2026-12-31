@@ -9,7 +9,7 @@ from collections import defaultdict
 from dotenv import load_dotenv
 from pathlib import Path
 from generate_trending_data import fetch_with_retry
-from skillspector_catalog import attach_skillspector, finding_snippets
+from skillspector_catalog import SCRIPT_EXTS, SKIP_PARTS, attach_skillspector, finding_snippets
 from harness_catalog import attach_harness
 from mcp_server_cards import attach_server_cards
 import external_skills
@@ -330,6 +330,47 @@ def warn(message):
         print(f"::warning::{message}")
 
 
+# What the CLI appends to the name of a component that is one file. Skills, mods,
+# plugins and templates are folders and install under the folder's own name.
+INSTALL_EXTENSION = {'agents': '.md', 'commands': '.md', 'loops': '.md',
+                     'mcps': '.json', 'settings': '.json', 'hooks': '.json'}
+EXTENSION_RE = re.compile(r'\.(md|json)$', re.I)
+NAME_RE = re.compile(r'[A-Za-z0-9_][A-Za-z0-9._-]*')
+
+
+def has_plain_install_name(ctype, component):
+    """Whether the name in this entry's install command is plain text that leads
+    back to this entry and to nothing else.
+
+    Folder and file names are chosen in pull requests, and they are pasted without
+    quotes into npx commands, URLs and target folders. Consumers also cut .md/.json
+    off the path, for folders too: skills/notes/x.md would install notes/x,
+    skills/notes/..md all of notes, and hooks/git/x.md would install git/x.json."""
+    name = str(component['name'])
+    if ctype == 'templates':
+        # Templates carry no path: a framework lives under its language, a language on its own.
+        path = f"{component.get('language', name)}/{name}"
+    else:
+        path = component['path']
+    if ctype in INSTALL_EXTENSION and not path.endswith(INSTALL_EXTENSION[ctype]):
+        return False
+    if ctype in INSTALL_EXTENSION or ctype == 'sandbox':
+        path = EXTENSION_RE.sub('', path)
+    return all(NAME_RE.fullmatch(part) for part in path.split('/') + [name]) and not EXTENSION_RE.search(path)
+
+
+def has_symlink(component_path):
+    """Whether a component is a symlink, lives under one or carries one. Links are
+    followed here but not by GitHub (raw returns the text of the link), so what
+    gets listed and scanned would differ from what gets installed."""
+    own = [component_path, component_path.parent, component_path.parent.parent]
+    if component_path.suffix == '.json':
+        own += [component_path.with_suffix(ext) for ext in SCRIPT_EXTS]
+    return (any(p.is_symlink() for p in own)
+            or any(p.is_symlink() for p in component_path.rglob('*')
+                   if not SKIP_PARTS.intersection(p.relative_to(component_path).parts)))
+
+
 def fetch_download_stats():
     """
     Fetch download statistics from Supabase
@@ -589,7 +630,6 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     if download_stats is None:
         download_stats = previous_download_stats(output_path)
     component_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins', 'ade']
-    marketplace_dirs = []  # catalog plugins that made it into the catalog
     kept_previous = set()  # "type/path" of components copied from the last catalog (upstream unreachable)
 
     print(f"Starting scan of {components_base_path} and {templates_base_path}...")
@@ -796,7 +836,6 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
                             'url': external_skills.source_url(manifest),
                         },
                     })
-                    marketplace_dirs.append(plugin_path.resolve())
                     print(f"  Processed plugin: {category}/{name}")
             continue
 
@@ -1137,6 +1176,18 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     else:
         print(f"Warning: Templates directory not found: {templates_base_path}")
 
+    # Drop every entry that would not install as it is listed, ahead of all scans and writes.
+    for component_type, components in components_data.items():
+        for component in list(components):
+            if not has_plain_install_name(component_type, component):
+                problem = "has a name that cannot be installed as listed"
+            elif 'path' in component and has_symlink(Path(components_base_path, component_type, component['path'])):
+                problem = "involves a symlink"
+            else:
+                continue
+            components.remove(component)
+            warn(f"{component_type} {component.get('path', component['name'])!r} {problem}, leaving it out")
+
     # Load components metadata from marketplace.json (Claude Code standard)
     components_marketplace_path = 'cli-tool/components/.claude-plugin/marketplace.json'
     components_marketplace = None
@@ -1158,8 +1209,9 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
             # Sort other components by path
             components_data[component_type].sort(key=lambda x: x['path'])
 
-    # Add components marketplace metadata (Claude Code standard)
-    if components_marketplace:
+    # Add components marketplace metadata (Claude Code standard). It has to be a JSON
+    # object: any list stored in components_data is written out below as catalog rows.
+    if components_marketplace and isinstance(components_marketplace, dict):
         components_data['componentsMarketplace'] = components_marketplace
         print("✅ Added components marketplace metadata to components.json")
 
@@ -1200,7 +1252,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
             if not raw_content:
                 continue
             # Slug: path with extension stripped (matches detail-page URL lookup)
-            slug = component['path'].replace('.md', '').replace('.json', '')
+            slug = EXTENSION_RE.sub('', component['path'])
             content_file_path = os.path.join(dashboard_content_dir, ctype, slug + '.json')
             os.makedirs(os.path.dirname(content_file_path), exist_ok=True)
             content_payload = {'content': raw_content}
@@ -1370,7 +1422,8 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     # its reviewed commit. Claude Code reads it on `marketplace add` and on every
     # update, so like the API below a failure stops the run instead of
     # publishing a half-built file.
-    marketplace = external_skills.build_marketplace(marketplace_dirs)
+    marketplace = external_skills.build_marketplace(
+        [Path(components_base_path, 'plugins', c['path']) for c in components_data['plugins']])
     marketplace_path = os.path.join(dashboard_public_dir, 'marketplace.json')
     with open(marketplace_path, 'w', encoding='utf-8') as f:
         f.write(external_skills.marketplace_json(marketplace))
