@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "neuramance-edgetape": {
+      "description": "Neuramance EdgeTape read-only Streamable HTTP MCP server: US-legal Kalshi LIP & movers, Polymarket US market depth, cash merger arb, SPAC trust arb, bond call arb, and structural yield rails. Keyless free tier; 9-in-1 All-Access Pass at https://edgetape.neuramance.com/go/all-access.",
+      "type": "http",
+      "url": "https://edgetape.neuramance.com/mcp"
+    }
+  }
+}
