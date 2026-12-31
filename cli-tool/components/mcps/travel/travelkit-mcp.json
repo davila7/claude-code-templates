@@ -1,0 +1,103 @@
+{
+  "mcpServers": {
+    "travelkit-mcp": {
+      "description": "TravelKit.dev keyless remote Streamable HTTP MCP server providing 18 read-only deterministic travel tools (IATA/ICAO airport & Haversine distance lookups, ACRISS/IATA/board/airline code decoding, EU261/UK261/US DOT/SHY-YOLCU passenger-rights calculators, itinerary validation & RFC 5545 .ics export, 545-record travel API/MCP catalog search, and 50 MIT travel agent skills). Hosted at https://mcp.travelkit.dev/mcp (nothing runs locally), free, no account or API key required. Official MCP Registry: dev.travelkit/travelkit-mcp. Source (MIT) & local stdio packages: https://github.com/travelkitdev/mcp.",
+      "type": "http",
+      "url": "https://mcp.travelkit.dev/mcp"
+    }
+  },
+  "mcpTools": {
+    "travelkit-mcp": [
+      {
+        "name": "catalog_search",
+        "readOnly": true,
+        "description": "Search the bundled TravelKit catalog snapshot (travel MCP servers, APIs, agent skills, agent templates and providers) by keywords."
+      },
+      {
+        "name": "catalog_list",
+        "readOnly": true,
+        "description": "List records in the bundled TravelKit catalog snapshot, filtered by type, category id and/or provider slug."
+      },
+      {
+        "name": "catalog_get",
+        "readOnly": true,
+        "description": "Return the full TravelKit record for an id such as 'mcp:kiwi-com-mcp', with its page URL and primary sources."
+      },
+      {
+        "name": "catalog_info",
+        "readOnly": true,
+        "description": "Return snapshot date, record counts per type, category taxonomy, CC BY 4.0 licence and attribution line."
+      },
+      {
+        "name": "airport_lookup",
+        "readOnly": true,
+        "description": "Look up major global airports by IATA code, ICAO code, metropolitan area code (LON, NYC, TYO, PAR), or city/country name."
+      },
+      {
+        "name": "airport_distance",
+        "readOnly": true,
+        "description": "Calculate great-circle (Haversine) distance in km, nm and miles between two IATA/ICAO airports plus estimated flight duration and EU261 distance band."
+      },
+      {
+        "name": "airports_nearby",
+        "readOnly": true,
+        "description": "Find nearest bundled major airports to WGS84 coordinates within a radius, sorted by great-circle distance."
+      },
+      {
+        "name": "decode_acriss",
+        "readOnly": true,
+        "description": "Decode any valid 4-letter ACRISS / SIPP car rental code into Category, Type, Transmission/Drive and Fuel/AC."
+      },
+      {
+        "name": "lookup_travel_code",
+        "readOnly": true,
+        "description": "Look up IATA special meal codes, IATA SSR codes, hotel board types, cabin classes, GDS hotel chains or major airlines."
+      },
+      {
+        "name": "list_code_systems",
+        "readOnly": true,
+        "description": "List all supported travel code tables (ACRISS, meals, SSR, board types, cabin classes, hotel chains, airlines) and entry counts."
+      },
+      {
+        "name": "evaluate_eu261",
+        "readOnly": true,
+        "description": "Deterministic eligibility and statutory cash compensation calculator for EU261 (EC 261/2004) and UK261 (SI 2019/278)."
+      },
+      {
+        "name": "evaluate_shy_yolcu",
+        "readOnly": true,
+        "description": "Deterministic eligibility and statutory compensation calculator for Turkey's SHY-YOLCU air passenger rights regulation."
+      },
+      {
+        "name": "passenger_rights_summary",
+        "readOnly": true,
+        "description": "Compare delay, cancellation, denied boarding, refund and duty-of-care thresholds across EU261, UK261, TR-SHY-YOLCU and US-DOT."
+      },
+      {
+        "name": "validate_itinerary",
+        "readOnly": true,
+        "description": "Validate multi-segment itineraries for chronological order, overlaps, tight connections (including dual-airport transfers like IST->SAW or LHR->LGW) and hotel stay alignment."
+      },
+      {
+        "name": "itinerary_to_ics",
+        "readOnly": true,
+        "description": "Convert a structured travel itinerary (flights, hotels, rail, activities) into a valid RFC 5545 .ics iCalendar string."
+      },
+      {
+        "name": "skills_search",
+        "readOnly": true,
+        "description": "Search all 50 first-party TravelKit MIT travel agent skills by keyword, category, audience or curated pack slug."
+      },
+      {
+        "name": "skills_get",
+        "readOnly": true,
+        "description": "Return the complete SKILL.md instructions, bundled references, metadata and install command for a TravelKit skill slug."
+      },
+      {
+        "name": "skills_list_packs",
+        "readOnly": true,
+        "description": "List all 8 curated TravelKit skill packs with member slugs, roles and descriptions."
+      }
+    ]
+  }
+}
