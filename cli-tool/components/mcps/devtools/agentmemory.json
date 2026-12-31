@@ -1,14 +1,88 @@
 {
   "mcpServers": {
     "agentmemory": {
-      "description": "Persistent memory for coding agents. Saves decisions, lessons and session history and recalls them in later sessions. Runs the @agentmemory/mcp stdio server, which calls a local agentmemory server at http://localhost:3111 (start it with `npx -y @agentmemory/agentmemory@0.9.40`; for remote use, set AGENTMEMORY_URL to an HTTPS address and supply AGENTMEMORY_SECRET). If the server is unavailable, saves fail without writing to a separate local store. Nothing is sent to a model provider unless you configure one.",
+      "description": "Persistent memory for coding agents. Saves decisions, lessons and session history and recalls them in later sessions. Runs the @agentmemory/mcp stdio server, which calls a local agentmemory server at http://localhost:3111 (start it with `npx -y @agentmemory/agentmemory@0.9.41`; for remote use, set AGENTMEMORY_URL to an HTTPS address and supply AGENTMEMORY_SECRET). If the server is unavailable, saves fail without writing to a separate local store. Nothing is sent to a model provider unless you configure one.",
       "command": "npx",
-      "args": ["-y", "@agentmemory/mcp@0.9.40"],
+      "args": ["-y", "@agentmemory/mcp@0.9.41"],
       "env": {
         "AGENTMEMORY_URL": "${AGENTMEMORY_URL:-http://localhost:3111}",
         "AGENTMEMORY_SECRET": "${AGENTMEMORY_SECRET:-}",
         "AGENTMEMORY_FORCE_PROXY": "1"
       }
     }
+  },
+  "mcpTools": {
+    "agentmemory": [
+      { "name": "memory_recall", "description": "Search stored memories and session observations for relevant context.", "readOnly": true },
+      { "name": "memory_compress_file", "description": "Compress a markdown file to reduce token usage while preserving headings, URLs, and code blocks.", "readOnly": false },
+      { "name": "memory_save", "description": "Explicitly save an important insight, decision, or pattern to long-term memory.", "readOnly": false },
+      { "name": "memory_file_history", "description": "Get past observations about specific files.", "readOnly": true },
+      { "name": "memory_patterns", "description": "Detect recurring patterns across sessions.", "readOnly": true },
+      { "name": "memory_sessions", "description": "List recent sessions with status, observation counts, summaries and a continuation cursor.", "readOnly": true },
+      { "name": "memory_smart_search", "description": "Hybrid semantic+keyword search with progressive disclosure.", "readOnly": true },
+      { "name": "memory_vision_search", "description": "Cross-modal image search via CLIP embeddings.", "readOnly": true },
+      { "name": "memory_timeline", "description": "Chronological observations around an anchor point.", "readOnly": true },
+      { "name": "memory_profile", "description": "User/project profile with top concepts and file patterns.", "readOnly": false },
+      { "name": "memory_export", "description": "Export memory data as JSON.", "readOnly": true },
+      { "name": "memory_relations", "description": "Query the memory relationship graph.", "readOnly": true },
+      { "name": "memory_commit_lookup", "description": "Look up the agent session(s) that produced a specific git commit, given its SHA.", "readOnly": true },
+      { "name": "memory_commits", "description": "List recent commits linked to agent sessions, optionally filtered by branch or repo.", "readOnly": true },
+      { "name": "memory_claude_bridge_sync", "description": "Sync memory state to/from Claude Code's native MEMORY.md file.", "readOnly": false },
+      { "name": "memory_graph_query", "description": "Query the knowledge graph for entities and relationships.", "readOnly": true },
+      { "name": "memory_consolidate", "description": "Run the 4-tier memory consolidation pipeline (working -> episodic -> semantic -> procedural).", "readOnly": false },
+      { "name": "memory_team_share", "description": "Share a memory or observation with team members.", "readOnly": false },
+      { "name": "memory_team_feed", "description": "Get recent shared items from all team members.", "readOnly": true },
+      { "name": "memory_audit", "description": "View the audit trail of memory operations.", "readOnly": true },
+      { "name": "memory_governance_delete", "description": "Delete specific memories or captured observations with audit trail.", "readOnly": false },
+      { "name": "memory_snapshot_create", "description": "Create a git-versioned snapshot of current memory state.", "readOnly": false },
+      { "name": "memory_action_create", "description": "Create an actionable work item with typed dependencies.", "readOnly": false },
+      { "name": "memory_action_update", "description": "Update an action's status, priority, or details.", "readOnly": false },
+      { "name": "memory_frontier", "description": "Get all unblocked actions ranked by priority and urgency.", "readOnly": true },
+      { "name": "memory_next", "description": "Get the single most important next action to work on.", "readOnly": true },
+      { "name": "memory_lease", "description": "Acquire, release, or renew an exclusive lease on an action.", "readOnly": false },
+      { "name": "memory_routine_run", "description": "Instantiate a frozen workflow routine, creating actions for each step with proper dependencies.", "readOnly": false },
+      { "name": "memory_signal_send", "description": "Send a message to another agent or broadcast.", "readOnly": false },
+      { "name": "memory_signal_read", "description": "Read messages for an agent.", "readOnly": false },
+      { "name": "memory_checkpoint", "description": "Create or resolve an external checkpoint (CI result, approval, deploy status) that gates action progress.", "readOnly": false },
+      { "name": "memory_mesh_sync", "description": "Sync memories and actions with peer agentmemory instances for multi-agent collaboration.", "readOnly": false },
+      { "name": "memory_sentinel_create", "description": "Create an event-driven sentinel that watches for conditions (webhook, timer, threshold, pattern, approval) and auto-unblocks gated actions when triggered.", "readOnly": false },
+      { "name": "memory_sentinel_trigger", "description": "Externally fire a sentinel, providing an optional result payload.", "readOnly": false },
+      { "name": "memory_sketch_create", "description": "Create an ephemeral action graph for exploratory work.", "readOnly": false },
+      { "name": "memory_sketch_promote", "description": "Promote a sketch's ephemeral actions to permanent actions.", "readOnly": false },
+      { "name": "memory_crystallize", "description": "Compress completed action chains into compact crystal digests using LLM summarization.", "readOnly": false },
+      { "name": "memory_diagnose", "description": "Run health checks across all subsystems (actions, leases, sentinels, sketches, signals, sessions, memories, mesh).", "readOnly": true },
+      { "name": "memory_heal", "description": "Auto-fix all fixable issues found by diagnostics.", "readOnly": false },
+      { "name": "memory_facet_tag", "description": "Attach a structured tag (dimension:value) to an action, memory, or observation for multi-dimensional categorization.", "readOnly": false },
+      { "name": "memory_facet_query", "description": "Query targets by facet tags with AND/OR logic.", "readOnly": true },
+      { "name": "memory_verify", "description": "Verify a memory or observation by tracing its citation chain back to source observations and session context.", "readOnly": true },
+      { "name": "memory_lesson_save", "description": "Save a lesson in the specified project.", "readOnly": false },
+      { "name": "memory_lesson_recall", "description": "Search lessons by query.", "readOnly": true },
+      { "name": "memory_lesson_delete", "description": "Soft-delete a lesson by id.", "readOnly": false },
+      { "name": "memory_obsidian_export", "description": "Export memories, lessons, and crystals as Obsidian-compatible Markdown files with YAML frontmatter and wikilinks for graph view.", "readOnly": false },
+      { "name": "memory_reflect", "description": "Traverse the knowledge graph, group related memories by concept clusters, and synthesize higher-order insights via LLM.", "readOnly": false },
+      { "name": "memory_insight_list", "description": "List insights derived from patterns across memories, lessons, and crystals.", "readOnly": true }
+    ]
+  },
+  "mcpSkills": {
+    "agentmemory": [
+      { "name": "agentmemory-agents", "description": "Connects agents to AgentMemory using native plugins, connectors or client-specific MCP settings." },
+      { "name": "agentmemory-architecture", "description": "How agentmemory is built, the iii engine primitives it runs on, its storage model, ports, and the viewer." },
+      { "name": "agentmemory-config", "description": "Guide a first AgentMemory setup and verify recall across sessions." },
+      { "name": "agentmemory-hooks", "description": "The agentmemory plugin hooks that capture observations automatically across the agent session lifecycle." },
+      { "name": "agentmemory-mcp-tools", "description": "Map of every agentmemory MCP tool, what each does, and its parameters." },
+      { "name": "agentmemory-rest-api", "description": "The agentmemory HTTP REST API surface, the primary protocol for talking to the memory server." },
+      { "name": "agentmemory-workspaces", "description": "Guides private and team memory, evidence checks and job handoffs across local agents, cloud workers and scheduled bots." },
+      { "name": "commit-context", "description": "Trace a file, function, or line back to the agent session that produced its current commit." },
+      { "name": "commit-history", "description": "List recent git commits linked to agent sessions, optionally filtered by branch or repo." },
+      { "name": "forget", "description": "Identifies the correct store and removes only explicitly confirmed records from agentmemory." },
+      { "name": "handoff", "description": "Resume the most recent agent session for the current working directory, leading with any unanswered question." },
+      { "name": "lesson", "description": "Save a correction or hard-won rule as a confidence-weighted lesson that resurfaces before similar work." },
+      { "name": "memory-discipline", "description": "The session loop that makes agentmemory pay off, recall before starting work, save at decision points, learn from corrections." },
+      { "name": "recall", "description": "Retrieves past decisions, observations and lessons while keeping source IDs and scope intact." },
+      { "name": "recap", "description": "Summarize the last N agent sessions for the current project, grouped by date, with highlight observations per session." },
+      { "name": "remember", "description": "Save an insight, decision, or learning to agentmemory's long-term storage with searchable concept tags." },
+      { "name": "session-history", "description": "Show what happened in recent past sessions on this project as a clean timeline." },
+      { "name": "write-agentmemory-skill", "description": "The house format and rules for writing or updating an agentmemory skill." }
+    ]
   }
 }
