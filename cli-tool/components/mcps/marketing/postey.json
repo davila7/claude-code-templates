@@ -1,0 +1,409 @@
+{
+  "mcpServers": {
+    "postey": {
+      "description": "Hosted MCP server for Postey, a social media manager for X, LinkedIn, Instagram, TikTok, YouTube, Threads, Bluesky, Facebook and Pinterest. Write a separate caption for each network, schedule and publish, reply to comments, read analytics, set up comment-to-DM automations on Instagram and X, and run a Store page for digital products and bookings. New posts are drafts; publishing and scheduling act on your live accounts. Sign in with your Postey account, there is no key to paste. Connecting an agent is included in the paid plans and the 7-day free trial. Docs: https://postey.ai/mcp",
+      "type": "http",
+      "url": "https://mcp.postey.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "postey": [
+      {
+        "name": "get_accounts",
+        "title": "List connected accounts",
+        "description": "List the social accounts you can use, with the networks connected to each.",
+        "readOnly": true
+      },
+      {
+        "name": "get_analytics",
+        "title": "Get analytics",
+        "description": "Read analytics for an account or a post, such as the last 28 days against the period before, and top posts.",
+        "readOnly": true
+      },
+      {
+        "name": "comment_automation",
+        "title": "Manage comment automation",
+        "description": "Set up and run a comment automation on one X or Instagram post: people who comment get a DM with your link and a public reply.",
+        "readOnly": false
+      },
+      {
+        "name": "get_automations",
+        "title": "Get automations",
+        "description": "List an account's comment automations with their status and results.",
+        "readOnly": true
+      },
+      {
+        "name": "get_internal_comments",
+        "title": "List internal comments",
+        "description": "List your team's internal notes on a post. They are visible only inside Postey.",
+        "readOnly": true
+      },
+      {
+        "name": "review_post",
+        "title": "Request a post review",
+        "description": "Review a post and add improvement suggestions as internal notes.",
+        "readOnly": false
+      },
+      {
+        "name": "get_review_status",
+        "title": "Get review status",
+        "description": "Get the result of a post review.",
+        "readOnly": true
+      },
+      {
+        "name": "connect_account",
+        "title": "Connect a social account",
+        "description": "Get a link to connect a social account to Postey, or to reconnect one whose sign-in expired.",
+        "readOnly": false
+      },
+      {
+        "name": "convert_post_content",
+        "title": "Convert post content",
+        "description": "Adapt a post's content from one network to others, inside the same post.",
+        "readOnly": false
+      },
+      {
+        "name": "get_platform_comments",
+        "title": "List platform comments",
+        "description": "List the comments other people left on a published post.",
+        "readOnly": false
+      },
+      {
+        "name": "reply_comment",
+        "title": "Reply to a platform comment",
+        "description": "Publish a reply to a comment on LinkedIn, X, YouTube, Instagram, Bluesky or Facebook.",
+        "readOnly": false
+      },
+      {
+        "name": "upload_media",
+        "title": "Upload media",
+        "description": "Upload an image, video, GIF or PDF and get a media URL for a post.",
+        "readOnly": false
+      },
+      {
+        "name": "view_media",
+        "title": "View media",
+        "description": "Look at a file you uploaded: a small image, a video's poster frame or a PDF page.",
+        "readOnly": true
+      },
+      {
+        "name": "get_upload_status",
+        "title": "Upload status",
+        "description": "Check an upload that is still processing.",
+        "readOnly": true
+      },
+      {
+        "name": "create_upload_link",
+        "title": "Create upload link",
+        "description": "Get a signed link to upload a file from your computer.",
+        "readOnly": false
+      },
+      {
+        "name": "finish_upload",
+        "title": "Finish upload",
+        "description": "Finish an upload that used a signed link.",
+        "readOnly": false
+      },
+      {
+        "name": "add_tag",
+        "title": "Add a tag",
+        "description": "Add a tag to a post.",
+        "readOnly": false
+      },
+      {
+        "name": "remove_tag",
+        "title": "Remove a tag",
+        "description": "Remove a tag from a post. The tag itself stays.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_tag",
+        "title": "Delete a tag",
+        "description": "Delete a tag from the account and from every post that uses it.",
+        "readOnly": false
+      },
+      {
+        "name": "get_posts",
+        "title": "List posts",
+        "description": "List an account's posts, by network and by status.",
+        "readOnly": true
+      },
+      {
+        "name": "get_post_content",
+        "title": "Get post content",
+        "description": "Read the full text and media of a post on one network.",
+        "readOnly": true
+      },
+      {
+        "name": "create_post",
+        "title": "Create a draft post",
+        "description": "Create a draft post with content for each network.",
+        "readOnly": false
+      },
+      {
+        "name": "update_post",
+        "title": "Update a post",
+        "description": "Replace the content of a draft or scheduled post.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_draft",
+        "title": "Delete a draft",
+        "description": "Move a draft to the trash, or delete it permanently.",
+        "readOnly": false
+      },
+      {
+        "name": "restore_posts",
+        "title": "Restore deleted posts",
+        "description": "Restore several posts from the trash as drafts.",
+        "readOnly": false
+      },
+      {
+        "name": "restore_post",
+        "title": "Restore a deleted post",
+        "description": "Restore one post from the trash as a draft.",
+        "readOnly": false
+      },
+      {
+        "name": "resolve_share_link",
+        "title": "Resolve a share link",
+        "description": "Find the post behind a Postey share link.",
+        "readOnly": true
+      },
+      {
+        "name": "publish_draft",
+        "title": "Publish a draft",
+        "description": "Publish a draft to the networks you choose. The post is public and this cannot be undone.",
+        "readOnly": false
+      },
+      {
+        "name": "get_publish_status",
+        "title": "Get publish status",
+        "description": "Check whether a post went live on each network.",
+        "readOnly": true
+      },
+      {
+        "name": "schedule_post",
+        "title": "Schedule a post",
+        "description": "Schedule a draft to publish itself, with a separate time for each network.",
+        "readOnly": false
+      },
+      {
+        "name": "get_schedule",
+        "title": "Get the schedule",
+        "description": "Read the schedule of a scheduled post.",
+        "readOnly": true
+      },
+      {
+        "name": "unschedule_post",
+        "title": "Unschedule a post",
+        "description": "Cancel the schedule on one or more networks.",
+        "readOnly": false
+      },
+      {
+        "name": "update_schedule",
+        "title": "Update a schedule",
+        "description": "Change the time or the networks of a scheduled post.",
+        "readOnly": false
+      },
+      {
+        "name": "update_store_design",
+        "title": "Update Store design",
+        "description": "Change the look of the Store page draft: colors, fonts, background and buttons.",
+        "readOnly": false
+      },
+      {
+        "name": "update_store_profile",
+        "title": "Update Store profile",
+        "description": "Change the Store page draft's name, tagline, bio, photo and social links.",
+        "readOnly": false
+      },
+      {
+        "name": "set_store_handle",
+        "title": "Set Store handle",
+        "description": "Set the Store page's address. It shows a preview before it saves.",
+        "readOnly": false
+      },
+      {
+        "name": "create_store_item",
+        "title": "Create Store item",
+        "description": "Add a product or a link card to the Store draft.",
+        "readOnly": false
+      },
+      {
+        "name": "update_store_item",
+        "title": "Update Store item",
+        "description": "Change one item in the Store draft.",
+        "readOnly": false
+      },
+      {
+        "name": "reorder_store_items",
+        "title": "Reorder Store items",
+        "description": "Set the order of the items in the Store draft.",
+        "readOnly": false
+      },
+      {
+        "name": "publish_store",
+        "title": "Publish Store",
+        "description": "Make the Store draft live at its public address.",
+        "readOnly": false
+      },
+      {
+        "name": "get_store_analytics",
+        "title": "Store analytics",
+        "description": "Read Store views, clicks, conversion, revenue and top items.",
+        "readOnly": true
+      },
+      {
+        "name": "get_store_orders",
+        "title": "Store orders",
+        "description": "List the Store's product orders with a revenue summary.",
+        "readOnly": true
+      },
+      {
+        "name": "get_store_order",
+        "title": "Store order",
+        "description": "Read one Store order: buyer, item, status, fees and downloads.",
+        "readOnly": true
+      },
+      {
+        "name": "get_store_earnings",
+        "title": "Store earnings",
+        "description": "Read Store balances, sales, payouts and the payout status.",
+        "readOnly": true
+      },
+      {
+        "name": "get_store_payouts",
+        "title": "Store payouts",
+        "description": "List the Store's past withdrawals.",
+        "readOnly": true
+      },
+      {
+        "name": "store_designer",
+        "title": "Open Store designer",
+        "description": "Open an interactive designer with a live preview of the Store page.",
+        "readOnly": true
+      },
+      {
+        "name": "upload_store_file",
+        "title": "Upload Store file",
+        "description": "Upload a file that buyers get, or a cover image, for the Store.",
+        "readOnly": false
+      },
+      {
+        "name": "store_item_preview",
+        "title": "Preview Store item",
+        "description": "Preview a Store item as visitors will see it.",
+        "readOnly": true
+      },
+      {
+        "name": "open_store_payments",
+        "title": "Open Store payments",
+        "description": "Get a link to set up payouts, see earnings or change the plan in the browser.",
+        "readOnly": true
+      },
+      {
+        "name": "create_store",
+        "title": "Create Store",
+        "description": "Create a Store page for an account that has none.",
+        "readOnly": false
+      },
+      {
+        "name": "update_store_sections",
+        "title": "Update Store sections",
+        "description": "Add, edit, reorder or delete sections in the Store draft.",
+        "readOnly": false
+      },
+      {
+        "name": "set_store_media",
+        "title": "Set Store media",
+        "description": "Upload the Store's profile photo or background image.",
+        "readOnly": false
+      },
+      {
+        "name": "discard_store_draft",
+        "title": "Discard Store draft",
+        "description": "Discard every unpublished Store change.",
+        "readOnly": false
+      },
+      {
+        "name": "archive_store_orders",
+        "title": "Archive Store orders",
+        "description": "Archive or restore Store orders. Money and downloads do not change.",
+        "readOnly": false
+      },
+      {
+        "name": "resend_download_links",
+        "title": "Resend Store downloads",
+        "description": "Email buyers their receipt and download link again.",
+        "readOnly": false
+      },
+      {
+        "name": "set_store_country",
+        "title": "Set Store country",
+        "description": "Set the Store's country, which decides its currency.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_store_item",
+        "title": "Delete Store item",
+        "description": "Delete a Store item permanently.",
+        "readOnly": false
+      },
+      {
+        "name": "get_store_bookings",
+        "title": "Store bookings",
+        "description": "Read a booking item's setup and its bookings.",
+        "readOnly": true
+      },
+      {
+        "name": "get_item_claims",
+        "title": "Item claims",
+        "description": "List the people who claimed a free Store item by email.",
+        "readOnly": true
+      },
+      {
+        "name": "list_store_files",
+        "title": "Store files",
+        "description": "List the files and cover images uploaded to the Store.",
+        "readOnly": true
+      },
+      {
+        "name": "get_teams",
+        "title": "List teams",
+        "description": "List the teams you own or belong to.",
+        "readOnly": true
+      },
+      {
+        "name": "get_team_info",
+        "title": "Get team details",
+        "description": "Read a team's members and their access levels.",
+        "readOnly": true
+      },
+      {
+        "name": "validate_post_content",
+        "title": "Validate post content",
+        "description": "Check a post against a network's length, format and media limits without saving it.",
+        "readOnly": true
+      },
+      {
+        "name": "list_files",
+        "title": "List uploaded files",
+        "description": "List the files uploaded through the upload window.",
+        "readOnly": true
+      },
+      {
+        "name": "read_file",
+        "title": "Read file metadata",
+        "description": "Read one uploaded file's details, such as its URL, size and type.",
+        "readOnly": true
+      },
+      {
+        "name": "file_manager",
+        "title": "Upload a file",
+        "description": "Open an upload window for a local image or video.",
+        "readOnly": false
+      }
+    ]
+  }
+}
