@@ -5,5 +5,33 @@
       "type": "http",
       "url": "https://appopportunity.com/mcp"
     }
+  },
+  "mcpTools": {
+    "appopportunity": [
+      {
+        "name": "check_app_idea",
+        "title": "Check an app idea",
+        "description": "Shows how strong the competition for an app idea is in the App Store: open, mixed or crowded, with the counts behind it and the strongest apps.",
+        "readOnly": true
+      },
+      {
+        "name": "find_opportunities",
+        "title": "Find app ideas",
+        "description": "Returns the free top rows of one of six ranked lists, such as abandoned apps, popular apps with mostly bad reviews, and searches with little competition.",
+        "readOnly": true
+      },
+      {
+        "name": "get_opportunity",
+        "title": "Look at one opportunity",
+        "description": "Returns the facts about one app, search term or website from the lists, such as its last update and what its low reviews complain about.",
+        "readOnly": true
+      },
+      {
+        "name": "get_weekly_issue",
+        "title": "This week's app opportunities",
+        "description": "Returns a weekly issue: apps that just passed 12 months without an update, one niche with little competition and one real complaint about a popular app.",
+        "readOnly": true
+      }
+    ]
   }
 }
