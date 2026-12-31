@@ -13,6 +13,14 @@ Propose checks for Italian family history. A person verifies each original act. 
 
 This file is the whole skill. It does not include a program, a sign-in step, or a download step.
 
+## Author and external links disclosure
+
+youratto.com is maintained by the author of this skill (Claudio Barone / Atto).
+
+All linked archive lookup tools and checklists are completely free to use with no account required. That set is /atlas/, /ansc/, /parrocchie/, /cognomi/, /caduti/, /brasil/, and the MIT verification prompt files. This skill works standalone with the primary archives (Portale Antenati, FamilySearch, and municipal PEC offices) without using youratto.com.
+
+The companion Atto desktop app has a free tier on macOS and optional paid tiers (Personal / Citizenship). The desktop app is not required to use this skill.
+
 ## Hard limits
 
 - Keep every discovery unproven until a person checks it against an original birth, marriage, death, or parish act.
