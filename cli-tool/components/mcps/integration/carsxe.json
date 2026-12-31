@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "carsxe": {
+      "description": "Official CarsXE remote MCP server (Streamable HTTP) for vehicle data: VIN and license plate decode, international VIN decode, vehicle specs, market value, vehicle history, recalls, lien and theft checks, vehicle images, OBD-II code decode, and VIN/plate OCR. Uses OAuth 2.1 sign-in where the client supports it, or a CarsXE API key in the X-API-Key header (get one at https://api.carsxe.com/dashboard/developer). Docs: https://docs.carsxe.com/docs/integrations/mcp",
+      "type": "http",
+      "url": "https://mcp.carsxe.com/mcp?source=claude_code_templates",
+      "headers": {
+        "X-API-Key": "YOUR_API_KEY"
+      }
+    }
+  }
+}
