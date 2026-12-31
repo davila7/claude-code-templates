@@ -2,18 +2,18 @@
   "articles": [
     {
       "id": "build-rex-plugin-lua",
-      "title": "Build Your First Rex Plugin in 66 Lines of Lua",
-      "description": "A step-by-step tutorial for building a plugin for Rex, the terminal from Superlogical: sketch the panel, draw it in Lua, save its data, and let your coding agent read it. With a skill that turns a sketch into a plugin.",
+      "title": "Build a Rex Plugin Without Writing the Lua",
+      "description": "What a plugin can change in the Rex terminal, where it steps into the flow, and how to install, test and check one that your coding agent wrote. With diagrams and almost no code.",
       "url": "build-rex-plugin-lua/",
-      "image": "assets/build-rex-plugin-lua-my-tasks.png",
+      "image": "assets/build-rex-plugin-lua-surfaces.png",
       "category": "Tutorials",
       "publishDate": "2026-12-30",
-      "readTime": "8 min read",
+      "readTime": "7 min read",
       "tags": [
         "Rex",
-        "Lua",
+        "Claude Code",
         "Terminal",
-        "Skills",
+        "Agents",
         "Tutorial"
       ],
       "difficulty": "basic",

@@ -16,7 +16,7 @@ not looked at.
 
 Rex's public docs do not describe this API yet, so do not guess function names from
 other terminals or from memory. Use only what is in
-[references/api.md](references/api.md) and the two templates. Everything there was
+[references/api.md](references/api.md) and the three templates. Everything there was
 run on Rex 1.1.0-preview.4.
 
 ## 1. Check Rex
@@ -61,6 +61,7 @@ g refresh · t terminal · j/k move
 | Template | Use it when the panel |
 | --- | --- |
 | [assets/my-tasks/init.lua](assets/my-tasks/init.lua) | keeps its own data: input, saved state, a method agents can call |
+| [assets/needs-you/init.lua](assets/needs-you/init.lua) | reacts to something that happens in Rex: an event, renaming and focusing panes, a method agents can call |
 | [assets/git-glance/init.lua](assets/git-glance/init.lua) | shows the output of a command: `rex.exec`, a timer, settings, opening a terminal |
 
 Copy the closest one to Rex's config folder and rename the block type. `rex config

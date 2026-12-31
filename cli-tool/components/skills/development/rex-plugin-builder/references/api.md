@@ -143,6 +143,11 @@ h:input{ parts = { { paste = "hello" }, { key = "enter" } } }
 `{ key = "enter" }` submits, so send it only with text the person wrote or approved.
 Check the terminal's state again just before you send: it may have changed.
 
+Rename a pane with
+`rex.session.set_block_label{ session_id = session, block_id = id, label = "NEEDS YOU" }`.
+An empty label does not bring the old one back: read `b.label` from `list_blocks` first and
+set it again later.
+
 Focus a terminal with
 `rex.session.focus_block{ session_id = session, block_id = id }`. It fails when
 `placement` is `"detached"` (its pane was closed and the program kept running). Bring
@@ -160,8 +165,8 @@ These calls return `nil, err` when they fail. Do not wrap them in `pcall`.
 Board.on["terminal.program_status_changed"] = function(self, ev) end
 ```
 
-A program such as Claude Code reports what it is doing here, once `rex skill setup` has
-been run. The record is `ev.record or (ev.payload and ev.payload.record)`, with `state`
+Programs report what they are doing here. Claude Code does it by itself since 2.1.295.
+The record is `ev.record or (ev.payload and ev.payload.record)`, with `state`
 (`working`, `blocked`, `done`, `error`), `kind` (`permission` when it waits for approval),
 `msg`, and `effective_app` or `app`.
 
