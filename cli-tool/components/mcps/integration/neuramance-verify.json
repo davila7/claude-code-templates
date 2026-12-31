@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "neuramance-verify": {
+      "description": "Read-only deterministic US federal compliance verification MCP: OFAC/BIS sanctions, HHS OIG LEIE/NPI, exact-cent SEC Inline-XBRL, openFDA NDC/510(k), and Federal Register/CFR with SHA-256 receipts. Keyless free tier; optional $19 one-time 30-day All-Access Pass or $49/mo Pro.",
+      "type": "http",
+      "url": "https://verify.neuramance.com/mcp"
+    }
+  }
+}
