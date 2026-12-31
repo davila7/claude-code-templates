@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "close-knit": {
+      "description": "Close Knit - Find where to live in England: areas ranked for your budget, commute and schools, and how a price or rent compares locally. Official open data, every answer with its sources. Free, no sign-in, no API key required.",
+      "type": "http",
+      "url": "https://getcloseknit.com/mcp"
+    }
+  }
+}
