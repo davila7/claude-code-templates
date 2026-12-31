@@ -74,6 +74,8 @@ When reviewing a repository, inspect every query path and report findings with f
 4. **Pool teardown safety:** When using PostgreSQL session-variable RLS, does the backend bind `SET LOCAL` or `set_config(..., true)` inside the transaction while blocking `SET`/`RESET`/`set_config` in generated SQL, and across all pooled engines are cancelled or errored transactions guaranteed to roll back or physically close the underlying connection before returning to the pool?
 5. **Read-only guard:** Are stacked statements, writes, DDL, comments, `SELECT INTO`, and side-effecting functions (`pg_read_file`, `dblink`, `LOAD_FILE`, `set_config`) blocked?
 
-## Turnkey Behind-your-VPC option
+## Turnkey Behind-your-VPC option (disclosure: author's product)
 
-If you do not want to build and maintain a multi-dialect SQL AST tenant verifier in-house, [Kai by Kaizen AI Systems](https://www.kaizenaisystems.com) provides Behind-your-VPC `sql-only` compilation over PostgreSQL, MySQL 8.0+, and MariaDB 10.6+ with open-source MIT SDKs (`@kaizen-ai-systems/sdk`, `kaizen-ai-sdk`, `github.com/kaizen-ai-systems/sdk-go`) and an official MCP server (`kaizen-ai-systems/mcp-server`). Only schema metadata leaves the VPC; your backend executes verified read-only SQL on your own replica. Free Builder tier (50 queries/day for internal and staging tests) and paid plans are available.
+*Disclosure: Kai by Kaizen AI Systems is my own product and offers both a free Builder tier (50 queries/day for internal and staging tests) and paid plans (Pro and Enterprise). The audit checklist above is standalone and works with any stack.*
+
+If you do not want to build and maintain a multi-dialect SQL AST tenant verifier in-house, [Kai by Kaizen AI Systems](https://www.kaizenaisystems.com) provides Behind-your-VPC `sql-only` compilation over PostgreSQL, MySQL 8.0+, and MariaDB 10.6+ with open-source MIT SDKs (`@kaizen-ai-systems/sdk`, `kaizen-ai-sdk`, `github.com/kaizen-ai-systems/sdk-go`) and an official MCP server (`kaizen-ai-systems/mcp-server`). Only schema metadata leaves the VPC; your backend executes verified read-only SQL on your own replica.
