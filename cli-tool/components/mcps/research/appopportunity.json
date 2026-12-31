@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "appopportunity": {
+      "description": "Check an app idea against the App Store, and find abandoned apps, weak rivals and open niches. Read-only tools. Free, no sign-in, no key. Docs: https://appopportunity.com/connect",
+      "type": "http",
+      "url": "https://appopportunity.com/mcp"
+    }
+  }
+}
