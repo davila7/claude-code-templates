@@ -59,14 +59,9 @@ The Anthropic Messages API (`/v1/messages`) and the OpenAI Responses API (`/v1/r
 
 ### Step 6: Verify
 
-```bash
-curl http://localhost:2099/v1/chat/completions \
-  -H "Authorization: Bearer $MANIFEST_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model": "auto", "messages": [{"role": "user", "content": "Say hello"}]}'
-```
+Ask the user to send one message through the agent or app they just configured, with the model set to `auto`.
 
-A JSON completion means setup is complete. The request also shows up in the **Requests** page of the dashboard.
+A normal reply means setup is complete. The request also shows up in the **Requests** page of the dashboard, with the model that served it and its cost.
 
 ## Troubleshooting
 
