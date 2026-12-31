@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "astradesk-inspect": {
+      "description": "Inspects a local AstraDesk child session on Windows x64. Set ASTRADESK_EXE to the full path of the installed AstraDesk.exe before starting Claude Code. Runs the app in read-only stdio mode. Window titles and UI labels can reach the model.",
+      "type": "stdio",
+      "command": "${ASTRADESK_EXE}",
+      "args": [
+        "mcp",
+        "--read-only",
+        "--only",
+        "astradesk_status,astradesk_windows,astradesk_elements"
+      ]
+    }
+  },
+  "mcpTools": {
+    "astradesk-inspect": [
+      {
+        "name": "astradesk_status",
+        "description": "Reports desktop availability, session identity and detected disconnects.",
+        "readOnly": true
+      },
+      {
+        "name": "astradesk_windows",
+        "description": "Lists top-level windows in the child session with titles, process IDs and foreground state.",
+        "readOnly": true
+      },
+      {
+        "name": "astradesk_elements",
+        "description": "Reads labels, roles, bounds and focus in the foreground window through Windows UI Automation.",
+        "readOnly": true
+      }
+    ]
+  }
+}
