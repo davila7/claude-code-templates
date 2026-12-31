@@ -159,6 +159,8 @@ test('runTry refuses unsupported types and missing prompts before any network ca
   const fetchImpl = () => { throw new Error('no network'); };
   const base = { prompt: 'x', yes: true };
   await assert.rejects(t.runTry({ ...base, items: [{ type: 'hook', name: 'a/b' }] }, { fetchImpl }), /Not supported: --hook a\/b/);
+  await assert.rejects(t.runTry({ ...base, items: [{ type: 'agent', name: 'b' }] }, { fetchImpl }), /Expected "category\/name": --agent b/);
+  await assert.rejects(t.runTry({ ...base, items: [{ type: 'command', name: '../../a/b' }] }, { fetchImpl }), /Expected "category\/name"/);
   await assert.rejects(t.runTry({ ...base, items: [{ type: 'agent', name: 'a/b' }, { type: 'agent', name: 'c/d' }] }, { fetchImpl }), /one agent/);
   await assert.rejects(t.runTry({ items: [{ type: 'agent', name: 'a/b' }], yes: true }, { fetchImpl }), /--prompt/);
   await assert.rejects(t.runTry({ ...base, items: [] }, { fetchImpl }), /needs an --agent/);
