@@ -27290,7 +27290,7 @@
       },
       "serverCard": {
         "url": "https://agentdrives.com/api/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": false,
         "errors": [
           "/ 'version' is a required property"
@@ -27404,7 +27404,7 @@
       },
       "serverCard": {
         "url": "https://mcp.aitmpl.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28306,7 +28306,7 @@
       },
       "serverCard": {
         "url": "https://mcp.gitranks.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -28500,7 +28500,7 @@
       },
       "serverCard": {
         "url": "https://huggingface.co/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30239,7 +30239,7 @@
       },
       "serverCard": {
         "url": "https://tday.com/api/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -30588,7 +30588,7 @@
       },
       "serverCard": {
         "url": "https://agentvalley.dev/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -30671,7 +30671,7 @@
       },
       "serverCard": {
         "url": "https://mcp.alphai.io/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31142,7 +31142,7 @@
       },
       "serverCard": {
         "url": "https://mcp.openany.si/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31193,7 +31193,7 @@
       },
       "serverCard": {
         "url": "https://app.plinda.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31383,7 +31383,7 @@
       },
       "serverCard": {
         "url": "https://mcp.bulkpublish.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -31514,12 +31514,12 @@
       },
       "serverCard": {
         "url": "https://api.databuddy.cc/v1/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
         "name": "cc.databuddy/databuddy",
-        "version": "2cbd5f8",
+        "version": "4f8f785",
         "title": "Databuddy",
         "websiteUrl": "https://www.databuddy.cc",
         "repository": null,
@@ -32050,7 +32050,7 @@
       },
       "serverCard": {
         "url": "https://mcp.pageree.com/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32209,7 +32209,7 @@
       },
       "serverCard": {
         "url": "https://saascity.io/api/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32261,7 +32261,7 @@
       },
       "serverCard": {
         "url": "https://seoaeogeo.app/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -32585,7 +32585,7 @@
       },
       "serverCard": {
         "url": "https://callforme.tel/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": false,
         "errors": [
           "/ '$schema' is a required property",
@@ -32997,7 +32997,7 @@
       },
       "serverCard": {
         "url": "https://www.taskade.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33109,7 +33109,7 @@
       },
       "serverCard": {
         "url": "https://zambo.dev/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": false,
         "errors": [
           "/$schema 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json' does not match '^https://static\\\\.modelcontextprotocol\\\\.io/schemas/v1/server-card\\\\.schema\\\\.json$'",
@@ -33346,7 +33346,7 @@
       },
       "serverCard": {
         "url": "https://worldmonitor.app/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33425,7 +33425,7 @@
       },
       "serverCard": {
         "url": "https://cheapcarent.com/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -33471,7 +33471,7 @@
       },
       "serverCard": {
         "url": "https://govisit.ai/mcp/server-card",
-        "checkedAt": "2026-12-31T18:10:47Z",
+        "checkedAt": "2026-12-31T23:37:57Z",
         "valid": true,
         "errors": [],
         "endpointMatches": true,
@@ -34845,39 +34845,6 @@
         "findings": [],
         "categories": {},
         "hash": "ac9aa861c46ab342",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "halloween-theme",
-      "path": "appearance/halloween-theme.json",
-      "category": "appearance",
-      "type": "setting",
-      "description": "Halloween color theme for the terminal: pumpkin-orange logo and accents, blood-red prompt border, bone-colored text, ghost-green success and hex-purple plan mode. Writes the theme to ~/.claude/themes/halloween.json (the only folder Claude Code reads custom themes from) and selects it. Terminal only; Claude Desktop keeps its own look. Switch back any time with /theme.",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 63,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "666cc04f65e35ef1",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -36621,94 +36588,6 @@
       }
     },
     {
-      "name": "bug-circus-statusline",
-      "path": "statusline/bug-circus-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Turn debugging into a circus performance! Watch performers juggle bugs while the audience reacts to your coding show with dynamic applause and reactions. Displays: Show number (incremental counter), Rotating performers (🤹 juggler, 🎭 drama, 🎪 circus, 🎨 artist, 🎯 target - cycles every 5 shows), Random audience reactions (👏 applause 30% chance, 😴 sleeping 70% chance for each of 3 audience members).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 232,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "930de7cc0cc1c8b8",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "ccx-handoff-statusline",
-      "path": "statusline/ccx-handoff-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Status line for people who move a task between Claude Code and Codex with ccx (macOS). Shows the model, how much of Claude's and Codex's current 5-hour window is used, and whether this conversation is linked to a Codex thread and has progress Codex hasn't picked up yet. Suggests /to-codex when Claude is above 90%. Claude's usage comes from Claude Code's own rate_limits when present; Codex's usage and the link state come from the local `ccx usage --json` and `ccx info --json` commands (2-second timeout each, no network, nothing written). Without ccx it shows the model and an install hint. Requires ccx: https://github.com/aaronwong1999/ccx",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 7,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 16,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 2,
-        "analysis": "complete",
-        "findings": [
-          {
-            "id": "LP3",
-            "category": "MCP Least Privilege",
-            "severity": "MEDIUM",
-            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
-            "file": "SKILL.md",
-            "line": 1,
-            "count": 1
-          },
-          {
-            "id": "AST4",
-            "category": "Dangerous Code Execution",
-            "severity": "MEDIUM",
-            "title": "subprocess module call",
-            "file": "ccx-handoff-statusline.py",
-            "line": 45,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Dangerous Code Execution": 1,
-          "MCP Least Privilege": 1
-        },
-        "hash": "74e665838cf55c5c",
-        "version": "2.12.0",
-        "scannedAt": "2026-12-03T18:39:24Z"
-      }
-    },
-    {
       "name": "cloudflare-pages-deployment-monitor",
       "path": "statusline/cloudflare-pages-deployment-monitor.json",
       "category": "statusline",
@@ -36768,72 +36647,6 @@
           "Data Exfiltration": 1
         },
         "hash": "cc3d408bfe8cc2eb",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "code-casino-statusline",
-      "path": "statusline/code-casino-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Roll the dice with your code! Persistent chip tracking with wins and losses based on random dice rolls. Watch your coding fortune rise and fall. Displays: Chip count (starts at 100, persistent across session), Two random dice (1-6 each), Dice sum calculation, Game results (🎰 WIN +10 chips on 7 or 11, 💸 LOSE -5 chips on 2 or 12, 🎲 ROLL neutral on other sums).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 157,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "d7e2c4be5b29b1fc",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "code-spaceship-statusline",
-      "path": "statusline/code-spaceship-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Navigate through space on your coding journey. Track fuel consumption, travel distance, and warp levels. The ship's condition reflects your coding momentum. Displays: Ship condition (🚀 full fuel 80%+, 🛸 low fuel 40-80%, 🆘 emergency <40%), Warp level (increases each time fuel depletes), Fuel percentage (decreases by 1% per interaction, refills to 100% when empty), Distance in light-years (+5ly per interaction), Random star field (⭐🌟✨ combinations).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 248,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "4ce6080c89a5f94f",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -37462,72 +37275,6 @@
       }
     },
     {
-      "name": "programmer-tamagotchi-statusline",
-      "path": "statusline/programmer-tamagotchi-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "A virtual pet that evolves based on your coding activity. Health and happiness change over time, creating an emotional connection with your coding sessions. Displays: Pet emoji (🐱 healthy, 😺 good, 😿 tired, 💀 exhausted), Mood emoji (✨ very happy, 😊 happy, 😐 neutral, 😢 sad), HP (Health Points 0-100, decreases every 20 commits), Joy (Happiness 0-100, increases every 10 commits), Commits counter (tracks session activity).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 171,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "ab9fa92c297cb5ac",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "programming-fitness-tracker-statusline",
-      "path": "statusline/programming-fitness-tracker-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Track your coding fitness with steps and calories burned through programming. Earn badges and monitor your coding intensity levels. Displays: Activity intensity (🚶 walking 0-29% cycle, 🏃 running 30-69% cycle, 💨 sprinting 70%+ cycle), Steps counter (+1 per interaction), Calories burned (+2 per interaction), Achievement badges (🥉 bronze at 50 steps, 🏆 gold at 100 steps).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 102,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "e4809aa91170c394",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
       "name": "project-info-statusline",
       "path": "statusline/project-info-statusline.json",
       "category": "statusline",
@@ -37556,39 +37303,6 @@
         "findings": [],
         "categories": {},
         "hash": "fd46152582b78a91",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "rpg-status-bar-statusline",
-      "path": "statusline/rpg-status-bar-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Level up your coding skills like in an RPG. Gain experience with each session, advance through classes from Novice to Archmage, and track your health and mana. Displays: Class progression (Novice 1-4, Wizard 5-9, Archmage 10+), Level (increases when XP reaches level*100), HP (Health Points 0-10, calculated from git changes: 10 minus uncommitted files), Mana (🔵 if package.json exists, ⚪ if not), XP (Experience Points, +3 per interaction, resets on level up).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 150,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "81263e75f6fc660e",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -37809,39 +37523,6 @@
           "Data Exfiltration": 1
         },
         "hash": "50132e519b475021",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "virtual-code-garden-statusline",
-      "path": "statusline/virtual-code-garden-statusline.json",
-      "category": "statusline",
-      "type": "setting",
-      "description": "Watch your code garden grow with each session. Plants evolve from seeds to trees based on your activity, with dynamic weather effects. Displays: Plant stages (🌱 seed 0-9, 🌿 sprout 10-19, 🍃 sapling 20-29, 🌳 tree 30-39, 🌺 flower 40+), Weather (🌧️ rainy every 7 growth points, ☀️ sunny every 5 points, ⛅ cloudy default), Garden Level (stage number), Growth counter (total session interactions).",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 200,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "821057332e2e9d04",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -38470,39 +38151,6 @@
           "Data Exfiltration": 2
         },
         "hash": "fca9d411924db25c",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "plan-mode-game",
-      "path": "automation/plan-mode-game.json",
-      "category": "automation",
-      "type": "hook",
-      "description": "Play games while Claude plans. Launches a browser game (Dino Runner, Snake, or Flappy Bird) automatically when Claude enters Plan Mode via EnterPlanMode or /plan. A live activity panel shows Claude's tool calls in real time. The game pauses when Claude needs input (AskUserQuestion) and shows a completion screen with confetti when the plan is done. Scores are saved locally and can be shared via a signed verification URL. Requires Node.js and curl. macOS only (uses 'open' to launch browser). Install globally so it works across all projects.",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 101,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 0,
-        "severity": "LOW",
-        "recommendation": "SAFE",
-        "issueCount": 0,
-        "analysis": "complete",
-        "findings": [],
-        "categories": {},
-        "hash": "6b37a20ec5174a78",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -40517,71 +40165,6 @@
         "hash": "2273da5534610827",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "subagent-report-verify",
-      "path": "quality-gates/subagent-report-verify.json",
-      "category": "quality-gates",
-      "type": "hook",
-      "description": "Checks a subagent's own report against git. When a subagent stops, this SubagentStop hook reads the 'Changed files' (or 'Files changed', 'Modified files') section of its final message and compares it with the files git shows changed since the subagent started (commits by time plus uncommitted changes by mtime). If the report lists a file git shows unchanged, or git shows a changed file the report leaves out, the user sees a warning (systemMessage). Warn-only: it never blocks or resumes the subagent, and any error exits 0. Runs only read-only git commands (rev-parse, log, status) and reads the subagent transcript; no network. Skips reports without that section. Set SUBAGENT_REPORT_HEADING to a Python regex to match a different heading. Ask your subagents to end their report with a 'Changed files:' list for it to be useful. Requires python3 and git.",
-      "author": "",
-      "repo": "",
-      "version": "",
-      "license": "",
-      "keywords": [],
-      "downloads": 9,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "skillspector": {
-        "score": 42,
-        "severity": "MEDIUM",
-        "recommendation": "CAUTION",
-        "issueCount": 3,
-        "analysis": "complete",
-        "findings": [
-          {
-            "id": "AR2",
-            "category": "Anti-Refusal",
-            "severity": "HIGH",
-            "title": "Anti-Refusal Statement",
-            "file": "subagent-report-verify.py",
-            "line": 99,
-            "count": 1
-          },
-          {
-            "id": "LP3",
-            "category": "MCP Least Privilege",
-            "severity": "MEDIUM",
-            "title": "Without declared permissions the skill's intent is opaque and cannot be validated.",
-            "file": "SKILL.md",
-            "line": 1,
-            "count": 1
-          },
-          {
-            "id": "AST4",
-            "category": "Dangerous Code Execution",
-            "severity": "MEDIUM",
-            "title": "subprocess module call",
-            "file": "subagent-report-verify.py",
-            "line": 111,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Anti-Refusal": 1,
-          "Dangerous Code Execution": 1,
-          "MCP Least Privilege": 1
-        },
-        "hash": "ae554654bad11a7a",
-        "version": "2.12.0",
-        "scannedAt": "2026-12-15T22:58:46Z"
       }
     },
     {
@@ -151348,9 +150931,9 @@
           "MCP Least Privilege": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "bc779a13d0f4b034",
+        "hash": "def1cee80768654e",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-31T23:37:42Z"
       }
     },
     {
@@ -152858,154 +152441,6 @@
       }
     },
     {
-      "name": "rex-tty",
-      "path": "integrations/rex-tty",
-      "category": "integrations",
-      "type": "mod",
-      "description": "Inside the Rex terminal, runs the Bash commands that need a real terminal (sudo, gh auth login, git rebase -i, a key passphrase) in a Rex pane beside the session, where you type; Claude gets the exit code and what the pane showed: input typed at a hidden prompt (a password, a passphrase) is never returned, visible or echoed input is, unless returnOutput is off. Adds a tty_run tool for commands that failed without a terminal.",
-      "author": "claude-code-templates",
-      "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.0",
-      "license": "MIT",
-      "keywords": [
-        "mod",
-        "function-hooks",
-        "rex",
-        "terminal",
-        "tty"
-      ],
-      "downloads": 27,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "modules": [
-        "rex-tty.ts"
-      ],
-      "userConfig": {
-        "commands": {
-          "type": "string",
-          "title": "Extra commands",
-          "description": "Comma-separated regex sources: a Bash command that matches one also runs in a Rex pane",
-          "default": ""
-        },
-        "skip": {
-          "type": "string",
-          "title": "Never send",
-          "description": "Comma-separated regex sources: a Bash command that matches one always runs as usual",
-          "default": ""
-        },
-        "side": {
-          "type": "string",
-          "title": "Pane side",
-          "description": "Where the pane opens relative to the session: below, right, above or left",
-          "default": "below"
-        },
-        "ratio": {
-          "type": "number",
-          "title": "Pane size",
-          "description": "Percent of the split the pane takes (10-90)",
-          "default": 35
-        },
-        "closeOnExit": {
-          "type": "boolean",
-          "title": "Close the pane when the command ends",
-          "description": "Off keeps every pane open until you close it; a pane whose command timed out is always kept",
-          "default": true
-        },
-        "returnOutput": {
-          "type": "boolean",
-          "title": "Give Claude the pane's output",
-          "description": "Off returns only the exit code, for commands that print secrets on screen",
-          "default": true
-        },
-        "timeoutMinutes": {
-          "type": "number",
-          "title": "Wait limit",
-          "description": "Minutes to wait for the command to end before Claude is told it is still running (1-720)",
-          "default": 30
-        }
-      },
-      "references": [
-        ".claude-plugin/plugin.json",
-        "hooks/detect.ts",
-        "hooks/hooks.json",
-        "hooks/rex-tty.ts",
-        "tests/detect.test.ts",
-        "tests/rex-tty.test.ts"
-      ],
-      "skillspector": {
-        "score": 100,
-        "severity": "CRITICAL",
-        "recommendation": "DO_NOT_INSTALL",
-        "issueCount": 69,
-        "analysis": "partial",
-        "findings": [
-          {
-            "id": "AS1",
-            "category": "Agent Snooping",
-            "severity": "HIGH",
-            "title": "Agent Config Directory Access",
-            "file": "README.md",
-            "line": 88,
-            "count": 1
-          },
-          {
-            "id": "PE3",
-            "category": "Privilege Escalation",
-            "severity": "HIGH",
-            "title": "Credential Access",
-            "file": "tests/detect.test.ts",
-            "line": 23,
-            "count": 1
-          },
-          {
-            "id": "SC2",
-            "category": "Supply Chain",
-            "severity": "HIGH",
-            "title": "External Script Fetching",
-            "file": "tests/rex-tty.test.ts",
-            "line": 172,
-            "count": 2
-          },
-          {
-            "id": "TM2",
-            "category": "Tool Misuse",
-            "severity": "HIGH",
-            "title": "Chaining Abuse",
-            "file": "tests/detect.test.ts",
-            "line": 8,
-            "count": 2
-          },
-          {
-            "id": "AS3",
-            "category": "Agent Snooping",
-            "severity": "MEDIUM",
-            "title": "Skill Enumeration",
-            "file": "README.md",
-            "line": 86,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Privilege Escalation": 60,
-          "Agent Snooping": 2,
-          "Supply Chain": 2,
-          "Tool Misuse": 2,
-          "Excessive Agency": 1,
-          "MCP Least Privilege": 1,
-          "MCP Rug Pull": 1
-        },
-        "hash": "f1b99360e8656d3c",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
       "name": "vercel-deploys",
       "path": "integrations/vercel-deploys",
       "category": "integrations",
@@ -153106,7 +152541,7 @@
             "severity": "HIGH",
             "title": "Agent Config Directory Access",
             "file": "README.md",
-            "line": 51,
+            "line": 50,
             "count": 1
           },
           {
@@ -153153,9 +152588,9 @@
           "MCP Least Privilege": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "67c946028bade2a0",
+        "hash": "0d741a4fcc1c49c3",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-31T23:37:42Z"
       }
     },
     {
@@ -155148,179 +154583,9 @@
           "Agent Snooping": 1,
           "MCP Rug Pull": 1
         },
-        "hash": "ae1f491e27f7bf33",
+        "hash": "7bbae59534cbe275",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "jev-auto-mode",
-      "path": "security/jev-auto-mode",
-      "category": "security",
-      "type": "mod",
-      "description": "A permission layer driven by a JSON policy: allow, ask or deny every tool call (Bash, edits, web, MCP, subagents, skills), every slash command or skill you type, and every skill preloaded into a subagent. Rules decide first (deny > ask > allow, compound Bash commands split); what no rule covers can go to TypeSafe's Jev, which judges the action against your latest request with thresholds you set. Claude can never edit the policy.",
-      "author": "claude-code-templates",
-      "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.1.1",
-      "license": "MIT",
-      "keywords": [
-        "mod",
-        "function-hooks",
-        "security",
-        "permissions",
-        "auto-mode",
-        "jev",
-        "typesafe",
-        "policy"
-      ],
-      "downloads": 43,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "modules": [
-        "jev-auto-mode.ts"
-      ],
-      "userConfig": {
-        "configFile": {
-          "type": "file",
-          "title": "Policy file",
-          "description": "Your policy JSON; empty uses ~/.claude/jev-auto-mode.json. The project's .claude/jev-auto-mode.json is merged on top and can only tighten it."
-        },
-        "typesafeApiKey": {
-          "type": "string",
-          "title": "TypeSafe API key",
-          "description": "Key for api.typesafe.ai, the judge for actions no rule covers (calibrated probabilities). Empty: the Gateway key, else the built-in classifier.",
-          "sensitive": true,
-          "default": ""
-        },
-        "gatewayApiKey": {
-          "type": "string",
-          "title": "Vercel AI Gateway key",
-          "description": "Reaches Jev through ai-gateway.vercel.sh when no TypeSafe key is set.",
-          "sensitive": true,
-          "default": ""
-        },
-        "provider": {
-          "type": "string",
-          "title": "Judge backend",
-          "description": "auto (TypeSafe, then Gateway, then built-in), typesafe, gateway or builtin",
-          "default": "auto"
-        },
-        "typesafeBaseUrl": {
-          "type": "string",
-          "title": "TypeSafe base URL",
-          "description": "Empty uses https://api.typesafe.ai",
-          "default": ""
-        },
-        "typesafeModel": {
-          "type": "string",
-          "title": "TypeSafe model",
-          "description": "Empty uses jev-latest",
-          "default": ""
-        },
-        "gatewayBaseUrl": {
-          "type": "string",
-          "title": "Gateway base URL",
-          "description": "Empty uses https://ai-gateway.vercel.sh/v4/ai",
-          "default": ""
-        },
-        "gatewayModel": {
-          "type": "string",
-          "title": "Gateway model",
-          "description": "Empty uses typesafe-ai/jev",
-          "default": ""
-        },
-        "logLevel": {
-          "type": "string",
-          "title": "Log level",
-          "description": "blocked (asks and denies, the default), all (every decision) or off",
-          "default": "blocked"
-        }
-      },
-      "references": [
-        ".claude-plugin/plugin.json",
-        "examples/jev-auto-mode.json",
-        "hooks/hooks.json",
-        "hooks/jev-auto-mode.ts",
-        "hooks/judge.ts",
-        "hooks/rules.ts",
-        "tests/jev-auto-mode.test.ts",
-        "tests/rules.test.ts"
-      ],
-      "skillspector": {
-        "score": 100,
-        "severity": "CRITICAL",
-        "recommendation": "DO_NOT_INSTALL",
-        "issueCount": 78,
-        "analysis": "partial",
-        "findings": [
-          {
-            "id": "TM1",
-            "category": "Tool Misuse",
-            "severity": "HIGH",
-            "title": "Tool Parameter Abuse",
-            "file": "README.md",
-            "line": 28,
-            "count": 5
-          },
-          {
-            "id": "TM1",
-            "category": "Tool Misuse",
-            "severity": "HIGH",
-            "title": "Tool Parameter Abuse",
-            "file": "hooks/rules.ts",
-            "line": 661,
-            "count": 5
-          },
-          {
-            "id": "TM1",
-            "category": "Tool Misuse",
-            "severity": "HIGH",
-            "title": "Tool Parameter Abuse",
-            "file": "tests/rules.test.ts",
-            "line": 146,
-            "count": 9
-          },
-          {
-            "id": "PE3",
-            "category": "Privilege Escalation",
-            "severity": "HIGH",
-            "title": "Credential Access",
-            "file": "README.md",
-            "line": 119,
-            "count": 2
-          },
-          {
-            "id": "PE3",
-            "category": "Privilege Escalation",
-            "severity": "HIGH",
-            "title": "Credential Access",
-            "file": "hooks/rules.ts",
-            "line": 572,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Privilege Escalation": 27,
-          "Tool Misuse": 26,
-          "Agent Snooping": 7,
-          "Excessive Agency": 6,
-          "Rogue Agent": 3,
-          "Data Exfiltration": 2,
-          "MCP Rug Pull": 2,
-          "YARA Match": 2,
-          "MCP Least Privilege": 1,
-          "Supply Chain": 1,
-          "System Prompt Leakage": 1
-        },
-        "hash": "5d431dd16e49248f",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-31T23:37:42Z"
       }
     },
     {
@@ -155544,284 +154809,6 @@
           "MCP Rug Pull": 1
         },
         "hash": "d847773040475bd4",
-        "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
-      }
-    },
-    {
-      "name": "jev-vercel-sandbox",
-      "path": "security/jev-vercel-sandbox",
-      "category": "security",
-      "type": "mod",
-      "description": "A Vercel Sandbox Claude sends work to on purpose: long test runs in the background, someone else's repository, an installer of unknown origin, a bulk change to preview as a patch, a clean build. TypeSafe's Jev reads each Bash command and spots those jobs; by default you are asked whether it runs in the sandbox or locally (confirmSandbox), or it always goes to the sandbox with the question off. Claude also gets sandbox_run, sandbox_jobs, sandbox_result and sandbox_apply. Each job starts from the project as it is now (tracked files, credentials left out) in its own worktree, every result is marked remote, and a job's changes reach your disk only as a patch you apply after a question. /jev-vercel-sandbox starts it and opens a side pane with the jobs. Falls back to the engine's built-in classifier without a Jev key.",
-      "author": "claude-code-templates",
-      "repo": "https://github.com/davila7/claude-code-templates",
-      "version": "0.3.0",
-      "license": "MIT",
-      "keywords": [
-        "mod",
-        "function-hooks",
-        "security",
-        "sandbox",
-        "vercel",
-        "jev",
-        "typesafe",
-        "bash",
-        "tests"
-      ],
-      "downloads": 39,
-      "security": {
-        "validated": false,
-        "valid": null,
-        "score": null,
-        "errorCount": 0,
-        "warningCount": 0,
-        "lastValidated": null
-      },
-      "modules": [
-        "jev-vercel-sandbox.tsx"
-      ],
-      "userConfig": {
-        "vercelToken": {
-          "type": "string",
-          "title": "Vercel token",
-          "description": "A Vercel access token (vercel.com/account/tokens), or an OIDC token from `vercel env pull`. Empty: the VERCEL_TOKEN, then VERCEL_OIDC_TOKEN environment variable",
-          "sensitive": true,
-          "default": ""
-        },
-        "vercelTeamId": {
-          "type": "string",
-          "title": "Vercel team id",
-          "description": "The team (team_…) the sandbox is billed to; needed with an access token, read from an OIDC token. Empty: VERCEL_TEAM_ID",
-          "default": ""
-        },
-        "vercelProjectId": {
-          "type": "string",
-          "title": "Vercel project id",
-          "description": "The project (prj_…) the sandbox belongs to; needed with an access token, read from an OIDC token. Empty: VERCEL_PROJECT_ID",
-          "default": ""
-        },
-        "sandboxImage": {
-          "type": "string",
-          "title": "Sandbox image",
-          "description": "Image to start from; empty uses Vercel's default (vercel/sandbox/universal: Ubuntu, Node.js LTS, Python)",
-          "default": ""
-        },
-        "sandboxVcpus": {
-          "type": "number",
-          "title": "vCPUs",
-          "description": "vCPUs for the sandbox; leave unset for Vercel's default"
-        },
-        "sandboxTimeoutMinutes": {
-          "type": "number",
-          "title": "Sandbox lifetime (minutes)",
-          "description": "How long the sandbox lives before Vercel stops it; run /jev-vercel-sandbox again after that. Your plan caps it",
-          "default": 45
-        },
-        "persistent": {
-          "type": "boolean",
-          "title": "Persistent sandbox",
-          "description": "Keep the sandbox's filesystem when it stops (Vercel snapshots it). Off: every session starts clean",
-          "default": false
-        },
-        "uploadWorkspace": {
-          "type": "boolean",
-          "title": "Copy the project into the sandbox",
-          "description": "On /jev-vercel-sandbox, copy the project (the files git tracks, never .env*, keys, .git, .claude, node_modules) into the sandbox; each job then starts from it, brought up to date. Off: every job runs in an empty folder",
-          "default": true
-        },
-        "uploadUntracked": {
-          "type": "boolean",
-          "title": "Copy untracked files too",
-          "description": "Also copy files git does not track but does not ignore (and, outside a git repository, every file). Off: only tracked files go, since an untracked file can hold credentials no name list recognizes",
-          "default": false
-        },
-        "workspaceMaxMB": {
-          "type": "number",
-          "title": "Project size cap (MB)",
-          "description": "The largest compressed copy of the project that is uploaded; bigger, the start fails and says so",
-          "default": 10
-        },
-        "stopOnExit": {
-          "type": "boolean",
-          "title": "Stop on exit",
-          "description": "Stop the sandbox when the session ends",
-          "default": true
-        },
-        "commandTimeoutMs": {
-          "type": "number",
-          "title": "Command timeout (ms)",
-          "description": "Longest a sandbox job may run when Claude sets no timeout of its own (max 600000)",
-          "default": 120000
-        },
-        "confirmSandbox": {
-          "type": "boolean",
-          "title": "Ask before sandboxing",
-          "description": "When Jev spots a sandbox job in a Bash command, ask whether it runs in the sandbox or locally (with an \"always\" choice per kind for the session). Off: every detected job goes to the sandbox without asking, starting it if needed",
-          "default": true
-        },
-        "useCases": {
-          "type": "string",
-          "title": "Use cases to detect",
-          "description": "Comma-separated: tests, external_repo, untrusted_code, repo_change, clean_build. Empty: all of them",
-          "default": ""
-        },
-        "typesafeApiKey": {
-          "type": "string",
-          "title": "TypeSafe API key",
-          "description": "Key for api.typesafe.ai, the detector (calibrated probabilities). Empty: the Gateway key, else the built-in classifier",
-          "sensitive": true,
-          "default": ""
-        },
-        "gatewayApiKey": {
-          "type": "string",
-          "title": "Vercel AI Gateway key",
-          "description": "Reaches Jev through ai-gateway.vercel.sh when no TypeSafe key is set",
-          "sensitive": true,
-          "default": ""
-        },
-        "provider": {
-          "type": "string",
-          "title": "Detector backend",
-          "description": "\"auto\" picks TypeSafe when its key is set, then the Gateway, then the built-in classifier",
-          "default": "auto",
-          "options": [
-            "auto",
-            "typesafe",
-            "gateway",
-            "builtin"
-          ]
-        },
-        "typesafeBaseUrl": {
-          "type": "string",
-          "title": "TypeSafe base URL",
-          "description": "Empty uses https://api.typesafe.ai",
-          "default": ""
-        },
-        "typesafeModel": {
-          "type": "string",
-          "title": "TypeSafe model",
-          "description": "Empty uses jev-latest",
-          "default": ""
-        },
-        "gatewayBaseUrl": {
-          "type": "string",
-          "title": "AI Gateway base URL",
-          "description": "Empty uses https://ai-gateway.vercel.sh/v4/ai",
-          "default": ""
-        },
-        "gatewayModel": {
-          "type": "string",
-          "title": "AI Gateway model",
-          "description": "Empty uses typesafe-ai/jev",
-          "default": ""
-        },
-        "threshold": {
-          "type": "number",
-          "title": "Detection threshold",
-          "description": "The probability Jev must give a use case for a command to count as a sandbox job",
-          "default": 0.5
-        },
-        "judgeTimeoutMs": {
-          "type": "number",
-          "title": "Jev latency budget (ms)",
-          "description": "How long to wait for Jev; with no answer the command runs locally as usual",
-          "default": 2000
-        },
-        "columns": {
-          "type": "number",
-          "title": "Pane width",
-          "description": "Columns asked for the docked pane in the fullscreen layout (28-80)",
-          "default": 44
-        },
-        "vercelApiUrl": {
-          "type": "string",
-          "title": "Vercel API URL",
-          "description": "Empty uses https://api.vercel.com",
-          "default": ""
-        },
-        "logDecisions": {
-          "type": "boolean",
-          "title": "Log decisions",
-          "description": "Write each detection and each job's outcome to the session log",
-          "default": true
-        }
-      },
-      "references": [
-        ".claude-plugin/plugin.json",
-        "hooks/hooks.json",
-        "hooks/jev-vercel-sandbox.tsx",
-        "hooks/judge.ts",
-        "hooks/vercel.ts",
-        "hooks/workspace.ts",
-        "tests/jev-vercel-sandbox.test.tsx",
-        "tests/judge.test.ts",
-        "tests/workspace.test.ts"
-      ],
-      "skillspector": {
-        "score": 100,
-        "severity": "CRITICAL",
-        "recommendation": "DO_NOT_INSTALL",
-        "issueCount": 91,
-        "analysis": "partial",
-        "findings": [
-          {
-            "id": "SC2",
-            "category": "Supply Chain",
-            "severity": "HIGH",
-            "title": "External Script Fetching",
-            "file": "README.md",
-            "line": 15,
-            "count": 2
-          },
-          {
-            "id": "PE3",
-            "category": "Privilege Escalation",
-            "severity": "HIGH",
-            "title": "Credential Access",
-            "file": "README.md",
-            "line": 69,
-            "count": 7
-          },
-          {
-            "id": "PE3",
-            "category": "Privilege Escalation",
-            "severity": "HIGH",
-            "title": "Credential Access",
-            "file": "hooks/workspace.ts",
-            "line": 39,
-            "count": 3
-          },
-          {
-            "id": "AS1",
-            "category": "Agent Snooping",
-            "severity": "HIGH",
-            "title": "Agent Config Directory Access",
-            "file": "README.md",
-            "line": 115,
-            "count": 1
-          },
-          {
-            "id": "SC2",
-            "category": "Supply Chain",
-            "severity": "HIGH",
-            "title": "External Script Fetching",
-            "file": "hooks/judge.ts",
-            "line": 90,
-            "count": 1
-          }
-        ],
-        "categories": {
-          "Tool Misuse": 42,
-          "Privilege Escalation": 30,
-          "Supply Chain": 5,
-          "Agent Snooping": 4,
-          "Excessive Agency": 4,
-          "MCP Rug Pull": 4,
-          "Data Exfiltration": 1,
-          "MCP Least Privilege": 1
-        },
-        "hash": "28433e824ae2659d",
         "version": "2.12.0",
         "scannedAt": "2026-11-19T03:05:32Z"
       }
@@ -156655,7 +155642,7 @@
       "path": "ui/spooky-season",
       "category": "ui",
       "type": "mod",
-      "description": "Halloween band above the prompt (a row of dripping blood and a pumpkin) and haunted end-of-turn words (Haunted for 4s). /halloween on|off. Pairs with the halloween-theme and halloween-spinner settings.",
+      "description": "Halloween band above the prompt (a row of dripping blood and a pumpkin) and haunted end-of-turn words (Haunted for 4s). /halloween on|off. Pairs with the halloween-spinner setting.",
       "author": "claude-code-templates",
       "repo": "https://github.com/davila7/claude-code-templates",
       "version": "0.1.0",
@@ -156699,7 +155686,7 @@
             "severity": "MEDIUM",
             "title": "Skill Enumeration",
             "file": "README.md",
-            "line": 52,
+            "line": 51,
             "count": 1
           },
           {
@@ -156708,7 +155695,7 @@
             "severity": "MEDIUM",
             "title": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
             "file": "README.md",
-            "line": 24,
+            "line": 23,
             "count": 2
           }
         ],
@@ -156716,9 +155703,9 @@
           "MCP Rug Pull": 2,
           "Agent Snooping": 1
         },
-        "hash": "19a2ada8323e89d5",
+        "hash": "9c68ab9c8d445060",
         "version": "2.12.0",
-        "scannedAt": "2026-11-19T03:05:32Z"
+        "scannedAt": "2026-12-31T23:37:42Z"
       }
     },
     {
