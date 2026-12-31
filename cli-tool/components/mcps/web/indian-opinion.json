@@ -1,7 +1,7 @@
 {
     "mcpServers": {
           "indian-opinion": {
-                  "description": "Indian news briefs synthesised from 600+ outlets, with corroboration counts and per-outlet framing.",
+                  "description": "Indian news briefs synthesised from 600+ outlets, with corroboration counts and per-outlet framing. Free public news tools need no sign-up or API key; optional digest and account tools require a free account and bearer token.",
                   "type": "http",
                   "url": "https://indianopinion.org/mcp"
           }
