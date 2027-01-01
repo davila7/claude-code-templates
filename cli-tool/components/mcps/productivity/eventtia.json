@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "eventtia": {
+      "description": "Eventtia - official hosted Streamable HTTP MCP server for the Eventtia event management platform. 51 tools (26 read, 22 write, 3 delete) to create and update events, sessions, workshops and speakers, register, confirm and update attendees, track check-ins and manage payments. Sign-in is OAuth 2.1 with dynamic client registration (no API key); every call runs with the signed-in user's Eventtia permissions. Included in every Eventtia plan. Docs: https://www.eventtia.com/mcp-server/. Repo: https://github.com/Eventtia/connect-mcp-server",
+      "type": "http",
+      "url": "https://connect-mcp.eventtia.com/mcp"
+    }
+  }
+}
