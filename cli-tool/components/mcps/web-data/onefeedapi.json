@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "onefeedapi": {
+      "description": "Run the OneFeedAPI stdio bridge to inspect social data endpoints and prices at onefeedapi.com. Live queries require ONEFEED_API_KEY and a USD budget.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@onefeedapi/mcp@0.1.1"
+      ]
+    }
+  }
+}
