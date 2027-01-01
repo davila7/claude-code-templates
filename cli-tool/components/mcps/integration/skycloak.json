@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "skycloak": {
+      "description": "Official Skycloak remote MCP server (mcp.skycloak.io). Skycloak is an identity-as-a-service platform: manage clusters, realms, applications, users, identity providers and sign-in settings from Claude Code. Paid plans from USD 29 per month, with a free trial. A free option is coming soon. Uses OAuth: after installing, run /mcp in Claude Code to sign in with your Skycloak account. Headless clients can send a Skycloak API key as a Bearer token instead. Add ?readonly=true to the URL for a read-only tool surface.",
+      "type": "http",
+      "url": "https://mcp.skycloak.io"
+    }
+  }
+}
