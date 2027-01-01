@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chatapi-wechat": {
+      "description": "Official ChatAPI remote MCP server for personal WeChat messaging and automation (40 tools for texts, images, files, contacts/groups, history sync, QR login, and webhooks). Hosted service with free trial credit and pay-as-you-go usage. Zero local setup via Streamable HTTP with OAuth 2.1 (PKCE S256 + DCR) or API key. Works in desktop IDEs and cloud agents. Docs: https://chatapi.site/docs",
+      "type": "http",
+      "url": "https://chatapi.site/mcp"
+    }
+  }
+}
