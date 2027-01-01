@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "looptake": {
+      "description": "Looptake MCP server - the open-source AI video studio with every Higgsfield feature, as tools. Start a production from a one-line idea and run its stages (script, cast, storyboard, shots, sound, edit, render, review), keep the same characters, places and props in every shot with Elements, run one prompt on up to six image and video models with a price quote first, run one-click apps and effects, edit the timeline, and export the render. Make short films, series and micro-dramas, music videos, UGC and product ads, trailers and explainers. Hosted remote server (Streamable HTTP); sign in with your Looptake account through the MCP client's OAuth flow, or send an API key as a Bearer header. No key goes in the config. Tools that publish, spend credits or delete also need confirm: true. A self-hosted Looptake server serves the same tools at /mcp, and npx -y @looptake/mcp runs them locally over stdio. Server AGPL-3.0, MCP server MIT. Docs: https://looptake.com/developers/docs/mcp",
+      "type": "http",
+      "url": "https://looptake.com/mcp"
+    }
+  }
+}
