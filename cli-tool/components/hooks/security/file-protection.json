@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "PROTECTED_PATTERNS=('*/etc/*' '*/usr/bin/*' '*/usr/sbin/*' '*.production.*' '*prod*config*' '*/node_modules/*' '*/vendor/*'); for pattern in \"${PROTECTED_PATTERNS[@]}\"; do if [[ \"$CLAUDE_TOOL_FILE_PATH\" == $pattern ]]; then echo \"Error: File $CLAUDE_TOOL_FILE_PATH is protected from modification\" >&2; exit 1; fi; done"
+            "command": "input=$(cat); file=$(printf '%s' \"$input\" | jq -r '.tool_input.file_path // empty' 2>/dev/null) || file=$(printf '%s' \"$input\" | sed -n 's/.*\"file_path\" *: *\"\\([^\"]*\\)\".*/\\1/p'); case \"$file\" in */etc/*|*/usr/bin/*|*/usr/sbin/*|*.production.*|*prod*config*|*/node_modules/*|*/vendor/*) echo \"Error: File $file is protected from modification\" >&2; exit 2;; esac"
           }
         ]
       }
