@@ -87,9 +87,9 @@ describe('local dashboard guard', () => {
     expect(isAllowedOrigin('null', 3333)).toBe(false);
   });
 
-  it('both dashboards listen on loopback and use the guard', () => {
+  it('the dashboard listens on loopback and use the guard', () => {
     expect(LISTEN_HOST).toBe('127.0.0.1');
-    for (const file of ['analytics.js', 'chats-mobile.js']) {
+    for (const file of ['analytics.js']) {
       const src = fs.readFileSync(path.join(SRC, file), 'utf8');
       expect(src).toMatch(/\.listen\(this\.port, LISTEN_HOST/);
       expect(src).toMatch(/localOnly\(this\.port\)/);

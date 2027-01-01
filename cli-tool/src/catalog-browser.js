@@ -92,16 +92,19 @@ async function loadVersion(fetchOptions) {
   }
 }
 
-/** One type's components, from cache when its sha matches version.json. */
-async function loadType(type, version, fetchOptions) {
+/**
+ * One type's components, from cache when its sha matches version.json.
+ * `stale` is true for a cached copy the network has not vouched for: it may lack recent components.
+ */
+async function loadType(type, { version, offline }, fetchOptions) {
   const cached = await readCache(`${type}.json`);
-  if (cached && cached.sha256 === version.sha256) return cached.components;
+  if (cached && cached.sha256 === version.sha256) return { components: cached.components, stale: offline };
   try {
     const data = await fetchJson(`catalog/${type}.json`, fetchOptions);
     await writeCache(`${type}.json`, { sha256: version.sha256, components: data.components });
-    return data.components;
+    return { components: data.components, stale: false };
   } catch (error) {
-    if (cached) return cached.components;
+    if (cached) return { components: cached.components, stale: true };
     throw error;
   }
 }
@@ -258,7 +261,7 @@ async function browseCatalog({ version: cliVersion, targetDir }) {
     const ls = spinner();
     ls.start(`Loading ${typeOf.get(type).label.toLowerCase()}`);
     try {
-      components = await loadType(type, version);
+      ({ components } = await loadType(type, { version, offline }));
       ls.stop(`${typeOf.get(type).label} · ${components.length}`);
     } catch (error) {
       ls.stop(chalk.red(`Could not load ${type}: ${error.message}`), 1);

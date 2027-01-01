@@ -1,5 +1,5 @@
 /**
- * Guards for the local dashboards (--analytics, --chats).
+ * Guards for the local dashboards (--analytics).
  *
  * They serve the user's conversation history, so they listen on 127.0.0.1 only
  * and answer only requests addressed to localhost by a page they served:
