@@ -1,0 +1,8 @@
+{
+  "repo": "alex09x/kyb",
+  "path": "skills/kyb",
+  "commit": "cb9c19c5e056c52a84d67c0f89b070391d7fb857",
+  "license": "MIT",
+  "author": "Alexander Panasenko",
+  "include": ["SKILL.md"]
+}
