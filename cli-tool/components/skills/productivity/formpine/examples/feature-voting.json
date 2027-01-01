@@ -1,0 +1,23 @@
+{
+  "title": "Feature priorities",
+  "language": "en",
+  "intro": "Choose as many as you like.",
+  "fields": [
+    {
+      "type": "multi",
+      "label": "What should we work on next?",
+      "required": true,
+      "options": [
+        "Integrations",
+        "Reporting",
+        "Customization",
+        "Accessibility"
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "What would this help you accomplish?",
+      "required": false
+    }
+  ]
+}

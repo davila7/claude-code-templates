@@ -1,0 +1,26 @@
+{
+  "title": "工作坊报名",
+  "language": "zh",
+  "intro": "请选择一个场次，邮箱仅用于活动通知。",
+  "fields": [
+    {
+      "type": "single",
+      "label": "参加哪个场次？",
+      "required": true,
+      "options": [
+        "上午",
+        "下午"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "通知邮箱",
+      "required": true
+    },
+    {
+      "type": "text",
+      "label": "希望讨论的问题",
+      "required": false
+    }
+  ]
+}

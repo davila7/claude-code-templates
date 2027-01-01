@@ -1,0 +1,32 @@
+{
+  "title": "Apply to the team",
+  "language": "en",
+  "intro": "Share relevant work only. Omit sensitive personal details.",
+  "fields": [
+    {
+      "type": "select",
+      "label": "Role",
+      "required": true,
+      "options": [
+        "Engineering",
+        "Design",
+        "Support"
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Preferred name",
+      "required": true
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "required": true
+    },
+    {
+      "type": "textarea",
+      "label": "Describe a relevant project",
+      "required": true
+    }
+  ]
+}

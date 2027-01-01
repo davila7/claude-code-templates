@@ -1,0 +1,27 @@
+{
+  "title": "Request an estimate",
+  "language": "en",
+  "intro": "Describe the scope before requesting a price.",
+  "fields": [
+    {
+      "type": "textarea",
+      "label": "What work do you need?",
+      "required": true
+    },
+    {
+      "type": "date",
+      "label": "Preferred start date",
+      "required": false
+    },
+    {
+      "type": "email",
+      "label": "Reply address",
+      "required": true
+    },
+    {
+      "type": "tel",
+      "label": "Callback number",
+      "required": false
+    }
+  ]
+}

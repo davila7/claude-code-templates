@@ -1,0 +1,28 @@
+{
+  "title": "Research interview",
+  "language": "en",
+  "intro": "Help us understand your current process.",
+  "fields": [
+    {
+      "type": "single",
+      "label": "How often do you run surveys?",
+      "required": true,
+      "options": [
+        "Weekly",
+        "Monthly",
+        "Less often",
+        "Never"
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "What did you try most recently?",
+      "required": true
+    },
+    {
+      "type": "email",
+      "label": "Email if you would like a follow-up",
+      "required": false
+    }
+  ]
+}
