@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "infron-docs": {
+      "description": "Search Infron's API guides and retrieve pages on model IDs, provider routing and usage fields. Queries and page requests go to GitBook. The separate sendFeedback tool submits feedback to the documentation team. Hosted HTTP, no local executable. Search and reading need no key. Keep credentials out of queries and feedback.",
+      "type": "http",
+      "url": "https://infronai.gitbook.io/docs/~gitbook/mcp"
+    }
+  }
+}
