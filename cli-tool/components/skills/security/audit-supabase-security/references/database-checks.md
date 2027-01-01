@@ -15,13 +15,13 @@ select c.relname as object,
   c.relrowsecurity as rls,
   (select count(*) from pg_policy p where p.polrelid = c.oid) as policies,
   array_to_string(array(select case when has_table_privilege('anon', c.oid, pr) then pr else pr || ' (some columns)' end
-    from unnest(array['SELECT','INSERT','UPDATE','DELETE']) pr
+    from unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE']) pr
     where has_table_privilege('anon', c.oid, pr)
-      or (pr <> 'DELETE' and has_any_column_privilege('anon', c.oid, pr))), ', ') as anon,
+      or (pr not in ('DELETE', 'TRUNCATE') and has_any_column_privilege('anon', c.oid, pr))), ', ') as anon,
   array_to_string(array(select case when has_table_privilege('authenticated', c.oid, pr) then pr else pr || ' (some columns)' end
-    from unnest(array['SELECT','INSERT','UPDATE','DELETE']) pr
+    from unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE']) pr
     where has_table_privilege('authenticated', c.oid, pr)
-      or (pr <> 'DELETE' and has_any_column_privilege('authenticated', c.oid, pr))), ', ') as authenticated,
+      or (pr not in ('DELETE', 'TRUNCATE') and has_any_column_privilege('authenticated', c.oid, pr))), ', ') as authenticated,
   coalesce('security_invoker=true' = any(c.reloptions) or 'security_invoker=on' = any(c.reloptions), false) as security_invoker
 from pg_class c
 where c.relnamespace in (select oid from pg_namespace where nspname in ('public'))
@@ -33,6 +33,8 @@ order by c.relname
 - A view without `security_invoker`, a materialized view or a foreign table with
   privileges: RLS of the tables behind it does not apply. Read its definition.
 - RLS on with privileges: depends on the policies (D2, D3).
+- `TRUNCATE`: ignores RLS. The REST API has no way to send it, but a function the
+  role can call may. Revoke it: no browser needs it.
 - No privileges: closed, whatever the policies say.
 
 ## D2. Policies that let everyone in
@@ -41,13 +43,16 @@ order by c.relname
 select schemaname, tablename, policyname, cmd, roles::text as roles, qual, with_check
 from pg_policies
 where schemaname in ('public', 'storage')
-  and (coalesce(qual, '') in ('true', '(true)') or coalesce(with_check, '') in ('true', '(true)')
+  and (qual !~* 'auth\.|current_setting' or with_check !~* 'auth\.|current_setting'
     or coalesce(qual, '') || coalesce(with_check, '') ~* 'user_metadata|auth\.role\(\)|auth\.uid\(\)[^=]*is not null')
 order by tablename, policyname
 ```
 
-Each row is a candidate: read the whole expression, because `auth.uid() is not null
-and user_id = auth.uid()` is a correct owner check.
+The query lists every condition that never looks at who the caller is, plus the
+weak ways of looking. Each row is a candidate: `status = 'published'` or a call to
+your own `is_admin()` can be right, `1 = 1` is the same as `true`. Read the whole
+expression: `auth.uid() is not null and user_id = auth.uid()` is a correct owner
+check.
 
 `true` on `SELECT` can be right for public content. On any other command it is
 critical if the role has the privilege (D1), unless the policy is only for

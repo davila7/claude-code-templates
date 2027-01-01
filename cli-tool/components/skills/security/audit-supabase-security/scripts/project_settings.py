@@ -58,12 +58,12 @@ def providers_on(auth):
 
 
 def judge_auth(auth, add):
-    def flag(check, key, good, bad, status="fail"):
+    def flag(check, key, good, bad, status="fail", good_status="pass"):
         value = auth.get(key)
         if not isinstance(value, bool):
             add(check, "unknown", "not reported by the API")
         else:
-            add(check, "pass" if value else status, good if value else bad)
+            add(check, good_status if value else status, good if value else bad)
 
     providers = providers_on(auth)
     signup_off = auth.get("disable_signup")
@@ -77,7 +77,7 @@ def judge_auth(auth, add):
         add("open-sign-up", "unknown", "not reported by the API")
 
     flag("captcha", "security_captcha_enabled", "on", "off: sign-up, sign-in and reset accept bots")
-    flag("passkeys", "passkey_enabled", "on", "off: Supabase's first recommendation against credential attacks", "warn")
+    flag("passkeys", "passkey_enabled", "available: passwords may still work, and few users may have one", "off: Supabase's first recommendation against credential attacks", "warn", "info")
     if "email" in providers:
         flag("leaked-passwords", "password_hibp_enabled", "on", "off (needs Pro or higher)")
         auto = auth.get("mailer_autoconfirm")
@@ -100,7 +100,7 @@ def judge_auth(auth, add):
         add("anonymous-sign-in", "warn", "on: anonymous users get the authenticated role")
     if auth.get("sms_test_otp"):
         add("test-phone-codes", "fail", "test phone numbers with fixed codes are set")
-    flag("mfa-for-users", "mfa_totp_enroll_enabled", "users can enroll an authenticator app", "off", "warn")
+    flag("mfa-for-users", "mfa_totp_enroll_enabled", "users can enroll an authenticator app; D7 counts who did", "off", "warn", "info")
     redirects = [u.strip() for u in str(auth.get("uri_allow_list") or "").split(",") if u.strip()]
     wide = [u for u in redirects if re.match(r"^(\*+|https?://\*)", u)]
     add("redirect-urls", "warn" if wide else "pass",
@@ -137,6 +137,7 @@ def judge_data_api(data, add):
 
 
 def judge_functions(data, add):
+    data = [f for f in data if not (isinstance(f, dict) and f.get("status") == "REMOVED")]
     functions = [f for f in data if isinstance(f, dict)]
     public = sorted(str(f.get("slug")) for f in functions if f.get("verify_jwt") is False)
     unclear = len(data) - sum(isinstance(f.get("verify_jwt"), bool) for f in functions)
