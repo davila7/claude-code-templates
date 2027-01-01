@@ -46,6 +46,9 @@ where schemaname in ('public', 'storage')
 order by tablename, policyname
 ```
 
+Each row is a candidate: read the whole expression, because `auth.uid() is not null
+and user_id = auth.uid()` is a correct owner check.
+
 `true` on `SELECT` can be right for public content. On any other command it is
 critical if the role has the privilege (D1), unless the policy is only for
 `service_role`. D1 does not cover `storage`: treat its policies as reachable.
@@ -61,13 +64,14 @@ not which columns change.
 
 ```sql
 select p.tablename, p.policyname, p.cmd, c.column_name,
-  has_column_privilege('authenticated', format('%I.%I', p.schemaname, p.tablename)::regclass, c.column_name, 'UPDATE') as can_update_now,
-  has_column_privilege('authenticated', format('%I.%I', p.schemaname, p.tablename)::regclass, c.column_name, 'INSERT') as can_insert_now,
+  p.cmd in ('UPDATE', 'ALL') and has_column_privilege('authenticated', format('%I.%I', p.schemaname, p.tablename)::regclass, c.column_name, 'UPDATE') as can_update_now,
+  p.cmd in ('INSERT', 'ALL') and has_column_privilege('authenticated', format('%I.%I', p.schemaname, p.tablename)::regclass, c.column_name, 'INSERT') as can_insert_now,
   p.qual, p.with_check
 from pg_policies p
 join information_schema.columns c on c.table_schema = p.schemaname and c.table_name = p.tablename
 where p.schemaname in ('public')
   and p.cmd in ('INSERT', 'UPDATE', 'ALL')
+  and p.roles && array['public', 'authenticated']::name[]
   and coalesce(p.qual, '') || coalesce(p.with_check, '') ilike '%auth.uid()%'
   and c.column_name ~* '(role|admin|plan|tier|membership|subscription|credit|balance|quota|status|expires|verified|approved|permission)'
 order by p.tablename, c.column_name
@@ -83,6 +87,7 @@ that protects it.
 ```sql
 select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as function,
   p.prosecdef as security_definer,
+  (select o.rolsuper or o.rolbypassrls from pg_roles o where o.oid = p.proowner) as owner_skips_rls,
   has_function_privilege('anon', p.oid, 'EXECUTE') as anon,
   has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated,
   coalesce(array_to_string(p.proconfig, ', ') ilike '%search_path%', false) as fixed_search_path
@@ -93,7 +98,9 @@ where p.pronamespace in (select oid from pg_namespace where nspname in ('public'
 order by p.prosecdef desc, 1
 ```
 
-`security_definer` runs with its owner's rights and skips RLS. Read each one with
+`security_definer` runs with its owner's rights. It skips RLS when
+`owner_skips_rls` is true (`postgres` on Supabase) or the owner also owns the
+table without `force row level security`. Read each one with
 `pg_get_functiondef(oid)`: it must check the caller itself. Source code can
 hold keys: never quote one. One that rejects the
 caller is still worth closing when the browser does not need it.
@@ -129,7 +136,18 @@ where t.pubname = 'supabase_realtime'
 order by 1, 2
 ```
 
-Files in a public bucket are readable by anyone with the URL. Realtime sends
+Who can reach the files of each bucket, private ones included:
+
+```sql
+select policyname, cmd, roles::text as roles, qual, with_check
+from pg_policies
+where schemaname = 'storage' and tablename = 'objects'
+order by cmd, policyname
+```
+
+Files in a public bucket are readable by anyone with the URL. In a private one, a
+policy that checks only `bucket_id`, and not the owner or the folder, opens every
+file to its roles: high, or critical if `anon` or `public` is one of them. Realtime sends
 `DELETE` events without applying RLS.
 
 ## D7. Signs that someone got in
@@ -168,13 +186,14 @@ where extname in ('pg_cron', 'pg_net', 'http', 'dblink', 'postgres_fdw')
 A `supabase_` role that is not in this list may be a new platform role or an
 imitation: look it up before calling it either.
 
-If `pg_cron` is listed, read the jobs. The query hides long strings with digits,
-which is where keys usually are; it is a best effort, so describe the commands
-instead of pasting them. RLS can limit the list to the connected role's own jobs:
+If `pg_cron` is listed, read the jobs. Commands can hold keys, so the query
+shows only plain calls without arguments and hides the rest: ask the user to read
+those in the dashboard, under Integrations > Cron. RLS can limit the list to the connected role's own jobs:
 no rows does not prove there are none.
 
 ```sql
 select jobid, jobname, schedule, active, username,
-  regexp_replace(command, '(?=[A-Za-z0-9_.-]*[0-9])[A-Za-z0-9_.-]{20,}', '<hidden>', 'g') as command
+  case when command ~* '^\s*(select|call)\s+[a-z0-9_.]+\(\s*\)\s*;?\s*$' then command
+    else '<hidden, ' || length(command) || ' characters>' end as command
 from cron.job order by jobid
 ```

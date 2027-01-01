@@ -25,15 +25,16 @@ select log_attributes['request.headers.cf_connecting_ip'] as ip,
   any(log_attributes['request.cf.asOrganization']) as network,
   count() as requests,
   countIf(log_attributes['request.path'] like '/auth/v1/%') as auth_calls,
-  countIf(log_attributes['request.path'] like '/rest/v1/%' and toInt32OrZero(log_attributes['response.status_code']) = 404) as unknown_tables,
+  countIf(log_attributes['request.path'] like '/rest/v1/%' and log_attributes['request.path'] not like '/rest/v1/rpc/%' and toInt32OrZero(log_attributes['response.status_code']) = 404) as unknown_tables,
+  countIf(log_attributes['request.path'] like '/rest/v1/rpc/%' and toInt32OrZero(log_attributes['response.status_code']) = 404) as unknown_functions,
   countIf(log_attributes['request.path'] like '/rest/v1/%' and log_attributes['request.method'] in ('POST', 'PATCH', 'PUT', 'DELETE')) as rest_writes,
   countIf(toInt32OrZero(log_attributes['response.status_code']) in (401, 403)) as denied,
   min(timestamp) as first_seen, max(timestamp) as last_seen
 from logs
 where source = 'edge_logs'
 group by ip
-having unknown_tables + denied >= 5
-order by unknown_tables + denied desc
+having unknown_tables + unknown_functions + denied >= 5
+order by unknown_tables + unknown_functions + denied desc
 limit 50
 ```
 
@@ -54,7 +55,9 @@ limit 50
 ## L3. Password attacks, by hour
 
 Failures far above the project's usual level, from many IPs, are credential
-stuffing or brute force. Compare with a normal day before calling it one.
+stuffing or brute force. Compare with a normal day before calling it one. A 400 is
+also the answer to an unconfirmed email or a malformed request: `failed` is an
+upper limit, and the `invalid_credentials` rows in L5 are the real wrong passwords.
 
 ```sql
 select toStartOfHour(timestamp) as hour,
@@ -72,7 +75,8 @@ order by hour
 
 ## L4. Did a guess work
 
-IPs with several failed passwords and at least one success.
+IPs with several rejected sign-ins (see the note on 400 in L3) and at least one
+success. It is a list to confirm, not proof.
 
 ```sql
 select log_attributes['request.headers.cf_connecting_ip'] as ip,
@@ -122,7 +126,8 @@ order by sent desc
 Reading it: `invalid_credentials` = wrong password. `user_already_exists` on
 `/signup` = the caller learned that an address is registered. `not_admin` on
 `/admin/users` = someone tried the admin API with the public key. `200` on `/otp`
-or `/recover` does not always mean an email left: check the second query.
+or `/recover` does not always mean an email left: check the second query. If that
+one is empty but L5 shows 200 on those paths, report the emails as unknown.
 
 ## L6. Writes with a public key
 

@@ -66,12 +66,15 @@ def judge_auth(auth, add):
             add(check, "pass" if value else status, good if value else bad)
 
     providers = providers_on(auth)
-    signup_open = auth.get("disable_signup") is False
-    if not providers and auth.get("disable_signup") is True:
+    signup_off = auth.get("disable_signup")
+    if not providers and signup_off is True:
         add("sign-in", "pass", "no provider enabled and sign-up off: Auth is closed")
         return
     add("sign-in", "info", "providers on: " + (", ".join(providers) or "none"))
-    add("open-sign-up", "info", "anyone can create an account" if signup_open else "sign-up is off")
+    if isinstance(signup_off, bool):
+        add("open-sign-up", "info", "sign-up is off" if signup_off else "anyone can create an account")
+    else:
+        add("open-sign-up", "unknown", "not reported by the API")
 
     flag("captcha", "security_captcha_enabled", "on", "off: sign-up, sign-in and reset accept bots")
     flag("passkeys", "passkey_enabled", "on", "off: Supabase's first recommendation against credential attacks", "warn")

@@ -49,8 +49,8 @@ Replace the names and run only what the audit proved unnecessary. Use a
 migration so it is recorded.
 
 ```sql
--- a table the browser does not need
-revoke all on table public.your_table from anon, authenticated;
+-- a table the browser does not need (this also removes grants on its columns)
+revoke all on table public.your_table from public, anon, authenticated;
 
 -- a function the browser does not need: PUBLIC too, or the revoke has no effect
 revoke execute on function public.your_function(uuid) from public, anon, authenticated;
@@ -77,7 +77,7 @@ Users who can change their own plan or role: RLS chooses rows, not columns. Take
 the column away instead of adding a policy.
 
 ```sql
-revoke insert, update on table public.profiles from anon, authenticated;
+revoke insert, update on table public.profiles from public, anon, authenticated;
 grant insert (id, display_name, avatar_url) on table public.profiles to authenticated;
 grant update (display_name, avatar_url) on table public.profiles to authenticated;
 ```
@@ -113,9 +113,13 @@ These are all `GET` requests:
 # sign-up and providers: disable_signup, external, mailer_autoconfirm
 curl -s "$SUPABASE_URL/auth/v1/settings" -H "apikey: $SUPABASE_PUBLISHABLE_KEY"
 
-# a closed table answers 401 or 403. limit=0 so no row is ever printed
+# a closed table answers 401 or 403, and so does one with some columns open.
+# limit=0 so no row is ever printed
 curl -s "$SUPABASE_URL/rest/v1/your_table?select=*&limit=0" -H "apikey: $SUPABASE_PUBLISHABLE_KEY"
 ```
+
+A 401 or 403 on `select=*` is not proof by itself: the role may still read single
+columns. Confirm with D1 that it lists no privilege.
 
 `200` with `[]` means the role can still query the table. It says nothing about
 which rows RLS lets through: D1 to D3 answer that. It is fine for a table the app uses, and a missing revoke for one it does not.

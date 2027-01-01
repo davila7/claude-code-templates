@@ -42,6 +42,11 @@ there are none, have the user add the server, scoped and read-only, and sign in:
 claude mcp add --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<project-ref>&read_only=true"
 ```
 
+**Confirm the target before the first query.** Get the project ref from the
+connection (`get_project_url` or `list_projects`), show it with the project's name
+and have the user confirm it. An existing connection may point to another
+project. Use that same ref in every call and in the settings script.
+
 If the connection is not read-only, say so and follow the rules above anyway.
 Without MCP, the user can paste the same SQL in the dashboard: database checks in
 the SQL Editor, log queries in Explorer with **Logs** as the source.
@@ -65,7 +70,7 @@ Before judging a setting, learn who uses it:
 - Ask whether several apps share this database. If so, every fix needs a check
   that the other app keeps working.
 - Is Supabase Auth in use at all? If no app signs users in, the fix is to turn
-  it off, not to add a CAPTCHA.
+  off its providers and new sign-ups, not to add a CAPTCHA.
 
 ## 3. Read the logs
 
@@ -96,6 +101,9 @@ Traps when reading them:
 3. `list_edge_functions`: any function with JWT verification off must check its
    caller in its own code. Read it with `get_edge_function`. A public function
    that uses the secret or `service_role` key and skips that check is critical.
+   Verification on is not enough: the public `anon` JWT passes it. Read every
+   function that handles private data or uses an elevated key, and confirm it
+   checks who the user is and what they may touch.
 4. Search the repo and its built frontend for `sb_secret_` and legacy
    `service_role` JWTs. Report file and line, never the value.
 
