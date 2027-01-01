@@ -1,0 +1,56 @@
+{
+  "mcpServers": {
+    "anubis-router": {
+      "description": "Official Anubis Router remote MCP server. Anubis Router is an AI gateway: one API key for models from Anthropic, OpenAI, Google, DeepSeek, Z.ai and others. Lets Claude Code hand work to those models: delegate a task or a batch of up to 10, have another model review a diff, ask for a second opinion, or put the same question to 2 to 4 models. Those five tools are billed to the account's prepaid balance; list_models, get_usage and get_balance only read. Nothing runs locally: the text and images sent in each call go to api.anubisrouter.com and to the provider of the model that answers. Create a key at https://anubisrouter.com/console/keys (a key can have its own spend cap) and set it as the ANUBIS_API_KEY environment variable before connecting.",
+      "type": "http",
+      "url": "https://api.anubisrouter.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ANUBIS_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "anubis-router": [
+      {
+        "name": "delegate_task",
+        "title": "Delegate a task",
+        "description": "Gives one self-contained task to a sub-agent on another model and returns the result. Accepts images. Billed per call."
+      },
+      {
+        "name": "delegate_batch",
+        "title": "Delegate a batch",
+        "description": "Gives up to 10 independent tasks to sub-agents, 4 running in parallel. Each one is billed."
+      },
+      {
+        "name": "review_code",
+        "title": "Review a diff",
+        "description": "Has another model review a diff and lists the findings, most severe first. Accepts screenshots. Billed per call."
+      },
+      {
+        "name": "ask_model",
+        "title": "Ask a model",
+        "description": "Gets a second opinion from another model on a bug or a design choice. Accepts images. Billed per call."
+      },
+      {
+        "name": "compare_models",
+        "title": "Compare models",
+        "description": "Puts the same question to 2 to 4 models and returns the answers side by side. Every model asked is billed."
+      },
+      {
+        "name": "list_models",
+        "title": "List models",
+        "description": "Lists the tiers and the models the key can use, with prices. Calls no model."
+      },
+      {
+        "name": "get_usage",
+        "title": "Show usage",
+        "description": "Shows what the sub-agents spent today and over the last 7 days. Calls no model."
+      },
+      {
+        "name": "get_balance",
+        "title": "Show balance",
+        "description": "Shows the credit left in the account. Calls no model."
+      }
+    ]
+  }
+}
