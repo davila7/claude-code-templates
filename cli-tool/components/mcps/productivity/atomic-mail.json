@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "atomicmail": {
+      "description": "Atomic Mail brings email search to Claude Code. Find a staging notification by subject, read the message in a dedicated agent inbox, or reply in the same thread. This hosted MCP server uses browser OAuth. Choose a mailbox and grant read access for searches. Sending and replying require send access. Setup: https://docs.atomicmail.ai/mcp-remote",
+      "type": "http",
+      "url": "https://mcp.atomicmail.ai/mcp"
+    }
+  }
+}
