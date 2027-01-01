@@ -1,0 +1,83 @@
+{
+  "mcpServers": {
+    "ishine-b2b-catalog": {
+      "description": "iShine B2B Catalog MCP - hosted stateless Streamable HTTP MCP server for home-use IPL hair-removal and LED light-therapy device sourcing: product specs, MOQ, order terms, return policy, per-model certification scope and the factory profile. The read-only lookups need no account and no key. Two submission tools (pricing application, agent feedback) also need no key but transmit data to iShine; the custom-project submission tools and the factory price tiers need an iShine-issued key passed in the Authorization header. Website: https://iplmanufacturer.com. Docs: https://mcp.iplmanufacturer.com/. Source: https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp",
+      "type": "http",
+      "url": "https://mcp.iplmanufacturer.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "ishine-b2b-catalog": [
+      {
+        "name": "list_products",
+        "readOnly": true,
+        "description": "List iShine IPL and LED models with key specs, MOQ, configuration grades and suggested retail price."
+      },
+      {
+        "name": "get_product",
+        "readOnly": true,
+        "description": "Full public technical specifications, MOQ, configuration grades, suggested retail price and official certificates for one model."
+      },
+      {
+        "name": "get_order_terms",
+        "readOnly": true,
+        "description": "MOQ 500 mass production vs small MVP trial orders, four-colour vs digital sleeve printing, order terms."
+      },
+      {
+        "name": "get_return_policy",
+        "readOnly": true,
+        "description": "Unified defect-rate policy and the B2B bulk after-sales replacement flow."
+      },
+      {
+        "name": "get_certifications",
+        "readOnly": true,
+        "description": "Verifiable certifications and market compliance support, with the scope stated per model."
+      },
+      {
+        "name": "get_company_profile",
+        "readOnly": true,
+        "description": "Legal entity, founding year, Shenzhen factory address, sales and service contact."
+      },
+      {
+        "name": "get_pricing_access_guide",
+        "readOnly": true,
+        "description": "Explains the tiered qualification funnel for factory price tiers and what a buyer has to submit."
+      },
+      {
+        "name": "submit_pricing_application",
+        "readOnly": false,
+        "description": "Submits buyer qualification materials (company website, contact name, email) to iShine, once per buyer email. Sends buyer contact data to iShine."
+      },
+      {
+        "name": "check_application_status",
+        "readOnly": true,
+        "description": "Checks the status of a previously submitted pricing application using the application id and claim token."
+      },
+      {
+        "name": "get_custom_project_guide",
+        "readOnly": true,
+        "description": "Explains the inputs a custom project (Tier 3) needs."
+      },
+      {
+        "name": "submit_custom_project_brief",
+        "readOnly": false,
+        "description": "Submits a custom project brief for a PI quotation. Requires an active iShine pricing API key in the connection headers."
+      },
+      {
+        "name": "submit_mockup_revision",
+        "readOnly": false,
+        "description": "Submits a mockup revision on a custom project loop. Requires an active iShine pricing API key."
+      },
+      {
+        "name": "submit_agent_feedback",
+        "readOnly": false,
+        "description": "Reports an unmet buyer need or missing capability to iShine. No key needed; the report is sent to iShine."
+      },
+      {
+        "name": "get_factory_pricing",
+        "readOnly": true,
+        "description": "Returns factory EXW price tiers, quotation terms and pricing notes only when the connection carries an iShine pricing API key; without the key it returns access instructions instead of tiers."
+      }
+    ]
+  }
+}
