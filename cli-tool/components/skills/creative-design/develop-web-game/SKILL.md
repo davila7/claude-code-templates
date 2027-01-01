@@ -136,9 +136,9 @@ At the end of your work, leave TODOs and suggestions for the next agent in `prog
   ```
   command -v npx >/dev/null 2>&1
   ```
-- If `npx` is missing, install Node/npm and then install Playwright globally:
+- If `npx` is missing, install Node/npm and then install a pinned `@playwright/mcp` release globally:
   ```
-  npm install -g @playwright/mcp@latest
+  npm install -g @playwright/mcp@0.0.88
   ```
 - Do not switch to `@playwright/test` unless explicitly asked; stick to the client script.
 

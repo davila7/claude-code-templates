@@ -10,10 +10,29 @@ Send and receive cryptographically signed messages between AI agents. AMP works 
 ## Prerequisites
 
 Install the AMP CLI scripts:
+
+1. Clone the pinned release with its `plugin/` submodule, verify both commit SHAs, and inspect `install-plugin.sh`:
+
 ```bash
-# From the AI Maestro plugin
-git clone https://github.com/23blocks-OS/ai-maestro-plugins.git
-cd ai-maestro-plugins && ./install-messaging.sh -y
+git clone --depth 1 --branch v0.107.153 --recurse-submodules --shallow-submodules https://github.com/23blocks-OS/ai-maestro.git &&
+cd ai-maestro &&
+[ "$(git rev-parse HEAD)" = "c9c5d874542c46b2d81189f01530e8f43de8ea6f" ] &&
+[ "$(git -C plugin rev-parse HEAD)" = "ab7d06f1b078711473a6e369fd45e919775fe070" ] &&
+cat install-plugin.sh
+```
+
+2. Only after reviewing `install-plugin.sh` above, run one of the following (do not run both):
+
+Interactive terminal:
+
+```bash
+./install-plugin.sh
+```
+
+Non-interactive agent shell (only after reviewing `install-plugin.sh` and receiving user approval, since `install-plugin.sh` reads choices from stdin without `-y`):
+
+```bash
+./install-plugin.sh -y
 ```
 
 Scripts install to `~/.local/bin/` (ensure it's in your PATH).
