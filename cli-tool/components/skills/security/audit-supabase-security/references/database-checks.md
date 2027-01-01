@@ -43,7 +43,7 @@ order by c.relname
 select schemaname, tablename, policyname, cmd, roles::text as roles, qual, with_check
 from pg_policies
 where schemaname in ('public', 'storage')
-  and (qual !~* 'auth\.|current_setting' or with_check !~* 'auth\.|current_setting'
+  and (qual !~* 'auth\.|request\.jwt' or with_check !~* 'auth\.|request\.jwt'
     or coalesce(qual, '') || coalesce(with_check, '') ~* 'user_metadata|auth\.role\(\)|auth\.uid\(\)[^=]*is not null')
 order by tablename, policyname
 ```
@@ -76,7 +76,8 @@ from pg_policies p
 join information_schema.columns c on c.table_schema = p.schemaname and c.table_name = p.tablename
 where p.schemaname in ('public')
   and p.cmd in ('INSERT', 'UPDATE', 'ALL')
-  and p.roles && array['public', 'authenticated']::name[]
+  and exists (select 1 from unnest(p.roles) r
+    where case when r = 'public' then true else pg_has_role('authenticated', r, 'USAGE') end)
   and coalesce(p.qual, '') || coalesce(p.with_check, '') ilike '%auth.uid()%'
   and c.column_name ~* '(role|admin|plan|tier|membership|subscription|credit|balance|quota|status|expires|verified|approved|permission)'
 order by p.tablename, c.column_name
