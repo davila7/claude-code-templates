@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "samefont-ai": {
+      "description": "SameFont AI - hosted stateless, read-only Streamable HTTP MCP server for planning font-preserving image text edits, choosing between edit, text removal, and zero-upload local browser redaction workflows, estimating edit credits, and running compliance checks. No account or API key required. Website: https://samefontai.com. Docs: https://github.com/windycylind/samefont-ai-mcp",
+      "type": "http",
+      "url": "https://samefontai.com/mcp"
+    }
+  }
+}
