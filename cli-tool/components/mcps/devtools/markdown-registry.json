@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "markdown-registry": {
+      "description": "Find an agent skill for a job among 260,000+ public SKILL.md files, read one exact version before you install it, and see what changed since yours. Ten read-only tools, free, no sign-in and no key. Lookups send your search words, package names, links or file paths; trace_file and check_writing also send the text you pass them. Docs: https://markdownregistry.com/mcp/registry",
+      "type": "http",
+      "url": "https://markdownregistry.com/mcp/registry"
+    }
+  }
+}
