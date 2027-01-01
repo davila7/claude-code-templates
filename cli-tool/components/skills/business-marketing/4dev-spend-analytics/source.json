@@ -1,0 +1,12 @@
+{
+  "repo": "4dev-com/skills",
+  "path": "skills/4dev-spend-analytics",
+  "commit": "7ccb5c41ce6c46d21abbc8314c19d940f1e858f8",
+  "license": "Apache-2.0",
+  "author": "4dev.com",
+  "include": [
+    "SKILL.md",
+    "references",
+    "scripts"
+  ]
+}
