@@ -38,6 +38,7 @@ const os = require('os');
 const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
+const { isCatalogPath } = require('./catalog-lookup');
 
 const API_BASE = 'https://api.anthropic.com';
 const API_VERSION = '2026-10-21';
@@ -864,6 +865,10 @@ function validateItems(items) {
   const unsupported = items.filter(i => !TRY_TYPES.includes(i.type));
   if (unsupported.length > 0) {
     throw new TryError(`--try runs agents, skills and commands. Not supported: ${unsupported.map(i => `--${i.type} ${i.name}`).join(', ')}. Install those with the same command without --try.`);
+  }
+  const invalid = items.filter(i => !isCatalogPath(i.name));
+  if (invalid.length > 0) {
+    throw new TryError(`Expected "category/name": ${invalid.map(i => `--${i.type} ${i.name}`).join(', ')}.`);
   }
   const agents = items.filter(i => i.type === 'agent');
   const commands = items.filter(i => i.type === 'command');

@@ -39,6 +39,7 @@
       "id": "anthropic-academy",
       "type": "claude-academy",
       "label": "Claude Academy",
+      "replacesLabel": "Anthropic Academy",
       "url": "https://academy.claude.com/courses",
       "provider": "Anthropic",
       "platform": "Claude Academy",

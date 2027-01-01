@@ -70,7 +70,7 @@ Put a Jev key in the chess plugin's options and Jev, TypeSafe's System One decis
 { "pluginConfigs": { "chess@skills-dir": { "options": { "typesafeApiKey": "<your key>" } } } }
 ```
 
-These are the same options jev-model-router, jev-skill-suggestion and jev-auto-mode take, but each plugin reads only its own `pluginConfigs` entry, so the key goes under `chess@skills-dir` too (plain `chess` with `--plugin-dir`). `/config` stores a key there for you and keeps it in secure storage.
+These are the same options jev-model-router and jev-skill-suggestion take, but each plugin reads only its own `pluginConfigs` entry, so the key goes under `chess@skills-dir` too (plain `chess` with `--plugin-dir`). `/config` stores a key there for you and keeps it in secure storage.
 
 - `typesafeApiKey` calls TypeSafe's own API (`POST api.typesafe.ai/v1/systemone`, model `jev-latest`); `gatewayApiKey` calls the Vercel AI Gateway (`POST ai-gateway.vercel.sh/v4/ai/evaluation-model`, model `typesafe-ai/jev`). With both, TypeSafe wins. `provider` forces one, or `claude` to keep Claude with a key set.
 - Jev answers typed questions, not text, so each move is one `choice` whose options are exactly the legal moves (SAN, each with a short description), with the position (FEN) and the moves so far as its state. It cannot name an illegal move.

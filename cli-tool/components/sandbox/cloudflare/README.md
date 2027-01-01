@@ -110,7 +110,7 @@ node launcher.ts "Calculate factorial of 5"
 node launcher.ts "Fibonacci 10" "" your_api_key https://your-worker.workers.dev
 
 # With components
-node launcher.ts "Create a React app" "--agent frontend-developer" your_api_key
+node launcher.ts "Create a React app" "--agent development-team/frontend-developer" your_api_key
 ```
 
 ### Monitor

@@ -22,7 +22,6 @@ vercel: 5 ready · 1 building · 1 failed
 
 Read-only: it lists projects (`GET /v10/projects`) and deployments (`GET /v7/deployments`) and sends nothing else to Vercel. The access token comes from the plugin options (`vercelToken`, stored as sensitive), goes only to `api.vercel.com` in the `Authorization` header, and is never logged or drawn. The health probes carry no credentials and go to the hostnames Vercel reports for your projects, which are your own sites but not hosts this mod controls: turn `healthCheck` off to send nothing but API calls. Use a token scoped to the team you want to see (`teamId` takes a `team_…` id or a team slug).
 
-This is separate from `security/jev-vercel-sandbox`, which runs Claude's work in a Vercel Sandbox.
 
 ## Options
 

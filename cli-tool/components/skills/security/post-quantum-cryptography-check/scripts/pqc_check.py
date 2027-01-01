@@ -130,12 +130,41 @@ def probe_version(host, version):
         return None
 
 
+def probe_dhe(host, seclevel):
+    """Does the server accept a TLS 1.2 finite-field DHE suite?
+
+    seclevel 2 only accepts DH groups of 2048 bits or more, seclevel 0 any
+    size, so (False at 2, True at 0) means a group under 2048 bits.
+    True = accepted, False = refused, None = could not test.
+    """
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+        ctx.set_ciphers(f"kDHE:@SECLEVEL={seclevel}")
+    except (ValueError, ssl.SSLError):
+        return None
+    try:
+        with socket.create_connection((host, TLS_PORT), timeout=TIMEOUT) as s:
+            with ctx.wrap_socket(s, server_hostname=host) as t:
+                return "DHE" in (t.cipher() or ("",))[0]
+    except ssl.SSLError as e:
+        return None if "no protocols available" in str(e).lower() or "no cipher" in str(e).lower() else False
+    except (ConnectionResetError, ConnectionAbortedError):
+        return False
+    except OSError:
+        return None
+
+
 def certificate(host):
     ctx = ssl.create_default_context()
     try:
         with socket.create_connection((host, TLS_PORT), timeout=TIMEOUT) as s:
             with ctx.wrap_socket(s, server_hostname=host) as t:
                 cert = t.getpeercert()
+                der = t.getpeercert(binary_form=True)
                 cipher = t.cipher()
                 version = t.version()
     except ssl.SSLCertVerificationError as e:
@@ -151,7 +180,102 @@ def certificate(host):
         "issuer": issuer.get("organizationName") or issuer.get("commonName"),
         "negotiated": version,
         "cipher": cipher[0] if cipher else None,
+        "key": cert_key_algorithm(der),
     }
+
+
+# Certificate public key, read from the DER (the ssl module does not expose it).
+# Only the SubjectPublicKeyInfo is parsed: algorithm OID, curve OID, RSA size.
+
+_KEY_OIDS = {
+    "1.2.840.113549.1.1.1": "RSA",
+    "1.2.840.10045.2.1": "EC",
+    "1.3.101.112": "Ed25519",
+    "1.3.101.113": "Ed448",
+    "1.2.840.10040.4.1": "DSA",
+    "2.16.840.1.101.3.4.3.17": "ML-DSA-44",
+    "2.16.840.1.101.3.4.3.18": "ML-DSA-65",
+    "2.16.840.1.101.3.4.3.19": "ML-DSA-87",
+}
+_CURVE_OIDS = {"1.2.840.10045.3.1.7": "P-256", "1.3.132.0.34": "P-384", "1.3.132.0.35": "P-521", "1.3.132.0.33": "P-224"}
+
+
+def _der(buf, i):
+    """(tag, value_start, value_end) of the DER element at i."""
+    tag, ln = buf[i], buf[i + 1]
+    i += 2
+    if ln & 0x80:
+        n = ln & 0x7F
+        ln = int.from_bytes(buf[i:i + n], "big")
+        i += n
+    return tag, i, i + ln
+
+
+def _children(buf, start, end):
+    out, i = [], start
+    while i < end:
+        el = _der(buf, i)
+        out.append(el)
+        i = el[2]
+    return out
+
+
+def _oid(b):
+    vals, v = [], 0
+    for x in b:
+        v = (v << 7) | (x & 0x7F)
+        if not x & 0x80:
+            vals.append(v)
+            v = 0
+    first = min(vals[0] // 40, 2)
+    return ".".join(map(str, [first, vals[0] - 40 * first] + vals[1:]))
+
+
+def cert_key_algorithm(der):
+    """'ECDSA P-256', 'RSA 2048', 'Ed25519', ... or None if it cannot be read."""
+    try:
+        _, s, e = _der(der, 0)                       # Certificate
+        _, s, e = _children(der, s, e)[0]            # tbsCertificate
+        tbs = _children(der, s, e)
+        if tbs[0][0] == 0xA0:                        # [0] version
+            tbs = tbs[1:]
+        _, s, e = tbs[5]                             # subjectPublicKeyInfo
+        alg, bits = _children(der, s, e)
+        params = _children(der, alg[1], alg[2])
+        name = _KEY_OIDS.get(_oid(der[params[0][1]:params[0][2]]), "unknown")
+        if name == "EC" and len(params) > 1 and params[1][0] == 0x06:
+            return "ECDSA " + _CURVE_OIDS.get(_oid(der[params[1][1]:params[1][2]]), "other curve")
+        if name == "RSA":
+            _, s, e = _der(der, bits[1] + 1)         # skip the BIT STRING's unused-bits byte
+            _, ms, me = _children(der, s, e)[0]      # modulus
+            return f"RSA {int.from_bytes(der[ms:me], 'big').bit_length()}"
+        return name
+    except Exception:
+        return None
+
+
+# Key algorithm -> (status, what NIST's revised transition table says).
+# Source: NIST, csrc.nist.gov/projects/crypto-transitions (revised 2026-12),
+# cited by the US government joint statement of 2026-12-30.
+def key_algorithm_verdict(key):
+    if not key or key == "unknown":
+        return "info", "could not read the key algorithm"
+    if key.startswith("ML-DSA"):
+        return "pass", "post-quantum signature (ML-DSA, FIPS 204)"
+    if key == "DSA":
+        return "warn", "DSA: signing already disallowed by NIST; the statement lists it among the most vulnerable, to replace immediately"
+    if key.startswith("RSA "):
+        n = int(key.split()[1])
+        if n < 2048:
+            return "warn", f"RSA {n}: already disallowed by NIST for signing"
+        return "info", f"RSA {n}: acceptable through 2028, deprecated from 2029, planned disallowed after 2032"
+    if key == "ECDSA other curve":
+        return "info", "ECDSA on a curve outside NIST's table (not classified here)"
+    if key in ("ECDSA P-256", "ECDSA P-224", "Ed25519"):
+        return "info", f"{key}: deprecated by NIST now, disallowed for new signatures after 2027-12-31 (P-256 and Ed25519 are named in the 2026-12-30 statement)"
+    if key in ("ECDSA P-384", "ECDSA P-521", "Ed448"):
+        return "info", f"{key}: acceptable through 2028, deprecated from 2029, planned disallowed after 2032"
+    return "info", key
 
 
 # Hybrid post-quantum key exchange (X25519MLKEM768, IANA group 0x11EC).
@@ -245,7 +369,7 @@ def probe_pq(host):
     return {"pq": False, "group": name, "detail": ("server asked for a classical group instead" if hrr else "server answered without the hybrid group")}
 
 
-TLS_OBSERVED = ("certificate", "certificate-expiry", "no-legacy-tls", "tls13", "tls12-still-accepted", "pq-key-exchange")
+TLS_OBSERVED = ("certificate", "certificate-expiry", "no-legacy-tls", "tls13", "tls12-still-accepted", "pq-key-exchange", "cert-key-algorithm", "no-weak-dh")
 
 
 def tls_interceptor():
@@ -330,6 +454,24 @@ def zone_apex(host):
     return ".".join(labels[-2:])
 
 
+DNSSEC_ALGS = {5: "RSA/SHA-1", 7: "RSA/SHA-1", 8: "RSA/SHA-256", 10: "RSA/SHA-512", 13: "ECDSA P-256", 14: "ECDSA P-384", 15: "Ed25519", 16: "Ed448"}
+
+
+def dnssec_algorithm(apex):
+    try:
+        keys = [a["data"].split() for a in doh(apex, "DNSKEY").get("Answer", []) if a.get("type") == 48]
+        algs = sorted({int(k[2]) for k in keys if len(k) > 2 and k[2].isdigit()})
+    except Exception as e:
+        return check("dnssec-algorithm", 4, "info", "DNSSEC signing algorithm", f"lookup failed: {e}")
+    names = ", ".join(f"{DNSSEC_ALGS.get(a, 'algorithm')} ({a})" for a in algs) or "no DNSKEY seen"
+    note = ""
+    if any(a in (5, 7) for a in algs):
+        note = "; RSA/SHA-1 is obsolete: switch to algorithm 13 at your DNS provider"
+    elif any(a in (13, 15) for a in algs):
+        note = "; these use the same curves the 2026-12-30 statement names (P-256, Ed25519), but no post-quantum DNSSEC algorithm is standardized yet, so there is nothing to change today"
+    return check("dnssec-algorithm", 4, "info", "DNSSEC signing algorithm", names + note)
+
+
 def dns_checks(host, apex):
     out = []
     # DNSSEC: the resolver validated the answer (AD flag).
@@ -339,6 +481,8 @@ def dns_checks(host, apex):
         cname = next((a["data"].rstrip(".") for a in r.get("Answer", []) if a.get("type") == 5), None)
         if ad:
             out.append(check("dnssec", 3, "pass", "DNSSEC signs the domain", "validated (AD=true)"))
+            if host == apex:
+                out.append(dnssec_algorithm(apex))
         elif cname and not cname.lower().endswith(apex.lower()) and doh(apex, "SOA", do=True).get("AD"):
             out.append(check("dnssec", 3, "warn", "DNSSEC signs the domain",
                              f"{apex} is signed, but {host} is a CNAME to {cname}, whose zone is not",
@@ -413,6 +557,31 @@ def host_checks(host, apex):
     out.append(check("tls13", 2, "pass" if versions["TLS 1.3"] else ("unknown" if versions["TLS 1.3"] is None else "fail"),
                      "TLS 1.3 is on", "accepted" if versions["TLS 1.3"] else ("could not test" if versions["TLS 1.3"] is None else "not accepted"), "Enable TLS 1.3 on the server or CDN."))
     out.append(check("tls12-still-accepted", 2, "info", "TLS 1.2 accepted", "yes" if versions["TLS 1.2"] else ("could not test" if versions["TLS 1.2"] is None else ("no (TLS 1.3 only)" if versions["TLS 1.3"] else "no"))))
+
+    if versions["TLS 1.2"]:
+        dhe_strong = probe_dhe(host, 2)
+        dhe_any = dhe_strong if dhe_strong else probe_dhe(host, 0)
+        if dhe_strong is None and dhe_any is False:
+            dhe_any = None  # level 2 untested: do not report a refusal
+        if dhe_strong:
+            out.append(check("no-weak-dh", 4, "warn", "No finite-field Diffie-Hellman",
+                             "accepts TLS 1.2 DHE with a group of 2048 bits or more",
+                             "Turn off the DHE cipher suites: ECDHE and the hybrid post-quantum group cover every current client. NIST deprecates finite-field DH with safe-prime groups of 2048+ bits from 2029."))
+        elif dhe_any:
+            out.append(check("no-weak-dh", 2, "fail", "No finite-field Diffie-Hellman",
+                             "TLS 1.2 DHE refused at OpenSSL security level 2 but accepted at level 0 (most likely a DH group under 2048 bits)",
+                             "Turn off the DHE cipher suites now. The 2026-12-30 US government statement lists small and deprecated Diffie-Hellman groups among the most vulnerable, to mitigate immediately."))
+        else:
+            out.append(check("no-weak-dh", 2, "unknown" if dhe_any is None else "pass", "No finite-field Diffie-Hellman",
+                             "could not test from this machine" if dhe_any is None else "no DHE suite accepted",
+                             "Check by hand: openssl s_client -connect HOST:443 -tls1_2 -cipher kDHE"))
+    else:
+        out.append(check("no-weak-dh", 2, "pass" if versions["TLS 1.3"] else "unknown", "No finite-field Diffie-Hellman",
+                         "TLS 1.3 only" if versions["TLS 1.3"] else "could not test", "Check by hand: openssl s_client -connect HOST:443 -tls1_2 -cipher kDHE"))
+
+    kstatus, kdetail = key_algorithm_verdict(cert.get("key"))
+    out.append(check("cert-key-algorithm", 4, kstatus, "Certificate key algorithm", kdetail + " (certificate served to this client; a host can also serve another one)",
+                     "Replace this DSA or sub-2048-bit RSA certificate now: public CAs issue ECDSA P-384 and RSA 2048+ certificates."))
 
     pq = probe_pq(host)
     out.append(check("pq-key-exchange", 4, {True: "pass", False: "fail", None: "unknown"}[pq["pq"]],

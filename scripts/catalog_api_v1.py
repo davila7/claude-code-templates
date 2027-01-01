@@ -140,7 +140,8 @@ def build_components(index_data, content_exists=None):
             has_content = content_exists(type_key, _slug(component['path'])) if content_exists else True
             components.append(to_v1(component, type_key, has_content))
     components.sort(key=lambda c: c['id'])
-    ids = [c['id'] for c in components]
+    # Compared without case: the CLI's name lookup (catalog-lookup.js) lowercases too.
+    ids = [c['id'].lower() for c in components]
     if len(ids) != len(set(ids)):
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         raise ValueError(f'catalog API v1: duplicate ids {dupes[:5]}')

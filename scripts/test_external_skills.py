@@ -366,6 +366,10 @@ class MarketplaceTest(unittest.TestCase):
         self.assertEqual([p["name"] for p in m["plugins"]], ["bare", "kit"])
         self.assertTrue(ext.marketplace_json(m).endswith("}\n"))
 
+    def test_build_marketplace_refuses_a_name_used_twice(self):
+        with self.assertRaises(ext.ManifestError):
+            ext.build_marketplace([self.plugin("a", "kit"), self.plugin("z", "kit")])
+
     def test_plugin_with_a_symlink_is_refused(self):
         with self.assertRaises(ext.ManifestError):
             ext.local_dir(self.plugin("dev", "linked"))

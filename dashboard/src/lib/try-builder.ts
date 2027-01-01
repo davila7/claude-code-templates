@@ -39,28 +39,30 @@ export function parseSkillsParam(value: string | null | undefined): string[] {
   return out;
 }
 
+/** Comma list used in `?skills=` and after `--skill`. People paste it into a shell, so anything that is not a catalog-looking path is left out. */
 export function skillsParam(paths: string[]): string {
-  return paths.join(',');
+  return paths.filter((p) => PATH_RE.test(p)).join(',');
 }
 
 export function webCommand(paths: string[]): string {
-  return `${CLI} --try --web --skill ${paths.join(',')}`;
+  return `${CLI} --try --web --skill ${skillsParam(paths)}`;
 }
 
 export function cmaCommand(paths: string[]): string {
-  return `${CLI} --to-cma --skill ${paths.join(',')}`;
+  return `${CLI} --to-cma --skill ${skillsParam(paths)}`;
 }
 
 export function exportCommands(paths: string[]): string {
-  return `${CLI} --try --export ./${EXPORT_DIR} --skill ${paths.join(',')}\ncd ${EXPORT_DIR} && ant apply .`;
+  return `${CLI} --try --export ./${EXPORT_DIR} --skill ${skillsParam(paths)}\ncd ${EXPORT_DIR} && ant apply .`;
 }
 
-/** Text search over the skill list, by name, then path, then description. */
+/** Text search over the skill list, by name, then path, then description. Rows whose path the commands would drop are not returned. */
 export function searchSkills(skills: SkillEntry[], query: string, limit = 30): SkillEntry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
   const scored: { s: SkillEntry; score: number }[] = [];
   for (const s of skills) {
+    if (!PATH_RE.test(s.path)) continue;
     const name = s.name.toLowerCase();
     const path = s.path.toLowerCase();
     const desc = (s.description || '').toLowerCase();

@@ -257,6 +257,16 @@ class MainRetentionTest(unittest.TestCase):
         src_ids, _ = self.run_main(boom)
         self.assertEqual(len(src_ids), 10)
 
+    def test_renamed_source_drops_its_old_label(self):
+        config, d = self.read(self.sources), self.read(self.data)
+        config["sources"][0]["replacesLabel"] = "Old Src"
+        d["sources"] = ["Hand-written", "Old Src"]
+        for path, obj in ((self.sources, config), (self.data, d)):
+            with open(path, "w") as f:
+                json.dump(obj, f)
+        self.run_main(lambda s, k: [])
+        self.assertEqual(self.read(self.data)["sources"], ["Fc", "Hand-written", "Src"])
+
     def test_full_fetch_replaces_entries(self):
         new = [fetched(f"acme-new-{n}", f"https://acme.test/new-{n}") for n in range(8)]
         src_ids, _ = self.run_main(lambda s, k: new)

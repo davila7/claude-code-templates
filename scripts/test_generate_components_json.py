@@ -136,6 +136,59 @@ class PreviousComponentTest(unittest.TestCase):
         self.assertIsNone(self.find("git/y"))
 
 
+class InstallsAsListedTest(unittest.TestCase):
+    """The catalog keeps an entry only if the CLI installs it exactly as it is listed."""
+
+    def plain(self, ctype, path, name="x"):
+        return generator.has_plain_install_name(ctype, {"path": path, "name": name})
+
+    def test_ordinary_names_are_kept(self):
+        for ctype, path in [("skills", "notes/release-notes"), ("skills", "docs/claude.md-writer"),
+                            ("agents", "web/next.js-expert.md"), ("hooks", "git/package.json-guard.json"),
+                            ("sandbox", "docker/README.md"), ("sandbox", "docker/package.json"),
+                            ("mods", "ui/clock-badge"), ("plugins", "dev-tools/acme.kit")]:
+            self.assertTrue(self.plain(ctype, path), path)
+
+    def test_names_that_install_something_else_are_refused(self):
+        for ctype, path in [("skills", "notes/..md"), ("skills", "notes/...md"), ("skills", "notes/x.md"),
+                            ("skills", "notes/x.MD"), ("mods", "ui/x.json"), ("mods", "ui/x\n"),
+                            ("agents", "dev/..md"), ("hooks", "git/x.md.json"), ("hooks", "git/x\n.json"),
+                            ("hooks", "git/x.md"), ("agents", "dev/x.json"),
+                            ("plugins", "a,b/kit"), ("plugins", "kit;id;#/kit"), ("plugins", "a\t--yes/kit")]:
+            self.assertFalse(self.plain(ctype, path), path)
+        self.assertFalse(self.plain("mods", "ui/x", name="security/secret-redactor"))
+
+    def test_template_folders_follow_the_same_rule(self):
+        for template, expected in [({"name": "go"}, True),
+                                   ({"name": "react-app", "language": "javascript-typescript"}, True),
+                                   ({"name": "go$(id)"}, False),
+                                   ({"name": "gin --yes", "language": "go"}, False),
+                                   ({"name": "gin", "language": "go|sh"}, False)]:
+            self.assertEqual(generator.has_plain_install_name("templates", template), expected, template)
+
+    def test_symlinks_are_found_wherever_they_change_what_installs(self):
+        import tempfile
+        for component, link, expected in [("hooks/git/x.json", None, False),
+                                          ("hooks/git/x.json", "hooks/git/y.sh", False),
+                                          ("hooks/git/x.json", "hooks/git/x.sh", True),
+                                          ("hooks/git/y.json", "hooks/git/y.json", True),
+                                          ("skills/notes/x", None, False),
+                                          ("skills/notes/x", "skills/notes/x/node_modules/dep", False),
+                                          ("skills/notes/x", "skills/notes/x/source.json", True),
+                                          ("skills/notes/x", "skills/notes/x/scripts/run.sh", True),
+                                          ("skills/notes/y", "skills/notes/y", True),
+                                          ("skills/other/x", "skills/other", True),
+                                          ("plugins/notes/x", "plugins", True)]:
+            with tempfile.TemporaryDirectory() as tmp:
+                for rel in ("hooks/git/x.json", "skills/notes/x/SKILL.md"):
+                    Path(tmp, rel).parent.mkdir(parents=True)
+                    Path(tmp, rel).write_text("")
+                if link:
+                    Path(tmp, link).parent.mkdir(parents=True, exist_ok=True)
+                    Path(tmp, link).symlink_to("elsewhere")
+                self.assertEqual(generator.has_symlink(Path(tmp, component)), expected, link)
+
+
 class SkillSpectorKeepsResultTest(unittest.TestCase):
     """A component whose files cannot be read this run keeps its last SkillSpector result."""
 

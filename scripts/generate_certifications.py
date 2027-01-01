@@ -564,6 +564,9 @@ def main(argv=None, sources_path=SOURCES_PATH, data_path=DATA_PATH, cache_path=C
             fetched[source["id"]], ok = items, ok + [source["id"]]
         write_json(cache_path, {"ok": ok, "items": fetched})
 
+    # A renamed source must not leave its old name in the page's source list.
+    renamed = {s["replacesLabel"] for s in config["sources"] if s.get("replacesLabel")}
+    data["sources"] = [name for name in data.get("sources", []) if name not in renamed]
     data = merge(data, fetched, ok, vocab, labels, config.get("providers", {}))
     if json.dumps(data["items"], sort_keys=True) != before:
         data["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

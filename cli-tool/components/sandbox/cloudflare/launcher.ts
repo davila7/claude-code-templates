@@ -320,6 +320,12 @@ async function installAgents(agents: string[]): Promise<void> {
   const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/davila7/claude-code-templates/main/cli-tool/components/agents';
 
   for (const agent of agents) {
+    // The name is pasted into the URL below: accept a catalog path only, like the CLI does
+    if (!/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(agent)) {
+      log(`Invalid agent name ${agent}: expected category/name`, 'warning');
+      continue;
+    }
+
     try {
       log(`Downloading agent: ${agent}...`);
 
@@ -410,7 +416,7 @@ async function main() {
     console.log('');
     console.log('Examples:');
     console.log('  node launcher.ts "Calculate factorial of 5"');
-    console.log('  node launcher.ts "Create a React app" "--agent frontend-developer" YOUR_KEY');
+    console.log('  node launcher.ts "Create a React app" "--agent development-team/frontend-developer" YOUR_KEY');
     console.log('  node launcher.ts "Fibonacci" "" YOUR_KEY https://your-worker.workers.dev');
     console.log('');
     console.log('Environment Variables:');

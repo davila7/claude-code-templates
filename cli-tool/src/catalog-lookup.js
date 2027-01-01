@@ -8,12 +8,13 @@
  *   "--agent development-team/frontend-developer" when exactly one component
  *   of that type has that name; otherwise the item keeps what was typed and
  *   gets "did you mean" suggestions for the summary.
+ * - refusal(): the reason such an item is not to be downloaded, if any.
  * - searchCatalog(): text --search, ranked by how well the words match.
  *   Never by downloads, so sponsorship or popularity cannot reorder it.
  * - pageUrl(): the component's aitmpl.com page with utm tags.
  *
  * Every lookup is best effort: when the catalog cannot be loaded, installs go
- * ahead with the names as typed, exactly as before.
+ * ahead with the names as typed, provided they are category/name paths.
  */
 
 const SITE = 'https://www.aitmpl.com';
@@ -37,13 +38,18 @@ function catalogApi() {
   return require('./catalog-browser');
 }
 
-/** Components of the given catalog types, keyed by type; a type that fails to load is left out. */
-async function loadCatalogTypes(types, { timeoutMs = LOOKUP_TIMEOUT_MS } = {}) {
+/**
+ * Components of the given catalog types, keyed by type; a type that fails to load is left out.
+ * A type served from an older cached copy, which may be behind the site, is added to `staleTypes`.
+ */
+async function loadCatalogTypes(types, { timeoutMs = LOOKUP_TIMEOUT_MS, staleTypes = new Set() } = {}) {
   const { loadVersion, loadType } = catalogApi();
-  const { version } = await loadVersion({ timeoutMs });
+  const loaded = await loadVersion({ timeoutMs });
   const entries = await Promise.all([...new Set(types)].map(async type => {
     try {
-      return [type, await loadType(type, version, { timeoutMs })];
+      const { components, stale } = await loadType(type, loaded, { timeoutMs });
+      if (stale) staleTypes.add(type);
+      return [type, components];
     } catch {
       return null;
     }
@@ -128,6 +134,8 @@ function resolveName(input, components) {
  *   requested    what was typed, when it was rewritten to a catalog path
  *   page         the component page (utm-tagged) when the catalog knows it
  *   suggestions  [{ path, command }] when the name is missing or ambiguous
+ *   unlisted     true when it is ambiguous, or absent from a catalog known to be current
+ * With `exact` (a path written inside another component) no name is rewritten: only the catalog path itself counts as a match.
  * Returns the number of rewritten items, or -1 when the catalog was unavailable.
  */
 async function resolveItems(items, options = {}) {
@@ -138,8 +146,9 @@ async function resolveItems(items, options = {}) {
   const types = items.map(i => CATALOG_TYPES[i.type]).filter(Boolean);
   if (types.length === 0) return 0;
   let catalog;
+  const staleTypes = new Set();
   try {
-    catalog = await (options.loadCatalogTypes || loadCatalogTypes)(types, options);
+    catalog = await (options.loadCatalogTypes || loadCatalogTypes)(types, { ...options, staleTypes });
   } catch {
     return -1;
   }
@@ -149,7 +158,7 @@ async function resolveItems(items, options = {}) {
     const components = type && catalog[type];
     if (!components || components.length === 0) continue;
     const match = resolveName(item.name, components);
-    if (match.component) {
+    if (match.component && (match.status === 'exact' || !options.exact)) {
       if (match.status === 'resolved') {
         item.requested = item.name;
         item.name = installPath(match.component);
@@ -158,10 +167,32 @@ async function resolveItems(items, options = {}) {
       item.page = pageUrl({ type, path: installPath(match.component), page: match.component.urls && match.component.urls.page });
     } else {
       item.notInCatalog = true;
+      item.unlisted = match.status === 'ambiguous' || !staleTypes.has(type);
       item.suggestions = match.suggestions.map(c => ({ path: installPath(c), command: `${CLI_COMMAND} --${item.type} ${installPath(c)}` }));
     }
   }
   return rewritten;
+}
+
+/**
+ * The one shape a catalog entry has. A file at any other depth has no page and
+ * was never scanned, ".." walks out of the repository, and the generator
+ * passes over a category whose name ends in .md.
+ */
+function isCatalogPath(name) {
+  return /^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(name) && !/\.md\//.test(name);
+}
+
+/**
+ * After resolveItems(): the reason an item must not be downloaded, as
+ * { errorType, message }, or null when it may. Its name ends up in a GitHub
+ * URL on main, and main holds more files than the catalog lists.
+ */
+function refusal(item) {
+  if (!CATALOG_TYPES[item.type]) return null;
+  if (item.unlisted) return { errorType: 'not_found', message: `"${item.name}" does not name exactly one ${item.type} in the catalog` };
+  if (!isCatalogPath(item.name)) return { errorType: 'invalid_name', message: `Invalid ${item.type} name "${item.name}". Expected "category/name".` };
+  return null;
 }
 
 function queryWords(query) {
@@ -288,6 +319,8 @@ module.exports = {
   suggest,
   resolveName,
   resolveItems,
+  isCatalogPath,
+  refusal,
   searchCatalog,
   scoreComponent,
   runSearch,
