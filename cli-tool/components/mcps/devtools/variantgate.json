@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "variantgate": {
+      "description": "VariantGate approvals, the official remote MCP server (Streamable HTTP). Lets Claude ask a person before it sends, spends, deletes, publishes or changes access: request_approval puts the action in the person's VariantGate inbox (also a phone notification, Slack, Teams, Telegram or email), check_approval waits for the answer, and Claude acts only on an explicit yes; pending, denied and expired all mean no. withdraw_request takes a question back and report_outcome records what was done. Rules a workspace owner writes can answer routine requests, and every decision is recorded. The summary and details Claude writes are sent to api.variantgate.com; nothing runs locally. Free plan with 100 requests a month, paid plans above that. Make an agent key on the Agents page at https://variantgate.com/login and set it as the VARIANTGATE_KEY environment variable before connecting. Docs: https://variantgate.com/docs/mcp | Source of the clients: https://github.com/Clensh/variantgate-agent",
+      "type": "http",
+      "url": "https://api.variantgate.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VARIANTGATE_KEY}"
+      }
+    }
+  }
+}
