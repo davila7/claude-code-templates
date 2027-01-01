@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "thalius-hippocampus": {
+      "description": "Thalius Hippocampus - hosted Streamable HTTP MCP server: agentic memory for company documents. Lets Claude find, open and read documents in your workspace, search across large collections and quote the exact passage with its document, page and a link, and add notes or documents when you ask. Cannot delete or edit documents; it acts as you and sees only what you may see. OAuth sign-in in the browser, no API key; a free account works. Website: https://www.thalius.ai. Docs: https://www.thalius.ai/developers/mcp",
+      "type": "http",
+      "url": "https://hippocampus.thalius.ai/mcp"
+    }
+  }
+}
