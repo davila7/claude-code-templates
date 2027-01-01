@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-31T03:09:53.840235+00:00",
-  "totalJobs": 1520,
+  "lastUpdated": "2027-01-01T03:14:54.073557+00:00",
+  "totalJobs": 1518,
   "sources": [
     "Anthropic",
     "Ashby",
@@ -10,6 +10,1129 @@
     "RemoteOK"
   ],
   "jobs": [
+    {
+      "id": "as-clickup-35de962f-b2ee-4b03-b768-82b24012144e",
+      "company": "ClickUp",
+      "position": "Manager, AI Deployment",
+      "location": "United States - San Diego Office · United States - Chicago Office · United States - Boston Office · United States - Seat",
+      "locations": [
+        "United States - San Diego Office",
+        "United States - Chicago Office",
+        "United States - Boston Office",
+        "United States - Seattle Office"
+      ],
+      "remote": false,
+      "salary": "$140K – $195K",
+      "description": "At ClickUp, we're building the future of work: the first truly converged AI workspace unifying tasks, docs, chat, calendar, and enterprise search, all supercharged by context-driven AI. We are an AI-native company. Every team member is expected to leverage AI daily, and we evaluate AI fluency as...",
+      "applyUrl": "https://jobs.ashbyhq.com/clickup/35de962f-b2ee-4b03-b768-82b24012144e",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/clickup/35de962f-b2ee-4b03-b768-82b24012144e",
+      "postedAt": "2026-12-31T21:36:49.235+00:00",
+      "tags": [
+        "Claude Code",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": "https://clickup.com/favicon.ico"
+    },
+    {
+      "id": "as-Preference-Model-d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
+      "company": "Preference Model",
+      "position": "Member of Technical Staff - ML Platform Engineer",
+      "location": "San Francisco",
+      "locations": [
+        "San Francisco"
+      ],
+      "remote": false,
+      "salary": "$180K – $350K • Offers Equity",
+      "description": "ABOUT US\n\nPreference Model is a superintelligence data research company aiming to ensure AI goes well for everyone through evals, model audits, and training environments.\n\nAlmost every aspect of how a model behaves is shaped by the reward signals it's trained on. As they get more capable, they get...",
+      "applyUrl": "https://jobs.ashbyhq.com/Preference-Model/d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Preference-Model/d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
+      "postedAt": "2026-12-31T21:24:52.838+00:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-PocketHealth-88101f58-eeda-4d06-9ddb-c8e8feeefad5",
+      "company": "Pockethealth",
+      "position": "Senior Software Engineer (Conductor)",
+      "location": "Canada",
+      "locations": [
+        "Canada"
+      ],
+      "remote": true,
+      "salary": "$140,000 - $190,000",
+      "description": "About PocketHealth\nBurnout, staffing shortages, chronic underfunding — healthcare is under more strain than it has ever been. A disproportionate share of available resources never reach patients; they're consumed by the administrative layer that sits between a provider and the care they...",
+      "applyUrl": "https://jobs.lever.co/PocketHealth/88101f58-eeda-4d06-9ddb-c8e8feeefad5",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/PocketHealth/88101f58-eeda-4d06-9ddb-c8e8feeefad5",
+      "postedAt": "2026-12-31T19:53:21.613000+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "AWS",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "le-PocketHealth-24505db9-35bf-4fd6-a9e7-e91a789a0953",
+      "company": "Pockethealth",
+      "position": "Software Engineer (Conductor)",
+      "location": "Greater Toronto Area",
+      "locations": [
+        "Greater Toronto Area"
+      ],
+      "remote": false,
+      "salary": "$110,000 - $135,000",
+      "description": "About PocketHealth\nBurnout, staffing shortages, chronic underfunding — healthcare is under more strain than it has ever been. A disproportionate share of available resources never reach patients; they're consumed by the administrative layer that sits between a provider and the care they...",
+      "applyUrl": "https://jobs.lever.co/PocketHealth/24505db9-35bf-4fd6-a9e7-e91a789a0953",
+      "source": "Lever",
+      "sourceUrl": "https://jobs.lever.co/PocketHealth/24505db9-35bf-4fd6-a9e7-e91a789a0953",
+      "postedAt": "2026-12-31T19:41:17.711000+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "AWS",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-Clera-2201a26b-5a9a-446f-9f03-8ba76fac4f79",
+      "company": "Clera",
+      "position": "Member of Technical Staff, Software",
+      "location": "Munich",
+      "locations": [
+        "Munich"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "ABOUT THE ROLE\n\nBuild full-stack products and AI agents that learn how organizations work and automate repetitive workflows. You will own features from customer conversations through deployment and ongoing improvement in production.\n\n\nWHAT YOU'LL DO\n\n - Build, deploy, monitor, and improve AI agents...",
+      "applyUrl": "https://jobs.ashbyhq.com/Clera/2201a26b-5a9a-446f-9f03-8ba76fac4f79",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/Clera/2201a26b-5a9a-446f-9f03-8ba76fac4f79",
+      "postedAt": "2026-12-31T17:04:41.027+00:00",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "AWS",
+        "Docker"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-unanet-8052410003",
+      "company": "Unanet",
+      "position": "Manager, Software Engineering",
+      "location": "Anywhere in the United States",
+      "locations": [
+        "Anywhere in the United States"
+      ],
+      "remote": false,
+      "salary": "$175,000 - $185,000",
+      "description": "Our growing team is looking for an Engineering Manager to help take our web application, services, and agentic development practices to the next level. This role leads a cluster of small, cross-functional fusion pods that use AI agentic development across the SDLC. You will create the conditions...",
+      "applyUrl": "https://job-boards.greenhouse.io/unanet/jobs/8052410003",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/unanet/jobs/8052410003",
+      "postedAt": "2026-12-31T16:48:38-05:00",
+      "tags": [
+        "Claude Code",
+        "Docker",
+        "Cursor",
+        "Copilot",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "as-kaluza-79cbd3bd-f8c5-42ba-9594-f9dca20c1934",
+      "company": "Kaluza",
+      "position": "Software Engineer: Forward Deployed Engineering",
+      "location": "Bristol, UK · Edinburgh",
+      "locations": [
+        "Bristol, UK",
+        "Edinburgh"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Software Engineer - Forward Deployed Engineering\n\n\n\nLocation: Bristol, Edinburgh  (hybrid, two days a week in the office)\n\nLevel: Engineer Engineer II\n\nTeam: Engineering\n\nContract: Permanent\n\nReporting To: Software Engineering Manager\n\n\n\nPlease note: This role requires an existing right to work in...",
+      "applyUrl": "https://jobs.ashbyhq.com/kaluza/79cbd3bd-f8c5-42ba-9594-f9dca20c1934",
+      "source": "Ashby",
+      "sourceUrl": "https://jobs.ashbyhq.com/kaluza/79cbd3bd-f8c5-42ba-9594-f9dca20c1934",
+      "postedAt": "2026-12-31T15:19:51.575+00:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "AWS",
+        "Cursor",
+        "Copilot",
+        "Kotlin"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-voyagertechnologiesinc-4509499009",
+      "company": "Voyager Technologies, Inc.",
+      "position": "Software Engineer – Agentic Computational Engineering",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
+      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509499009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509499009",
+      "postedAt": "2026-12-31T15:16:37-05:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-voyagertechnologiesinc-4509297009",
+      "company": "Voyager Technologies, Inc.",
+      "position": "Staff Software Engineer – Agentic Platform Core",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
+      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509297009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509297009",
+      "postedAt": "2026-12-31T15:16:18-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "MongoDB"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-voyagertechnologiesinc-4509343009",
+      "company": "Voyager Technologies, Inc.",
+      "position": "Agentic Manufacturing Test & Data Engineer – Line Telemetry & Analytics",
+      "location": "Long Beach, CA",
+      "locations": [
+        "Long Beach, CA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
+      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509343009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509343009",
+      "postedAt": "2026-12-31T15:15:32-05:00",
+      "tags": [
+        "Claude Code"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "anth-5390966008",
+      "company": "Anthropic",
+      "position": "Staff Software Engineer, GTM AI Engineering",
+      "location": "Remote-Friendly (Travel-Required) · San Francisco, CA · Seattle, WA",
+      "locations": [
+        "Remote-Friendly (Travel-Required)",
+        "San Francisco, CA",
+        "Seattle, WA"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "As a Staff Software Engineer on the GTM AI Engineering (Claudification) team, you will build the agents and AI systems that run Anthropic's own go-to-market work. Our sellers already work alongside agents every day. You will take things to the next step and build agents that run complete autonomous...",
+      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390966008",
+      "source": "Anthropic",
+      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390966008",
+      "postedAt": "2026-12-31T14:41:56-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "MCP",
+        "Anthropic"
+      ],
+      "companyIcon": "https://www.anthropic.com/favicon.ico"
+    },
+    {
+      "id": "gr-databento-8406501",
+      "company": "Databento",
+      "position": "Senior Design Engineer",
+      "location": "Remote US",
+      "locations": [
+        "Remote US"
+      ],
+      "remote": true,
+      "salary": "$130,000–$215,000",
+      "description": "Databento is challenging decades of convention in an industry dominated by legacy institutions and brands. We anticipate that within two years, more finance professionals will know how to use Databento than a Bloomberg terminal. This is a rare opportunity to shape a generational shift in how the...",
+      "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
+      "postedAt": "2026-12-31T14:12:12-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-strivehealth-4733523006",
+      "company": "Strive Health",
+      "position": "Sr. Manager, Engineering",
+      "location": "United States",
+      "locations": [
+        "United States"
+      ],
+      "remote": false,
+      "salary": "$130,000 - $179,500",
+      "description": "How You’ll Make An Impact At Strive Health, patients come first. We’re on a mission to transform chronic conditions by identifying risk earlier, coordinating thoughtful care, and supporting people through every stage of their health journey. Our work reduces emergency visits, improves outcomes, and...",
+      "applyUrl": "https://job-boards.greenhouse.io/strivehealth/jobs/4733523006",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/strivehealth/jobs/4733523006",
+      "postedAt": "2026-12-31T14:04:52-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "Cursor",
+        "Copilot"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-gusto-7656216",
+      "company": "Gusto",
+      "position": "Staff Data Scientist, Risk ",
+      "location": "San Francisco, CA - Hybrid",
+      "locations": [
+        "San Francisco, CA - Hybrid"
+      ],
+      "remote": false,
+      "salary": "$210,000/yr",
+      "description": "About Gusto At Gusto, we're on a mission to grow the small business economy. We handle the hard stuff — payroll, health insurance, 401(k)s, and HR — so owners can focus on their craft and their customers. With teams in Denver, San Francisco, and New York, we support more than 500,000 small...",
+      "applyUrl": "https://job-boards.greenhouse.io/gusto/jobs/7656216",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/gusto/jobs/7656216",
+      "postedAt": "2026-12-31T11:47:02-05:00",
+      "tags": [
+        "Claude Code",
+        "Python"
+      ],
+      "companyIcon": "https://gusto.com/favicon.ico"
+    },
+    {
+      "id": "gr-mongodb-8506530",
+      "company": "MongoDB",
+      "position": "Senior Manager, Strategic Intelligence",
+      "location": "Dublin, Ireland",
+      "locations": [
+        "Dublin, Ireland"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We are hiring an AI-native engineer to build the platform behind MongoDB’s strategic intelligence. You will turn hard, loosely defined questions into working products, and will work with teams across the company. You’ll have direct access to the executive team and build tools that affect company...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8506530",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8506530",
+      "postedAt": "2026-12-31T10:45:40-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "JavaScript",
+        "AWS",
+        "Azure",
+        "MongoDB"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-openmined-4485587009",
+      "company": "OpenMined",
+      "position": "Staff Software Engineer",
+      "location": "Colombia · Brazil · Argentina · Uruguay",
+      "locations": [
+        "Colombia",
+        "Brazil",
+        "Argentina",
+        "Uruguay"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
+      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4485587009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4485587009",
+      "postedAt": "2026-12-31T09:14:17-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Rust",
+        "Docker",
+        "Cursor",
+        "Vue.js"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-openmined-4478667009",
+      "company": "OpenMined",
+      "position": "Senior/Staff Software Engineer - Tech Lead",
+      "location": "Colombia · Brazil · Argentina · Uruguay",
+      "locations": [
+        "Colombia",
+        "Brazil",
+        "Argentina",
+        "Uruguay"
+      ],
+      "remote": false,
+      "salary": "$77,000 - $128,000",
+      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
+      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4478667009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4478667009",
+      "postedAt": "2026-12-31T09:13:38-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "Python",
+        "Rust",
+        "Cursor",
+        "Vue.js"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-openmined-4562554009",
+      "company": "OpenMined",
+      "position": "Technical Recruiter",
+      "location": "United States",
+      "locations": [
+        "United States"
+      ],
+      "remote": false,
+      "salary": "$93,000 – $164,000",
+      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
+      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4562554009",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4562554009",
+      "postedAt": "2026-12-31T09:11:22-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Kubernetes"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-protonai-6305601004",
+      "company": "Proton.ai",
+      "position": "Product Manager (EU)",
+      "location": "Remote",
+      "locations": [
+        "Remote"
+      ],
+      "remote": true,
+      "salary": "$80K - 100K",
+      "description": "About Us Proton is building the AI operating system for wholesale distribution, embedded in the workflows that move nearly every physical product on the planet. Distribution is a $9 trillion industry running on software that has been stuck for decades. We unify CRM, PIM, eCommerce AI, and Order &...",
+      "applyUrl": "https://job-boards.greenhouse.io/protonai/jobs/6305601004",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/protonai/jobs/6305601004",
+      "postedAt": "2026-12-31T08:58:43-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8500235",
+      "company": "DoorDash USA",
+      "position": "Marketing Web Developer, Organic Search & AI Discovery (Senior Associate)",
+      "location": "Atlanta, GA · Austin, TX · Boston, MA · Chicago, IL · Denver, CO · Los Angeles, CA · Miami, FL · New York City, NY · San",
+      "locations": [
+        "Atlanta, GA",
+        "Austin, TX",
+        "Boston, MA",
+        "Chicago, IL",
+        "Denver, CO",
+        "Los Angeles, CA",
+        "Miami, FL",
+        "New York City, NY",
+        "San Francisco, CA",
+        "Seattle, WA",
+        "Sunnyvale, CA",
+        "United States - Remote",
+        "Washington D.C."
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "About the Team The Marketing Technology is responsible for delivering best-in-class tools, data, and processes so teams at DoorDash can effectively acquire new customers, drive retention, and grow new business lines across all our audiences, including Consumers, Dashers, and Merchants. Our mission...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8500235",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8500235",
+      "postedAt": "2026-12-31T07:58:18-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8334486",
+      "company": "Deliveroo ",
+      "position": "Software Platform Engineer, EU Traffic",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
+      "postedAt": "2026-12-31T07:36:41-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8331619",
+      "company": "Deliveroo ",
+      "position": "Graduate Product Designer 2027 (London)",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8331619",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8331619",
+      "postedAt": "2026-12-31T07:35:57-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8333742",
+      "company": "DoorDash USA",
+      "position": "Staff Software Engineer, Traffic",
+      "location": "San Francisco, CA · Seattle, WA · New York, NY",
+      "locations": [
+        "San Francisco, CA",
+        "Seattle, WA",
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team Help us build the world's most reliable, on-demand logistics engine for last-mile delivery! We're bringing on experienced engineers to help us create and maintain a 24x7, no downtime, global infrastructure system that powers DoorDash’s three-sided marketplace of consumers, merchants,...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8333742",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8333742",
+      "postedAt": "2026-12-31T07:30:18-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8281030",
+      "company": "Deliveroo ",
+      "position": "Staff Software Engineer - Full Stack - New Verticals",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8281030",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8281030",
+      "postedAt": "2026-12-31T07:30:03-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis",
+        "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8283735",
+      "company": "DoorDash USA",
+      "position": "Software Engineer, ML Infrastructure (MDX)",
+      "location": "San Francisco, CA · Sunnyvale, CA · Seattle, WA",
+      "locations": [
+        "San Francisco, CA",
+        "Sunnyvale, CA",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team DoorDash's MDX team sits within Machine Learning Platform and builds the shared foundation that ML engineers across DoorDash, Wolt, and Deliveroo rely on to build and run ML-powered products. We work across the full ML lifecycle: feature engineering, training, evaluation, deployment,...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8283735",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8283735",
+      "postedAt": "2026-12-31T07:27:47-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8312275",
+      "company": "Deliveroo ",
+      "position": "Software Engineer II - Code Context",
+      "location": "London, England",
+      "locations": [
+        "London, England"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8312275",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8312275",
+      "postedAt": "2026-12-31T07:27:24-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8264397",
+      "company": "DoorDash USA",
+      "position": "Sr. Manager, B2B, Marketing Technology",
+      "location": "New York, NY · San Francisco, CA · Seattle, WA · Los Angeles, CA · Sunnyvale, CA · Chicago, IL · Austin, TX · Denver, CO",
+      "locations": [
+        "New York, NY",
+        "San Francisco, CA",
+        "Seattle, WA",
+        "Los Angeles, CA",
+        "Sunnyvale, CA",
+        "Chicago, IL",
+        "Austin, TX",
+        "Denver, CO",
+        "Atlanta, GA",
+        "Miami, FL",
+        "Boston, MA",
+        "Washington D.C."
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team DoorDash’s mission is to grow and empower local economies. By building intelligent, last-mile delivery technology for local cities, DoorDash connects people with the local businesses they care about — helping grow businesses and the communities that support those businesses. The...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8264397",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8264397",
+      "postedAt": "2026-12-31T07:27:20-05:00",
+      "tags": [
+        "Claude Code",
+        "Go",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8334997",
+      "company": "DoorDash USA",
+      "position": "Manager, Consumer Performance, Affiliates",
+      "location": "United States - Remote",
+      "locations": [
+        "United States - Remote"
+      ],
+      "remote": true,
+      "salary": "",
+      "description": "About the Team DoorDash’s mission is to grow and empower local economies. By building intelligent, last-mile delivery technology for local cities, DoorDash connects people with the local businesses they care about — helping grow businesses and the communities that support those businesses. To...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8334997",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8334997",
+      "postedAt": "2026-12-31T07:26:36-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8443530",
+      "company": "DoorDash USA",
+      "position": "Associate, Growth Marketing, Affiliates",
+      "location": "New York, NY · San Francisco, CA · Los Angeles, CA",
+      "locations": [
+        "New York, NY",
+        "San Francisco, CA",
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team DoorDash’s mission is to grow and empower local economies. By building intelligent, last-mile delivery technology for local cities, DoorDash connects people with the local businesses they care about — helping grow businesses and the communities that support those businesses. To...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8443530",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8443530",
+      "postedAt": "2026-12-31T07:26:34-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-vonage-8940899002",
+      "company": "Vonage",
+      "position": "AI Architect (Agentic AI & LLM Platforms)",
+      "location": "Bangalore, India",
+      "locations": [
+        "Bangalore, India"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Join Vonage and help us innovate cloud communications for businesses worldwide! Vonage is building a standalone AI-agent platform that resolves customer-service conversations end to end. As an AI Architect, you will own the platform's technical architecture: the agent runtime, model gateway, tool...",
+      "applyUrl": "https://job-boards.greenhouse.io/vonage/jobs/8940899002",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/vonage/jobs/8940899002",
+      "postedAt": "2026-12-31T07:08:28-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Kubernetes",
+        "Cursor",
+        "Copilot",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8202586",
+      "company": "Deliveroo ",
+      "position": "Staff Software Engineer - New Verticals",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8202586",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8202586",
+      "postedAt": "2026-12-31T06:59:43-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis",
+        "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8476426",
+      "company": "Deliveroo ",
+      "position": "Software Engineer II - Full-Stack (User Data & Service team)",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8476426",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8476426",
+      "postedAt": "2026-12-31T06:59:31-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "TypeScript",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8413856",
+      "company": "Deliveroo ",
+      "position": "Senior Software Engineer (Full Stack) - EMEA Pricing and Affordability",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8413856",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8413856",
+      "postedAt": "2026-12-31T06:59:10-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8249733",
+      "company": "Deliveroo ",
+      "position": "Senior Software Engineer, Full-Stack - New Verticals",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8249733",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8249733",
+      "postedAt": "2026-12-31T06:59:10-05:00",
+      "tags": [
+        "Claude Code",
+        "React",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8437737",
+      "company": "Deliveroo ",
+      "position": "Software Engineer - AI Tooling Core + Applications",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8437737",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8437737",
+      "postedAt": "2026-12-31T06:58:37-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis",
+        "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-deliveroo-8416977",
+      "company": "Deliveroo ",
+      "position": "Software Engineer - Global Memberships Platform",
+      "location": "London, United Kingdom - Deliveroo",
+      "locations": [
+        "London, United Kingdom - Deliveroo"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
+      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8416977",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8416977",
+      "postedAt": "2026-12-31T06:58:37-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Cursor",
+        "Ruby",
+        "Rails",
+        "Redis",
+        "MySQL"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8202736",
+      "company": "DoorDash USA",
+      "position": "Software Engineer, Code Quality",
+      "location": "San Francisco, CA · Seattle, WA · New York, NY · Los Angeles, CA",
+      "locations": [
+        "San Francisco, CA",
+        "Seattle, WA",
+        "New York, NY",
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team The Code Quality team sits within the Developer Platform organization and owns the systems that keep DoorDash's codebase healthy and secure as it scales: static analysis, quality gates, test frameworks, regression infrastructure, and tooling. Our job is to make sure the signals...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8202736",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8202736",
+      "postedAt": "2026-12-31T06:56:30-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8191886",
+      "company": "DoorDash USA",
+      "position": "Software Engineer, Data Platform",
+      "location": "San Francisco, CA · Sunnyvale, CA · Seattle, WA · New York City, NY",
+      "locations": [
+        "San Francisco, CA",
+        "Sunnyvale, CA",
+        "Seattle, WA",
+        "New York City, NY"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team DoorDash is a data driven organization and relies on timely, accurate and reliable data to drive many business and product decisions. The Core Data Platform organization owns all the infrastructure necessary to run an operationally efficient analytical data stack. About the Role The...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8191886",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8191886",
+      "postedAt": "2026-12-31T06:55:28-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8192116",
+      "company": "DoorDash USA",
+      "position": "Software Engineer, Data Engineering",
+      "location": "San Francisco, CA · Sunnyvale, CA · Seattle, WA",
+      "locations": [
+        "San Francisco, CA",
+        "Sunnyvale, CA",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team Data is at the foundation of DoorDash success. The Data Engineering team builds database solutions for various use cases including reporting, product analytics, marketing optimization and financial reporting. By implementing pipelines, data structures, and data warehouse...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8192116",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8192116",
+      "postedAt": "2026-12-31T06:54:58-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "Cursor",
+        "Java"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-doordashusa-8188161",
+      "company": "DoorDash USA",
+      "position": "Product Design, Entry-Level (2027 start)",
+      "location": "New York City, NY · San Francisco, CA",
+      "locations": [
+        "New York City, NY",
+        "San Francisco, CA"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "About the Team At DoorDash, design shapes how millions of people connect with their local economy and we put our customers at the center of our product strategy. Our design team crafts thoughtful experiences across the ecosystem, from consumers ordering their favorite meals to merchants growing...",
+      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
+      "postedAt": "2026-12-31T06:54:43-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-nix-5085808101",
+      "company": "N-iX",
+      "position": "Senior Automation QA Engineer (Playwright, TypeScript, AI)",
+      "location": "Ukraine",
+      "locations": [
+        "Ukraine"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "We are looking for a Senior Automation QA Engineer (Playwright, AI) to join our team! Our Client is a London-based customer engagement platform for consumer brands. Responsibilities: Build the framework: design, develop and maintain scalable, reusable test automation with Playwright and TypeScript,...",
+      "applyUrl": "https://careers.n-ix.com/jobs/5085808101?gh_jid=5085808101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://careers.n-ix.com/jobs/5085808101?gh_jid=5085808101",
+      "postedAt": "2026-12-31T06:40:11-05:00",
+      "tags": [
+        "Claude Code",
+        "TypeScript",
+        "JavaScript",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Cursor",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-assemblyai-4767697005",
+      "company": "AssemblyAI",
+      "position": "Senior Research Engineer, Pre-training",
+      "location": "New York City",
+      "locations": [
+        "New York City"
+      ],
+      "remote": false,
+      "salary": "$270,000 - $310,000",
+      "description": "Why AssemblyAI AssemblyAI builds the best-in-class Voice AI models powering the next generation of voice applications. We have a lab, and we also power our own models in our own proprietary inference environment. Our models serve 500M+ inference calls monthly, and process nearly 2 million hours of...",
+      "applyUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4767697005",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4767697005",
+      "postedAt": "2026-12-31T05:55:22-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-monzo-7996955",
+      "company": "Monzo",
+      "position": "Senior Machine Learning Manager, Borrowing",
+      "location": "UK",
+      "locations": [
+        "UK"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "🚀 We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer...",
+      "applyUrl": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
+      "postedAt": "2026-12-31T05:40:22-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "AWS"
+      ],
+      "companyIcon": "https://monzo.com/favicon.ico"
+    },
+    {
+      "id": "gr-nice-5089523101",
+      "company": "NICE",
+      "position": "Specialist Software Engineer, CX",
+      "location": "India - Pune",
+      "locations": [
+        "India - Pune"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "At NiCE, we don’t limit our challenges. We challenge our limits. Always. We’re ambitious. We’re game changers. And we play to win. We set the highest standards and execute beyond them. And if you’re like us, we can offer you the ultimate career opportunity that will light a fire within you. So,...",
+      "applyUrl": "https://boards.eu.greenhouse.io/nice/jobs/5089523101?gh_jid=5089523101",
+      "source": "Greenhouse",
+      "sourceUrl": "https://boards.eu.greenhouse.io/nice/jobs/5089523101?gh_jid=5089523101",
+      "postedAt": "2026-12-31T02:35:53-05:00",
+      "tags": [
+        "Claude Code",
+        "Python",
+        "Go",
+        "AWS",
+        "Java",
+        "MCP"
+      ],
+      "companyIcon": ""
+    },
     {
       "id": "as-astera-6fa7a859-2bdd-4d29-aad0-0004c9caee2d",
       "company": "Astera",
@@ -31,6 +1154,26 @@
         "PostgreSQL",
         "Supabase",
         "MCP"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-eucalyptus-4737100005",
+      "company": "Careers at Eucalyptus",
+      "position": "CRM & Lifecycle Manager, Germany",
+      "location": "Berlin, Berlin, Germany",
+      "locations": [
+        "Berlin, Berlin, Germany"
+      ],
+      "remote": false,
+      "salary": "€65,000-€75,000",
+      "description": "Eucalyptus is now part of Hims & Hers. Together we support 2.9 million patients internationally, on a shared mission to help the world feel great through the power of better health. We’re building a future where nothing stands in the way of personalised, high quality care that the traditional...",
+      "applyUrl": "https://job-boards.greenhouse.io/eucalyptus/jobs/4737100005",
+      "source": "Greenhouse",
+      "sourceUrl": "https://job-boards.greenhouse.io/eucalyptus/jobs/4737100005",
+      "postedAt": "2026-12-31T00:00:44-05:00",
+      "tags": [
+        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -116,35 +1259,6 @@
         "Claude Code",
         "Python",
         "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-officespacesoftware-5519623008",
-      "company": "OfficeSpace Software",
-      "position": "Lead Software Engineer, Enterprise Escalations",
-      "location": "Costa Rica",
-      "locations": [
-        "Costa Rica"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About OfficeSpace: OfficeSpace Software provides the leading AI operating system for the built world, that helps teams plan, connect, and perform in the workplace. As a performance-based, PE-backed company, we hire based on merit and a willingness to do what it takes to succeed long-term. You’re a...",
-      "applyUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519623008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519623008",
-      "postedAt": "2026-12-30T17:27:46-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "GCP",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Vue.js",
-        "Angular",
-        "GraphQL",
-        "Redis"
       ],
       "companyIcon": ""
     },
@@ -242,9 +1356,9 @@
       "id": "as-savvy-fe7382a6-3300-41a2-b6af-8cd18163ce8b",
       "company": "Savvy",
       "position": "Senior Product Manager",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$220K – $252K • Offers Equity • Competitive Relocation Package",
@@ -263,9 +1377,9 @@
       "id": "as-savvy-adc5d0c4-0944-49a0-8cf4-aaf573dda8cb",
       "company": "Savvy",
       "position": "Senior Engineer - Technical Staff",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$175K – $230K • Offers Equity • Competitive Relocation Package",
@@ -291,9 +1405,9 @@
       "id": "as-savvy-f6be9992-fbb1-4e0a-846e-5ef4692d93bb",
       "company": "Savvy",
       "position": "Senior Engineering Manager",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$240K – $265K • Offers Equity",
@@ -317,9 +1431,9 @@
       "id": "as-savvy-bb129229-28c0-439f-9cc8-72d6ca0add56",
       "company": "Savvy",
       "position": "Senior Developer Experience Engineer",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$180K – $235K • Offers Equity • Competitive Relocation Package",
@@ -338,9 +1452,9 @@
       "id": "as-savvy-14acb822-9ce3-48b1-9476-3fc215f9c9ef",
       "company": "Savvy",
       "position": "Senior Agent Harness Engineer",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$180K – $235K • Offers Equity • Competitive Relocation Package",
@@ -359,9 +1473,9 @@
       "id": "as-savvy-5d54ee07-15d5-420e-bc73-24319cffe11a",
       "company": "Savvy",
       "position": "Product Manager",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$170K – $200K • Offers Equity • Competitive Relocation Package",
@@ -380,9 +1494,9 @@
       "id": "as-savvy-3003667b-0c14-48be-9537-6d262321e4f3",
       "company": "Savvy",
       "position": "Product Lead",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$206K – $292K • Offers Equity • Competitive Relocation Package",
@@ -401,9 +1515,9 @@
       "id": "as-savvy-7315a9b5-177a-443b-8f25-af7660c25324",
       "company": "Savvy",
       "position": "Forward Deployed Engineering Manager",
-      "location": "NYC Office",
+      "location": "NYC",
       "locations": [
-        "NYC Office"
+        "NYC"
       ],
       "remote": false,
       "salary": "$235K – $265K • Offers Equity",
@@ -415,30 +1529,6 @@
       "tags": [
         "Claude Code",
         "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-strivehealth-4733523006",
-      "company": "Strive Health",
-      "position": "Sr. Manager, Engineering",
-      "location": "United States",
-      "locations": [
-        "United States"
-      ],
-      "remote": false,
-      "salary": "$130,000 - $179,500",
-      "description": "How You’ll Make An Impact At Strive Health, patients come first. We’re on a mission to transform chronic conditions by identifying risk earlier, coordinating thoughtful care, and supporting people through every stage of their health journey. Our work reduces emergency visits, improves outcomes, and...",
-      "applyUrl": "https://job-boards.greenhouse.io/strivehealth/jobs/4733523006",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/strivehealth/jobs/4733523006",
-      "postedAt": "2026-12-30T15:31:19-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "Cursor",
-        "Copilot"
       ],
       "companyIcon": ""
     },
@@ -462,27 +1552,6 @@
         "MCP"
       ],
       "companyIcon": "https://www.facebook.com/favicon.ico"
-    },
-    {
-      "id": "gr-gusto-7656216",
-      "company": "Gusto",
-      "position": "Staff Data Scientist, Risk ",
-      "location": "San Francisco, CA - Hybrid",
-      "locations": [
-        "San Francisco, CA - Hybrid"
-      ],
-      "remote": false,
-      "salary": "$210,000/yr",
-      "description": "About Gusto At Gusto, we're on a mission to grow the small business economy. We handle the hard stuff — payroll, health insurance, 401(k)s, and HR — so owners can focus on their craft and their customers. With teams in Denver, San Francisco, and New York, we support more than 500,000 small...",
-      "applyUrl": "https://job-boards.greenhouse.io/gusto/jobs/7656216",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/gusto/jobs/7656216",
-      "postedAt": "2026-12-30T11:46:35-05:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": "https://gusto.com/favicon.ico"
     },
     {
       "id": "gr-xntltd-5039550101",
@@ -871,30 +1940,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-bitwarden-7886272003",
-      "company": "Bitwarden",
-      "position": "Senior Software Engineer ",
-      "location": "Noida",
-      "locations": [
-        "Noida"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Bitwarden promotes better internet security and safety with the leading open source password management solution for individuals, teams, and business organizations. Our philosophy on security is that “we are all in this together” – we continue to offer a full-featured free version of Bitwarden so...",
-      "applyUrl": "https://bitwarden.com/careers/7886272003/?gh_jid=7886272003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://bitwarden.com/careers/7886272003/?gh_jid=7886272003",
-      "postedAt": "2026-12-30T05:58:24-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Docker"
-      ],
-      "companyIcon": "https://bitwarden.com/favicon.ico"
-    },
-    {
       "id": "gr-applovin-4681220006",
       "company": "AppLovin",
       "position": "Social Media Manager, Growth Marketing",
@@ -932,31 +1977,6 @@
       "tags": [
         "Claude Code",
         "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-nice-5089523101",
-      "company": "NICE",
-      "position": "Specialist Software Engineer, CX",
-      "location": "India - Pune",
-      "locations": [
-        "India - Pune"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "At NiCE, we don’t limit our challenges. We challenge our limits. Always. We’re ambitious. We’re game changers. And we play to win. We set the highest standards and execute beyond them. And if you’re like us, we can offer you the ultimate career opportunity that will light a fire within you. So,...",
-      "applyUrl": "https://boards.eu.greenhouse.io/nice/jobs/5089523101?gh_jid=5089523101",
-      "source": "Greenhouse",
-      "sourceUrl": "https://boards.eu.greenhouse.io/nice/jobs/5089523101?gh_jid=5089523101",
-      "postedAt": "2026-12-30T01:35:47-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Go",
-        "AWS",
-        "Java",
-        "MCP"
       ],
       "companyIcon": ""
     },
@@ -1513,19 +2533,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-samsara-8359997",
+      "id": "gr-samsara-8359994",
       "company": "Samsara",
       "position": "Lead Design Engineer",
-      "location": "Remote - Canada",
+      "location": "Remote - US",
       "locations": [
-        "Remote - Canada"
+        "Remote - US"
       ],
       "remote": true,
       "salary": "",
       "description": "Who we are Samsara (NYSE: IOT) is the pioneer of the Connected Operations™ Cloud, which is a platform that enables organizations that depend on physical operations to harness Internet of Things (IoT) data to develop actionable insights and improve their operations. At Samsara, we are helping...",
-      "applyUrl": "https://www.samsara.com/company/careers/roles/8359997?gh_jid=8359997",
+      "applyUrl": "https://www.samsara.com/company/careers/roles/8359994?gh_jid=8359994",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/8359997?gh_jid=8359997",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8359994?gh_jid=8359994",
       "postedAt": "2026-12-29T10:01:54-05:00",
       "tags": [
         "Claude Code",
@@ -2493,59 +3513,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-officespacesoftware-5519679008",
-      "company": "OfficeSpace Software",
-      "position": "Senior Software Engineer, Enterprise Escalations",
-      "location": "Costa Rica",
-      "locations": [
-        "Costa Rica"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About OfficeSpace: OfficeSpace Software provides the leading AI operating system for the built world, that helps teams plan, connect, and perform in the workplace. As a performance-based, PE-backed company, we hire based on merit and a willingness to do what it takes to succeed long-term. You’re a...",
-      "applyUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519679008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519679008",
-      "postedAt": "2026-12-24T10:18:28-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "GCP",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Vue.js",
-        "Angular",
-        "GraphQL",
-        "Redis"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-officespacesoftware-5519711008",
-      "company": "OfficeSpace Software",
-      "position": "Senior Software Engineer (Security)",
-      "location": "Costa Rica",
-      "locations": [
-        "Costa Rica"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About OfficeSpace: OfficeSpace Software provides the leading AI operating system for the built world, that helps teams plan, connect, and perform in the workplace. As a performance-based, PE-backed company, we hire based on merit and a willingness to do what it takes to succeed long-term. You’re a...",
-      "applyUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519711008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/officespacesoftware/jobs/5519711008",
-      "postedAt": "2026-12-24T10:18:09-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "Cursor",
-        "Ruby",
-        "Rails"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-intercom-8509526",
       "company": "Intercom",
       "position": "Staff Product Designer, Web Foundations",
@@ -2567,29 +3534,6 @@
         "Cursor"
       ],
       "companyIcon": "https://intercom.com/favicon.ico"
-    },
-    {
-      "id": "gr-databento-8406501",
-      "company": "Databento",
-      "position": "Senior Design Engineer",
-      "location": "Remote US",
-      "locations": [
-        "Remote US"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "Databento is challenging decades of convention in an industry dominated by legacy institutions and brands. We anticipate that within two years, more finance professionals will know how to use Databento than a Bloomberg terminal. This is a rare opportunity to shape a generational shift in how the...",
-      "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/databento/jobs/8406501",
-      "postedAt": "2026-12-24T06:42:10-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "JavaScript"
-      ],
-      "companyIcon": ""
     },
     {
       "id": "as-hud-ed3cca5d-1662-4312-9756-8cb61d63d4cf",
@@ -3719,27 +4663,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-protonai-6305601004",
-      "company": "Proton.ai",
-      "position": "Product Manager (EU)",
-      "location": "Remote",
-      "locations": [
-        "Remote"
-      ],
-      "remote": true,
-      "salary": "$80K - 100K",
-      "description": "About Us Proton is building the AI operating system for wholesale distribution, embedded in the workflows that move nearly every physical product on the planet. Distribution is a $9 trillion industry running on software that has been stuck for decades. We unify CRM, PIM, eCommerce AI, and Order &...",
-      "applyUrl": "https://job-boards.greenhouse.io/protonai/jobs/6305601004",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/protonai/jobs/6305601004",
-      "postedAt": "2026-12-23T10:06:31-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-protonai-6305598004",
       "company": "Proton.ai",
       "position": "Product Manager",
@@ -3962,20 +4885,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-hellofresh-8395235",
+      "id": "gr-hellofresh-8395233",
       "company": "HelloFresh",
       "position": "Senior Software Engineer [OPERATIONS TECHNOLOGY]",
-      "location": "Boulder, Colorado, United States · Chicago, Illinois, United States",
+      "location": "Toronto, Ontario, Canada",
       "locations": [
-        "Boulder, Colorado, United States",
-        "Chicago, Illinois, United States"
+        "Toronto, Ontario, Canada"
       ],
       "remote": false,
       "salary": "",
-      "description": "Senior Software Engineer (Operations Technology) This is a hybrid position to either our Chicago or Boulder HelloFresh Headquarters Job Description We are hiring developers for the Ready-To-Eat (RTE) Manufacturing team. Our vision is to build the world’s leading, scalable, fully integrated, food...",
-      "applyUrl": "https://careers.hellofresh.com/global/en/job/8395235?gh_jid=8395235",
+      "description": "Senior Software Engineer (Operations Technology) This is a hybrid position to either Toronto HelloFresh Headquarters S'more about the team We are hiring developers for the Ready-To-Eat (RTE) Manufacturing team. Our vision is to build the world’s leading, scalable, fully integrated, food supply...",
+      "applyUrl": "https://careers.hellofresh.com/global/en/job/8395233?gh_jid=8395233",
       "source": "Greenhouse",
-      "sourceUrl": "https://careers.hellofresh.com/global/en/job/8395235?gh_jid=8395235",
+      "sourceUrl": "https://careers.hellofresh.com/global/en/job/8395233?gh_jid=8395233",
       "postedAt": "2026-12-23T00:16:17-05:00",
       "tags": [
         "Claude Code",
@@ -4792,19 +5714,19 @@
       "companyIcon": "https://www.anthropic.com/favicon.ico"
     },
     {
-      "id": "gr-zetaglobal-6281765004",
+      "id": "gr-zetaglobal-6290587004",
       "company": "Zeta Global",
       "position": "Lead Full Stack Engineer",
-      "location": "San Francisco, CA",
+      "location": "Remote - United States",
       "locations": [
-        "San Francisco, CA"
+        "Remote - United States"
       ],
-      "remote": false,
+      "remote": true,
       "salary": "$190,000 - $230,000,",
       "description": "WHO WE ARE Zeta Global (NYSE: ZETA) is the AI-Powered Marketing Cloud that leverages advanced artificial intelligence (AI) and trillions of consumer signals to make it easier for marketers to acquire, grow, and retain customers more efficiently. Through the Zeta Marketing Platform (ZMP), our vision...",
-      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281765004",
+      "applyUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290587004",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6281765004",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290587004",
       "postedAt": "2026-12-22T12:06:57-05:00",
       "tags": [
         "Claude Code",
@@ -5101,19 +6023,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-7778975",
+      "id": "gr-mongodb-8036348",
       "company": "MongoDB",
       "position": "Senior Administrator - Business Systems",
-      "location": "India",
+      "location": "Gurugram",
       "locations": [
-        "India"
+        "Gurugram"
       ],
       "remote": false,
       "salary": "",
-      "description": "We are looking to speak to candidates who are based in India for our hybrid working model. About MongoDB The database market is massive, and MongoDB is at the head of its disruption. The MongoDB community is transforming industries and empowering developers to build amazing applications that people...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
+      "description": "The IT SaaS Engineering Team plays a critical role in optimizing MongoDB sales processes, streamlining customer interactions, and maximizing the efficiency of our sales efforts. By leveraging Salesforce, the team ensures that business users have the tools, automation, security, and governance...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=7778975",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8036348",
       "postedAt": "2026-12-22T09:28:14-05:00",
       "tags": [
         "Claude Code",
@@ -5210,51 +6132,21 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-mongodb-8401912",
+      "id": "gr-mongodb-8404811",
       "company": "MongoDB",
       "position": "Senior Solutions Architect - Application Modernisation",
-      "location": "Cork, Ireland · Dublin · London",
+      "location": "Brazil · Mexico · Mexico City",
       "locations": [
-        "Cork, Ireland",
-        "Dublin",
-        "London"
+        "Brazil",
+        "Mexico",
+        "Mexico City"
       ],
       "remote": false,
       "salary": "",
-      "description": "MongoDB's Application Modernization Platform (AMP) team aims to grow the adoption of MongoDB by accelerating the rate at which legacy applications built on RDBMS can be modernized to MongoDB. The AMP team uses modernization methodologies defined as agentic playbooks and skills for AI Coding...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
+      "description": "AMP Solutions Architect MongoDB’s mission is to empower innovators to create, transform, and disrupt industries by unleashing the power of software and data. We enable organizations of all sizes to easily build, scale, and run modern applications by helping them modernize legacy workloads, embrace...",
+      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8401912",
-      "postedAt": "2026-12-22T09:28:14-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Node.js",
-        "Docker",
-        "Cursor",
-        "Copilot",
-        "Java",
-        "MongoDB"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-mongodb-8406130",
-      "company": "MongoDB",
-      "position": "Senior Solutions Architect - Application Modernization",
-      "location": "California · Los Angeles · San Diego · San Francisco",
-      "locations": [
-        "California",
-        "Los Angeles",
-        "San Diego",
-        "San Francisco"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "MongoDB's Application Modernization Platform (AMP) team aims to grow the adoption of MongoDB by accelerating the rate at which legacy applications built on RDBMS can be modernized to MongoDB. The AMP team uses modernization methodologies defined as agentic playbooks and skills for AI Coding...",
-      "applyUrl": "https://www.mongodb.com/careers/job/?gh_jid=8406130",
-      "source": "Greenhouse",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8406130",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8404811",
       "postedAt": "2026-12-22T09:28:14-05:00",
       "tags": [
         "Claude Code",
@@ -5289,28 +6181,6 @@
         "Claude Code",
         "Cursor",
         "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-openmined-4562554009",
-      "company": "OpenMined",
-      "position": "Technical Recruiter",
-      "location": "United States",
-      "locations": [
-        "United States"
-      ],
-      "remote": false,
-      "salary": "$93,000 – $164,000",
-      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
-      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4562554009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4562554009",
-      "postedAt": "2026-12-22T09:13:54-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Kubernetes"
       ],
       "companyIcon": ""
     },
@@ -6274,31 +7144,6 @@
       "companyIcon": "https://www.anthropic.com/favicon.ico"
     },
     {
-      "id": "gr-openmined-4478647009",
-      "company": "OpenMined",
-      "position": "Senior/Staff Software Engineer - Tech Lead",
-      "location": "United States",
-      "locations": [
-        "United States"
-      ],
-      "remote": false,
-      "salary": "$125,000 - $258,000",
-      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
-      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4478647009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4478647009",
-      "postedAt": "2026-12-21T13:12:46-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "Rust",
-        "Cursor",
-        "Vue.js"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-reign-cbdd3d59-7e19-4ef3-83bd-a476c67702a9",
       "company": "Reign",
       "position": "Staff Engineer, AI Ad Creative",
@@ -6322,28 +7167,6 @@
         "Redis",
         "MySQL",
         "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-7967848",
-      "company": "DoorDash USA",
-      "position": "Principal Machine Learning Engineer, Consumer",
-      "location": "San Francisco, CA · Sunnyvale, CA · Seattle, WA",
-      "locations": [
-        "San Francisco, CA",
-        "Sunnyvale, CA",
-        "Seattle, WA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team The Consumer Engineering Team is responsible for helping consumers discover and order everything they love globally. Our work spans the entire consumer journey across homepage, search, store discovery, item exploration, checkout and post checkout. We aim to craft a...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7967848",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7967848",
-      "postedAt": "2026-12-21T12:33:46-05:00",
-      "tags": [
-        "Claude Code"
       ],
       "companyIcon": ""
     },
@@ -6731,31 +7554,6 @@
         "Claude Code",
         "AWS",
         "Cursor",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-vonage-8940899002",
-      "company": "Vonage",
-      "position": "AI Architect (Agentic AI & LLM Platforms)",
-      "location": "Bangalore, India",
-      "locations": [
-        "Bangalore, India"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Join Vonage and help us innovate cloud communications for businesses worldwide! Vonage is building a standalone AI-agent platform that resolves customer-service conversations end to end. As an AI Architect, you will own the platform's technical architecture: the agent runtime, model gateway, tool...",
-      "applyUrl": "https://job-boards.greenhouse.io/vonage/jobs/8940899002",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/vonage/jobs/8940899002",
-      "postedAt": "2026-12-21T08:10:04-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Kubernetes",
-        "Cursor",
-        "Copilot",
         "MCP"
       ],
       "companyIcon": ""
@@ -7720,43 +8518,6 @@
       "companyIcon": "https://coinbase.com/favicon.ico"
     },
     {
-      "id": "gr-doordashusa-8500235",
-      "company": "DoorDash USA",
-      "position": "Marketing Web Developer, Organic Search & AI Discovery (Senior Associate)",
-      "location": "Atlanta, GA · Austin, TX · Boston, MA · Chicago, IL · Denver, CO · Los Angeles, CA · Miami, FL · New York City, NY · San",
-      "locations": [
-        "Atlanta, GA",
-        "Austin, TX",
-        "Boston, MA",
-        "Chicago, IL",
-        "Denver, CO",
-        "Los Angeles, CA",
-        "Miami, FL",
-        "New York City, NY",
-        "San Francisco, CA",
-        "Seattle, WA",
-        "Sunnyvale, CA",
-        "United States - Remote",
-        "Washington D.C."
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "About the Team The Marketing Technology is responsible for delivering best-in-class tools, data, and processes so teams at DoorDash can effectively acquire new customers, drive retention, and grow new business lines across all our audiences, including Consumers, Dashers, and Merchants. Our mission...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8500235",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8500235",
-      "postedAt": "2026-12-18T13:26:10-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Cursor",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-hamsa-3d02caa3-f040-430d-aeae-65ae11aae975",
       "company": "Hamsa",
       "position": "Senior QA Engineer  - AI and Automation ",
@@ -8247,50 +9008,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-doordashusa-8188161",
-      "company": "DoorDash USA",
-      "position": "Product Design, Entry-Level (2027 start)",
-      "location": "New York City, NY · San Francisco, CA",
-      "locations": [
-        "New York City, NY",
-        "San Francisco, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team At DoorDash, design shapes how millions of people connect with their local economy and we put our customers at the center of our product strategy. Our design team crafts thoughtful experiences across the ecosystem, from consumers ordering their favorite meals to merchants growing...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
-      "postedAt": "2026-12-18T07:51:14-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-8176863",
-      "company": "DoorDash USA",
-      "position": "Product Design, Intern (Summer 2027)",
-      "location": "New York City, NY · San Francisco, CA",
-      "locations": [
-        "New York City, NY",
-        "San Francisco, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team At DoorDash, design shapes how millions of people connect with their local economy and we put our customers at the center of our product strategy. Our design team crafts thoughtful experiences across the ecosystem, from consumers ordering their favorite meals to merchants growing...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8176863",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8176863",
-      "postedAt": "2026-12-18T07:48:33-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-xntltd-4903342101",
       "company": "EXANTE",
       "position": "Head of Sales Trading",
@@ -8305,26 +9022,6 @@
       "source": "Greenhouse",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/xntltd/jobs/4903342101",
       "postedAt": "2026-12-18T02:45:37-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-eucalyptus-4737100005",
-      "company": "Careers at Eucalyptus",
-      "position": "CRM & Lifecycle Manager, Germany",
-      "location": "Berlin, Berlin, Germany",
-      "locations": [
-        "Berlin, Berlin, Germany"
-      ],
-      "remote": false,
-      "salary": "€65,000-€75,000",
-      "description": "Eucalyptus is now part of Hims & Hers. Together we support 2.9 million patients internationally, on a shared mission to help the world feel great through the power of better health. We’re building a future where nothing stands in the way of personalised, high quality care that the traditional...",
-      "applyUrl": "https://job-boards.greenhouse.io/eucalyptus/jobs/4737100005",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/eucalyptus/jobs/4737100005",
-      "postedAt": "2026-12-18T01:14:12-05:00",
       "tags": [
         "Claude Code"
       ],
@@ -9453,19 +10150,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-axon-8221356003",
+      "id": "gr-axon-8222715003",
       "company": "Axon",
       "position": "Staff Site Reliability Engineer",
-      "location": "Boston, Massachusetts, United States",
+      "location": "Atlanta, Georgia, United States",
       "locations": [
-        "Boston, Massachusetts, United States"
+        "Atlanta, Georgia, United States"
       ],
       "remote": false,
       "salary": "",
       "description": "Join Axon and be a Force for Good. At Axon, we’re on a mission to Protect Life. We’re explorers, pursuing society’s most critical safety and justice issues with our ecosystem of devices and cloud software. Like our products, we work better together. We connect with candor and care, seeking out...",
-      "applyUrl": "https://job-boards.greenhouse.io/axon/jobs/8221356003",
+      "applyUrl": "https://job-boards.greenhouse.io/axon/jobs/8222715003",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/axon/jobs/8221356003",
+      "sourceUrl": "https://job-boards.greenhouse.io/axon/jobs/8222715003",
       "postedAt": "2026-12-17T10:42:43-05:00",
       "tags": [
         "Claude Code",
@@ -9602,28 +10299,6 @@
         "MCP"
       ],
       "companyIcon": ""
-    },
-    {
-      "id": "gr-monzo-7996955",
-      "company": "Monzo",
-      "position": "Senior Machine Learning Manager, Borrowing",
-      "location": "Cardiff, London or Remote (UK)",
-      "locations": [
-        "Cardiff, London or Remote (UK)"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "🚀 We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer...",
-      "applyUrl": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
-      "postedAt": "2026-12-17T07:19:03-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS"
-      ],
-      "companyIcon": "https://monzo.com/favicon.ico"
     },
     {
       "id": "gr-duettoresearch-8418798",
@@ -10050,6 +10725,48 @@
       "companyIcon": ""
     },
     {
+      "id": "gr-qualtrics-8402753",
+      "company": "Qualtrics",
+      "position": "Director, UX Design",
+      "location": "Reston, Virginia, United States",
+      "locations": [
+        "Reston, Virginia, United States"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "At Qualtrics, we create software the world’s best brands use to deliver exceptional frontline experiences, build high-performing teams, and design products people love. But we are more than a platform—we are the creators and stewards of the Experience Management category serving over 18K clients...",
+      "applyUrl": "https://www.qualtrics.com/careers/us/en/job/8402753?gh_jid=8402753",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.qualtrics.com/careers/us/en/job/8402753?gh_jid=8402753",
+      "postedAt": "2026-12-16T14:05:56-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
+      "id": "gr-qualtrics-8403198",
+      "company": "Qualtrics",
+      "position": "Sr Director, UX Design",
+      "location": "Seattle, Washington,  United States",
+      "locations": [
+        "Seattle, Washington,  United States"
+      ],
+      "remote": false,
+      "salary": "",
+      "description": "At Qualtrics, we create software the world’s best brands use to deliver exceptional frontline experiences, build high-performing teams, and design products people love. But we are more than a platform—we are the creators and stewards of the Experience Management category serving over 18K clients...",
+      "applyUrl": "https://www.qualtrics.com/careers/us/en/job/8403198?gh_jid=8403198",
+      "source": "Greenhouse",
+      "sourceUrl": "https://www.qualtrics.com/careers/us/en/job/8403198?gh_jid=8403198",
+      "postedAt": "2026-12-16T14:05:19-05:00",
+      "tags": [
+        "Claude Code",
+        "Cursor"
+      ],
+      "companyIcon": ""
+    },
+    {
       "id": "as-xe-af81fb6c-ca9c-47c1-9309-57c72a653bae",
       "company": "Xe",
       "position": "Team Lead Software Engineer",
@@ -10299,415 +11016,6 @@
         "AWS",
         "Cursor",
         "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-8443530",
-      "company": "DoorDash USA",
-      "position": "Associate, Growth Marketing, Affiliates",
-      "location": "New York, NY · San Francisco, CA · Los Angeles, CA",
-      "locations": [
-        "New York, NY",
-        "San Francisco, CA",
-        "Los Angeles, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team DoorDash’s mission is to grow and empower local economies. By building intelligent, last-mile delivery technology for local cities, DoorDash connects people with the local businesses they care about — helping grow businesses and the communities that support those businesses. To...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8443530",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8443530",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-8334997",
-      "company": "DoorDash USA",
-      "position": "Manager, Consumer Performance, Affiliates",
-      "location": "United States - Remote",
-      "locations": [
-        "United States - Remote"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "About the Team DoorDash’s mission is to grow and empower local economies. By building intelligent, last-mile delivery technology for local cities, DoorDash connects people with the local businesses they care about — helping grow businesses and the communities that support those businesses. To...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8334997",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8334997",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-8386082",
-      "company": "DoorDash USA",
-      "position": "Senior Data Scientist, Brand Analytics",
-      "location": "San Francisco, CA · Seattle, WA · New York, NY · Los Angeles, CA · Chicago, IL · Austin, TX · Washington D.C.",
-      "locations": [
-        "San Francisco, CA",
-        "Seattle, WA",
-        "New York, NY",
-        "Los Angeles, CA",
-        "Chicago, IL",
-        "Austin, TX",
-        "Washington D.C."
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team The Paid Marketing Analytics team is looking for an experienced Senior Data Scientist to lead brand analytics at DoorDash. This Data Scientist will partner closely with senior Marketing leaders to define our brand measurement approach and guide our brand investment strategy and...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8386082",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8386082",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-8143205",
-      "company": "DoorDash USA",
-      "position": "Senior Software Engineer, Machine Learning",
-      "location": "San Francisco, CA · New York, NY · Seattle, WA",
-      "locations": [
-        "San Francisco, CA",
-        "New York, NY",
-        "Seattle, WA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team DoorDash is building the world's most reliable on-demand, logistics engine for delivery. We are continuing to grow rapidly and expanding our Engineering offices globally! We are looking for Senior Software Engineers, Machine Learning to build and maintain a large scale 24x7 global...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8143205",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/8143205",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-7750664",
-      "company": "DoorDash USA",
-      "position": "Senior/Staff Deep Reinforcement Learning Engineer - DoorDash Dot",
-      "location": "San Francisco, CA",
-      "locations": [
-        "San Francisco, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team Our DD Labs team builds real-time autonomous delivery systems. The Planning & Decision-Making group is investing heavily in deep reinforcement learning to move beyond classical planning, learning policies that generalize across novel driving scenarios, handle long-tail edge cases,...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7750664",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7750664",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-doordashusa-7980080",
-      "company": "DoorDash USA",
-      "position": "Senior Staff Machine Learning Engineer, Ads",
-      "location": "San Francisco, CA · Sunnyvale, CA",
-      "locations": [
-        "San Francisco, CA",
-        "Sunnyvale, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About the Team The Ads & Promos Delivery team powers the last-mile delivery of ads and promotions, two marketing products offered to merchants, connecting merchant intent with consumer demand across search and discovery experiences. As a Senior Staff Engineer, you will lead the technical direction...",
-      "applyUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7980080",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/doordashusa/jobs/7980080",
-      "postedAt": "2026-12-16T08:19:30-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Cursor",
-        "Java"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8355927",
-      "company": "Deliveroo ",
-      "position": "Enterprise Systems Engineer",
-      "location": "London, United Kingdom",
-      "locations": [
-        "London, United Kingdom"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8355927",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8355927",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "JavaScript",
-        "Python",
-        "Go",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8331619",
-      "company": "Deliveroo ",
-      "position": "Graduate Product Designer 2027 (London)",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8331619",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8331619",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8243077",
-      "company": "Deliveroo ",
-      "position": "Senior Software Engineer, Backend - New Verticals",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8243077",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis",
-        "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8413856",
-      "company": "Deliveroo ",
-      "position": "Senior Software Engineer (Full Stack) - EMEA Pricing and Affordability",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8413856",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8413856",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8249733",
-      "company": "Deliveroo ",
-      "position": "Senior Software Engineer, Full-Stack - New Verticals",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8249733",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8249733",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8437737",
-      "company": "Deliveroo ",
-      "position": "Software Engineer - AI Tooling Core + Applications",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8437737",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8437737",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis",
-        "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8416977",
-      "company": "Deliveroo ",
-      "position": "Software Engineer - Global Memberships Platform",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8416977",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8416977",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails",
-        "Redis",
-        "MySQL"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8312275",
-      "company": "Deliveroo ",
-      "position": "Software Engineer II - Code Context",
-      "location": "London, England",
-      "locations": [
-        "London, England"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8312275",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8312275",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8476426",
-      "company": "Deliveroo ",
-      "position": "Software Engineer II - Full-Stack (User Data & Service team)",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8476426",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8476426",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "Python",
-        "Rust",
-        "Go",
-        "PostgreSQL",
-        "Cursor",
-        "Ruby",
-        "Rails"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-deliveroo-8334486",
-      "company": "Deliveroo ",
-      "position": "Software Platform Engineer, EU Traffic",
-      "location": "London, United Kingdom - Deliveroo",
-      "locations": [
-        "London, United Kingdom - Deliveroo"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team....",
-      "applyUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8334486",
-      "postedAt": "2026-12-16T08:19:28-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Rust",
-        "Go",
-        "AWS",
-        "Kubernetes",
-        "Cursor"
       ],
       "companyIcon": ""
     },
@@ -13487,32 +13795,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-openmined-4485588009",
-      "company": "OpenMined",
-      "position": "Staff Software Engineer",
-      "location": "Canada",
-      "locations": [
-        "Canada"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "About OpenMined OpenMined is a 501(c)(3) non-profit foundation that brings together leading minds in AI, security, and privacy technology to develop open-source solutions that transform how data can be accessed and shared. Founded in 2017, we’ve grown into a global community of over 18,000 members...",
-      "applyUrl": "https://job-boards.greenhouse.io/openmined/jobs/4485588009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/openmined/jobs/4485588009",
-      "postedAt": "2026-12-11T19:07:31-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "Rust",
-        "Docker",
-        "Cursor",
-        "Vue.js"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "as-lorikeet-ae863455-17ff-40be-b4f0-b3af5ab5591b",
       "company": "Lorikeet",
       "position": "Head of Sales, UK",
@@ -15438,32 +15720,6 @@
         "React",
         "TypeScript",
         "Rails",
-        "MCP",
-        "Anthropic"
-      ],
-      "companyIcon": "https://www.anthropic.com/favicon.ico"
-    },
-    {
-      "id": "anth-5390966008",
-      "company": "Anthropic",
-      "position": "Staff Software Engineer, GTM AI Engineering ",
-      "location": "Remote-Friendly (Travel-Required) · San Francisco, CA · Seattle, WA",
-      "locations": [
-        "Remote-Friendly (Travel-Required)",
-        "San Francisco, CA",
-        "Seattle, WA"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "As a Staff Software Engineer on the GTM AI Engineering (Claudification) team, you will build the agents and AI systems that run Anthropic's own go-to-market work. Our sellers already work alongside agents every day. You will take things to the next step and build agents that run complete autonomous...",
-      "applyUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390966008",
-      "source": "Anthropic",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390966008",
-      "postedAt": "2026-12-10T15:06:58-05:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
         "MCP",
         "Anthropic"
       ],
@@ -18903,27 +19159,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-MUBI-bdcb2479-4667-4e69-8c1c-ed6c4002fbdc",
-      "company": "Mubi",
-      "position": "Senior Data Scientist",
-      "location": "London",
-      "locations": [
-        "London"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "ABOUT MUBI\n\nMUBI is a global streaming service, production company and film distributor dedicated to elevating great cinema. To make this possible, we create, curate, acquire and champion visionary films, bringing them to audiences all over the world. We have a team of brilliant, dedicated and...",
-      "applyUrl": "https://jobs.ashbyhq.com/MUBI/bdcb2479-4667-4e69-8c1c-ed6c4002fbdc",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/MUBI/bdcb2479-4667-4e69-8c1c-ed6c4002fbdc",
-      "postedAt": "2026-12-04T14:43:37.047+00:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-cloudflare-8407679",
       "company": "Cloudflare",
       "position": "Industries & Solutions",
@@ -18940,30 +19175,6 @@
       "postedAt": "2026-12-04T14:24:15-05:00",
       "tags": [
         "Claude Code"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-unanet-8052410003",
-      "company": "Unanet",
-      "position": "Manager, Software Engineering",
-      "location": "Anywhere in the United States",
-      "locations": [
-        "Anywhere in the United States"
-      ],
-      "remote": false,
-      "salary": "$175,000 - $185,000",
-      "description": "Our growing team is looking for an Engineering Manager to help take our web application, services, and agentic development practices to the next level. This role leads a cluster of small, cross-functional fusion pods that use AI agentic development across the SDLC. You will create the conditions...",
-      "applyUrl": "https://job-boards.greenhouse.io/unanet/jobs/8052410003",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/unanet/jobs/8052410003",
-      "postedAt": "2026-12-04T14:21:31-05:00",
-      "tags": [
-        "Claude Code",
-        "Docker",
-        "Cursor",
-        "Copilot",
-        "Java"
       ],
       "companyIcon": ""
     },
@@ -20204,56 +20415,6 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-robotsandpencils-5469814008",
-      "company": "Robots and Pencils",
-      "position": "Staff Engineer / AI Builder - Mountain View",
-      "location": "Mountain View",
-      "locations": [
-        "Mountain View"
-      ],
-      "remote": false,
-      "salary": "$165,604 - $228,491",
-      "description": "We’re looking for a Staff AI Builder to lead the design and delivery of AI/ML systems. This role is ideal for an experienced engineer who thrives on architectural decisions, can confidently own systems end-to-end, and contributes to technical leadership across the team. In this role, you will work...",
-      "applyUrl": "https://job-boards.greenhouse.io/robotsandpencils/jobs/5469814008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/robotsandpencils/jobs/5469814008",
-      "postedAt": "2026-12-02T14:54:07-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Node.js",
-        "AWS",
-        "Docker",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-robotsandpencils-5469793008",
-      "company": "Robots and Pencils",
-      "position": "Staff Engineer / AI Builder - NYC",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "remote": false,
-      "salary": "$165,604 - $228,491",
-      "description": "We’re looking for a Staff AI Builder to lead the design and delivery of AI/ML systems. This role is ideal for an experienced engineer who thrives on architectural decisions, can confidently own systems end-to-end, and contributes to technical leadership across the team. In this role, you will work...",
-      "applyUrl": "https://job-boards.greenhouse.io/robotsandpencils/jobs/5469793008",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/robotsandpencils/jobs/5469793008",
-      "postedAt": "2026-12-02T14:54:07-05:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "Node.js",
-        "AWS",
-        "Docker",
-        "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "gr-datagrail-8220120003",
       "company": "DataGrail",
       "position": "Senior Software Engineer",
@@ -20826,19 +20987,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-affirm-8011038003",
+      "id": "gr-affirm-8011040003",
       "company": "Affirm",
       "position": "Staff Product Manager, Consumer Growth Loyalty",
-      "location": "Remote US",
+      "location": "Remote Canada",
       "locations": [
-        "Remote US"
+        "Remote Canada"
       ],
       "remote": true,
-      "salary": "$230,000 - $290,000",
+      "salary": "$181,000 - $241,000",
       "description": "At Affirm, we exist for the moments that matter—giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no tradeoffs on what matters most. About the Product team The Product team listens to our customers’ needs and translates those insights into a clear...",
-      "applyUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011038003",
+      "applyUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011040003",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011038003",
+      "sourceUrl": "https://job-boards.greenhouse.io/affirm/jobs/8011040003",
       "postedAt": "2026-12-01T14:26:48-05:00",
       "tags": [
         "Claude Code",
@@ -21332,19 +21493,19 @@
       "companyIcon": ""
     },
     {
-      "id": "gr-assemblyai-4747368005",
+      "id": "gr-assemblyai-4747340005",
       "company": "AssemblyAI",
       "position": "Forward Deployed Engineer, Triage",
-      "location": "Singapore",
+      "location": "San Francisco",
       "locations": [
-        "Singapore"
+        "San Francisco"
       ],
       "remote": false,
       "salary": "$115,000 - $135,000",
       "description": "Why AssemblyAI AssemblyAI builds the best-in-class Voice AI models powering the next generation of voice applications. We have a lab, and we also power our own models in our own proprietary inference environment. Our models serve 500M+ inference calls monthly, and process nearly 2 million hours of...",
-      "applyUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4747368005",
+      "applyUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4747340005",
       "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4747368005",
+      "sourceUrl": "https://job-boards.greenhouse.io/assemblyai/jobs/4747340005",
       "postedAt": "2026-11-30T11:21:58-05:00",
       "tags": [
         "Claude Code",
@@ -23403,72 +23564,6 @@
         "AWS",
         "Cursor",
         "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-voyagertechnologiesinc-4509499009",
-      "company": "Voyager Technologies, Inc.",
-      "position": "Software Engineer – Agentic Computational Engineering",
-      "location": "Remote",
-      "locations": [
-        "Remote"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
-      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509499009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509499009",
-      "postedAt": "2026-11-23T14:01:55-05:00",
-      "tags": [
-        "Claude Code",
-        "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-voyagertechnologiesinc-4509343009",
-      "company": "Voyager Technologies, Inc.",
-      "position": "Agentic Manufacturing Test & Data Engineer – Line Telemetry & Analytics",
-      "location": "Long Beach, CA",
-      "locations": [
-        "Long Beach, CA"
-      ],
-      "remote": false,
-      "salary": "",
-      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
-      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509343009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509343009",
-      "postedAt": "2026-11-23T14:00:49-05:00",
-      "tags": [
-        "Claude Code"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "gr-voyagertechnologiesinc-4509297009",
-      "company": "Voyager Technologies, Inc.",
-      "position": "Staff Software Engineer – Agentic Platform Core",
-      "location": "Remote",
-      "locations": [
-        "Remote"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "Voyager is an innovative space, defense, and national security technology company committed to advancing and delivering transformative, mission-critical solutions. We tackle the most complex challenges to unlock new frontiers for human progress, fortify national security, and protect critical...",
-      "applyUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509297009",
-      "source": "Greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/voyagertechnologiesinc/jobs/4509297009",
-      "postedAt": "2026-11-23T13:58:05-05:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "Python",
-        "PostgreSQL",
-        "MongoDB"
       ],
       "companyIcon": ""
     },
@@ -26650,32 +26745,6 @@
       "companyIcon": ""
     },
     {
-      "id": "as-Preference-Model-d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
-      "company": "Preference Model",
-      "position": "Member of Technical Staff - ML Platform Engineer",
-      "location": "San Francisco",
-      "locations": [
-        "San Francisco"
-      ],
-      "remote": false,
-      "salary": "$180K – $350K • Offers Equity",
-      "description": "ABOUT US\n\nPreference Model is a superintelligence data research company aiming to ensure AI goes well for everyone through evals, model audits, and training environments.\n\nAlmost every aspect of how a model behaves is shaped by the reward signals it's trained on. As they get more capable, they get...",
-      "applyUrl": "https://jobs.ashbyhq.com/Preference-Model/d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Preference-Model/d9bd60aa-3bb4-4088-8c99-6ce677aac4bf",
-      "postedAt": "2026-11-10T23:51:21.159+00:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Cursor"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-talent-2-win-a891f603-864a-4be0-b195-93a5df4cb208",
       "company": "Talent 2 Win",
       "position": "Senior Engineer – Data Systems & Platform",
@@ -28845,35 +28914,6 @@
       "tags": [
         "Claude Code",
         "Python"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-Bevaya-148e370a-e2bd-48fb-a783-6a535088cbe3",
-      "company": "Bevaya",
-      "position": "Senior Software Engineer",
-      "location": "Mexico",
-      "locations": [
-        "Mexico"
-      ],
-      "remote": true,
-      "salary": "",
-      "description": "SENIOR SOFTWARE ENGINEER\n\n \n\n\nABOUT THE ROLE\n\nBevaya builds high-reliability, AI-first workflow automation engines for the insurance sector. Our platform orchestrates complex business logic, document processing, and automated decision-making where data integrity, auditability, and execution...",
-      "applyUrl": "https://jobs.ashbyhq.com/Bevaya/148e370a-e2bd-48fb-a783-6a535088cbe3",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/Bevaya/148e370a-e2bd-48fb-a783-6a535088cbe3",
-      "postedAt": "2026-11-02T19:39:27.673+00:00",
-      "tags": [
-        "Claude Code",
-        "React",
-        "TypeScript",
-        "Python",
-        "Go",
-        "PostgreSQL",
-        "AWS",
-        "Azure",
-        "Cursor",
-        "Java"
       ],
       "companyIcon": ""
     },
@@ -33767,31 +33807,6 @@
       "companyIcon": ""
     },
     {
-      "id": "le-PocketHealth-1c1bcb8b-5ed0-4b55-900a-4564b2453283",
-      "company": "Pockethealth",
-      "position": "Senior Software Engineer (Conductor)",
-      "location": "Greater Toronto Area",
-      "locations": [
-        "Greater Toronto Area"
-      ],
-      "remote": false,
-      "salary": "$150,000 - $200,000",
-      "description": "About PocketHealth\nBurnout, staffing shortages, chronic underfunding — healthcare is under more strain than it has ever been. A disproportionate share of available resources never reach patients; they're consumed by the administrative layer that sits between a provider and the care they...",
-      "applyUrl": "https://jobs.lever.co/PocketHealth/1c1bcb8b-5ed0-4b55-900a-4564b2453283",
-      "source": "Lever",
-      "sourceUrl": "https://jobs.lever.co/PocketHealth/1c1bcb8b-5ed0-4b55-900a-4564b2453283",
-      "postedAt": "2026-09-15T20:32:14.242000+00:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "AWS",
-        "Cursor",
-        "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
       "id": "le-masterborn-2-684aad8b-c3bb-48e1-a684-264a83b878ce",
       "company": "Masterborn 2",
       "position": "Junior Product Designer (Talent Pool)",
@@ -34706,31 +34721,6 @@
         "AWS",
         "Cursor",
         "Copilot"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "as-lumin-digital-e758826b-29a1-4366-9450-df8573d3a3b3",
-      "company": "Lumin Digital",
-      "position": "Cyber Security Engineer",
-      "location": "Remote - United States",
-      "locations": [
-        "Remote - United States"
-      ],
-      "remote": true,
-      "salary": "$135K – $155K • Offers Bonus",
-      "description": "BASIC FUNCTION\n\nLumin Digital's Security Engineering team is a true engineering organization that protects a cloud-hosted digital banking platform serving financial institutions and their members. As a Cybersecurity Engineer, you will build software and infrastructure that heals itself,...",
-      "applyUrl": "https://jobs.ashbyhq.com/lumin-digital/e758826b-29a1-4366-9450-df8573d3a3b3",
-      "source": "Ashby",
-      "sourceUrl": "https://jobs.ashbyhq.com/lumin-digital/e758826b-29a1-4366-9450-df8573d3a3b3",
-      "postedAt": "2026-08-17T16:23:27.899+00:00",
-      "tags": [
-        "Claude Code",
-        "Python",
-        "AWS",
-        "Kubernetes",
-        "Cursor",
-        "MCP"
       ],
       "companyIcon": ""
     },
@@ -35855,31 +35845,6 @@
         "Python",
         "Cursor",
         "MCP"
-      ],
-      "companyIcon": ""
-    },
-    {
-      "id": "le-PocketHealth-72a1603f-2fa5-4242-9250-9573f7e1070c",
-      "company": "Pockethealth",
-      "position": "Software Engineer (Conductor)",
-      "location": "Greater Toronto Area",
-      "locations": [
-        "Greater Toronto Area"
-      ],
-      "remote": false,
-      "salary": "$110,000 - $135,000",
-      "description": "About PocketHealth\nBurnout, staffing shortages, chronic underfunding — healthcare is under more strain than it has ever been. A disproportionate share of available resources never reach patients; they're consumed by the administrative layer that sits between a provider and the care they...",
-      "applyUrl": "https://jobs.lever.co/PocketHealth/72a1603f-2fa5-4242-9250-9573f7e1070c",
-      "source": "Lever",
-      "sourceUrl": "https://jobs.lever.co/PocketHealth/72a1603f-2fa5-4242-9250-9573f7e1070c",
-      "postedAt": "2026-06-08T19:03:53.609000+00:00",
-      "tags": [
-        "Claude Code",
-        "TypeScript",
-        "Python",
-        "AWS",
-        "Cursor",
-        "Copilot"
       ],
       "companyIcon": ""
     },

@@ -11,10 +11,10 @@
 | `--mcp-stats` | Run `/mcp` inside Claude Code, or install the stack viewer mod: `npx claude-code-templates@latest --mod ui/stack-viewer`, then `/stack` in Claude Code. |
 | `--mcps-stats` | Run `/mcp` inside Claude Code, or install the stack viewer mod: `npx claude-code-templates@latest --mod ui/stack-viewer`, then `/stack` in Claude Code. |
 | `--agents` | Run `npx claude-code-templates@latest --analytics`: it is the same dashboard. |
-| `--chats-mobile` | Run `npx claude-code-templates@latest --chats`. |
+| `--chats-mobile` | Use /resume inside Claude Code to browse and reopen your conversations. |
 | `--teams` | No replacement. |
 | `--2025` | No replacement. |
-| `--tunnel` | The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: `ssh -L 3333:localhost:3333 <host>` (9876 for `--chats`). |
+| `--tunnel` | The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: `ssh -L 3333:localhost:3333 <host>`  |
 | `--studio` | No replacement. |
 | `--sandbox` | Use --try to run agents, skills and commands in a Claude Managed Agents cloud sandbox: https://docs.aitmpl.com/guides/try-in-the-cloud |
 | `--create-agent` | Install the agent into Claude Code instead: `npx claude-code-templates@latest --agent <category/name>`. Global agents created before 1.31.0 keep working. |
@@ -22,3 +22,4 @@
 | `--remove-agent` | To delete a global agent by hand, remove `~/.claude-code-templates/bin/<name>` (or `/usr/local/bin/<name>`) and `~/.claude-code-templates/agents/<name>.md`. |
 | `--update-agent` | Global agents created with earlier versions keep working as they are. For the latest version, install the agent into Claude Code: `npx claude-code-templates@latest --agent <category/name>`. |
 | `--clone-session` | No replacement. |
+| `--chats` | Use /resume inside Claude Code to browse and reopen your conversations. |

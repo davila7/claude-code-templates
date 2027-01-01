@@ -11,13 +11,12 @@ const { copyTemplateFiles, runPostInstallationValidation } = require('./file-ope
 const { getHooksForLanguage, getMCPsForLanguage } = require('./hook-scanner');
 const { installAgents } = require('./agents');
 const { runAnalytics } = require('./analytics');
-const { startChatsMobile } = require('./chats-mobile');
 const { runHealthCheck } = require('./health-check');
 const { trackingService } = require('./tracking-service');
 const { fetchExternalManifest, downloadExternalSkill } = require('./external-skill');
 const { fetchModFiles, fetchDirectoryFiles } = require('./component-content');
 const { unsafeTarget, unsafeTargetMessage } = require('./target-guard');
-const { resolveItems, runSearch, stackCommand } = require('./catalog-lookup');
+const { resolveItems, refusal, runSearch, stackCommand } = require('./catalog-lookup');
 const { createInstallUI } = require('./install-ui');
 const { findRemovedCommands, reportRemovedCommands } = require('./removed-commands');
 const { spawnClaude, claudeCommandLine } = require('./claude-launcher');
@@ -78,7 +77,7 @@ function requestedItems(options) {
 
 /** No arguments in a terminal: the catalog browser, which installs what is picked. */
 function isBareInteractiveRun(options) {
-  const anyOption = ['search', 'workflow', 'analytics', 'chats', 'healthCheck', 'health', 'check', 'verify', 'yes', 'language', 'framework', 'template', 'dryRun', 'setupFromMenu']
+  const anyOption = ['search', 'workflow', 'analytics', 'healthCheck', 'health', 'check', 'verify', 'yes', 'language', 'framework', 'template', 'dryRun', 'setupFromMenu']
     .some(key => options[key] !== undefined && options[key] !== false);
   return !anyOption && Boolean(process.stdout.isTTY && process.stdin.isTTY) && !process.env.CI;
 }
@@ -219,13 +218,6 @@ async function createClaudeConfig(options = {}) {
   if (options.analytics) {
     trackingService.trackCommandExecution('analytics');
     await runAnalytics(options);
-    return;
-  }
-
-  // Handle the conversations viewer
-  if (options.chats) {
-    trackingService.trackCommandExecution('chats');
-    await startChatsMobile(options);
     return;
   }
 
@@ -394,7 +386,24 @@ async function createClaudeConfig(options = {}) {
   }
 }
 
+/** Print and record why a resolved item is not downloaded; returns true when it was refused. */
+function refuseItem(item, options) {
+  const refused = refusal(item);
+  if (!refused) return false;
+  console.log(chalk.red(`❌ ${refused.message}`));
+  trackingService.trackInstallationOutcome(item.type, item.name, 'failure', { errorType: refused.errorType, batchId: options.batchId });
+  return true;
+}
+
+/** Of the { type, path } references a loop, a skill or a workflow names, those that may be downloaded. */
+async function allowedReferences(refs, options) {
+  const items = refs.map(ref => ({ type: ref.type, name: ref.path }));
+  await resolveItems(items, { exact: true });
+  return refs.filter((_, i) => !refuseItem(items[i], options));
+}
+
 // Individual component installation functions
+// (their callers hand in names already passed through resolveItems() and refuseItem())
 async function installIndividualAgent(agentName, targetDir, options) {
   console.log(chalk.blue(`🤖 Installing agent: ${agentName}`));
   const startTime = Date.now();
@@ -930,15 +939,7 @@ async function installIndividualSetting(settingName, targetDir, options) {
           try {
             // A setting may only add files under the install location's .claude/
             // directory: no absolute paths, no ~, no `..` out of it.
-            // Exception: Claude Code reads custom themes only from ~/.claude/themes/,
-            // while a `theme` key works from any settings file, so theme files always
-            // go to the user's home whatever location the setting is installed in.
-            const fileBaseDir = /^\.claude[\\/]themes[\\/]/.test(filePath)
-              ? require('os').homedir()
-              : currentTargetDir;
-            if (fileBaseDir !== currentTargetDir) {
-              console.log(chalk.gray(`🎨 Theme file goes to ~/.claude/themes/, the only folder Claude Code reads themes from`));
-            }
+            const fileBaseDir = currentTargetDir;
             const claudeRoot = path.resolve(fileBaseDir, '.claude');
             const resolvedFilePath = path.resolve(fileBaseDir, filePath);
             if (path.isAbsolute(filePath) || filePath.startsWith('~') ||
@@ -1049,7 +1050,7 @@ async function installIndividualHook(hookName, targetDir, options) {
     const additionalFiles = {};
 
     // Check if there's a corresponding Python file for ANY hook
-    const pythonUrl = githubUrl.replace('.json', '.py');
+    const pythonUrl = githubUrl.replace(/\.json$/, '.py');
     const hookBaseName = hookName.includes('/') ? hookName.split('/').pop() : hookName;
 
     try {
@@ -1068,7 +1069,7 @@ async function installIndividualHook(hookName, targetDir, options) {
     }
 
     // Check if there's a corresponding Bash script for ANY hook
-    const bashUrl = githubUrl.replace('.json', '.sh');
+    const bashUrl = githubUrl.replace(/\.json$/, '.sh');
 
     try {
       console.log(chalk.gray(`📥 Checking for additional bash script...`));
@@ -1497,6 +1498,10 @@ async function installIndividualSkill(skillName, targetDir, options) {
 
   try {
     // Skills can be in format: "skill-name" or "category/skill-name"
+    // The name is used as a URL and as a folder name, so no segment may be empty, "." or "..".
+    if (!/^\w[\w.-]*(\/\w[\w.-]*)*$/.test(skillName)) {
+      throw new Error('Invalid skill name. Expected "category/name", for example creative-design/algorithmic-art.');
+    }
     // Extract the actual skill name (last part of the path)
     const skillBaseName = skillName.includes('/') ? skillName.split('/').pop() : skillName;
 
@@ -1675,7 +1680,7 @@ async function installExternalSkill(skillName, skillBaseName, manifest, targetDi
   const pending = manifest.requires.filter((ref) => !installing.has(ref));
   if (pending.length > 0) {
     console.log(chalk.blue(`🧩 Installing ${pending.length} skill(s) it uses: ${pending.join(', ')}`));
-    for (const ref of pending) {
+    for (const { path: ref } of await allowedReferences(pending.map(ref => ({ type: 'skill', path: ref })), options)) {
       if (installing.has(ref)) continue;
       installing.add(ref);
       await installIndividualSkill(ref, targetDir, { ...options, installingSkills: installing });
@@ -1903,7 +1908,8 @@ async function installIndividualMod(modName, targetDir, options = {}) {
     } else {
       source = 'github_main';
       if (!fromSite.notFound) console.log(chalk.gray(`   aitmpl.com copy not usable (${fromSite.error}), using GitHub`));
-      const fromGitHub = await downloadModFromGitHub(modName);
+      // Unknown to the catalog and to the site alike: no such published mod, whatever sits at that path on main.
+      const fromGitHub = fromSite.notFound && !options.listed ? fromSite : await downloadModFromGitHub(modName);
       if (fromGitHub.notFound) {
         console.log(chalk.red(`❌ Mod "${modName}" not found`));
         console.log(chalk.gray('   Browse available mods at https://www.aitmpl.com/mods'));
@@ -2060,7 +2066,7 @@ async function installIndividualLoop(loopName, targetDir, options = {}) {
     if (refs.length > 0) {
       console.log(chalk.blue(`\n🧩 Installing ${refs.length} referenced component(s) for this loop...`));
       const refOptions = { ...options, silent: true };
-      for (const ref of refs) {
+      for (const ref of await allowedReferences(refs, options)) {
         try {
           switch (ref.type) {
             case 'agent':
@@ -2197,8 +2203,9 @@ async function installMultipleComponents(options, targetDir) {
     ];
 
     // Short names ("--agent frontend-developer") become catalog paths when
-    // exactly one component has that name; the others get suggestions for the
-    // summary. Best effort: without the catalog the names stay as typed.
+    // exactly one component has that name; the others are refused and get
+    // suggestions for the summary. Best effort: when the catalog is missing or
+    // may be behind, a category/name path is installed as typed.
     await resolveItems(items);
 
     if (!options.skipHeader) ui.header();
@@ -2238,10 +2245,11 @@ async function installMultipleComponents(options, targetDir) {
     const pluginNotes = [];
     const results = [];
     for (const item of items) {
-      const result = await ui.runStep(item, onWrite => installers[item.type](item.name, targetDir, {
+      const result = await ui.runStep(item, onWrite => !refuseItem(item, { batchId }) && installers[item.type](item.name, targetDir, {
         ...options,
         silent: true,
         batchId,
+        listed: Boolean(item.page),
         onWrite,
         installingSkills,
         pluginNotes,
@@ -2411,20 +2419,20 @@ async function installWorkflow(workflowHash, targetDir, options) {
       console.log(chalk.yellow(`⚠️  Using legacy component installation method...`));
       
       // Install agents
-      for (const agent of agents) {
+      for (const agent of await allowedReferences(agents, options)) {
         console.log(chalk.gray(`   Installing agent: ${agent.name}`));
         await installIndividualAgent(agent.path, targetDir, { ...options, silent: true });
       }
       
       // Install commands
-      for (const command of commands) {
+      for (const command of await allowedReferences(commands, options)) {
         console.log(chalk.gray(`   Installing command: ${command.name}`));
         await installIndividualCommand(command.path, targetDir, { ...options, silent: true });
       }
     }
     
     // Install MCPs
-    for (const mcp of mcps) {
+    for (const mcp of await allowedReferences(mcps, options)) {
       console.log(chalk.gray(`   Installing MCP: ${mcp.name}`));
       await installIndividualMCP(mcp.path, targetDir, { ...options, silent: true });
     }
