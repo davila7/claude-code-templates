@@ -1,9 +1,37 @@
 {
   "mcpServers": {
     "infron-docs": {
-      "description": "Search Infron's API guides and retrieve pages on model IDs, provider routing and usage fields. Queries and page requests go to GitBook. The separate sendFeedback tool submits feedback to the documentation team. Hosted HTTP, no local executable. Search and reading need no key. Keep credentials out of queries and feedback.",
+      "description": "Search Infron API guides on model IDs, routing and usage. This hosted HTTP server runs no local command and needs no key to search or read pages. GitBook receives searches, page requests and question text. The sendFeedback tool submits reports to the documentation team. Keep credentials out of all inputs.",
       "type": "http",
       "url": "https://infronai.gitbook.io/docs/~gitbook/mcp"
     }
+  },
+  "mcpTools": {
+    "infron-docs": [
+      {
+        "name": "searchDocumentation",
+        "title": "Search documentation",
+        "description": "Searches Infron API documentation for guides, examples and references.",
+        "readOnly": true
+      },
+      {
+        "name": "getPage",
+        "title": "Get page content",
+        "description": "Retrieves a documentation page as Markdown, or a section if the URL has an anchor.",
+        "readOnly": true
+      },
+      {
+        "name": "askQuestion",
+        "title": "Ask a question",
+        "description": "Sends a question to GitBook and returns a synthesized answer with links to the source pages.",
+        "readOnly": true
+      },
+      {
+        "name": "sendFeedback",
+        "title": "Send feedback",
+        "description": "Submits a documentation issue to the Infron team via GitBook.",
+        "readOnly": false
+      }
+    ]
   }
 }
