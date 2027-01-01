@@ -5,8 +5,8 @@
  *
  * The catalog keeps them under cli-tool/components/ade/{ade}/{name}/, one
  * directory per plugin, with a plugin.json manifest, a README.md and the
- * plugin's own files. The category is the ADE the plugin is for. Only Rex
- * (Superlogical's terminal) has a plugin system today:
+ * plugin's own files. Rex plugins are Lua blocks; Orca plugins are installed
+ * through Orca's CLI from a stable local folder:
  *
  *   rex/{name}/plugin.json   { name, description, module, minServer, blockTypes, ... }
  *   rex/{name}/init.lua      the block plugin (rex.block_type + rex.tui)
@@ -34,6 +34,7 @@ const ADES = {
     docs: 'https://www.superlogical.com/rex/docs',
     defaultMinServer: '1.1.0',
   },
+  orca: { label: 'Orca', docs: 'https://www.onorca.dev' },
 };
 
 // "ade/name", kebab-case: the string becomes a URL and a directory name.
@@ -71,6 +72,14 @@ function checkManifest(files, ref) {
   try { manifest = JSON.parse(files['plugin.json']); } catch (e) { return { error: `plugin.json: ${e.message}` }; }
   if (manifest.name !== ref.name) return { error: `plugin.json name "${manifest.name}" differs from the directory "${ref.name}"` };
   if (manifest.ade && manifest.ade !== ref.ade) return { error: `plugin.json is for "${manifest.ade}", not "${ref.ade}"` };
+  if (ref.ade === 'orca') {
+    if (!files['orca-plugin.json']) return { error: 'orca-plugin.json missing: not an Orca plugin directory' };
+    let orcaManifest;
+    try { orcaManifest = JSON.parse(files['orca-plugin.json']); } catch (e) { return { error: `orca-plugin.json: ${e.message}` }; }
+    if (!orcaManifest || typeof orcaManifest !== 'object' || Array.isArray(orcaManifest)) return { error: 'orca-plugin.json must be an object' };
+    if (orcaManifest.id !== manifest.name) return { error: `orca-plugin.json id "${orcaManifest.id}" differs from plugin.json name "${manifest.name}"` };
+    return { manifest };
+  }
   const module = manifest.module || ref.name;
   if (!MODULE_RE.test(module)) return { error: `plugin.json module "${module}" is not a valid Lua module name` };
   if (ref.ade === 'rex' && !files['init.lua']) return { error: 'init.lua missing: Rex loads <module>/init.lua' };
@@ -218,6 +227,33 @@ function run(cmd, args, timeoutMs) {
   });
 }
 
+function orcaCandidates(env, platform) {
+  return [...new Set([env.ORCA_BIN, env.ORCA_CLI_COMMAND, platform === 'linux' ? 'orca-ide' : 'orca',
+    ...(platform === 'darwin' ? ['/Applications/Orca.app/Contents/Resources/bin/orca'] : [])].filter(Boolean))];
+}
+
+async function findOrca(env = process.env, { platform = process.platform, runCmd = run } = {}) {
+  for (const candidate of orcaCandidates(env, platform)) {
+    const result = await runCmd(candidate, ['--version'], VERSION_TIMEOUT_MS);
+    if (result.code === 0) return candidate;
+  }
+  return null;
+}
+
+function orcaFailure(res, bin, pluginDir) {
+  let text = (res.stderr || res.stdout || res.error || `Orca plugin install failed (${res.code})`).trim();
+  let data;
+  try {
+    const output = JSON.parse(res.stdout || '');
+    text = output.error?.message || output.message || text;
+    data = output.error?.data || output.data;
+  } catch {}
+  if (res.code === 3 && data?.approvalFingerprint) {
+    text += `\nRun: ${bin} plugin install "${pluginDir}" --approve ${data.approvalFingerprint}`;
+  }
+  return text;
+}
+
 function compareVersions(a, b) {
   if (!a && !b) return 0;
   if (!a) return -1;
@@ -318,12 +354,40 @@ function rexTooOld(found, minServer, pluginName) {
  * Install one plugin from already downloaded files.
  * Returns { ok, written, initChanged, reload, notes } or throws.
  */
-async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex, open } = {}) {
+async function installAdePlugin(ref, files, { env = process.env, log = () => {}, onWrite, rex, open, orcaRun, orcaFind, platform = process.platform, home = os.homedir() } = {}) {
   const checked = checkManifest(files, ref);
   if (checked.error) throw new Error(checked.error);
   const manifest = checked.manifest;
   const ade = ADES[ref.ade];
   const notes = [];
+
+  if (ref.ade === 'orca') {
+    // shortcut: content plugins only (execution "data"); plugins that run code need Orca's --approve step, add it when the catalog accepts them
+    const runCmd = orcaRun || run;
+    const bin = orcaFind ? await orcaFind(env, platform, runCmd) : await findOrca(env, { platform, runCmd });
+    if (!bin) throw new Error('Orca CLI not found. Set ORCA_BIN or ORCA_CLI_COMMAND, or install Orca.');
+    const pluginDir = path.join(home, '.claude-code-templates', 'ade', 'orca', manifest.name);
+    const pluginFiles = Object.entries(files).map(([rel, text]) => {
+      const full = path.join(pluginDir, rel);
+      if (!full.startsWith(pluginDir + path.sep)) throw new Error(`refusing to write outside the plugin directory: ${rel}`);
+      return [full, text];
+    });
+    await fs.rm(pluginDir, { recursive: true, force: true });
+    for (const [full, text] of pluginFiles) {
+      await fs.mkdir(path.dirname(full), { recursive: true });
+      await fs.writeFile(full, text, 'utf8');
+      onWrite?.(full);
+    }
+    const res = await runCmd(bin, ['plugin', 'install', pluginDir, '--json'], 60 * 1000);
+    if (res.code !== 0) throw new Error(orcaFailure(res, bin, pluginDir));
+    let output;
+    try { output = JSON.parse(res.stdout); } catch { throw new Error((res.stderr || res.stdout || 'Orca returned invalid JSON').trim()); }
+    const key = output.result?.pluginKey || `local.${manifest.name}`;
+    const approval = output.result?.approval;
+    const themeTitle = JSON.parse(files['orca-plugin.json']).contributes?.themes?.[0]?.title;
+    log({ pluginDir, written: Object.keys(files) });
+    return { ok: true, manifest, pluginDir, written: Object.keys(files), notes: themeTitle ? [`Choose "${themeTitle}" in the theme settings of Orca.`] : [], pluginKey: key, approval };
+  }
 
   const minServer = parseRexVersion(manifest.minServer || ade.defaultMinServer);
   const found = rex === undefined ? await findRex(env) : rex;
@@ -412,6 +476,8 @@ module.exports = {
   compareVersions,
   compareRexBuilds,
   findRex,
+  findOrca,
+  orcaCandidates,
   rexTooOld,
   installAdePlugin,
 };

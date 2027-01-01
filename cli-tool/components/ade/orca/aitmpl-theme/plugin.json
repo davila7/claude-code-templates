@@ -1,0 +1,17 @@
+{
+  "name": "aitmpl-theme",
+  "version": "0.1.0",
+  "description": "A dark Orca app theme using the aitmpl.com palette.",
+  "ade": "orca",
+  "author": {
+    "name": "Victor Galvez",
+    "url": "https://github.com/victorgalvez56"
+  },
+  "license": "MIT",
+  "keywords": [
+    "orca",
+    "theme",
+    "dark",
+    "aitmpl"
+  ]
+}

@@ -2007,7 +2007,9 @@ async function installIndividualAde(adeRef, targetDir, options = {}) {
     const result = await ade.installAdePlugin(ref, files, { onWrite: options.onWrite });
     if (!options.silent) console.log(chalk.green(`✅ ${ade.ADES[ref.ade].label} plugin "${name}" installed`));
     console.log(chalk.cyan(`📁 ${result.pluginDir}  (${result.written.length} files)`));
-    console.log(chalk.gray(result.initChanged ? `   Added ${ade.pluginLine(result.manifest.name, result.manifest.module)} to ${result.initFile}` : `   ${result.initFile} already declares it`));
+    if (result.initFile) {
+      console.log(chalk.gray(result.initChanged ? `   Added ${ade.pluginLine(result.manifest.name, result.manifest.module)} to ${result.initFile}` : `   ${result.initFile} already declares it`));
+    }
     for (const note of result.notes) {
       if (options.pluginNotes) options.pluginNotes.push(note);
       else console.log(chalk.gray(`   ${note}`));

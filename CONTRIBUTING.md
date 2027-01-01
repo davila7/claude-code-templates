@@ -307,6 +307,8 @@ python3 scripts/ade_rex_smoke.py --rex rex cli-tool/components/ade/rex/{name}   
 
 On the PR, **ADE Plugin Validate** runs both and comments the result, with a list of the lines a maintainer will read closely. ADE plugins always get a maintainer's manual review because they run code on the user's machine.
 
+Orca content plugins go in `cli-tool/components/ade/orca/{name}/` with `plugin.json`, `orca-plugin.json`, contributed JSON files and `README.md`. Only plugins with `execution: "data"` are accepted. Validate locally with `orca plugin validate cli-tool/components/ade/orca/{name} --json`; the catalog validator does not need the Orca CLI.
+
 ### 🔁 Adding Loops
 
 Loops are autonomous workflows (goal + interval + stop condition) under `cli-tool/components/loops/{category}/{name}.md`. They may reference other catalog components, which are installed with the loop, so every referenced component must already exist in the catalog.
