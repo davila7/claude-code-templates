@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "suzhe-ai-pricing": {
+      "description": "Free, zero-auth, read-only open-source MCP server (MIT code / CC BY 4.0 data) for Claude Code: compares live 17-model LLM API token rates (including GPT-6.3 Astra >272K 2x context cliffs and Claude 5.6 21.74% prompt-cache breakevens), subscription plans, 15-min service status, and 28 provider/CLI error code diagnostics. No API key or account required. Source: https://github.com/suzhe-ai/ai-pricing-mcp",
+      "type": "http",
+      "url": "https://suzhe.ai/mcp"
+    }
+  }
+}
