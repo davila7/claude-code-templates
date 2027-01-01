@@ -258,7 +258,7 @@ function SaveButton({ componentType, componentPath, componentName, componentCate
     return (
       <button
         onClick={(e) => { e.stopPropagation(); signInToSave(); }}
-        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 hover:text-white hover:bg-white/10 transition-all"
+        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-white hover:bg-white/10 transition-all"
         title="Sign in to save"
       >
         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -279,7 +279,7 @@ function SaveButton({ componentType, componentPath, componentName, componentCate
         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-all ${
           isSaved
             ? 'text-blue-400'
-            : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 hover:text-white hover:bg-white/10'
+            : 'text-[var(--color-text-tertiary)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-white hover:bg-white/10'
         }`}
         title={isSaved ? 'Saved to collection' : 'Save to collection'}
       >

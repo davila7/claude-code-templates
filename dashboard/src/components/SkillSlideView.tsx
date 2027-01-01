@@ -196,7 +196,7 @@ export default function SkillSlideView({ content, skillName }: SkillSlideViewPro
   return (
     <div
       ref={containerRef}
-      className={`flex flex-col ${isFullscreen ? 'bg-[#0d0d0f] h-screen' : ''}`}
+      className={`flex flex-col ${isFullscreen ? 'bg-[var(--color-surface-0)] h-screen' : ''}`}
     >
       {/* Slide area */}
       <div className={`relative bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-xl overflow-hidden flex flex-col ${isFullscreen ? 'flex-1 rounded-none border-0' : ''}`}>

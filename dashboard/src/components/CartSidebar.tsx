@@ -323,7 +323,7 @@ export default function CartSidebar() {
                           {/* Remove */}
                           <button
                             onClick={() => removeItem(item.path, type)}
-                            className="opacity-0 group-hover:opacity-100 p-1.5 rounded-md hover:bg-red-400/10 text-[var(--color-text-tertiary)] hover:text-red-400 transition-all shrink-0"
+                            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1.5 rounded-md hover:bg-red-400/10 text-[var(--color-text-tertiary)] hover:text-red-400 transition-all shrink-0"
                             title="Remove from stack"
                             aria-label={`Remove ${formatName(item.name)}`}
                           >
