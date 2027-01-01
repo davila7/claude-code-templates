@@ -1,0 +1,271 @@
+{
+  "mcpServers": {
+    "mindthread": {
+      "description": "MindThread's hosted MCP server for Meta Threads. It lets an agent list your connected Threads accounts, draft posts in each account's voice and publish or schedule text, image, carousel and video posts through Meta's official Threads API. It also manages the posting queue, reviews and sends drafted replies from keyword monitoring (cloud patrol), and reads account insights. Sign in with your MindThread account in the browser on first use (OAuth; run /mcp in Claude Code); there is no key to paste. Publishing and replies act on your Threads account. Each permission of a connection can be allow, ask or deny, and with ask the action waits until you confirm it on mindthread.tw. By default a new API key asks before an immediate post, but posts scheduled 30 minutes or more ahead are queued without asking; get_me shows your connection's permissions. Cloud patrol is off by default; when on, it replies from your account to fresh Threads posts that match your keywords, and each reply can wait for your review. Drafts are generated with Google Gemini, building brand material fetches up to 8 pages of your own website, and the post text, images and settings you send are stored by MindThread. Free plan with a daily call limit; paid plans raise it. An independent service, not made by or affiliated with Meta. Docs: https://mindthread.tw/developers",
+      "type": "http",
+      "url": "https://mindthread.tw/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "mindthread": [
+      {
+        "name": "get_me",
+        "title": "My plan and key",
+        "description": "Returns the current plan, this connection's permissions (allow, ask or deny for each), remaining daily calls and the connected accounts.",
+        "readOnly": true
+      },
+      {
+        "name": "list_accounts",
+        "title": "List connected accounts",
+        "description": "Lists the Threads accounts connected to this MindThread member, with the id to pass as account_id to every other tool.",
+        "readOnly": true
+      },
+      {
+        "name": "get_material",
+        "title": "Get brand material",
+        "description": "Returns the account's material digest (who the brand is, what it sells, claims, experiences, FAQ, sourced numbers, voice) that every generation path appends to the persona.",
+        "readOnly": true
+      },
+      {
+        "name": "build_material",
+        "title": "Build brand material",
+        "description": "Builds or rebuilds the account's brand material from up to 8 pages of the brand's own website, optional notes and the account's top posts.",
+        "readOnly": false
+      },
+      {
+        "name": "get_account_settings",
+        "title": "Get account settings",
+        "description": "Returns one account's persona, posting times, review-before-publish, auto-reply, content rules and guardrail status.",
+        "readOnly": true
+      },
+      {
+        "name": "update_account_settings",
+        "title": "Update account settings",
+        "description": "Changes an account's persona, posting times, review-before-publish, auto-reply, random schedule and content rules (length, banned phrases, allowed facts, hashtag and call-to-action limits).",
+        "readOnly": false
+      },
+      {
+        "name": "list_guardrail_changes",
+        "title": "Guardrail change history",
+        "description": "Lists an account's guardrail revisions, newest first (limit 1 to 50, default 20; before for the next page).",
+        "readOnly": true
+      },
+      {
+        "name": "list_account_settings",
+        "title": "List account settings (bulk)",
+        "description": "Lists every connected Threads account with its bulk settings (run mode, auto-posting, review before publish, posting times, time zone, content language, auto-reply limits) and status warnings.",
+        "readOnly": true
+      },
+      {
+        "name": "preview_account_settings",
+        "title": "Preview bulk settings changes",
+        "description": "Shows what a batch of settings changes would do, with current and new values, warnings and row errors, and writes nothing.",
+        "readOnly": true
+      },
+      {
+        "name": "apply_account_settings",
+        "title": "Apply bulk settings changes",
+        "description": "Writes a batch of settings changes to up to 100 accounts and returns a per-account result and a batch id that can be undone within 24 hours.",
+        "readOnly": false
+      },
+      {
+        "name": "revert_account_settings_batch",
+        "title": "Undo a bulk settings batch",
+        "description": "Restores the values that one batch changed, within 24 hours of the batch.",
+        "readOnly": false
+      },
+      {
+        "name": "get_account_settings_batch",
+        "title": "Get a bulk settings batch",
+        "description": "Returns one batch by batch_id: when it was sent and from where (website, API or MCP), counts, whether it can still be reverted, and each row's result with the failure reason.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_posts",
+        "title": "Generate post drafts",
+        "description": "Generates 1 to 5 post drafts about a topic in the account's voice, using a content formula, the account persona and brand material.",
+        "readOnly": false
+      },
+      {
+        "name": "publish",
+        "title": "Publish or schedule a post",
+        "description": "Publishes a post to Threads now (publish_now:true) or at publish_at (ISO 8601 with offset).",
+        "readOnly": false
+      },
+      {
+        "name": "schedule_text",
+        "title": "Schedule a text post",
+        "description": "Schedules an existing text (up to 500 characters) at publish_at, or at the next best slot with auto_optimize_time:true (the two are mutually exclusive).",
+        "readOnly": false
+      },
+      {
+        "name": "list_schedules",
+        "title": "List scheduled posts",
+        "description": "Lists scheduled posts, optionally filtered by account_id, with status, publish_at, and held_reason when a post was held (for example content_rules_violated or publish_result_unknown).",
+        "readOnly": true
+      },
+      {
+        "name": "cancel_schedule",
+        "title": "Cancel a scheduled post",
+        "description": "Cancels a scheduled post by id.",
+        "readOnly": false
+      },
+      {
+        "name": "list_library",
+        "title": "List library items",
+        "description": "Lists an account's library items by status (queued, draft, published, failed; limit up to 200).",
+        "readOnly": true
+      },
+      {
+        "name": "add_library",
+        "title": "Add library items",
+        "description": "Adds up to 20 items (text, optional public https images) to an account's library as queued (default; they publish automatically at schedule_times) or draft (they wait).",
+        "readOnly": false
+      },
+      {
+        "name": "delete_library_item",
+        "title": "Delete a library item",
+        "description": "Permanently deletes one queued, draft or archived library item by id.",
+        "readOnly": false
+      },
+      {
+        "name": "approve_library_item",
+        "title": "Approve a draft into the queue",
+        "description": "Moves one draft into the publishing queue by id.",
+        "readOnly": false
+      },
+      {
+        "name": "update_library_item",
+        "title": "Update a library item",
+        "description": "Changes one library item by id: status (archived, draft, queued), text (checked against content_rules), or its place in the queue (position first or last, or an explicit order).",
+        "readOnly": false
+      },
+      {
+        "name": "get_cloud_patrol",
+        "title": "Get cloud patrol settings",
+        "description": "Returns an account's cloud patrol configuration and status: keywords, daily cap, replies sent today, review_before_reply, last scan time.",
+        "readOnly": true
+      },
+      {
+        "name": "set_cloud_patrol",
+        "title": "Set cloud patrol",
+        "description": "Creates or updates an account's cloud patrol: keywords to search on Threads (1 to 10), reply persona, daily reply cap, on or off, and whether each reply waits for review.",
+        "readOnly": false
+      },
+      {
+        "name": "cloud_patrol_log",
+        "title": "Cloud patrol reply log",
+        "description": "Lists replies sent by cloud patrol for an account in the last 1 to 7 days, with the target post and the reply text.",
+        "readOnly": true
+      },
+      {
+        "name": "cloud_patrol_stats",
+        "title": "Cloud patrol results",
+        "description": "Returns views and likes earned by cloud patrol replies for an account over 1 to 14 days, with the top replies.",
+        "readOnly": true
+      },
+      {
+        "name": "list_pending_replies",
+        "title": "List drafted replies awaiting review",
+        "description": "Lists cloud patrol reply drafts for an account by status (pending by default; also sent, rejected, expired).",
+        "readOnly": true
+      },
+      {
+        "name": "approve_pending_reply",
+        "title": "Send a drafted reply",
+        "description": "Approves one drafted cloud patrol reply by id and sends it to Threads now, optionally with an edited reply text that passes the same quality gates as generated text.",
+        "readOnly": false
+      },
+      {
+        "name": "reject_pending_reply",
+        "title": "Reject a drafted reply",
+        "description": "Rejects one drafted cloud patrol reply by id with an optional note.",
+        "readOnly": false
+      },
+      {
+        "name": "list_events",
+        "title": "List recent events",
+        "description": "Returns the member's event feed for the last 7 days, such as posts published or failed, replies sent, pending patrol replies and approval decisions.",
+        "readOnly": true
+      },
+      {
+        "name": "get_top_posts",
+        "title": "Get top posts",
+        "description": "Returns the best posts of a Threads account this member connected, ranked by engagement or by views, likes, replies, reposts or quotes, with each post's text and metrics.",
+        "readOnly": true
+      },
+      {
+        "name": "save_brand_doc",
+        "title": "Save a brand document",
+        "description": "Saves a brand, content or content-map document (Markdown or plain text, up to 50,000 characters) under a doc_id such as brand, content or content_map, as a new version; the last 20 versions are kept.",
+        "readOnly": false
+      },
+      {
+        "name": "get_brand_doc",
+        "title": "Get a brand document",
+        "description": "Returns one saved document by doc_id (latest, or an earlier version), or lists all documents when doc_id is omitted.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_insights",
+        "title": "Account insights",
+        "description": "Returns views, likes, replies and followers for one account over a period (7d, 30d; default 30d).",
+        "readOnly": true
+      },
+      {
+        "name": "list_formulas",
+        "title": "List content formulas",
+        "description": "Lists the content formulas that generate_posts accepts, with id and a short description of each.",
+        "readOnly": true
+      },
+      {
+        "name": "get_playbook",
+        "title": "Operating playbook",
+        "description": "Returns the operating playbook for running an account through this server: the daily loop, how confirmation requests work, quotas, and the review checklist.",
+        "readOnly": true
+      },
+      {
+        "name": "connect_account_link",
+        "title": "Get a link to connect a new account",
+        "description": "Returns a Threads OAuth link for the user to open in a browser to connect a new Threads account to this member.",
+        "readOnly": false
+      },
+      {
+        "name": "disable_this_key",
+        "title": "Disable this connection",
+        "description": "Permanently disables the key or connection making this call.",
+        "readOnly": false
+      },
+      {
+        "name": "get_my_usage",
+        "title": "My usage and call log",
+        "description": "Returns this connection's own usage for the last 1 to 30 days: calls, errors, usage by endpoint and recent calls.",
+        "readOnly": true
+      },
+      {
+        "name": "get_approval",
+        "title": "Check a confirmation request",
+        "description": "Returns one confirmation request created by this connection, with its status, the action summary, how the owner decided and, once executed, the result.",
+        "readOnly": true
+      },
+      {
+        "name": "bulk_archive_library",
+        "title": "Archive library items in bulk",
+        "description": "Archives up to 50 library items by id in one call.",
+        "readOnly": false
+      },
+      {
+        "name": "bulk_delete_library",
+        "title": "Delete library items in bulk",
+        "description": "Permanently deletes up to 50 queued, draft or archived library items by id in one call.",
+        "readOnly": false
+      },
+      {
+        "name": "bulk_queue_library",
+        "title": "Queue library items in bulk",
+        "description": "Moves up to 50 drafts into the publishing queue by id in one call; they publish automatically at the account's schedule_times.",
+        "readOnly": false
+      }
+    ]
+  }
+}
