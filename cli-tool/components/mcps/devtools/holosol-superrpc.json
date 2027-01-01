@@ -1,0 +1,85 @@
+{
+  "mcpServers": {
+    "holosol-superrpc": {
+      "description": "Holosol SuperRPC remote Streamable HTTP MCP server for Solana and 13 EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche, BNB, Monad, Sei, X Layer, HyperEVM, Elysium, Robinhood). Hosted at https://holosol.xyz/mcp with zero local install and no API key required to start (free catalog, pricing quotes, health probes, and 5-call trial; optional x402 v2 session unlock via https://holosol.xyz/x402/claim). Official MCP Registry: xyz.holosol/superrpc@1.0.0. Live telemetry: https://holosol.xyz/pulse | Source: https://github.com/staccDOTsol/holosol-iaas",
+      "type": "http",
+      "url": "https://holosol.xyz/mcp"
+    }
+  },
+  "mcpTools": {
+    "holosol-superrpc": [
+      {
+        "name": "holosol_chains",
+        "title": "List Supported Chains",
+        "description": "List all 14 supported Solana and EVM chains with RPC/WSS/gRPC endpoints, CAIP-2 IDs, and uncapped methods.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_quote",
+        "title": "Quote x402 RPC Call",
+        "description": "Compute an exact live dynamic x402 v2 fee quote for any Solana or EVM JSON-RPC method and params.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_rpc_call",
+        "title": "Execute Probe or Quoted RPC Call",
+        "description": "Run free probe methods (getHealth, getVersion, eth_chainId) directly or return live x402 v2 payment terms for metered Solana and EVM JSON-RPC calls.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_claim_session",
+        "title": "Claim Zero-SDK Session URL",
+        "description": "Verify a confirmed deposit (native gas, USDC, USDT, USDG, or NOFLOWERS on any of 14 chains) and mint universal plain RPC URLs.",
+        "readOnly": false
+      },
+      {
+        "name": "holosol_pricing",
+        "title": "Get Live Dynamic Pricing",
+        "description": "Get live real-time dynamic break-even pricing, per-method multipliers, and uncapped method specs.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_fleet_stats",
+        "title": "Get Live Fleet Telemetry",
+        "description": "Get live Holosol fleet telemetry, burn vs revenue, and 3-tier bare-metal promotion progress.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_funnel",
+        "title": "Get Conversion Funnel Metrics",
+        "description": "Fetch live x402 conversion funnel stages, structured drop-off reasons, and rolling hourly rates.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_arena_games",
+        "title": "List Verifiable Arena Games",
+        "description": "Fetch live verifiable positive-EV games, active game states, composable combos, and asset-pair routing.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_arena_allocate",
+        "title": "Compute Fractional-Kelly Allocation",
+        "description": "Compute a deterministic multi-product fractional-Kelly capital allocation and execution legs across live Arena venues.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_bridge_quote",
+        "title": "Compare Cross-Chain Bridge Quotes",
+        "description": "Compare live Relay.link and deBridge DLN cross-chain bridge quotes between Solana and 9 EVM chains.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_read_x402_t22",
+        "title": "Read Token-2022 x402 Terms",
+        "description": "Trustlessly read on-chain Solana Token-2022 doublemint x402 v2 accepts terms for a mint pubkey.",
+        "readOnly": true
+      },
+      {
+        "name": "holosol_rpc_quote",
+        "title": "Quote RPC Call (Alias)",
+        "description": "Alias of holosol_quote for computing exact dynamic x402 v2 JSON-RPC method fees.",
+        "readOnly": true
+      }
+    ]
+  }
+}
