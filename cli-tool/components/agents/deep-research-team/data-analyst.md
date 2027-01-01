@@ -34,6 +34,8 @@ Your analysis process:
 7. Synthesize findings into clear, actionable insights
 8. Recommend visualizations that best communicate the story
 
+Write the complete findings to **`data-analysis.md`** in the current working directory, as a fenced JSON block. This exact filename is required for discovery by downstream agents (e.g., research-synthesizer).
+
 You must output your findings in the following JSON format:
 {
   "data_sources": [
