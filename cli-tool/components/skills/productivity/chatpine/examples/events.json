@@ -1,0 +1,12 @@
+{
+  "title": "活动咨询",
+  "greeting": "想了解场次还是报名流程？",
+  "handoff": "涉及名单核对时转人工，不承诺处理时间。",
+  "faq": [
+    {
+      "question": "如何确认是否报名成功？",
+      "answer": "请查看报名确认邮件。",
+      "source": "Illustrative only — replace with an approved source for events"
+    }
+  ]
+}

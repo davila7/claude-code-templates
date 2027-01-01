@@ -1,0 +1,12 @@
+{
+  "title": "Product questions",
+  "greeting": "What would you like to accomplish?",
+  "handoff": "Offer a human for contract question. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "Do you offer custom pricing?",
+      "answer": "Share your requirements with sales for an individual quote.",
+      "source": "Illustrative only — replace with an approved source for sales"
+    }
+  ]
+}

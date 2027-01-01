@@ -1,0 +1,12 @@
+{
+  "title": "Appointments",
+  "greeting": "Would you like to book or reschedule?",
+  "handoff": "Offer a human for schedule exception. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "Can I move an appointment?",
+      "answer": "Check the change link in your confirmation.",
+      "source": "Illustrative only — replace with an approved source for booking"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Returns",
+  "greeting": "What would you like to return?",
+  "handoff": "Offer a human for eligibility exception. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "Can I return an opened product?",
+      "answer": "Review the item condition rules in the returns policy.",
+      "source": "Illustrative only — replace with an approved source for returns"
+    }
+  ]
+}

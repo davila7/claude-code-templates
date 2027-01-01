@@ -1,0 +1,4 @@
+interface:
+  display_name: "在线客服、智能客服与知识库 · ChatPine · AI Customer Support & Live Chat Widget"
+  short_description: "Install live chat and test an AI FAQ chatbot"
+  default_prompt: "Use $chatpine. Use our approved help guide to build an FAQ chatbot. Test one known answer and one unknown question. After approval, add the chat widget and verify it on mobile."

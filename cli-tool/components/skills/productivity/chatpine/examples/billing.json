@@ -1,0 +1,12 @@
+{
+  "title": "Billing support",
+  "greeting": "Which billing topic can we help with?",
+  "handoff": "Offer a human for payment dispute. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "Can I download an invoice?",
+      "answer": "Check the billing section of your account.",
+      "source": "Illustrative only — replace with an approved source for billing"
+    }
+  ]
+}

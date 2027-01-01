@@ -1,0 +1,12 @@
+{
+  "title": "Privacy requests",
+  "greeting": "Please do not send personal documents here.",
+  "handoff": "Offer a human for identity verification. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "How can I request deletion?",
+      "answer": "Use the verified request channel listed in our privacy notice.",
+      "source": "Illustrative only — replace with an approved source for privacy"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Order support",
+  "greeting": "Do you need help with an order?",
+  "handoff": "Offer a human for lost delivery. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "How do I check delivery?",
+      "answer": "Look for the tracking link in your dispatch email.",
+      "source": "Illustrative only — replace with an approved source for online-store"
+    }
+  ]
+}
