@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vimplement-tools": {
+      "description": "Remote MCP server for live official public-data lookups: SEC EDGAR (Forms 4, 8-K, 13F, D), US Treasury OFAC SDN and sanctioned crypto wallets, CISA KEV and NVD CVEs, OpenFDA drug shortages and device recalls, Federal Register, SAM.gov, EU TED tenders, ATS job boards, Kalshi and Polymarket odds, Shopify catalogs, and Norway Brreg. Hosted at https://vimplement-tools.pages.dev/api/mcp (Streamable HTTP, nothing runs locally). Pricing: 15 read-only preview tools work without an API key; optional high-volume endpoints are available pay-per-call via x402 Base USDC ($0.005-$0.01/call). Docs: https://vimplement-tools.pages.dev/mcp-server/",
+      "type": "http",
+      "url": "https://vimplement-tools.pages.dev/api/mcp"
+    }
+  }
+}
