@@ -454,33 +454,21 @@ bt.Gene.import_source(organism="human")
 cell_types = bt.CellType.from_values(adata.obs.cell_type)
 ```
 
-### WetLab
+### Perturbations (pertdb)
 
-Track wet lab experiments:
+Registries for perturbations and their targets, formerly the wetlab module:
 
-```python
-# Install wetlab module
-pip install 'lamindb[wetlab]'
-
-# Use wetlab registries
-import lamindb_wetlab as wetlab
-
-# Track experiments, samples, protocols
-experiment = wetlab.Experiment(name="RNA-seq batch 1").save()
+```bash
+pip install pertdb
+# Importing pertdb fails unless the instance has the module enabled
+lamin init --storage ./mydata --modules bionty,pertdb
 ```
 
-### Clinical Data (OMOP)
-
 ```python
-# Install clinical module
-pip install 'lamindb[clinical]'
-
-# Use OMOP common data model
-import lamindb_clinical as clinical
-
-# Track clinical data
-patient = clinical.Patient(patient_id="P001").save()
+import pertdb
 ```
+
+See the [pertdb docs](https://docs.lamin.ai/pertdb) for the available registries.
 
 ## Git Integration
 

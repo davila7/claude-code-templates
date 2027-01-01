@@ -189,34 +189,37 @@ Track the same neurons across recording days.
 ### Installation
 
 ```bash
-pip install unitmatch
+# The PyPI package is UnitMatchPy. Do not install "unitmatch": it is not this tool.
+pip install UnitMatchPy
 # Or from source
 git clone https://github.com/EnnyvanBeest/UnitMatch.git
 ```
 
 ### Usage
 
+UnitMatchPy needs the extracted raw waveforms of each unit, in a `RawWaveforms` folder
+inside each Kilosort folder (or its `qMetrics` or `bombcell` subfolder). Bombcell saves them when it
+runs with its UnitMatch parameters (`bc.run_bombcell_unit_match`); the
+[extraction notebook](https://github.com/EnnyvanBeest/UnitMatch/blob/main/UnitMatchPy/Demo%20Notebooks/extract_raw_data_demo.ipynb)
+is another way.
+
 ```python
-# After running Bombcell on multiple sessions
+# After extracting the raw waveforms of each session
+import UnitMatchPy.default_params as default_params
+import UnitMatchPy.utils as util
+
 session_folders = [
     '/path/to/session1/kilosort/',
     '/path/to/session2/kilosort/',
     '/path/to/session3/kilosort/',
 ]
 
-from unitmatch import UnitMatch
-
-# Run UnitMatch
-um = UnitMatch(session_folders)
-um.run()
-
-# Get matching results
-matches = um.get_matches()
-# Returns DataFrame with unit IDs matched across sessions
-
-# Assign unique IDs
-unique_ids = um.get_unique_ids()
+param = default_params.get_default_param(param={'KS_dirs': session_folders})
+wave_paths, unit_label_paths, channel_pos = util.paths_from_KS(session_folders, param=param)
 ```
+
+The matching and unique ID steps continue from here in the
+[official example notebook](https://github.com/EnnyvanBeest/UnitMatch/blob/main/UnitMatchPy/Demo%20Notebooks/UMPy_example.ipynb).
 
 ### Integration with Workflow
 
@@ -235,9 +238,8 @@ labels1 = bc.run_bombcell('session1/ks4/', raw1_path)
 sorting2 = si.run_sorter('kilosort4', rec2, output_folder='session2/ks4/')
 labels2 = bc.run_bombcell('session2/ks4/', raw2_path)
 
-# Track units across sessions
-um = UnitMatch(['session1/ks4/', 'session2/ks4/'])
-matches = um.get_matches()
+# Track units across sessions: make sure the raw waveforms were extracted,
+# then run UnitMatchPy on ['session1/ks4/', 'session2/ks4/'] as shown under Usage
 ```
 
 ## Semi-Automated Workflow

@@ -158,7 +158,7 @@ LaminDB provides six interconnected capability areas, each documented in detail 
 **Installation:**
 - Basic: `uv pip install lamindb`
 - With extras: `uv pip install 'lamindb[gcp,zarr,fcs]'`
-- Modules: bionty, wetlab, clinical
+- Modules: bionty, pertdb
 
 **Instance types:**
 - Local SQLite (development)

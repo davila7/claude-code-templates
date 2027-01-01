@@ -299,11 +299,11 @@ pip install spikeinterface[full] probeinterface neo
 
 # Spike sorters
 pip install kilosort          # Kilosort4 (GPU required)
-pip install spykingcircus     # SpykingCircus2 (CPU)
+pip install hdbscan numba     # SpykingCircus2 (CPU) is part of SpikeInterface and needs these
 pip install mountainsort5     # Mountainsort5 (CPU)
 
-# Our toolkit
-pip install neuropixels-analysis
+# The examples that import neuropixels_analysis use a toolkit that is not published on PyPI.
+# Do not install "neuropixels-analysis" from there: that name is a placeholder, not this toolkit.
 
 # Optional: AI curation
 pip install anthropic
