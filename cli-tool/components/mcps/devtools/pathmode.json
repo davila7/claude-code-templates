@@ -1,0 +1,65 @@
+{
+  "mcpServers": {
+    "pathmode": {
+      "description": "Finds the product decisions a request leaves open before your coding agent builds. The agent drafts the change as intent.md in your project and lists each open choice with a recommendation and the alternative; a deterministic preflight (six checks, no model call) reports NOT READY while any choice is open. Runs locally over stdio with Node.js 18 or newer. It reads and writes spec files in your project. npx downloads the package from npm; without an API key the server itself makes no network requests. Free and MIT-licensed for local use, no account needed. Optional: set PATHMODE_API_KEY to connect a Pathmode workspace for team review (free plan, paid plans from $29 per editor a month); the server then exchanges specs with pathmode.io and reports which tools ran. Docs: https://github.com/pathmodeio/mcp-server",
+      "command": "npx",
+      "args": ["-y", "@pathmode/mcp-server@1.50.0"]
+    }
+  },
+  "mcpTools": {
+    "pathmode": [
+      {
+        "name": "check_intent_readiness",
+        "title": "Check Intent Readiness (Preflight)",
+        "description": "Runs the preflight on a spec: six fixed checks plus any open product choices, with no model call. The same spec always gets the same verdict.",
+        "readOnly": true
+      },
+      {
+        "name": "intent_save",
+        "description": "Saves a spec to intent.md in the project. With an API key it also saves it to the connected workspace."
+      },
+      {
+        "name": "answer_product_choice",
+        "title": "Record an answer to a product choice",
+        "description": "Records a person's answer to one open product choice in the local intent.md, or takes an answer back."
+      },
+      {
+        "name": "confirm_intent_dimension",
+        "title": "Confirm or waive a readiness dimension",
+        "description": "Records a person's confirmation or waiver when the preflight read a field but could not confirm it."
+      },
+      {
+        "name": "get_current_intent",
+        "title": "Get Current Intent",
+        "description": "Returns the active spec, from the project or from the connected workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "list_intents",
+        "title": "List Intents",
+        "description": "Lists the available specs with their status and objective.",
+        "readOnly": true
+      },
+      {
+        "name": "get_intent",
+        "title": "Get Intent",
+        "description": "Returns one spec by ID, with its objective, outcomes, constraints and edge cases.",
+        "readOnly": true
+      },
+      {
+        "name": "search_intents",
+        "title": "Search Intents",
+        "description": "Searches specs by keyword across goals, objectives, outcomes and constraints.",
+        "readOnly": true
+      },
+      {
+        "name": "intent_import",
+        "description": "Turns an existing OpenSpec change folder into a Pathmode spec, without changing the folder."
+      },
+      {
+        "name": "intent_export",
+        "description": "Exports a spec as a CLAUDE.md or AGENTS.md section, .cursorrules, an outcomes rubric or an OpenSpec change folder."
+      }
+    ]
+  }
+}
