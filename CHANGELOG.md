@@ -15,6 +15,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   install fails, as every `--skill` install did in 1.33.0.
   `prod-smoke-test.mjs` takes `--cli-tarball <path>` for this.
 
+## [1.35.3] - 2026-12-31
+
+### Security
+- The CLI installs only component names the catalog resolves to one entry,
+  written as a plain `category/name`, and `--skill` refuses names with empty,
+  `.` or `..` segments.
+- Settings can write files only under the install location's `.claude/`
+  (the `~/.claude/themes/` exception is gone).
+
+### Removed
+- `--chats`, the local conversation browser (little use). Running it now
+  points to `/resume` in Claude Code.
+
 ## [1.35.2] - 2026-12-29
 
 ### Fixed

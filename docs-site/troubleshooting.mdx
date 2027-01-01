@@ -20,7 +20,7 @@ description: "Fixes for the most common problems: a component that is not found,
     Update to 1.31.0 or newer. Older versions stopped at a dangling symlink that Claude Code leaves in `~/.claude/debug/`.
   </Accordion>
   <Accordion title="I need a dashboard from another machine">
-    Since 1.31.0 the dashboards listen on 127.0.0.1 only. Forward the port over SSH: `ssh -L 3333:localhost:3333 <host>` (9876 for `--chats`).
+    Since 1.31.0 the dashboards listen on 127.0.0.1 only. Forward the port over SSH: `ssh -L 3333:localhost:3333 <host>`.
   </Accordion>
   <Accordion title="npx installs an old version">
     Use `@latest` explicitly; `npx` may reuse a cached copy otherwise. `npx claude-code-templates@latest --version` prints the version you ran.

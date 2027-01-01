@@ -23,7 +23,7 @@ const REMOVED_COMMANDS = [
   { flag: '--2025' },
   // No "still need it" line: 1.30.0 would publish the conversation history
   // on an unauthenticated public URL, which is why --tunnel was removed.
-  { flag: '--tunnel', noFallback: true, use: 'The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: ssh -L 3333:localhost:3333 <host> ' },
+  { flag: '--tunnel', noFallback: true, use: 'The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: ssh -L 3333:localhost:3333 <host>.' },
   { flag: '--studio' },
   { flag: '--sandbox', takesValue: true, use: 'Use --try to run agents, skills and commands in a Claude Managed Agents cloud sandbox: https://docs.aitmpl.com/guides/try-in-the-cloud' },
   // Options of --sandbox: reported on their own only when --sandbox is absent.

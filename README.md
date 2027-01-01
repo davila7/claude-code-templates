@@ -141,10 +141,9 @@ The CLI also ships three local tools. The two dashboards listen on `127.0.0.1` o
 | Command | What it does |
 |---------|--------------|
 | `npx claude-code-templates@latest --analytics` | Real-time session monitoring and usage metrics at `localhost:3333` |
-| `npx claude-code-templates@latest --chats` | Read and search your conversations in a mobile-friendly UI at `localhost:9876` |
 | `npx claude-code-templates@latest --health-check` | Diagnose your Claude Code installation and project setup |
 
-To open the conversation browser from another device, forward the port over SSH: `ssh -L 9876:localhost:9876 <host>`.
+To open the analytics dashboard from another device, forward the port over SSH: `ssh -L 3333:localhost:3333 <host>`. `--chats` was removed in 1.35.3: use `/resume` inside Claude Code.
 
 <details>
 <summary>Flags removed in 1.31.0</summary>

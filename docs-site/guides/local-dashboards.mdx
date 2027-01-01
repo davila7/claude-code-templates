@@ -1,6 +1,6 @@
 ---
 title: "Local dashboards and health check"
-description: "Analytics, a conversation browser and a setup health check for Claude Code, run locally by the CLI."
+description: "Analytics and a setup health check for Claude Code, run locally by the CLI."
 ---
 
 These tools read the Claude Code data on your own machine (`~/.claude/projects`) and never upload it.
@@ -17,15 +17,9 @@ Choose your subscription in the Sessions card to see its usage details. The
 dashboard starts with Unknown and remembers your selection on this machine.
 For your account's live limits, see Settings → Usage in Claude.
 
-## Conversation browser
+To browse and reopen past conversations, use `/resume` inside Claude Code.
 
-```bash
-npx claude-code-templates@latest --chats
-```
-
-Opens `http://localhost:9876` to read and search past conversations.
-
-Both servers listen on 127.0.0.1 only and reject requests from other sites (foreign `Host` or `Origin` headers), so another web page cannot read your history. To open one from another machine, forward the port over SSH:
+The dashboard listens on 127.0.0.1 only and reject requests from other sites (foreign `Host` or `Origin` headers), so another web page cannot read your history. To open it from another machine, forward the port over SSH:
 
 ```bash
 ssh -L 3333:localhost:3333 your-server
