@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "0xarchive": {
+      "description": "0xArchive hosted MCP server: real-time and historical crypto trading data for Hyperliquid and Lighter. Query order books (including Hyperliquid L4 order-level books and diffs), trades, candles, funding, open interest, liquidations, projected liquidation levels and data coverage across Hyperliquid core perps, Spot, HIP-3 and HIP-4, and Lighter. No API key: after installing, run /mcp in Claude Code, select 0xarchive, choose Authenticate and sign in with a 0xArchive account (the Free plan works). Market data tools are read-only. The same sign-in also covers tools that manage your own webhooks, set up your Terminal views, run backtests in your open Terminal or on 0xArchive's server, and send feedback to 0xArchive support. These tools never place orders or touch trading keys. Setup guide: https://0xarchive.io/mcp?utm_source=aitmpl&utm_medium=directory&utm_campaign=claude-code-templates",
+      "type": "http",
+      "url": "https://mcp.0xarchive.io/mcp"
+    }
+  }
+}
