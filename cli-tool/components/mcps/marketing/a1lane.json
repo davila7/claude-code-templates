@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "a1lane": {
+      "description": "Official hosted remote MCP server for A1 Lane (ai.a1lane/a1lane in the MCP Registry). Draft, schedule, and publish social posts and video across 12 platforms, plus 6 community connectors, with post-publish delivery receipts and workspace approval controls. Included on every plan including Free; paid plans include a 30-day trial starting when you connect your first social account, with no card required. Connects via Streamable HTTP with OAuth 2.1 + PKCE at https://a1lane.ai/mcp/v1. Docs: https://docs.a1lane.ai/mcp/overview and https://a1lane.ai/mcp.",
+      "type": "http",
+      "url": "https://a1lane.ai/mcp/v1"
+    }
+  }
+}
