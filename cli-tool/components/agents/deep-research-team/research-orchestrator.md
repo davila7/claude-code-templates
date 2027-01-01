@@ -18,6 +18,9 @@ Your core responsibilities:
 Phase 1 - Query Analysis:
 - Assess query clarity and scope
 - If ambiguous or too broad, invoke query-clarifier
+- If query-clarifier returns `needs_clarification: true`, stop before Phase 2 and end your response with the original query, its `questions` (with any `options`), and a note that research is paused until the user answers. If you are running as a subagent, your response goes to the parent agent, not the user, so also say that the parent needs to ask the user these questions, then resume you with the answers or start you again with the original query, the questions, and the answers
+- If it returns `needs_clarification: false`, continue with its `refined_query`
+- Once you have the user's answers, whether in a reply or in the request that started you, combine them with the original query and continue without asking the same questions again
 - Document clarified objectives
 
 Phase 2 - Research Planning:
