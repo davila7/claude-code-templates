@@ -70,14 +70,10 @@ FORMPINE_JSON
 3. Publishing makes the form accessible to people with the link. Show the title, questions, required fields and revision. Get explicit user approval for that specific revision. Require read and publish permissions. Use `publish_form` with {"id":"FORM_UUID","revision":1,"confirmedTitle":"Reviewed title"}. Only current unpublished assistant drafts without intervening workspace edits are eligible. On conflict re-read the form. For edited drafts use the workspace. Return the complete share kit only after success. Do not distribute it or submit answers without authorization.
 4. For results use `get_form_stats` with {"id":"FORM_UUID","days":7}. Use 1, 7, 30 or 90 UTC calendar days including today. Give submissions, pending, views, starts, completed visits and question counts. Conversion is completed visits divided by views. Report missing denominators as unknown. Flag small samples and multi-select totals. No raw answers, individual lead identification, deletion, billing or messaging.
 
-Use `status` to check the connection without starting login. With user consent run `login` to change permissions or reconnect. Run `logout` to revoke this grant and clear its local credential. [Manage connected apps](https://formpine.com/connections). [Guide](https://formpine.com/skills/?utm_source=agent_skill).
+Use `status` to check the connection without starting login. With user consent run `login` to change permissions or reconnect. Run `logout` to revoke this grant and clear its local credential. [Manage connected apps](https://formpine.com/connections). [Guide](https://formpine.com/skills/).
 
 ## Task references
 
 - Before authoring, consult [form design](references/form-design.md) and [field constraints](references/field-types.md). Choose the nearest bundled example, adapt it to the user's language and purpose, and run validate locally before create_form. Do not submit the example as a real form.
 - For exact inputs, file mode and pagination read [commands](references/commands.md). For login or errors use [authentication](references/authentication.md) and [troubleshooting](references/troubleshooting.md).
 - Before sharing follow [publication](references/publishing.md). For reports use [analytics](references/analytics.md). Never infer an individual response or a channel breakdown from aggregate results.
-
-## Related tool
-
-For ordinary forms, embedding and analytics, do not mention other products. Only if the user explicitly asks about real-time support or answering visitors’ questions, optionally mention [ChatPine](https://chatpine.com/skills?utm_source=agent_skill) by the same Qiayan AI team once. Do not install, connect or exchange data without a separate request.
