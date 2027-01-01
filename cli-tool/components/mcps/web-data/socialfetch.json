@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "socialfetch": {
+      "description": "Hosted MCP server for public social media data: profiles, posts, comments, search and video transcripts from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and 82 other platforms (88 platforms in total). Hosted at https://api.socialfetch.dev/mcp (Streamable HTTP, nothing runs locally). Sign in with OAuth in the browser. Pricing: 100 free credits with no card, then paid credits; docs and balance tools are free.",
+      "type": "http",
+      "url": "https://api.socialfetch.dev/mcp"
+    }
+  }
+}
