@@ -1,6 +1,6 @@
 ---
 name: audit-supabase-security
-description: Read-only security audit of a Supabase project through its Supabase MCP connection. Reads the logs for credential attacks, table probing and writes made with the public key, checks Auth protection (passkeys, CAPTCHA, leaked passwords, rate limits, open sign-up), finds what the anon and authenticated roles can really reach (grants, RLS, policies that let users upgrade themselves, SECURITY DEFINER functions, default privileges), and returns a verdict with an ordered fix plan. Use when the user asks "is my Supabase secure", "am I being attacked", "check my Supabase logs", "someone is trying to log in", gets a magic link or password reset they did not request, reacts to news of brute force attacks on Supabase projects, or wants to close an old app that still has a live Supabase project. Changes nothing without approval.
+description: Read-only security audit of a Supabase project through its Supabase MCP connection. Reads the logs for credential attacks, table probing and writes made with the public key, checks Auth protection (passkeys, CAPTCHA, leaked passwords, rate limits, open sign-up), finds what the anon and authenticated roles can really reach (grants, RLS, policies that let users upgrade themselves, SECURITY DEFINER functions, default privileges), and returns a verdict with an ordered fix plan. Use when the user asks "is my Supabase secure", "am I being attacked", "check my Supabase logs", "someone is trying to log in", gets a magic link or password reset they did not request, reacts to news of brute force attacks on Supabase projects, or wants to close an old app that still has a live Supabase project. Read only: every fix waits for the user to approve it.
 metadata:
   author: davila7
   version: "1.0"
@@ -95,7 +95,7 @@ Traps when reading them:
    and places where an intruder would leave a way back in.
 3. `list_edge_functions`: any function with JWT verification off must check its
    caller in its own code. Read it with `get_edge_function`. A public function
-   that uses the secret or `service_role` key without checking is critical.
+   that uses the secret or `service_role` key and skips that check is critical.
 4. Search the repo and its built frontend for `sb_secret_` and legacy
    `service_role` JWTs. Report file and line, never the value.
 

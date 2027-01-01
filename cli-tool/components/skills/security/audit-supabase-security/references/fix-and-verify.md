@@ -21,8 +21,7 @@ else and accept the outage. Otherwise:
    it everywhere, then retire the old one. Disabling the legacy keys disables `anon` and
    `service_role` together.
 5. **Sign out the affected accounts** and reset their passwords, if a guess
-   worked. Access tokens already issued keep working until they expire (one hour
-   by default).
+   worked. JWTs already issued stay valid until they expire (one hour by default).
 6. **Verify from outside**, and check that the live product still works.
 7. Hardening: default privileges, network restrictions, Postgres upgrade.
 
