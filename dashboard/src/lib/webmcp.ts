@@ -129,6 +129,8 @@ function buildTools(): ModelContextToolDef[] {
         const q = String(query ?? '').toLowerCase().trim();
         const wantedType = type ? toSingular(type) : null;
         const matches = index.filter((e: SearchIndexEntry) => {
+          // Sandbox docs cannot be installed by a flag; the command built for one would point at an agent of that path.
+          if (!(COMPONENT_TYPES as readonly string[]).includes(toSingular(e.type))) return false;
           if (wantedType && toSingular(e.type) !== wantedType) return false;
           if (!q) return true;
           return (

@@ -1,9 +1,9 @@
 ---
 name: post-quantum-cryptography-check
-description: Read-only check of whether a project's public site, API or MCP endpoint is ready for post-quantum cryptography and protected in transit, with a level from 0 to 4 and what to do next. Tests the hybrid post-quantum key exchange X25519MLKEM768 directly, plus the certificate, TLS versions, HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, and Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks "am I post-quantum ready", "is my site quantum safe", "check my TLS", "can I require TLS 1.3", "is my site protected", or reacts to news about quantum computing breaking encryption. Changes nothing.
+description: Read-only check of whether a project's public site, API or MCP endpoint is ready for post-quantum cryptography and protected in transit, with a level from 0 to 4 and what to do next. Tests the hybrid post-quantum key exchange X25519MLKEM768 directly, the certificate key and DNSSEC algorithm against NIST's revised deadlines (US government statement of 2026-12-30), finite-field Diffie-Hellman, plus the certificate, TLS versions, HTTPS redirect, HSTS and security headers, DNSSEC, CAA and email spoofing, and Cloudflare zone settings and TLS traffic when a read-only token is set. Use when the user asks "am I post-quantum ready", "is my site quantum safe", "check my TLS", "can I require TLS 1.3", "is my site protected", or reacts to news about quantum computing breaking encryption. Changes nothing.
 metadata:
   author: davila7
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Post-quantum cryptography check
@@ -79,9 +79,14 @@ as a pass.
 |---|---|---|
 | 0 | Unprotected | no valid HTTPS certificate |
 | 1 | Basic | valid certificate; Cloudflare login has 2FA and SSL mode is not Flexible (if read) |
-| 2 | Standard | TLS 1.0/1.1 off, TLS 1.3 on, HTTP redirects to HTTPS (port 80 closed is only a warning), HSTS of 6 months or more, certificate 14+ days from expiry, Cloudflare SSL Full (strict) |
+| 2 | Standard | TLS 1.0/1.1 off, TLS 1.3 on, no TLS 1.2 DHE with a group under 2048 bits, HTTP redirects to HTTPS (port 80 closed is only a warning), HSTS of 6 months or more, certificate 14+ days from expiry, Cloudflare SSL Full (strict) |
 | 3 | Hardened | DNSSEC, CAA, SPF ending in -all or ~all + DMARC quarantine/reject, nosniff, no framing and a CSP (both HTML pages only; a report-only CSP is a warning, not a fail), Cloudflare managed WAF (behind Cloudflare) |
 | 4 | Post-quantum ready | X25519MLKEM768 to visitors, and Cloudflare to origin when read |
+
+Also reported: `no-weak-dh` as a level 4 warning when any DHE suite is
+accepted, and two level 4 `info` checks that
+never change the level: `cert-key-algorithm` and `dnssec-algorithm` (see the
+next section).
 
 **`tlsInterception` set:** a corporate proxy, antivirus or sandboxed container
 re-terminates TLS on this machine, so certificate, TLS version and
@@ -89,6 +94,41 @@ post-quantum results are the proxy's. Those come back `unknown` and the level is
 `null`. Say so plainly and offer the command so the user runs it on their own
 laptop (off VPN) or in CI. Report the DNS and header results, which are still
 valid.
+
+## What the US government statement of 2026-12-30 changes
+
+ODNI, ONCD, NSA, CISA and NIST asked organizations to speed up the migration
+to post-quantum cryptography ([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/),
+[CISA copy](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography),
+[NIST timelines](https://csrc.nist.gov/projects/crypto-transitions)). Use it
+like this, and do not claim more than it says:
+
+- **Most vulnerable, fix now:** DSA, deprecated Diffie-Hellman groups and
+  pairing-based cryptography. The script covers what a website exposes: DSA
+  certificates (`cert-key-algorithm` warns) and DHE suites (`no-weak-dh`).
+- **Elliptic curves other than P-384 and P-521** (the statement names ECDH
+  P-256, ECDSA P-256 and Ed25519) move on an accelerated timeline. NIST: curves
+  under 384 bits are deprecated now and disallowed for new signatures and new
+  key establishment after **2027-12-31**; RSA 2048+ and P-384/P-521 are
+  deprecated from 2029 and planned disallowed after 2032. That date is a
+  NIST/FIPS rule: it binds US federal systems and FIPS-validated products, and
+  is a strong signal for everyone else.
+- **Key exchange:** X25519MLKEM768 stays the step for public sites: it is what
+  browsers offer, and its ML-KEM half is NIST-approved (FIPS 203). Clients without it still
+  fall back to X25519 or P-256; that ends as clients upgrade, not by a server
+  change. The script does not test ML-KEM-1024 groups (SecP384r1MLKEM1024):
+  **national security systems** must follow CNSA 2.0, which X25519MLKEM768 does
+  not meet; tell such users so instead of grading them.
+- **Certificates** (`cert-key-algorithm`): most sites serve ECDSA P-256 or RSA
+  2048. Browsers do not accept post-quantum (ML-DSA) certificates yet, so this is
+  `info`, not a fail: for FIPS or US federal users, plan ECDSA P-384 or RSA 3072
+  certificates before 2027-12-31 (on a CDN this may need a paid certificate
+  option); for everyone else, follow the CA's or CDN's ML-DSA plans.
+- **DNSSEC** (`dnssec-algorithm`): algorithms 13 (P-256) and 15 (Ed25519) use
+  the same curves the statement names, but no post-quantum DNSSEC algorithm is standardized, so
+  there is nothing to change yet. Never tell a user to turn DNSSEC off for this.
+- Prioritize as the statement does: high-value assets first, and keys that
+  underpin trust and authentication.
 
 ## 4. Report
 
@@ -98,14 +138,18 @@ Answer in the user's language, short, in this order:
 2. **To reach the next level:** the failing checks of the next level, each with
    its `fix` in one sentence. Then, separately, the rest of the fails by level.
    Warnings go last, labeled as optional.
-3. **Traffic (Cloudflare only):** share of post-quantum handshakes and TLS
+3. **Deadlines:** one line per distinct `cert-key-algorithm` result (and
+   `dnssec-algorithm` when present), quoting its evidence, in the framing of the
+   section above.
+4. **Traffic (Cloudflare only):** share of post-quantum handshakes and TLS
    versions. If `clientsBelowTls13` is not empty, list who would break if TLS
    1.3 were required (host + user agent), before any advice to require it.
-4. **Not checkable from outside**, as a short checklist the user confirms by
+5. **Not checkable from outside**, as a short checklist the user confirms by
    hand: 2FA on the registrar, DNS, CDN, hosting and GitHub accounts; API
    tokens with an expiry and the smallest scope (delete unused ones);
    registrar transfer lock; whether the origin answers directly by IP,
-   bypassing the CDN.
+   bypassing the CDN; SSH host keys, VPN/IPsec (IKE groups 22-24 are named in
+   the statement), internal CAs and code-signing keys, which this check cannot see.
 
 Do not invent checks the script did not run, and do not turn `unknown` into a
 pass or a fail.
