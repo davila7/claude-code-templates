@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tenno-ledger": {
+      "description": "Remote MCP server with the trading analytics of tennoledger.com, a fan-made site for the game Warframe: item price trends, Prime sets whole or by parts, expected value of relics, ducats, riven asking-price statistics, drop locations and guides. 22 read-only tools. Hosted at https://warframe.digitalshopuy.com/mcp (Streamable HTTP, nothing runs locally; digitalshopuy.com is the API domain of tennoledger.com and the maintainer of Tenno Ledger runs both; https://tennoledger.com/developers names this address). Works without a key for 40 tool calls a day; a free key from https://tennoledger.com/developers, sent as a Bearer token in an Authorization header, raises the limit and adds price alert tools. Not affiliated with Digital Extremes or warframe.market.",
+      "type": "http",
+      "url": "https://warframe.digitalshopuy.com/mcp"
+    }
+  }
+}
