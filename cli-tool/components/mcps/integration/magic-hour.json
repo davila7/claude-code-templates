@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "magic-hour": {
+      "description": "Official Magic Hour remote MCP server for making and editing videos, images and audio: text to video, image to video, talking photos, lip sync, face swap, video translation, subtitles, upscaling, headshots, voice and music. Prompts and media you send are processed by magichour.ai; nothing runs locally. Create tools spend credits from your Magic Hour account, and the estimate tools show the price first for free. Create an API key at https://magichour.ai/developer and set it as the MAGIC_HOUR_API_KEY environment variable before connecting. Guide: https://docs.magichour.ai/integration/model-context-protocol",
+      "type": "http",
+      "url": "https://mcp.magichour.ai/",
+      "headers": {
+        "Authorization": "Bearer ${MAGIC_HOUR_API_KEY}"
+      }
+    }
+  }
+}
