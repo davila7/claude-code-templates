@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agro-gps": {
+      "description": "Agro GPS MCP server: the official plant protection product registers of 30 European countries, free and without a key. Check whether a pesticide, fungicide or herbicide is still authorised, its active substances, its authorised uses and whether it is allowed on a given crop. With an Agro GPS key (AGROGPS_API_KEY) it also reads your farms and digital field notebook. Docs: https://agrogps.eu",
+      "command": "npx",
+      "args": [
+        "-y",
+        "agro-gps-mcp@0.2.0"
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@ test('pluralType keeps plurals and pluralizes singulars', () => {
   assert.equal(pluralType('agent'), 'agents');
   assert.equal(pluralType('skills'), 'skills');
   assert.equal(pluralType('mcp'), 'mcps');
+  assert.equal(pluralType('ade'), 'ade');
 });
 
 test('componentPath builds the sitemap form', () => {

@@ -1,0 +1,80 @@
+---
+// The banner of a blog article, drawn with the site's own tokens instead of the
+// old neon cover images: the catalog components the article installs, as tiles
+// with the sidebar's type icons. `card` and `feature` fill the 1200x630 frame of
+// the index cards; `strip` is the linked list on the article page.
+import { ICONS } from '../lib/icons';
+import { componentPath } from '../lib/component-url';
+import type { ArticleComponent } from '../lib/blog';
+
+interface Props {
+  components?: ArticleComponent[];
+  /** Fallback when the article names no components: types from its tags. */
+  types?: string[];
+  category?: string;
+  variant?: 'card' | 'feature' | 'strip';
+}
+
+const { components = [], types = [], category = '', variant = 'card' } = Astro.props;
+
+const LABEL: Record<string, string> = {
+  agents: 'Agent', commands: 'Command', hooks: 'Hook', mcps: 'MCP', settings: 'Setting',
+  skills: 'Skill', mods: 'Mod', plugins: 'Plugin', loops: 'Loop',
+};
+const leaf = (p: string) => p.split('/').pop() ?? p;
+const items = components.length
+  ? components.map((c) => ({ type: c.type, label: LABEL[c.type] ?? c.type, name: leaf(c.path), href: componentPath(c.type, c.path), path: c.path }))
+  : types.map((t) => ({ type: t, label: LABEL[t] ?? t, name: '', href: '', path: '' }));
+const max = variant === 'feature' ? 3 : 2;
+const shown = items.slice(0, max);
+const more = items.length - shown.length;
+---
+
+{variant === 'strip' ? (
+  components.length > 0 && (
+    <section class="blog-strip" aria-label="Components in this article">
+      <p class="blog-strip-title">In this article</p>
+      <ul class="blog-strip-list">
+        {items.map((i) => (
+          <li>
+            <a href={i.href} class="blog-tile is-link">
+            <span class="blog-tile-icon" set:html={ICONS[i.type] ?? ICONS.skills} />
+              <span class="blog-tile-meta">
+                <span class="blog-tile-type">{i.label}</span>
+                <span class="blog-tile-name">{i.path}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+) : (
+  <span class:list={['blog-banner', variant === 'feature' && 'is-feature']} aria-hidden="true">
+    {category && <span class="blog-banner-cat">{category}</span>}
+    {shown.length > 0 ? (
+      <span class="blog-banner-tiles">
+        {shown.map((i, idx) => (
+          <span class:list={['blog-tile', idx === 0 && 'is-first']}>
+            <span class="blog-tile-icon" set:html={ICONS[i.type] ?? ICONS.skills} />
+              <span class="blog-tile-meta">
+                <span class="blog-tile-type">{i.label}</span>
+                {i.name && <span class="blog-tile-name">{i.name}</span>}
+              </span>
+            </span>
+        ))}
+        {more > 0 && <span class="blog-tile is-more">+{more} more</span>}
+      </span>
+    ) : (
+      <span class="blog-banner-mark">
+        <svg viewBox="0 0 32 32" width="44" height="44">
+          <rect width="32" height="32" rx="7" fill="currentColor" />
+          <rect x="7" y="7" width="8" height="8" rx="1.6" class="fill-bg" />
+          <rect x="17" y="17" width="8" height="8" rx="1.6" class="fill-bg" />
+          <rect x="7" y="17" width="8" height="8" rx="1.6" class="fill-bg" />
+          <rect x="18" y="8" width="6" height="6" rx="1.2" fill="none" class="stroke-bg" stroke-width="2" />
+        </svg>
+      </span>
+    )}
+  </span>
+)}

@@ -1,18 +1,19 @@
 {
-  "schemaVersion": "1.1.0",
-  "generatedAt": "2026-11-09T03:10:01Z",
-  "sha256": "15ed37eb4bf2425d38e9d2d8578a3bb7df7c8c79e8182e618430bbc4595e9aba",
-  "count": 1974,
+  "schemaVersion": "1.2.0",
+  "generatedAt": "2027-01-01T03:16:11Z",
+  "sha256": "0f103978bf0d94e5558f4647133b20bbe573c4556256c4541bf4f2cc0c679a8b",
+  "count": 2209,
   "counts": {
-    "agents": 423,
+    "agents": 424,
     "commands": 288,
-    "mcps": 127,
-    "settings": 80,
-    "hooks": 63,
-    "skills": 925,
+    "mcps": 224,
+    "settings": 81,
+    "hooks": 64,
+    "skills": 1059,
     "loops": 18,
-    "mods": 50
+    "mods": 51
   },
   "catalog": "https://www.aitmpl.com/api/v1/catalog.json",
+  "changes": "https://www.aitmpl.com/api/v1/changes.json",
   "docs": "https://www.aitmpl.com/developers/catalog-api"
 }

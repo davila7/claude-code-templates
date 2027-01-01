@@ -115,18 +115,6 @@ Create the file at `docs/blog/{article-id}/index.html`.
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Hotjar -->
-    <script>
-        (function(h,o,t,j,a,r){
-            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-            h._hjSettings={hjid:6519181,hjsv:6};
-            a=o.getElementsByTagName('head')[0];
-            r=o.createElement('script');r.async=1;
-            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-            a.appendChild(r);
-        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-    </script>
-
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -360,6 +348,7 @@ Before finishing, verify:
 - [ ] JavaScript includes CodeCopy and MarkdownCopier classes
 - [ ] OG and Twitter image URLs point to the SVG cover
 - [ ] All relative paths are correct (../../css/, ../assets/, ../index.html)
+- [ ] Mirrored to the site: `dashboard/src/blog/{article-id}/index.html`, the cover in `dashboard/public/blog/assets/`, and the same entry in `dashboard/public/blog/blog-articles.json` (aitmpl.com renders the article body inside its own layout, so the page chrome and inline JS only matter for the legacy `docs/` copy; the body must sit in `<div class="article-content-full">`)
 
 ## Content Guidelines
 

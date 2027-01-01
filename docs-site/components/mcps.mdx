@@ -29,6 +29,46 @@ Values in angle brackets are placeholders. Replace them in `.mcp.json` after the
 
 Some servers are remote (`"type": "http"` with a `url`) and sign you in with OAuth the first time you use them in Claude Code.
 
+### What the server provides
+
+A component can also declare what its server offers, next to `mcpServers` and keyed by the same server name. The component page lists them, and the CLI leaves them out of `.mcp.json`:
+
+| Key | One entry per | Fields |
+| --- | --- | --- |
+| `mcpTools` | tool from `tools/list` | `name`, `title` (optional), `description`, `readOnly` (optional) |
+| `mcpSkills` | skill served over MCP (Claude Code 2.1.331+) | `name`, `description` |
+| `mcpEvents` | event type from `events/list` (MCP Events, protocol 2026-07-28) | `name`, `description`, `delivery` (`poll`, `push`, `webhook`) |
+
+```json devtools/aitmpl.json (shortened)
+{
+  "mcpServers": { "aitmpl": { "type": "http", "url": "https://mcp.aitmpl.com/mcp" } },
+  "mcpTools": { "aitmpl": [{ "name": "search_components", "title": "Search aitmpl components", "description": "Search the catalog by text.", "readOnly": true }] },
+  "mcpSkills": { "aitmpl": [{ "name": "component-review", "description": "Review a Claude Code component before sharing it." }] }
+}
+```
+
+The lists are what the server offered when the component was added; the server can change them at any time.
+
+### Server Card
+
+Remote servers that publish an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) (a public JSON at `<url>/server-card` with the server's name, version, repository and endpoint) get a **Server Card** seal on their page. The catalog reads the card itself every time it is rebuilt, checks it against the spec's schema and checks that it points to the component's endpoint; nothing has to be declared. The seal says "verified" only when both checks pass, and links to the JSON.
+
+To get the seal for a server you run, serve the card at your endpoint plus `/server-card` (for `https://example.com/mcp`, `https://example.com/mcp/server-card`), without auth and with `Access-Control-Allow-Origin: *`. It needs `$schema` (`https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json`), `name` as `namespace/name` (for example `com.example/docs`), `version`, a `description` of at most 100 characters, and a `remotes` entry whose `url` is the same endpoint as the component:
+
+```json
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.example/docs",
+  "version": "1.2.0",
+  "description": "Search the Example docs.",
+  "title": "Example Docs",
+  "repository": { "url": "https://github.com/example/docs", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://example.com/mcp", "supportedProtocolVersions": ["2025-11-25"] }]
+}
+```
+
+The card describes who the server is and where to connect, not its tools: list those in the component under `mcpTools`. Check it before opening a PR from a clone of this repository with `pip install jsonschema && python3 scripts/mcp_server_cards.py https://example.com/mcp` (without `jsonschema` the script skips the schema check and reports every card as valid).
+
 ## After installing
 
 Restart Claude Code and run `/mcp` to see the server, its status and its tools. Claude Code asks before it uses a project MCP server for the first time.

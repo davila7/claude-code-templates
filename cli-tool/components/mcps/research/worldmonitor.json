@@ -1,0 +1,613 @@
+{
+  "mcpServers": {
+    "worldmonitor": {
+      "description": "WorldMonitor remote MCP server (streamable HTTP). Real-time global intelligence for agents: armed conflict and unrest events, country instability and resilience scores, AI-classified threat news, markets, commodities and prediction markets, energy and chokepoint shipping, aviation disruption, natural disasters, cyber threats and sanctions, with daily world and country briefs. Sign in through the client OAuth flow (a free WorldMonitor account works; Pro raises the daily allowance and unlocks subscription tools) or send an API key in the X-WorldMonitor-Key header. No key goes in the config. Docs: https://www.worldmonitor.app/docs/mcp-quickstart",
+      "type": "http",
+      "url": "https://worldmonitor.app/mcp"
+    }
+  },
+  "mcpTools": {
+    "worldmonitor": [
+      {
+        "name": "get_country_history",
+        "title": "Country daily history",
+        "description": "Read cached daily country CII, resilience and linked headlines.",
+        "readOnly": true
+      },
+      {
+        "name": "get_market_data",
+        "title": "Market quotes and commodity prices",
+        "description": "Return the market snapshot: equity, commodity, crypto and Gulf-market quotes, sector performance with explicit valuation coverage, ETF flows and the Fear & Greed index.",
+        "readOnly": true
+      },
+      {
+        "name": "get_conflict_events",
+        "title": "Conflict and unrest events",
+        "description": "Return the conflict snapshot: active armed-conflict events (UCDP and Iran tracker) and unrest events with coordinates, fatalities and dates, plus country risk scores.",
+        "readOnly": true
+      },
+      {
+        "name": "get_aviation_status",
+        "title": "Airport delays and airspace closures",
+        "description": "Return the airport disruption snapshot: one alert row per monitored airport (about 85 major airports worldwide) with iata, name, country and severity, built from AviationStack delay aggregates for international hubs, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_news_intelligence",
+        "title": "Threat news stories and signals",
+        "description": "Return the threat-news feed as items, not a brief: AI-classified news stories, GDELT intelligence signals by topic, cross-source signals, physical-premium regime transitions included, and government security advisories.",
+        "readOnly": true
+      },
+      {
+        "name": "get_natural_disasters",
+        "title": "Earthquakes, wildfires and natural hazards",
+        "description": "Recent M4.5+ earthquakes (USGS and Earthquakes Canada / NRCan), active wildfires (NASA FIRMS), and natural hazard events.",
+        "readOnly": true
+      },
+      {
+        "name": "get_military_posture",
+        "title": "Theater military posture",
+        "description": "Return the theater posture assessment: for each global theater (Iran, Taiwan, Baltic, Korea and others) a posture level with the military flight and vessel counts and operation flags behind it.",
+        "readOnly": true
+      },
+      {
+        "name": "get_cyber_threats",
+        "title": "Cyber threat intelligence",
+        "description": "Return the cyber-threat snapshot: indicators of compromise (IPs, domains, URLs) from Feodo Tracker, URLhaus, C2Intel, OTX and AbuseIPDB, typed as C2 server, malware host, phishing or malicious URL, each with severity, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_economic_data",
+        "title": "Rates, economic calendars and fuel prices",
+        "description": "Read cached rates, calendars and fuel prices with official-only 12-series China macro (no proxies, see launchReady).",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_macro",
+        "title": "Country macroeconomic indicators",
+        "description": "Per-country macroeconomic indicators by dataset.",
+        "readOnly": true
+      },
+      {
+        "name": "get_prediction_markets",
+        "title": "Prediction markets",
+        "description": "Return prediction-market contracts from multiple venues with current probabilities, grouped into geopolitical, tech and finance buckets.",
+        "readOnly": true
+      },
+      {
+        "name": "get_sanctions_data",
+        "title": "Sanctions lists and pressure scores",
+        "description": "Screen names against OFAC, Canada SEMA, US export-control and other official sanctions and restricted-party lists.",
+        "readOnly": true
+      },
+      {
+        "name": "get_cross_border_arrivals",
+        "title": "Cross-border refugee arrivals",
+        "description": "Return UNHCR Operational Data Portal cross-border displacement situations: per-situation arrival and return counts, stock totals, source dates and the IDs of situations that were unavailable at seed time.",
+        "readOnly": true
+      },
+      {
+        "name": "get_displacement_data",
+        "title": "Refugee and displacement counts",
+        "description": "Read seeded displacement data; choose the dataset with view.",
+        "readOnly": true
+      },
+      {
+        "name": "get_health_signals",
+        "title": "Disease outbreaks and air quality",
+        "description": "Active disease outbreaks (WHO/ECDC etc.) and global air-quality station readings (OpenAQ/WAQI PM2.5).",
+        "readOnly": true
+      },
+      {
+        "name": "get_energy_intelligence",
+        "title": "Energy supply, prices and disruptions",
+        "description": "Return the energy bundle: EIA petroleum stocks, Ember electricity prices and generation mix, GIE national gas storage (fill percentage, stored TWh, observation date per country), fuel shortages, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_oil_trade_series",
+        "title": "Oil production and export series by country",
+        "description": "Monthly oil supply and export series for 24 major exporters over 24 complete months, comparing the last N complete months with the N before and a year earlier (default N=6), e.g. UAE oil exports, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_climate_data",
+        "title": "Climate anomalies and disasters",
+        "description": "Return the climate bundle: temperature and precipitation anomalies against 30-year WMO normals, climate-relevant disaster alerts (ReliefWeb, GDACS, FIRMS), the NOAA Mauna Loa CO2 trend, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_reservoir_levels",
+        "title": "Strategic reservoir water levels",
+        "description": "Return NASA ICESat-2 lidar water levels for the 50 strategic reservoirs and lakes on the watchlist (GERD, Lake Nasser, Ataturk, Mosul, Tarbela, Three Gorges, Kariba, Lake Mead and others): latest pass level, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_imd_cyclone_marine",
+        "title": "India cyclone and marine bulletins",
+        "description": "Return India Meteorological Department sea-area and coastal marine bulletins from the public mausam.imd.gov.in pages: storm warnings, port signals, storm-surge and tidal warnings, wind, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_infrastructure_status",
+        "title": "Internet outages, traffic and DDoS",
+        "description": "Return the Cloudflare Radar Internet snapshot: outages (national and regional, with start time, severity and cause), and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_supply_chain_data",
+        "title": "Supply-chain pressure and trade flows",
+        "description": "Return supply-chain pressure and trade data: freight-rate indices, the NY Fed GSCPI, a BDRY and carrier-equity shipping-stress proxy, monthly customs revenue and UN COMTRADE flows.",
+        "readOnly": true
+      },
+      {
+        "name": "get_price_and_debt_indicators",
+        "title": "Price and debt indicators",
+        "description": "Return the price and debt indicator bundle: the Economist Big Mac index by country, the FAO Food Price Index and per-country national debt levels.",
+        "readOnly": true
+      },
+      {
+        "name": "get_capital_flows",
+        "title": "Cross-country capital flows",
+        "description": "Return where money enters and leaves about 230 economies, and between any two, from official statistics.",
+        "readOnly": true
+      },
+      {
+        "name": "get_chokepoint_status",
+        "title": "Maritime chokepoint status",
+        "description": "Return the maritime chokepoint snapshot: per-chokepoint vessel transit counts at 10-minute cadence, rolling transit summaries, a port-country coverage index, oil and gas flow aggregates, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_positive_events",
+        "title": "Positive geopolitical events",
+        "description": "Return the map of positive-news locations: each entry is a place (name, latitude, longitude) with the count of positive-toned GDELT bulk reports that mention it, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_radiation_data",
+        "title": "Radiation monitoring readings",
+        "description": "Return the radiation monitoring snapshot: gamma dose-rate readings from public monitoring stations worldwide with station, country, value, unit, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_research_signals",
+        "title": "Technology and research signals",
+        "description": "Return the technology and research event list: upcoming and recent conferences, earnings dates, IPOs and other tech events from curated feeds such as Techmeme and dev.events, each with type, source, dates and link.",
+        "readOnly": true
+      },
+      {
+        "name": "get_forecast_predictions",
+        "title": "Published forecast list",
+        "description": "Return the current published forecast list from the cache (paid panel openings also attach per-domain reliability and recent familyOutcomes, not the full accuracy scorecard): each forecast with id, domain, region, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_forecast_case",
+        "title": "One forecast case file by ID",
+        "description": "Read exactly one original published forecast case, including its full case file, by forecast ID and the exact generatedAt of the forecast list it came from; no list and no accuracy scores.",
+        "readOnly": true
+      },
+      {
+        "name": "get_forecast_scorecard",
+        "title": "Forecast accuracy scorecard",
+        "description": "Forecast resolution scorecard: the accuracy record of WorldMonitor forecasts; underAudit marks scores still under audit.",
+        "readOnly": true
+      },
+      {
+        "name": "get_social_velocity",
+        "title": "Top Reddit world-news posts",
+        "description": "Return the 30 Reddit posts from r/worldnews and r/geopolitics with the highest velocityScore (log of score x upvote ratio x a 6-hour recency decay), each with title, subreddit, url (the Reddit permalink), score, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_temporal_anomalies",
+        "title": "Unusual event activity vs baseline",
+        "description": "Temporal anomaly watch: current event counts vs day-of-week and seasonal baselines, scored by z-score severity.",
+        "readOnly": true
+      },
+      {
+        "name": "get_test_site_seismicity",
+        "title": "Nuclear test-site seismic activity",
+        "description": "Nuclear test-site seismic monitor: USGS earthquakes near known test sites scored for proliferation concern.",
+        "readOnly": true
+      },
+      {
+        "name": "get_point_satellite_passes",
+        "title": "Satellite passes and images for a point",
+        "description": "Return imaging-satellite passes whose footprint covers a point over the last 7 days and the next 72 hours, each tiered by how likely it imaged the point.",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_imagery_evidence",
+        "title": "Watched-site satellite evidence for a country",
+        "description": "Return the watched sites in one country with each site's newest archive scene, next expected imaging pass, the operators whose satellites passed over it, and any confirmed change flag.",
+        "readOnly": true
+      },
+      {
+        "name": "get_no2_activity",
+        "title": "Sentinel-5P NO2 activity",
+        "description": "Industrial activity direction from Sentinel-5P tropospheric NO2 for 167 countries and 32 industrial clusters: the latest 56-day window against the same dates in the prior three years, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_defense_industrial_base",
+        "title": "Defense industrial base",
+        "description": "Return one country's defense industrial base: the latest World Bank military-capacity indicators (spending, personnel, arms trade) and SIPRI-derived five-year major-weapons supplier shares with a concentration measure, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_china_decision_signals",
+        "title": "China decision signals",
+        "description": "Return the bounded six-domain China decision-signal snapshot used by the public country summary.",
+        "readOnly": true
+      },
+      {
+        "name": "get_procurement_opportunities",
+        "title": "Public procurement opportunities",
+        "description": "Search open public-procurement notices aggregated from official national and multilateral sources (including SAM.gov, TED, Pakistan EPADS, Georgia SPA and Armenia ARMEPS) and return compact records: title, buyer, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_wto_trade_flows",
+        "title": "WTO merchandise trade flows",
+        "description": "WTO merchandise trade flows for one reporting country versus the World, over a configurable year window.",
+        "readOnly": true
+      },
+      {
+        "name": "get_world_brief",
+        "title": "Hourly AI world news brief",
+        "description": "Return one written world brief, the hourly AI summary of top headlines rather than a story feed, from the precomputed news:insights:v1 snapshot.",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_brief",
+        "title": "AI country assessment",
+        "description": "Return a text-only AI assessment of one country with sources, groundingStories and digestCoverage.",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_risk",
+        "title": "Country instability score, advisory and sanctions",
+        "description": "Return the structured risk snapshot for one country: the Composite Instability Index at cii.combinedScore (0-100) with its four components under cii.components, the government travel-advisory level, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_coverage",
+        "title": "Country coverage timeline",
+        "description": "The country panel's own coverage timeline: recent country-relevant headlines plus the clustered incident timeline the WorldMonitor UI renders for that country.",
+        "readOnly": true
+      },
+      {
+        "name": "list_x_feed",
+        "title": "Monitored X news posts",
+        "description": "Return recent posts from the curated set of monitored public news accounts on X: for each post the permalink, account, topic tags and derived facts, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_food_stocks",
+        "title": "Cereal stocks-to-use ratios",
+        "description": "USDA PSD cereal stocks-to-use by marketing year.",
+        "readOnly": true
+      },
+      {
+        "name": "get_demographics_capability",
+        "title": "Country age, education and workforce",
+        "description": "Return one country's demographic-capability observations from UN WPP, World Bank/UNESCO UIS and ILOSTAT: age structure, education and industrial-workforce groups, each reported independently with observation year, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_resilience_indicators",
+        "title": "Resilience score breakdown by indicator",
+        "description": "Explain one country's resilience dimension scores across all 72 registered indicators.",
+        "readOnly": true
+      },
+      {
+        "name": "get_five_factor_scorecard",
+        "title": "Five-factor country scorecard",
+        "description": "Return the frozen v1 food, energy, demographics, technology and defense scorecard.",
+        "readOnly": true
+      },
+      {
+        "name": "get_consumer_prices",
+        "title": "Consumer prices and inflation",
+        "description": "Consumer-prices intelligence for the United Arab Emirates, the only seeded country: 30-day overview, category-level inflation, retailer spread (essentials basket), top movers and source freshness.",
+        "readOnly": true
+      },
+      {
+        "name": "get_fred_series",
+        "title": "Cached macroeconomic series",
+        "description": "Read cached macroeconomic time series for indicators such as unemployment, inflation, and interest rates; no request-time external fetch or cache refresh.",
+        "readOnly": true
+      },
+      {
+        "name": "get_airspace",
+        "title": "Live aircraft over a country",
+        "description": "Live ADS-B aircraft over a country.",
+        "readOnly": true
+      },
+      {
+        "name": "get_maritime_activity",
+        "title": "Vessel traffic and tanker port activity for a country",
+        "description": "Return country-scoped maritime activity: live AIS traffic density, dark-ship events and chokepoint congestion, or port activity.",
+        "readOnly": true
+      },
+      {
+        "name": "analyze_situation",
+        "title": "Analyze a geopolitical situation",
+        "description": "Run an LLM analytical deduction on a free-text geopolitical question and return {analysis, provider, model}: a narrative assessment and the LLM that wrote it.",
+        "readOnly": true
+      },
+      {
+        "name": "get_forecast_theaters",
+        "title": "Latest simulation theater summaries",
+        "description": "Return the latest forecast simulation theater summaries: for each theater its original paths, actors with optional roles, reactions, stabilizers, invalidators, source run and time, and completion counts.",
+        "readOnly": true
+      },
+      {
+        "name": "search_flights",
+        "title": "Search flights",
+        "description": "Live Google Flights search between two airports, read from the Google Flights results page.",
+        "readOnly": true
+      },
+      {
+        "name": "get_commodity_geo",
+        "title": "Global mining sites",
+        "description": "Return a curated reference list of 71 major mine sites: name, coordinates, country, mineral, operator, status (producing, development, exploration), significance and, where recorded, annual output, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_mineral_production",
+        "title": "Mineral production shares by country",
+        "description": "Who mines and who refines a commodity, with country shares and HHI.",
+        "readOnly": true
+      },
+      {
+        "name": "get_supply_vulnerabilities",
+        "title": "Commodity supply risks",
+        "description": "Return one country's commodity import-supply vulnerability portfolio, where an absent score means insufficient evidence, never zero risk.",
+        "readOnly": true
+      },
+      {
+        "name": "get_chokepoint_dependencies",
+        "title": "Chokepoint dependencies by country",
+        "description": "Return country commodity dependencies by chokepoint, where an absent score means insufficient coverage, never zero risk.",
+        "readOnly": true
+      },
+      {
+        "name": "get_signal_convergence",
+        "title": "Geographic signal convergence",
+        "description": "Geographic signal convergence: grid cells where protests, military activity, naval movements, and earthquakes co-occur.",
+        "readOnly": true
+      },
+      {
+        "name": "get_focal_points",
+        "title": "News and map focal points",
+        "description": "Focal-point detection: entities where news coverage and live map signals converge, ranked by multi-signal score.",
+        "readOnly": true
+      },
+      {
+        "name": "simulate_infrastructure_cascade",
+        "title": "Simulate an infrastructure cascade",
+        "description": "Infrastructure cascade simulation and subsea cable exposure: what fails downstream when a cable, chokepoint, pipeline, or port is disrupted.",
+        "readOnly": true
+      },
+      {
+        "name": "get_global_air_activity",
+        "title": "Global military air activity",
+        "description": "Military snapshot counts only: observed aircraft by type, overlapping theater, and outside all theaters.",
+        "readOnly": true
+      },
+      {
+        "name": "get_military_surge",
+        "title": "Military surge alerts",
+        "description": "Return the military surge watch computed server-side over the flight snapshot: per-theater posture summaries counting fighters, tankers, AWACS, reconnaissance, transports, and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_population_exposure",
+        "title": "Population exposed to active events",
+        "description": "Estimated people within earthquake (100 km), wildfire (30 km), or conflict (50 km) radii, using country average density × circle area.",
+        "readOnly": true
+      },
+      {
+        "name": "get_alert_digest",
+        "title": "Threshold alerts across domains today",
+        "description": "Cross-domain alert digest: everything that tripped a threshold today, in one rollup.",
+        "readOnly": true
+      },
+      {
+        "name": "get_hotspot_escalation",
+        "title": "Hotspot escalation scores",
+        "description": "Hotspot escalation scores: the 29 curated intelligence hotspots ranked by dynamic escalation on a 1-5 scale.",
+        "readOnly": true
+      },
+      {
+        "name": "search_intel_history",
+        "title": "Search past intelligence events",
+        "description": "Semantic search over WorldMonitor's accumulating store of past intelligence events (Pro), ranked by similarity.",
+        "readOnly": true
+      },
+      {
+        "name": "get_intel_timeline",
+        "title": "Intelligence event timeline",
+        "description": "Reverse-chronological read of WorldMonitor's accumulating intelligence-event history for one domain, country or region (Pro).",
+        "readOnly": true
+      },
+      {
+        "name": "get_similar_events",
+        "title": "Historical precedents for a situation",
+        "description": "Return historical precedents for a situation described in free text, ranked by vector similarity over WorldMonitor's retained event store (records from every history domain, kept for 180 days).",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_intelligence",
+        "title": "Company intelligence",
+        "description": "Return corporate intelligence for one company from SEC EDGAR and market data, selected by view: enrichment (SEC identity, recent filings, market profile, earnings surprises, news mentions; the default), and more.",
+        "readOnly": true
+      },
+      {
+        "name": "get_mcp_allowance",
+        "title": "Remaining MCP allowance",
+        "description": "Read the authenticated account remaining MCP allowance and UTC reset time without spending a daily allocation.",
+        "readOnly": true
+      },
+      {
+        "name": "start_upgrade",
+        "title": "Start a plan upgrade",
+        "description": "Return a personal checkout link for a paid self-serve plan, bound to the signed-in account.",
+        "readOnly": false
+      },
+      {
+        "name": "describe_tool",
+        "title": "Describe a tool",
+        "description": "Return the complete definition of one tool by name, as tools/list carries it.",
+        "readOnly": true
+      },
+      {
+        "name": "classify_event",
+        "title": "Classify a news event",
+        "description": "Classify one headline or short text into category, level, severity and confidence with the WorldMonitor event classifier.",
+        "readOnly": true
+      },
+      {
+        "name": "extract_entities",
+        "title": "Extract named entities",
+        "description": "Extract named entities deterministically — registry entities (companies, indices, commodities, crypto, sectors, countries) plus pattern entities (CVE IDs, APT/FIN threat-group designators, tracked world leaders).",
+        "readOnly": true
+      },
+      {
+        "name": "get_news_clusters",
+        "title": "Current news topic clusters",
+        "description": "Current topic clusters over the live headline digest, using the dashboard's Jaccard clustering.",
+        "readOnly": true
+      },
+      {
+        "name": "verify_claim",
+        "title": "Check a claim against news coverage",
+        "description": "Return an evidence card for a claim or headline: how many live-headline clusters report the same event, and whether it is corroborated or single-publisher.",
+        "readOnly": true
+      },
+      {
+        "name": "get_keyword_spikes",
+        "title": "Keyword and threat spikes",
+        "description": "Keyword/CVE/APT spikes vs baseline, each with sourceNames (the complete publisher set) and up to 3 sampleHeadlines as {title, source, link}.",
+        "readOnly": true
+      },
+      {
+        "name": "get_sources",
+        "title": "Source inventory",
+        "description": "WorldMonitor's live source inventory, for deciding whether and how far to trust what the other tools return.",
+        "readOnly": true
+      },
+      {
+        "name": "get_media_perspective",
+        "title": "Media perspective on a country",
+        "description": "Headlines about one country grouped by outlet home country and audience (domestic, international, diaspora): its own press vs its foreign-facing media vs outside coverage.",
+        "readOnly": true
+      },
+      {
+        "name": "open_news_dashboard",
+        "title": "WorldMonitor news and maps",
+        "description": "Open the embedded WorldMonitor news and map dashboard and return the full feed digest (categories with items, publication dates, source provenance, coordinates, feedStatuses, coverage) plus requestedView.",
+        "readOnly": true
+      },
+      {
+        "name": "analyze_news_headlines",
+        "title": "Summarize or translate headlines",
+        "description": "Summarize up to 8 supplied headlines or translate one headline with the dashboard LLM route.",
+        "readOnly": true
+      },
+      {
+        "name": "get_macro_history",
+        "title": "Inflation, rates and yield history",
+        "description": "CPI, interest-rate and sovereign yield histories from seeded official-source reports.",
+        "readOnly": true
+      },
+      {
+        "name": "get_stock_research",
+        "title": "Stock research",
+        "description": "Run one stock-research operation and return {operation, data}: analysis (current rating with model and engineVersion provenance), backtest (technical-signal simulation with ratingBasis provenance), and more.",
+        "readOnly": false
+      },
+      {
+        "name": "get_supply_chain_cost_shock",
+        "title": "Chokepoint closure cost shock",
+        "description": "Model country energy exposure or multi-sector import costs for a chokepoint closure.",
+        "readOnly": true
+      },
+      {
+        "name": "compute_energy_shock",
+        "title": "Energy supply shock scenario",
+        "description": "Compute the oil/gas supply-sensitivity scenario for a country and supported chokepoint.",
+        "readOnly": true
+      },
+      {
+        "name": "get_gold_intelligence",
+        "title": "Gold market intelligence",
+        "description": "Return gold intelligence: metal futures quotes, cross-currency gold prices, CFTC positioning, session returns/ranges, drivers, ETF holdings and central-bank reserves.",
+        "readOnly": true
+      },
+      {
+        "name": "open_country_brief",
+        "title": "Open the interactive country brief view",
+        "description": "Open the interactive WorldMonitor country brief for one country and return {countryCode, topic, panelRequest}.",
+        "readOnly": true
+      },
+      {
+        "name": "get_country_brief_section",
+        "title": "Structured country data, one section",
+        "description": "Read one named structured data section for a country (raw values, no narrative), such as facts, risk, energy, maritime or trade.",
+        "readOnly": true
+      },
+      {
+        "name": "get_tariff_averages",
+        "title": "Average tariff rates",
+        "description": "Average tariff a country applies by year: schedule rates, no Section 301/232 duties.",
+        "readOnly": true
+      },
+      {
+        "name": "get_bilateral_tariff",
+        "title": "Product tariff between two countries",
+        "description": "Tariff on one HS6 product between two countries: schedule rate through 2023, no Section 301/232 duties.",
+        "readOnly": true
+      },
+      {
+        "name": "get_us_import_duty",
+        "title": "US import duty for a product",
+        "description": "Return the current US import duty for one product from one country: the live USITC Harmonized Tariff Schedule rates for each 8-digit line under hs_code, plus the chapter 99 Section 301 and 232 duties in force.",
+        "readOnly": true
+      },
+      {
+        "name": "find_webcams",
+        "title": "Find webcams in a viewport",
+        "description": "Discover webcam metadata or clusters in an explicit bounding box and zoom.",
+        "readOnly": true
+      },
+      {
+        "name": "get_webcam_media",
+        "title": "Resolve one webcam’s recent media",
+        "description": "Resolve exactly one catalog webcam_id via the shared Windy handler, with at most one provider lookup.",
+        "readOnly": true
+      },
+      {
+        "name": "report_issue",
+        "title": "Report an issue",
+        "description": "Stores one report for the WorldMonitor maintainers about a bug, a missing capability, wrong or stale data, or a security concern, and returns its reportId and status. requestId links the report to a failing call.",
+        "readOnly": false
+      },
+      {
+        "name": "prepare_travel_risk_assessment",
+        "title": "Prepare a travel risk assessment draft",
+        "description": "Draft a travel risk assessment for 1 to 6 countries in travel order, for an analyst to finish.",
+        "readOnly": true
+      },
+      {
+        "name": "get_watched_site_imagery",
+        "title": "Latest image and next pass for watched sites",
+        "description": "Return the watched sites in one country, newest image first, each with its latest archive image (scene id, sensor, date and the credit line owed when citing it) and its next predicted imaging pass, and more.",
+        "readOnly": true
+      }
+    ]
+  }
+}

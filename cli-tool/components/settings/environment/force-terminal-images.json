@@ -1,0 +1,6 @@
+{
+  "description": "Only for terminals that support kitty's Unicode placeholders (undocumented variable, checked on Claude Code 2.1.337, user or local settings). Makes Claude Code draw pictures in a terminal it does not recognise: by default it draws them only in kitty and Ghostty, so in Rex or another libghostty-based terminal, pictures from mods such as ui/gallery show as text. In a terminal without placeholder support you get stray characters instead; remove the variable to undo it.",
+  "env": {
+    "CLAUDE_CODE_FORCE_TERMINAL_IMAGES": "1"
+  }
+}

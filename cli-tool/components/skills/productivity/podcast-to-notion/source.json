@@ -1,0 +1,14 @@
+{
+  "repo": "JinghaoZhao/podcast-to-notion-skill",
+  "path": "",
+  "commit": "d8eb9076eb99eddfd27463801e64aee2387dcdb9",
+  "license": "MIT",
+  "author": "JinghaoZhao",
+  "include": [
+    "SKILL.md",
+    "pyproject.toml",
+    "src",
+    "prompts",
+    "config"
+  ]
+}

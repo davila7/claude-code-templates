@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.aitmpl/aitmpl",
+  "title": "aitmpl.com (Claude Code Templates)",
+  "description": "Search the aitmpl.com catalog of Claude Code components and get their install commands.",
+  "version": "1.2.0",
+  "websiteUrl": "https://docs.aitmpl.com/developers/mcp-server",
+  "repository": {
+    "url": "https://github.com/davila7/claude-code-templates",
+    "source": "github",
+    "subfolder": "cloudflare-workers/mcp",
+    "id": "1013480284"
+  },
+  "icons": [{ "src": "https://www.aitmpl.com/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.aitmpl.com/mcp" }]
+}

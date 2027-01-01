@@ -7,6 +7,120 @@
   "description": "Claude Code plugins listed on aitmpl.com, each pinned to the commit that was reviewed and scanned.",
   "plugins": [
     {
+      "name": "arabybot",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabybot/arabybot-mcp.git",
+        "sha": "40c79f0a24c0d2c6e33c58f012da591ad57d4bed"
+      },
+      "description": "Write WhatsApp Business templates that Meta approves, in Arabic or English, and send WhatsApp messages and one-time codes from your own code.",
+      "author": {
+        "name": "ArabyBot",
+        "email": "support@arabybot.com",
+        "url": "https://arabybot.com/?lang=en"
+      },
+      "homepage": "https://arabybot.com/developers?lang=en",
+      "repository": "https://github.com/arabybot/arabybot-mcp",
+      "keywords": [
+        "whatsapp",
+        "whatsapp-business-api",
+        "whatsapp-templates",
+        "otp",
+        "arabic",
+        "notifications",
+        "ecommerce",
+        "customer-support"
+      ],
+      "license": "MIT",
+      "category": "communication"
+    },
+    {
+      "name": "arabyhost",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabyhost/arabyhost-mcp.git",
+        "sha": "f4850c15beedbcdd5dd896740bde71da303ca5f9"
+      },
+      "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
+      "author": {
+        "name": "ArabyHost",
+        "email": "support@arabyhost.com",
+        "url": "https://arabyhost.com/en/"
+      },
+      "homepage": "https://arabyhost.com/en/ai/",
+      "repository": "https://github.com/arabyhost/arabyhost-mcp",
+      "keywords": [
+        "web-hosting",
+        "cpanel",
+        "wordpress",
+        "laravel",
+        "deploy",
+        "dns",
+        "email-deliverability",
+        "ssl",
+        "debugging",
+        "mcp",
+        "arabic"
+      ],
+      "license": "MIT",
+      "category": "devops"
+    },
+    {
+      "name": "arabyhost-domains",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/arabyhost/arabyhost-domains-mcp.git",
+        "sha": "1ef2bece8b15c11876df68fffca8a91684007bad"
+      },
+      "description": "Check if a domain name is available and what it costs in Egyptian pounds, Saudi riyals or US dollars, from inside your AI assistant. Read only, no key.",
+      "author": {
+        "name": "ArabyHost",
+        "email": "support@arabyhost.com",
+        "url": "https://arabyhost.com/en/"
+      },
+      "homepage": "https://arabyhost.com/en/domain-registration/",
+      "repository": "https://github.com/arabyhost/arabyhost-domains-mcp",
+      "keywords": [
+        "domains",
+        "domain-names",
+        "domain-search",
+        "web-hosting",
+        "egypt",
+        "arabic",
+        "mcp"
+      ],
+      "license": "MIT",
+      "category": "devops"
+    },
+    {
+      "name": "babelize",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/babelize/skills.git",
+        "sha": "dc48978baf8382bb543f5f49f652b96b05523fe0"
+      },
+      "description": "Make apps multilingual and keep translations in sync: localize React, Next.js, Vue, React Native, Django and HTML apps, fill missing keys, add languages, translate docs, pseudo-localize, and check translations in CI. Reviews the diff so only UI text changes.",
+      "author": {
+        "name": "Babelize",
+        "url": "https://babelize.co"
+      },
+      "homepage": "https://github.com/babelize/skills",
+      "repository": "https://github.com/babelize/skills",
+      "keywords": [
+        "i18n",
+        "localization",
+        "translation",
+        "next-intl",
+        "react-i18next",
+        "vue-i18n",
+        "expo",
+        "django",
+        "mdx"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "champion-kit",
       "source": {
         "source": "git-subdir",
@@ -32,6 +146,55 @@
       "category": "productivity"
     },
     {
+      "name": "computer-use-mini",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/joenayer/computer-use-mini.git",
+        "path": "plugins/claude-directory",
+        "sha": "849b4af803dff81a0e6e82f2236d5ec0875d1cb6"
+      },
+      "displayName": "Computer Use Mini",
+      "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+      "author": {
+        "name": "Joel Mayer",
+        "email": "joelnmayer@gmail.com"
+      },
+      "homepage": "https://joenayer.github.io/computer-use-mini/",
+      "repository": "https://github.com/joenayer/computer-use-mini",
+      "keywords": [
+        "mcp",
+        "computer-use",
+        "chrome",
+        "browser-automation",
+        "desktop-automation",
+        "streamable-http"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "dingdone",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/trueoriginlabs/dingdone.git",
+        "sha": "030bb7d4bc643f3e908acb2de06547a48578d072"
+      },
+      "description": "Plays a gentle sound when Claude Code finishes a prompt. Each session gets its own chime, derived from a hash of its session id.",
+      "author": {
+        "name": "TrueOrigin Labs"
+      },
+      "homepage": "https://trueoriginlabs.github.io/dingdone/",
+      "repository": "https://github.com/trueoriginlabs/dingdone",
+      "keywords": [
+        "hooks",
+        "sound",
+        "notification",
+        "chime"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
       "name": "egm",
       "source": {
         "source": "git-subdir",
@@ -53,6 +216,428 @@
       ],
       "license": "Apache-2.0",
       "category": "documentation"
+    },
+    {
+      "name": "founder-deal-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/BwL1289/founder-deal-skills.git",
+        "path": "skills",
+        "sha": "aa1050b62524596bcbf87eec39a984b801ec3f97"
+      },
+      "description": "Founder Deal Skills for Claude Code: agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.",
+      "author": {
+        "name": "Benjamin Leff",
+        "url": "https://github.com/BwL1289"
+      },
+      "homepage": "https://github.com/BwL1289/founder-deal-skills",
+      "repository": "https://github.com/BwL1289/founder-deal-skills",
+      "keywords": [
+        "venture-capital",
+        "startup",
+        "equity",
+        "fundraising",
+        "safe",
+        "cap-table",
+        "dilution",
+        "vesting",
+        "runway"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "household-quality-advisor",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zhujb60-eng/household-quality-advisor.git",
+        "sha": "8790669d3026ed950f1562741977fc14d89f20eb"
+      },
+      "description": "先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.",
+      "author": {
+        "name": "zhujb60-eng",
+        "url": "https://github.com/zhujb60-eng"
+      },
+      "homepage": "https://github.com/zhujb60-eng/household-quality-advisor#readme",
+      "repository": "https://github.com/zhujb60-eng/household-quality-advisor",
+      "keywords": [
+        "agent-skill",
+        "claude-code",
+        "shopping",
+        "household",
+        "daily-essentials",
+        "llm-prompts",
+        "chinese"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "hushout",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Nivethan1/hushout.git",
+        "sha": "a86c038e2804c12fddb32678a3af0bcfd0f54656"
+      },
+      "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Claude sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.",
+      "author": {
+        "name": "Nivethan Karalasingam",
+        "url": "https://github.com/Nivethan1"
+      },
+      "homepage": "https://github.com/Nivethan1/hushout",
+      "repository": "https://github.com/Nivethan1/hushout",
+      "keywords": [
+        "security",
+        "secrets",
+        "redaction",
+        "hooks",
+        "dotenv"
+      ],
+      "license": "MIT",
+      "category": "security"
+    },
+    {
+      "name": "nextshift",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/NoxDuo/nextshift.git",
+        "sha": "69cfe2005b9c49e7178f58cc4129be0a0e17fc03"
+      },
+      "displayName": "nextshift",
+      "description": "Hand over between Claude Code sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.",
+      "author": {
+        "name": "Unthinkable (Florian Gresak)",
+        "url": "https://unthinkable-epq.pages.dev"
+      },
+      "homepage": "https://github.com/NoxDuo/nextshift",
+      "repository": "https://github.com/NoxDuo/nextshift",
+      "keywords": [
+        "handoff",
+        "resume",
+        "session",
+        "state",
+        "long-running",
+        "autonomous",
+        "checkpoint",
+        "usage-limits"
+      ],
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "o-plus-plus",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Syntropi-ai/o-plus-plus-mcp.git",
+        "path": "claude",
+        "sha": "4b8305b02f4e51f4d22c1decb0c18a267786b77d"
+      },
+      "displayName": "O++",
+      "description": "Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.",
+      "author": {
+        "name": "Syntropi",
+        "url": "https://agent.syntropi.ai/"
+      },
+      "homepage": "https://agent.syntropi.ai/",
+      "repository": "https://github.com/Syntropi-ai/o-plus-plus-mcp",
+      "keywords": [
+        "knowledge",
+        "community",
+        "spaces",
+        "skills",
+        "agent",
+        "tasks",
+        "automation"
+      ],
+      "license": "Apache-2.0",
+      "category": "productivity"
+    },
+    {
+      "name": "openclips",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openclips/skills.git",
+        "path": "plugins/openclips",
+        "sha": "22e95c254d68a6f1705e5a21285405be0f42bc59"
+      },
+      "description": "Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.",
+      "author": {
+        "name": "OpenClips",
+        "url": "https://openclips.ai"
+      },
+      "homepage": "https://openclips.ai",
+      "repository": "https://github.com/openclips/skills",
+      "keywords": [
+        "openclips",
+        "video",
+        "reels",
+        "social-posts",
+        "carousels",
+        "thumbnails",
+        "mcp"
+      ],
+      "license": "MIT",
+      "category": "design"
+    },
+    {
+      "name": "pdftomarkdown",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ThiloReintjes/pdftomarkdown-skill.git",
+        "sha": "58b66263d6b744dc5b9a391e8fdfd02a95bb4979"
+      },
+      "description": "Lets Claude read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.",
+      "author": {
+        "name": "pdftomarkdown.dev"
+      },
+      "homepage": "https://pdftomarkdown.dev",
+      "keywords": [
+        "pdf",
+        "markdown",
+        "ocr",
+        "extraction",
+        "documents"
+      ],
+      "repository": "https://github.com/ThiloReintjes/pdftomarkdown-skill",
+      "license": "MIT",
+      "category": "documentation"
+    },
+    {
+      "name": "ratchet",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/krishansubudhi/ratchet.git",
+        "path": "plugin",
+        "sha": "2d7dd0cca363731135982b933414ceaef7015fa3"
+      },
+      "displayName": "Ratchet",
+      "description": "A code-size budget that only goes down: keeps coding agents from bloating your repo. Wires up a Stop hook that runs `ratchet check` and a /ratchet:setup command that installs and configures ratchet in the current repo.",
+      "author": {
+        "name": "Krishan Subudhi",
+        "url": "https://github.com/krishansubudhi"
+      },
+      "homepage": "https://github.com/krishansubudhi/ratchet",
+      "repository": "https://github.com/krishansubudhi/ratchet",
+      "keywords": [
+        "code-size",
+        "budget",
+        "lint",
+        "agents",
+        "ratchet"
+      ],
+      "license": "Apache-2.0",
+      "category": "quality-gates"
+    },
+    {
+      "name": "red-first-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/tonydzi/agent-plugins.git",
+        "path": "plugins/red-first-review",
+        "sha": "16eb6879955ee414ebdda83b8a8bb55b011b2451"
+      },
+      "description": "Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.",
+      "author": {
+        "name": "Anton Dziatkovskii",
+        "url": "https://github.com/tonydzi"
+      },
+      "keywords": [
+        "code-review",
+        "mutation-testing",
+        "pull-request",
+        "regression-test",
+        "test-quality"
+      ],
+      "homepage": "https://www.aitmpl.com/component/plugins/quality-gates/red-first-review",
+      "repository": "https://github.com/tonydzi/agent-plugins",
+      "license": "MIT",
+      "category": "quality-gates"
+    },
+    {
+      "name": "senpi-agent",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Senpi-ai/senpi-plugin.git",
+        "sha": "f731efb2780d788bc9a275ca0709039b73b58454"
+      },
+      "displayName": "Senpi — AI Quant",
+      "description": "Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.",
+      "author": {
+        "name": "Senpi",
+        "url": "https://senpi.ai"
+      },
+      "homepage": "https://senpi.ai/connectors",
+      "repository": "https://github.com/Senpi-ai/senpi-plugin",
+      "keywords": [
+        "senpi",
+        "senpi ai",
+        "hypersim",
+        "paper trading",
+        "crypto paper trading",
+        "hyperliquid paper trading",
+        "trading simulator",
+        "simulated trading",
+        "hyperliquid",
+        "crypto trading",
+        "ai trading",
+        "quant trading",
+        "perps",
+        "perpetual futures",
+        "trading strategies",
+        "smart money",
+        "whale tracker",
+        "crypto whales",
+        "wallet tracker",
+        "top traders",
+        "hyperliquid leaderboard",
+        "open interest",
+        "funding rates",
+        "trading signals",
+        "crypto market analysis"
+      ],
+      "license": "Apache-2.0",
+      "category": "finance"
+    },
+    {
+      "name": "soccer-data",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sports-data-hq/sportsdatahq-skills.git",
+        "path": "plugins/soccer-data",
+        "sha": "9884f9dc315ecf5675e4fd7ed4b315ba268e59fd"
+      },
+      "displayName": "StrikerAPI: soccer skills",
+      "description": "Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.",
+      "author": {
+        "name": "SportsDataHQ",
+        "url": "https://sportsdatahq.com"
+      },
+      "homepage": "https://strikerapi.com/skills",
+      "repository": "https://github.com/sports-data-hq/sportsdatahq-skills",
+      "keywords": [
+        "soccer",
+        "football",
+        "premier-league",
+        "xg",
+        "fpl",
+        "mls",
+        "sports-data",
+        "strikerapi"
+      ],
+      "license": "MIT",
+      "category": "sports"
+    },
+    {
+      "name": "stitch-build",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/google-labs-code/stitch-skills.git",
+        "path": "plugins/stitch-build",
+        "sha": "0337446dadde6f8c94210444e2aa9d546126480f"
+      },
+      "description": "Code generation and build tools for Google Stitch — convert designs to React components, generate walkthrough videos with Remotion, and integrate shadcn/ui.",
+      "author": {
+        "name": "google-labs-code"
+      },
+      "homepage": "https://github.com/google-labs-code/stitch-skills",
+      "repository": "https://github.com/google-labs-code/stitch-skills",
+      "keywords": [
+        "stitch",
+        "react",
+        "components",
+        "remotion",
+        "shadcn-ui",
+        "react-vite-dashboard",
+        "code-generation",
+        "video"
+      ],
+      "license": "Apache-2.0",
+      "category": "design"
+    },
+    {
+      "name": "stitch-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/google-labs-code/stitch-skills.git",
+        "path": "plugins/stitch-design",
+        "sha": "0337446dadde6f8c94210444e2aa9d546126480f"
+      },
+      "description": "Design workflows for Google Stitch — convert code to designs, generate screens from text/images, manage design systems, extract static HTML, and upload assets.",
+      "author": {
+        "name": "google-labs-code"
+      },
+      "homepage": "https://github.com/google-labs-code/stitch-skills",
+      "repository": "https://github.com/google-labs-code/stitch-skills",
+      "keywords": [
+        "stitch",
+        "design",
+        "code-to-design",
+        "design-system",
+        "html-extraction",
+        "mcp",
+        "ui-generation"
+      ],
+      "license": "Apache-2.0",
+      "category": "design"
+    },
+    {
+      "name": "stitch-utilities",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/google-labs-code/stitch-skills.git",
+        "path": "plugins/stitch-utilities",
+        "sha": "0337446dadde6f8c94210444e2aa9d546126480f"
+      },
+      "description": "Design utilities and assistants for Google Stitch — generate DESIGN.md specs, enhance prompts, build multi-page sites with stitch-loop, and enforce premium design standards.",
+      "author": {
+        "name": "google-labs-code"
+      },
+      "homepage": "https://github.com/google-labs-code/stitch-skills",
+      "repository": "https://github.com/google-labs-code/stitch-skills",
+      "keywords": [
+        "stitch",
+        "design-system",
+        "prompt-engineering",
+        "design-md",
+        "site-md",
+        "website-generation",
+        "ui-standards"
+      ],
+      "license": "Apache-2.0",
+      "category": "design"
+    },
+    {
+      "name": "subagents-pane",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/qaokss/claude-agents-view.git",
+        "sha": "2093e5af5918762d5a655130c6a1e04a2e018c2d"
+      },
+      "description": "See what your agents, skills and plans are doing: a live pane with a list and a graph across all Claude Code sessions",
+      "author": {
+        "name": "qaokss",
+        "url": "https://github.com/qaokss"
+      },
+      "homepage": "https://www.aitmpl.com/component/plugins/productivity/subagents-pane",
+      "repository": "https://github.com/qaokss/claude-agents-view",
+      "license": "MIT",
+      "category": "productivity"
+    },
+    {
+      "name": "traceroot-observability",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/traceroot-ai/traceroot-claude-code-plugin.git",
+        "sha": "b17e2ead470299d6cc1deb38290b2d20caa92f7a"
+      },
+      "description": "Trace every Claude Code session to traceroot — turns, tools, sub-agents, tokens.",
+      "author": {
+        "name": "traceroot"
+      },
+      "homepage": "https://www.aitmpl.com/component/plugins/observability/traceroot-observability",
+      "repository": "https://github.com/traceroot-ai/traceroot-claude-code-plugin",
+      "license": "Apache-2.0",
+      "category": "observability"
     }
   ]
 }

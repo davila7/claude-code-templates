@@ -12,7 +12,7 @@ export const prerender = true;
   description="What data aitmpl.com and the claude-code-templates CLI collect, why, who processes it, and how to opt out."
 >
   <TopBar />
-  <ProsePage heading="Privacy Policy" updated="November 8, 2026">
+  <ProsePage heading="Privacy Policy" updated="December 18, 2026">
     <p>
       This page explains what data Claude Code Templates collects through the website at aitmpl.com and the
       <code>claude-code-templates</code> command-line tool, why, and how to opt out. The project does not sell personal data
@@ -28,10 +28,16 @@ export const prerender = true;
       and a cached copy of the repository's GitHub star count are kept in your browser's local storage and never sent to us.
     </p>
     <p>
+      A stack link (<code>/s/…</code>) carries the list of components and the day it was made inside the link itself.
+      Making one stores nothing on our servers, and anyone who has the link can see that list. If you click "Save as collection"
+      while signed out, that link waits in your browser's session storage until you sign in, then becomes a collection in your
+      account; it is removed when it is used or the tab closes, and ignored after 30 minutes.
+    </p>
+    <p>
       Google Analytics also receives a few named events, so we can see which features people use: viewing a component,
-      copying its install command, adding it to your stack, copying the install command of your stack or of a collection,
+      copying its install command, adding it to your stack, copying the install command of your stack, of a stack link or of a collection, creating a stack link, sending a stack link to your computer from a phone, adding a shared stack to your own,
       clicking Save, opening and completing the sign-in, following a link to the component's source on GitHub, following a link
-      to another component it suggests, and searching. They carry only the type and path of the components involved, the part
+      to another component it suggests, following a labeled affiliate link (on a component or company page), and searching. They carry only the type and path of the components involved, the part
       of the site where it happened (for a sign-in, the feature that asked for it), a number of components, whether you were
       signed in, and for a search the number of results. They never
       carry what you type, a collection's name or your account details. When you open the sign-in, the feature that asked for
@@ -72,6 +78,16 @@ export const prerender = true;
       set <code>CCT_ERROR_REPORTING=true</code>.
     </p>
 
+    <h2 id="mcp-server">MCP server</h2>
+    <p>
+      The aitmpl MCP server at <code>mcp.aitmpl.com</code> lets Claude and other AI tools search the catalog, read a component and
+      get the command that installs it. It has no accounts and needs no sign-in. The words you search for and the components you
+      look up are used only to answer that request: the server does not store or log them, and it never receives your
+      conversation, your files or any account details from the AI tool. Cloudflare, which runs the server, processes the request's
+      IP address and metadata to deliver it and protect it from abuse. The server installs nothing; a component is installed only
+      when you or your agent runs the returned command, and then the CLI usage statistics described above apply.
+    </p>
+
     <h2>Accounts and collections</h2>
     <p>
       Signing in is optional for browsing the catalog and handled by Clerk. You need an account to save collections and to open
@@ -83,6 +99,32 @@ export const prerender = true;
       deleted when it runs, when you close the tab, or on the first page you open after 30 minutes; after 30 minutes it
       is never run.
     </p>
+    <p>
+      You can sign in with your email address, Google, GitHub or Claude. Whichever you use, the provider tells Clerk who you are
+      and Clerk keeps that sign-in method linked to your account, so you can use any method with the same email address to reach
+      the same account. Our <a href="/terms">Terms of Service</a> apply to every account.
+    </p>
+
+    <h2 id="sign-in-with-claude">Signing in with Claude</h2>
+    <p>
+      If you choose "Continue with Claude", Anthropic asks you to approve sharing your sign-in data with aitmpl.com. When you
+      approve, Anthropic sends Clerk, on our behalf: an identifier for your Claude account that is unique to aitmpl.com, your name,
+      your email address and whether Anthropic has verified that address. We do not receive your Claude password, conversations,
+      files, plan or billing details, and Anthropic does not learn what you do on aitmpl.com.
+    </p>
+    <p>
+      We use this data only to sign you in, to create your account and keep it working (including linking it to an existing
+      account that has the same verified email address), and to answer you when you contact us about your account. We never use
+      it for marketing emails, advertising or analytics, and we never sell or share it except with Clerk, which stores it for us.
+      Before an account is created this way, you are shown these terms and this policy and asked to accept them.
+    </p>
+    <p>
+      We keep this data while your account is open. We delete it within 30 days after you close your account or ask us to
+      delete it (write to <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>), unless the law requires us to keep it. If you
+      stop using Claude, you can still reach your account with another sign-in method that uses the same email address. Anthropic
+      handles your Claude account and its record of the approval under its own
+      <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.
+    </p>
 
     <h2>Sending components to a GitHub repository</h2>
     <p>
@@ -90,11 +132,27 @@ export const prerender = true;
       browser's session storage, used only to create the commit or pull request you asked for, and is not stored on our servers.
     </p>
 
+    <h2 id="claude">Building a stack with Claude</h2>
+    <p>
+      "Build my stack with Claude" runs Claude on your own Claude Platform organization through Anthropic's linked billing
+      (Claude Platform OAuth). When you link it, Anthropic creates a user profile for you in our organization and asks you to
+      approve the link and a monthly spend limit; we keep that profile id, the connection id and the refresh token Anthropic
+      returns, the token encrypted, tied to your account. We never see your Anthropic credentials or billing details.
+    </p>
+    <p>
+      For each recommendation you ask for, your browser reads a few files from the repository you name (manifests, README,
+      CLAUDE.md, workflow files and the file tree) with your GitHub token, and sends only those files to our gateway, which passes
+      them to Claude with catalog search tools. We do not store the files or Claude's answer; we keep a record of each run (time,
+      model, token counts, success or error) to enforce one run at a time and to answer billing questions. Anthropic processes the
+      request under its own terms; your organization's zero data retention or BAA arrangements do not apply to these requests.
+      You can forget the link here and revoke it in Claude Console under Linked platforms.
+    </p>
+
     <h2>Email</h2>
     <p>
       From July to September 2026 we sent emails about new and trending components to people with an aitmpl.com
       account. The addresses came from the sign-in accounts held by Clerk; there was no separate sign-up form. Sending has been
-      paused since September 20, 2026.
+      paused since September 20, 2026. Email addresses received through "Continue with Claude" are never used for these emails.
     </p>
     <p>
       We still keep each of those addresses, with its account identifier and unsubscribe status, in our database and with our
@@ -108,6 +166,13 @@ export const prerender = true;
       If you buy a sponsored placement, payment is handled by Stripe on admin.aitmpl.com. We keep a record of the placement
       and the Stripe payment reference; we never see or store your card details.
     </p>
+    <p id="placement-counts">
+      To tell sponsors and partners what a placement delivers, the site counts how often a sponsored or featured placement
+      is seen (at least half of it on screen for one second) and clicked. Your browser sends the placement, the part of the
+      site and the kind of event to aitmpl.com; we add one to a daily counter by country (from Cloudflare) and keep nothing
+      else: no IP address, no browser details, no cookie and no identifier, so these counts cannot be tied to a person.
+      Sponsors receive only the totals.
+    </p>
 
     <h2>Error monitoring</h2>
     <p>
@@ -117,9 +182,10 @@ export const prerender = true;
 
     <h2>Service providers</h2>
     <ul>
-      <li>Cloudflare: hosting and content delivery.</li>
+      <li>Cloudflare: hosting, content delivery and the MCP server.</li>
       <li>Supabase and Neon: databases for usage statistics, collections, email records and placements.</li>
-      <li>Clerk: sign-in.</li>
+      <li>Clerk: sign-in and accounts, including the data received when you sign in with Google, GitHub or Claude.</li>
+      <li>Anthropic: "Continue with Claude" sign-in, and Claude for "Build my stack with Claude", billed to your linked organization.</li>
       <li>GitHub: OAuth for "Send to repo", the public source repository, and the files the CLI downloads.</li>
       <li>Resend: email delivery (paused since September 2026).</li>
       <li>Stripe: payments for sponsored placements.</li>
@@ -130,7 +196,8 @@ export const prerender = true;
     <h2>Your choices</h2>
     <p>
       You can delete your account and collections, ask what data we hold about you, or ask us to delete it, by emailing
-      <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. We will answer within 30 days.
+      <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. We will answer within 30 days, and deleting your account also
+      deletes the sign-in data your provider shared with us within 30 days.
     </p>
 
     <h2>Changes</h2>

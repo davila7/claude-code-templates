@@ -59,12 +59,13 @@
               "components/loops",
               "components/mods",
               "components/plugins",
+              "components/ade",
               "components/templates"
             ]
           },
           {
             "group": "Guides",
-            "pages": ["guides/stacks", "guides/local-dashboards", "guides/security"]
+            "pages": ["guides/stacks", "guides/try-in-the-cloud", "guides/local-dashboards", "guides/security"]
           }
         ]
       },
@@ -82,7 +83,7 @@
         "groups": [
           {
             "group": "Data and integrations",
-            "pages": ["developers/catalog-api", "developers/download-tracking", "developers/ai-tools"]
+            "pages": ["developers/catalog-api", "developers/mcp-server", "developers/download-tracking", "developers/ai-tools"]
           }
         ]
       },

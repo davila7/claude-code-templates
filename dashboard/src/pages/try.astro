@@ -1,0 +1,17 @@
+---
+// /try: pick skills and get the commands that run them in a Claude Managed Agents
+// session (`--try --web`), upload them to the Console (`--to-cma`) or export
+// them for `ant apply` (CLI 1.34.1+). Unlinked and noindex for now (Daniel, 2026-12-13).
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import TryBuilderView from '../components/TryBuilderView.tsx';
+
+export const prerender = true;
+---
+
+<DashboardLayout
+  title="Try skills in the cloud - Claude Code Templates"
+  description="Run catalog skills in a Claude Managed Agents session on your own Console organization, or upload them to your Claude Console."
+  noindex
+>
+  <TryBuilderView client:load />
+</DashboardLayout>

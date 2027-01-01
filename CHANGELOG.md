@@ -7,6 +7,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Pre-publish smoke test.** `prepublishOnly` now also runs
+  `npm run test:install-paths` and `scripts/prepublish-check.mjs`, which packs
+  the package and runs the prod smoke test's CLI checks (an install of every
+  component type, tracking off) against that tarball. A publish stops when any
+  install fails, as every `--skill` install did in 1.33.0.
+  `prod-smoke-test.mjs` takes `--cli-tarball <path>` for this.
+
+## [1.35.2] - 2026-12-29
+
+### Fixed
+- `--ade` printed the large banner box above the install; it now shows the same
+  one-line header as every other component type.
+
+## [1.35.1] - 2026-12-29
+
+### Added
+- **`--ade` opens the block for you.** Run in a Rex terminal, the install now
+  opens the plugin's block beside it. It also adds an "Open <Plugin>" action to
+  `init.lua`, so Shift+Cmd+P in Rex opens it again without typing a block type.
+  The CLI never restarts the Rex server (#2274).
+
+### Fixed
+- **`--ade` said Rex was too old after an update.** It now uses the newest `rex`
+  it finds (PATH and Rex.app, previews included), asks the running server for
+  its version, and says to quit and reopen Rex when only the old server is still
+  running. `REX_BIN` still picks one `rex` (#2274).
+- A long install error is shown in full instead of cut to one line (#2274).
+
+## [1.35.0] - 2026-12-22
+
+### Added
+- **`--ade <ade>/<name>`** installs a plugin for an agentic development
+  environment. The first ADE is Rex: `--ade rex/agent-board` writes the plugin to
+  Rex's config folder (`~/.config/rex/<module>/`, or `REX_CONFIG`'s folder), adds
+  its `rex.plugin { ... }` line to `init.lua` once, and runs `rex config reload`
+  when `rex` is on PATH (or `REX_BIN`). It refuses, writing nothing, when the Rex
+  Server found is older than the plugin's `minServer` (Lua block plugins need Rex
+  Server 1.1, still on Rex's preview channel). Ten plugins at release:
+  agent-board, command-center, context-meter, inbox, dev-servers, worktrees,
+  test-watch, session-timeline, aitmpl-catalog, deploys-ci (#2236, #2250).
+- The prod smoke test (and so `prepublishOnly`) installs `rex/agent-board` into a
+  temp folder with a stand-in `rex`, for CLIs from 1.35.0 on.
+
+### Fixed
+- **`--dry-run` wrote component installs anyway**: it now writes nothing for
+  `--agent`, `--command` and the other component flags (#1974).
+
+## [1.33.1] - Unreleased
+
+### Fixed
+- **`--skill` installs reported failure and were not counted** (regression in
+  1.33.0). The skill files were written, then a `ReferenceError: source is not
+  defined` in the tracking call made the install print `FAIL ... source is not
+  defined` and a `Retry:` line, skip the download count and exit 1 in a batch.
+  External skills (`source.json`) were not affected.
+
 ### Removed
 - **The `cct` binary.** It only worked after a global install, and
   `npx cct` never ran it: npm downloads the unrelated `cct` package, owned by
@@ -21,8 +78,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   directory on 2026-11-02 as an application for a 25,000 USD/year grant; both
   URLs show as verified in the
   [listing](https://dir.floss.fund/view/project/@github.com/davila7/claude-code-templates).
+- `cli-ci.yml`: on PRs touching the CLI, installs its dependencies, runs a
+  `--skill` install against a stubbed GitHub (`npm run test:install-paths`) and
+  lints `cli-tool/src` and `cli-tool/bin` for undefined identifiers. The root
+  `npm test` runs without dependencies, so it never loaded `index.js`.
 
-## [1.33.0] - Unreleased
+## [1.33.0] - 2026-11-09
 
 ### Changed
 - **Mods download from aitmpl.com** (`--mod`): one request to

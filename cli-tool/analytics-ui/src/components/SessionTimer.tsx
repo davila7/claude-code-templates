@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { api, type SubscriptionPlan } from '../lib/api';
 
 interface Session {
   startTime: string;
@@ -26,11 +27,36 @@ function fmtDuration(ms: number): string {
 
 export function SessionTimer({ sessionData, loading }: SessionTimerProps) {
   const [, tick] = useState(0);
+  const [plan, setPlan] = useState<SubscriptionPlan>();
+  const [savingPlan, setSavingPlan] = useState(false);
+  const [planError, setPlanError] = useState('');
 
   useEffect(() => {
     const t = setInterval(() => tick(n => n + 1), 60_000);
     return () => clearInterval(t);
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api.getSubscriptionPlan(controller.signal)
+      .then(setPlan)
+      .catch(() => {
+        if (!controller.signal.aborted) setPlanError('Could not load the subscription plan.');
+      });
+    return () => controller.abort();
+  }, []);
+
+  async function changePlan(planType: string) {
+    setSavingPlan(true);
+    setPlanError('');
+    try {
+      setPlan(await api.setSubscriptionPlan(planType));
+    } catch {
+      setPlanError('Could not save the subscription plan.');
+    } finally {
+      setSavingPlan(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -57,6 +83,28 @@ export function SessionTimer({ sessionData, loading }: SessionTimerProps) {
         >
           {total.toLocaleString()}
         </span>
+      </div>
+
+      <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+        Subscription plan
+        <select
+          value={plan?.planType ?? ''}
+          disabled={!plan || savingPlan}
+          onChange={event => void changePlan(event.target.value)}
+          style={{
+            background: 'var(--bg-secondary)', color: 'var(--ink)', padding: '4px 8px',
+            border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)',
+          }}
+        >
+          {plan ? plan.plans.map(option => (
+            <option key={option.id} value={option.id}>{option.name}</option>
+          )) : <option value="">{planError ? 'Unavailable' : 'Loading…'}</option>}
+        </select>
+      </label>
+      <div aria-live="polite" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+        {planError || (savingPlan ? 'Saving…' : plan && (
+          plan.description ?? 'Choose a plan to see its usage details.'
+        ))}
       </div>
 
       {/* Avg duration */}

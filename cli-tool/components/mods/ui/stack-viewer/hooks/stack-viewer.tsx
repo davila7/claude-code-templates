@@ -7,7 +7,8 @@
  * styles); pick one and the pane draws its scopes as a tree in precedence
  * order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in…), each
  * with what is installed there and whether it is active, shadowed by a higher
- * scope, or off.
+ * scope, or off. A connected MCP server opens to a tree of its tools
+ * (description, tokens or deferred), the skills it serves and its prompts.
  *
  *   `/stack` opens it (or reads the stack again) · `/stack close` closes it
  *
@@ -23,7 +24,7 @@
  */
 import type { Register, RenderChildren, RenderSurface } from 'claude-code'
 import { KINDS, SCOPE, buildStack, cell, counts, fit, readAgentListing, scanFiles } from './stack.ts'
-import type { Facts, Files, Io, Item, Kind, ScopeNode, Section } from './stack.ts'
+import type { Branch, Facts, Files, Io, Item, Kind, ScopeNode, Section } from './stack.ts'
 
 const PANE = 'stack-viewer'
 const COMMAND = 'stack'
@@ -46,6 +47,8 @@ let error: string | undefined
 let header = { version: '', where: '' }
 /** Scopes the person folded or unfolded, against the default (open when it has items). */
 const toggled = new Set<string>()
+/** Items opened to show their tree (an MCP server's tools, skills, prompts), by `kind:scope:name`. */
+const openItems = new Set<string>()
 /** MCP server → config scope, as the engine reported it on a call. */
 const mcpSeen: Record<string, string> = {}
 let activeStyle: string | undefined
@@ -80,9 +83,10 @@ export const register: Register = (on, options) => {
     }
     const isRefresh = arg === 'refresh'
     try {
-      const [usage, commands, cwd, root, version, home, profile, configDir] = await Promise.all([
+      const [usage, commands, tools, cwd, root, version, home, profile, configDir] = await Promise.all([
         $.session.usage({ breakdown: 'summary' }).catch(() => undefined),
         $.command.list().catch(() => []),
+        $.tool.list().catch(() => []),
         $.session.cwd(),
         $.session.root().catch(() => ''),
         $.session.version().catch(() => undefined),
@@ -116,6 +120,7 @@ export const register: Register = (on, options) => {
         agents: b?.agents ?? [],
         commands,
         mcpTools: b?.mcpTools ?? [],
+        toolInfo: tools.filter(t => t.mcp).map(t => ({ name: t.name, description: t.description })),
         memory: b?.memoryFiles ?? [],
         settings,
         activeStyle,
@@ -208,8 +213,12 @@ export const register: Register = (on, options) => {
         const id = `${selected}:${s.id}`
         if (isExpanded(selected, s)) toggled.has(id) ? toggled.delete(id) : toggled.add(id)
       }
+      for (const id of [...openItems]) if (id.startsWith(`${selected}:`)) openItems.delete(id)
     } else if (key.startsWith('nav:')) {
       selected = key.slice(4) as Kind
+    } else if (key.startsWith('item:')) {
+      const id = key.slice(5)
+      openItems.has(id) ? openItems.delete(id) : openItems.add(id)
     } else if (key.startsWith('scope:')) {
       const id = key.slice(6)
       toggled.has(id) ? toggled.delete(id) : toggled.add(id)
@@ -330,24 +339,73 @@ export const register: Register = (on, options) => {
           {sp(` ${fit(tail, tailW)}`)}
         </Text>
       )
+      const itemId = `${section.kind}:${s.id}:${item.name}`
+      const isTreeOpen = !!item.branches && openItems.has(itemId)
       const row = (
         <Box key={`i${n}`} flexDirection="row">
-          <Text key="r">{sp(' '.repeat(INDENT))}</Text>
-          <Text key="n" color={nameColor} strikethrough={item.status === 'shadowed'} bold={item.isSelected}>
-            {sp(fit(item.name, nameW))}
-          </Text>
+          <Text key="r">{sp(' '.repeat(item.branches ? INDENT - 2 : INDENT))}</Text>
+          {item.branches ? (
+            <Button key={`item:${itemId}`} plain label={sp(`${isTreeOpen ? '▾' : '▸'} ${fit(item.name, nameW)}`)} onPress={noop} />
+          ) : (
+            <Text key="n" color={nameColor} strikethrough={item.status === 'shadowed'} bold={item.isSelected}>
+              {sp(fit(item.name, nameW))}
+            </Text>
+          )}
           <Text key="p">{sp(' '.repeat(Math.max(0, nameW - Math.min(nameLen, nameW))))}</Text>
           {!isSplit && tailW > 2 && tail ? tailText : null}
         </Box>
       )
-      if (!isSplit) return row
+      const tree = isTreeOpen ? branchTree(item.branches!, `t${n}`) : null
+      if (!isSplit && !tree) return row
       return (
         <Box key={`i${n}`} flexDirection="column">
           {row}
-          <Box key="t" flexDirection="row">
-            <Text key="r">{sp(' '.repeat(INDENT + 1))}</Text>
-            {tailText}
-          </Box>
+          {isSplit ? (
+            <Box key="t" flexDirection="row">
+              <Text key="r">{sp(' '.repeat(INDENT + 1))}</Text>
+              {tailText}
+            </Box>
+          ) : null}
+          {tree}
+        </Box>
+      )
+    }
+
+    // an opened item's contents, one branch per group, leaves in aligned columns
+    const branchTree = (branches: Branch[], key: string) => {
+      const pad = INDENT - 1
+      const sizeW = 9
+      const room = mainW - pad - 6 - sizeW - 1 // glyphs, size column, gap
+      const leafNames = branches.flatMap(b => b.leaves.map(l => Array.from(l.name).length))
+      // names keep their length up to 65% of the row; the description takes the rest
+      const nameW = Math.min(Math.max(10, ...leafNames) + 1, Math.max(10, Math.floor(room * 0.65)))
+      const descW = Math.max(0, room - nameW)
+      const rows: RenderChildren[] = []
+      branches.forEach((b, bi) => {
+        const isLastBranch = bi === branches.length - 1
+        rows.push(
+          <Text key={`b${bi}`}>
+            <Text color={LINE}>{sp(' '.repeat(pad) + (isLastBranch ? '└─ ' : '├─ '))}</Text>
+            <Text color={GRAY} bold>{sp(b.label)}</Text>
+            <Text color={DIM}>{sp(` ${b.leaves.length}`)}</Text>
+          </Text>,
+        )
+        const stem = isLastBranch ? '   ' : '│  '
+        b.leaves.forEach((l, li) => {
+          const glyph = li === b.leaves.length - 1 ? '└─ ' : '├─ '
+          rows.push(
+            <Box key={`b${bi}l${li}`} flexDirection="row">
+              <Text key="g" color={LINE}>{sp(' '.repeat(pad) + stem + glyph)}</Text>
+              <Text key="n" color={l.isDeferred ? GRAY : IVORY}>{sp(cell(l.name, nameW))}</Text>
+              {descW > 6 ? <Text key="d" color={DIM}>{sp(' ' + cell(l.description ?? '', descW))}</Text> : <Text key="d">{' '}</Text>}
+              <Text key="s" color={l.isDeferred ? LINE : DIM}>{sp(cell(l.size ?? '', sizeW, 'right'))}</Text>
+            </Box>,
+          )
+        })
+      })
+      return (
+        <Box key={key} flexDirection="column" marginBottom={1}>
+          {rows}
         </Box>
       )
     }
@@ -433,7 +491,7 @@ export const register: Register = (on, options) => {
             <Button key="fold" label="fold all" onPress={noop} />
             <Button key="close" label="close" onPress={noop} />
           </Box>
-          <Text key="hint" color={DIM}>{sp(fit('1-9 or click a type · click a scope (▸ ▾) to open or fold it · r reads again', width))}</Text>
+          <Text key="hint" color={DIM}>{sp(fit('1-9 or click a type · click a scope or an MCP server (▸ ▾) to open it · r reads again', width))}</Text>
         </Box>
       </Box>
     )

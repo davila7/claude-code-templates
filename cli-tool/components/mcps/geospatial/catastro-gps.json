@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "catastro-gps": {
+      "description": "Catastro GPS MCP server: official cadastral parcels of 28 European countries and part of Scotland. Look up a parcel by cadastral reference or by coordinates and get its GPS position, outline as GeoJSON, area and land use, plus Spanish crop and SIGPAC data. Needs a Catastro GPS API key (free plan available). Docs: https://www.parcelgps.com/en/developers",
+      "command": "npx",
+      "args": [
+        "-y",
+        "catastro-gps-mcp@2.2.2"
+      ],
+      "env": {
+        "CATASTROGPS_API_KEY": "${CATASTROGPS_API_KEY}"
+      }
+    }
+  }
+}

@@ -51,6 +51,34 @@ Each type lists every scope it can be installed at, empty ones included, so you 
 | ¶ Memory | Enterprise, Project, Local, User, Auto memory | None: every file loads |
 | ✎ Output styles | Enterprise, Project, User, Plugin, Built-in | One style is selected (★), by the highest settings source with `outputStyle` |
 
+### What each MCP server provides
+
+Click a connected MCP server (`▸ aitmpl`) to open it as a tree of what it gives the session:
+
+```
+▾ aitmpl     4 tools · 2 skills · 571 tok
+ ├─ Tools 4
+ │  ├─ get_component        Return one compo… deferred
+ │  ├─ get_install_command  Return the singl… deferred
+ │  ├─ list_categories      List the compone… deferred
+ │  └─ search_components    Search the aitmp…      414
+ └─ Skills 2
+    ├─ component-review                             81
+    └─ skill-over-mcp                               76
+▾ notes      3 tools · 2 prompts
+ ├─ Tools 3
+ │  └─ …
+ └─ Prompts 2
+    ├─ standup              Draft a standup update…
+    └─ weekly_review        Summarize the notes wr…
+```
+
+- **Tools**: each tool with the first sentence of its description and the tokens its schema takes in the context, or `deferred` while it waits behind ToolSearch (its schema is not in the context until the model searches for it).
+- **Skills**: the skills the server serves over MCP (Claude Code 2.1.331+), with their listing's tokens.
+- **Prompts**: the server's MCP prompts, the ones you run as slash commands.
+
+The total after the name counts only what is in the context now. MCP events are not shown: Claude Code does not support the MCP Events extension yet. The pane cannot tell why a server is not connected (failed, needs auth): the engine does not give mods that, so `/mcp` stays the place for it.
+
 It draws in Anthropic's palette only: ivory for what loads, warm grays for paths and notes, orange for the selected type, the precedence numbers and anything shadowed. A shadowed component is struck through with the scope that wins over it (`shadowed by User`, `overridden by Local`). An `off` component is installed but not loaded: a skill with a broken frontmatter, a hook under `allowManagedHooksOnly`, a plugin disabled in a higher scope, an MCP server that did not connect.
 
 ## Where the data comes from
@@ -58,7 +86,8 @@ It draws in Anthropic's palette only: ivory for what loads, warm grays for paths
 What is **loaded** comes from the engine, so it is what the session really runs:
 
 - skills, custom subagents, MCP tools and memory files from the `/context` breakdown (`$.session.usage({ breakdown })`)
-- slash commands from `$.command.list()`
+- slash commands from `$.command.list()`, MCP prompts included
+- each MCP tool's description from `$.tool.list()`
 - built-in subagents from the agent listing the engine attaches to a request (`prompt.attachment`, `agent_listing_delta`)
 - each settings source as loaded from `$.settings.read({ source })` (hooks, `enabledPlugins`, `outputStyle`, every key)
 - the MCP server's config scope from each MCP tool call (`mcp_server.source`), once the server has been called

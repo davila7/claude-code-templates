@@ -1,0 +1,39 @@
+---
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div data-copyable-command class="relative flex max-w-full items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] py-1.5 pl-3 pr-1.5">
+  <code class="min-w-0 font-mono text-[12px] leading-relaxed text-[var(--color-text-primary)] [overflow-wrap:anywhere]">{command}</code>
+  <button
+    type="button"
+    class="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md bg-[var(--color-accent)] px-3 text-[13px] font-semibold text-neutral-950 transition-colors hover:bg-[var(--color-accent-hover)]"
+  >
+    <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" /><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" /></svg>
+    Copy
+  </button>
+  <span role="status" class="pointer-events-none absolute right-1.5 top-full z-10 mt-1 rounded-md bg-[var(--color-surface-4)] px-2 py-1 text-[12px] text-[var(--color-text-primary)] empty:opacity-0"></span>
+</div>
+
+<script>
+  for (const snippet of document.querySelectorAll('[data-copyable-command]')) {
+    const code = snippet.querySelector('code')!;
+    const button = snippet.querySelector('button')!;
+    const status = snippet.querySelector<HTMLElement>('[role="status"]')!;
+    let reset: ReturnType<typeof setTimeout>;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Copy failed';
+      }
+      reset = setTimeout(() => { status.textContent = ''; }, 2000);
+    });
+  }
+</script>

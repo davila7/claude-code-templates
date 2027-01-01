@@ -9,9 +9,12 @@ from collections import defaultdict
 from dotenv import load_dotenv
 from pathlib import Path
 from generate_trending_data import fetch_with_retry
-from skillspector_catalog import attach_skillspector
+from skillspector_catalog import SCRIPT_EXTS, SKIP_PARTS, attach_skillspector, finding_snippets
+from harness_catalog import attach_harness
+from mcp_server_cards import attach_server_cards
 import external_skills
 from catalog_api_v1 import write_catalog_api_v1
+import companies
 
 # Load environment variables
 load_dotenv()
@@ -289,6 +292,85 @@ def previous_download_stats(catalog_path='docs/components.json'):
     return counts
 
 
+def previous_component(ctype, path, catalog_path='docs/components.json',
+                       content_dir='dashboard/public/component-content', _cache={}):
+    """The component as the last catalog published it (index entry + its content file), or None.
+
+    Used when an external skill's repo cannot be fetched this run (deleted, made
+    private, or GitHub down): the catalog keeps what it already showed instead
+    of the whole regeneration failing.
+    """
+    if catalog_path not in _cache:
+        try:
+            with open(catalog_path, 'r', encoding='utf-8') as f:
+                _cache[catalog_path] = json.load(f)
+        except (OSError, ValueError):
+            _cache[catalog_path] = {}
+    entry = next((dict(c) for c in _cache[catalog_path].get(ctype) or []
+                  if isinstance(c, dict) and c.get('path') == path), None)
+    if entry is None:
+        return None
+    try:
+        with open(os.path.join(content_dir, ctype, path + '.json'), 'r', encoding='utf-8') as f:
+            payload = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not payload.get('content'):
+        return None
+    entry['content'] = payload['content']
+    if payload.get('files'):
+        entry['files'] = payload['files']
+    return entry
+
+
+def warn(message):
+    """Print a warning that GitHub Actions also shows as an annotation on the run."""
+    print(f"⚠️ Warning: {message}")
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f"::warning::{message}")
+
+
+# What the CLI appends to the name of a component that is one file. Skills, mods,
+# plugins and templates are folders and install under the folder's own name.
+INSTALL_EXTENSION = {'agents': '.md', 'commands': '.md', 'loops': '.md',
+                     'mcps': '.json', 'settings': '.json', 'hooks': '.json'}
+EXTENSION_RE = re.compile(r'\.(md|json)$', re.I)
+NAME_RE = re.compile(r'[A-Za-z0-9_][A-Za-z0-9._-]*')
+
+
+def has_plain_install_name(ctype, component):
+    """Whether the name in this entry's install command is plain text that leads
+    back to this entry and to nothing else.
+
+    Folder and file names are chosen in pull requests, and they are pasted without
+    quotes into npx commands, URLs and target folders. Consumers also cut .md/.json
+    off the path, for folders too: skills/notes/x.md would install notes/x,
+    skills/notes/..md all of notes, and hooks/git/x.md would install git/x.json."""
+    name = str(component['name'])
+    if ctype == 'templates':
+        # Templates carry no path: a framework lives under its language, a language on its own.
+        path = f"{component.get('language', name)}/{name}"
+    else:
+        path = component['path']
+    if ctype in INSTALL_EXTENSION and not path.endswith(INSTALL_EXTENSION[ctype]):
+        return False
+    if ctype in INSTALL_EXTENSION or ctype == 'sandbox':
+        path = EXTENSION_RE.sub('', path)
+    return all(NAME_RE.fullmatch(part) for part in path.split('/') + [name]) and not EXTENSION_RE.search(path)
+
+
+def has_symlink(component_path):
+    """Whether a component is a symlink, lives under one or carries one. Links are
+    followed here but not by GitHub (raw returns the text of the link), so what
+    gets listed and scanned would differ from what gets installed."""
+    own = [component_path, component_path.parent, component_path.parent.parent]
+    if component_path.suffix == '.json':
+        own += [component_path.with_suffix(ext) for ext in SCRIPT_EXTS]
+    return (any(p.is_symlink() for p in own)
+            or any(p.is_symlink() for p in component_path.rglob('*')
+                   if not SKIP_PARTS.intersection(p.relative_to(component_path).parts)))
+
+
 def fetch_download_stats():
     """
     Fetch download statistics from Supabase
@@ -318,6 +400,7 @@ def fetch_download_stats():
         'function-hooks': 'mods',
         'template': 'templates',
         'plugin': 'plugins',
+        'ade': 'ade',
         'sandbox': 'sandbox'
     }
 
@@ -411,7 +494,7 @@ def scan_directory_recursively(directory_path, relative_to_path=None):
 # as dashboard/scripts/generate-og-images.mjs, so the share card and the page agree.
 LANGUAGE_BY_EXT = {
     '.md': 'Markdown', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.mjs': 'JavaScript',
-    '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML',
+    '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML', '.lua': 'Lua',
 }
 
 def git_component_history(components_base_path):
@@ -444,7 +527,7 @@ def git_component_history(components_base_path):
                 continue
             keys.add(name)
             parts = name.split('/')
-            if len(parts) > 5 and parts[2] in ('skills', 'mods', 'plugins'):
+            if len(parts) > 5 and parts[2] in ('skills', 'mods', 'plugins', 'ade'):
                 keys.add('/'.join(parts[:5]))
         # Newest first: the first commit seen is the last change, the last one seen is the oldest.
         for key in keys:
@@ -527,7 +610,7 @@ def loops_by_component(loops):
                 out[key].append(loop_path)
     return {k: sorted(v) for k, v in out.items()}
 
-def generate_components_json(skip_downloads=False, skip_skillspector=False, skillspector_only=None):
+def generate_components_json(skip_downloads=False, skip_skillspector=False, skillspector_only=None, skip_harness=False, skip_server_cards=False):
     """
     Scans the cli-tool/components and cli-tool/templates directories and generates a components.json file
     for the static website, including the content of each file and download statistics.
@@ -535,7 +618,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     components_base_path = 'cli-tool/components'
     templates_base_path = 'cli-tool/templates'
     output_path = 'docs/components.json'
-    components_data = {'agents': [], 'commands': [], 'mcps': [], 'settings': [], 'hooks': [], 'sandbox': [], 'skills': [], 'loops': [], 'mods': [], 'templates': [], 'plugins': []}
+    components_data = {'agents': [], 'commands': [], 'mcps': [], 'settings': [], 'hooks': [], 'sandbox': [], 'skills': [], 'loops': [], 'mods': [], 'templates': [], 'plugins': [], 'ade': []}
 
     # Run security validation
     security_metadata = run_security_validation()
@@ -546,8 +629,8 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     download_stats = None if skip_downloads else fetch_download_stats()
     if download_stats is None:
         download_stats = previous_download_stats(output_path)
-    component_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins']
-    marketplace_dirs = []  # catalog plugins that made it into the catalog
+    component_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins', 'ade']
+    kept_previous = set()  # "type/path" of components copied from the last catalog (upstream unreachable)
 
     print(f"Starting scan of {components_base_path} and {templates_base_path}...")
 
@@ -573,8 +656,21 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
                             source = None
                             skill_root = skill_dir_path
                             if external_skills.is_external(Path(skill_dir_path)):
+                                # A broken source.json still fails the run; only an unreachable repo is tolerated.
                                 manifest = external_skills.read_manifest(Path(skill_dir_path))
-                                skill_root = str(external_skills.local_dir(Path(skill_dir_path)))
+                                try:
+                                    skill_root = str(external_skills.local_dir(Path(skill_dir_path)))
+                                except external_skills.FetchError as e:
+                                    # One unreachable upstream repo must not stop the whole catalog.
+                                    kept = previous_component('skills', f"{category}/{skill_dir}", output_path)
+                                    if kept:
+                                        kept['downloads'] = download_stats.get(f"skills/{category}/{skill_dir}", 0)
+                                        components_data[component_type].append(kept)
+                                        kept_previous.add(f"skills/{category}/{skill_dir}")
+                                        warn(f"external skill {category}/{skill_dir} could not be fetched, keeping its previous catalog entry: {e}")
+                                    else:
+                                        warn(f"external skill {category}/{skill_dir} could not be fetched and has no previous catalog entry, leaving it out: {e}")
+                                    continue
                                 source = {
                                     'repo': manifest['repo'],
                                     'path': manifest['path'],
@@ -740,7 +836,6 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
                             'url': external_skills.source_url(manifest),
                         },
                     })
-                    marketplace_dirs.append(plugin_path.resolve())
                     print(f"  Processed plugin: {category}/{name}")
             continue
 
@@ -823,6 +918,78 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
                         'files': files,
                     })
                     print(f"  Processed mod: {category}/{mod_dir} ({len(references)} files)")
+            continue
+
+        # ADE plugins: plugins for agentic development environments, one
+        # directory per plugin under ade/{ade}/{name}/ (the category is the
+        # ADE, e.g. rex). plugin.json is the manifest, README.md the page, and
+        # every text file rides in the content file for --ade and the explorer.
+        if component_type == 'ade':
+            ADE_TEXT_EXT = ('.lua', '.json', '.md', '.txt', '.toml', '.yml', '.yaml')
+            for category in sorted(os.listdir(type_path)):
+                category_path = os.path.join(type_path, category)
+                if not os.path.isdir(category_path):
+                    continue
+                for plugin_dir in sorted(os.listdir(category_path)):
+                    plugin_path = os.path.join(category_path, plugin_dir)
+                    manifest_path = os.path.join(plugin_path, 'plugin.json')
+                    if not (os.path.isdir(plugin_path) and os.path.isfile(manifest_path)):
+                        continue
+                    try:
+                        with open(manifest_path, 'r', encoding='utf-8') as f:
+                            manifest = json.load(f)
+                    except (OSError, ValueError) as e:
+                        print(f"Warning: skipping ADE plugin {category}/{plugin_dir}: {e}")
+                        continue
+                    name = manifest.get('name') or plugin_dir
+                    description = manifest.get('description', '')
+                    author_field = manifest.get('author', '')
+                    author = author_field.get('name', '') if isinstance(author_field, dict) else str(author_field)
+                    readme_path = os.path.join(plugin_path, 'README.md')
+                    content = ''
+                    if os.path.isfile(readme_path):
+                        with open(readme_path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                    if not content:
+                        content = f"# {name}\n\n{description}\n"
+                    files = {}
+                    references = []
+                    for rel in sorted(scan_directory_recursively(plugin_path, plugin_path)):
+                        if rel == 'README.md' or rel.startswith('.'):
+                            continue
+                        references.append(rel)
+                        if rel.endswith(ADE_TEXT_EXT) or os.path.basename(rel) == 'LICENSE':
+                            try:
+                                with open(os.path.join(plugin_path, rel), 'r', encoding='utf-8') as f:
+                                    files[rel] = f.read()
+                            except (OSError, UnicodeDecodeError):
+                                pass
+                    download_key = f"{component_type}/{category}/{name}"
+                    components_data[component_type].append({
+                        'name': name,
+                        'path': f"{category}/{plugin_dir}",
+                        'category': category,
+                        'type': 'ade',
+                        'content': content,
+                        'description': description,
+                        'author': author,
+                        'repo': manifest.get('repository', ''),
+                        'version': manifest.get('version', ''),
+                        'license': manifest.get('license', ''),
+                        'keywords': manifest.get('keywords', []) if isinstance(manifest.get('keywords'), list) else [],
+                        'downloads': download_stats.get(download_key, 0),
+                        'security': security_metadata.get(download_key, {
+                            'validated': False, 'valid': None, 'score': None,
+                            'errorCount': 0, 'warningCount': 0, 'lastValidated': None
+                        }),
+                        'ade': category,
+                        'module': manifest.get('module') or name,
+                        'minServer': manifest.get('minServer', ''),
+                        'blockTypes': manifest.get('blockTypes', []) if isinstance(manifest.get('blockTypes'), list) else [],
+                        'references': references,
+                        'files': files,
+                    })
+                    print(f"  Processed ADE plugin: {category}/{plugin_dir} ({len(references)} files)")
             continue
 
         # Normal scanning for other component types
@@ -1009,6 +1176,18 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     else:
         print(f"Warning: Templates directory not found: {templates_base_path}")
 
+    # Drop every entry that would not install as it is listed, ahead of all scans and writes.
+    for component_type, components in components_data.items():
+        for component in list(components):
+            if not has_plain_install_name(component_type, component):
+                problem = "has a name that cannot be installed as listed"
+            elif 'path' in component and has_symlink(Path(components_base_path, component_type, component['path'])):
+                problem = "involves a symlink"
+            else:
+                continue
+            components.remove(component)
+            warn(f"{component_type} {component.get('path', component['name'])!r} {problem}, leaving it out")
+
     # Load components metadata from marketplace.json (Claude Code standard)
     components_marketplace_path = 'cli-tool/components/.claude-plugin/marketplace.json'
     components_marketplace = None
@@ -1030,8 +1209,9 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
             # Sort other components by path
             components_data[component_type].sort(key=lambda x: x['path'])
 
-    # Add components marketplace metadata (Claude Code standard)
-    if components_marketplace:
+    # Add components marketplace metadata (Claude Code standard). It has to be a JSON
+    # object: any list stored in components_data is written out below as catalog rows.
+    if components_marketplace and isinstance(components_marketplace, dict):
         components_data['componentsMarketplace'] = components_marketplace
         print("✅ Added components marketplace metadata to components.json")
 
@@ -1051,9 +1231,15 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     # --skip-skillspector still copies the previous results across.
     attach_skillspector(components_data, output_path, only=skillspector_only,
                         scan_enabled=not skip_skillspector)
+    # Agent compatibility per skill (NVIDIA SkillEvaluator Harness Check), same
+    # cache rules; shown only on the component page, never used for ordering.
+    attach_harness(components_data, output_path, scan_enabled=not skip_harness)
+    # MCP Server Cards (SEP-2127) of remote MCP servers: fetched and validated here,
+    # shown as a seal in the component page's About column. Display-only.
+    attach_server_cards(components_data, output_path, enabled=not skip_server_cards)
 
     # Component types that carry a 'content' field
-    content_bearing_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins']
+    content_bearing_types = ['agents', 'commands', 'mcps', 'settings', 'hooks', 'sandbox', 'skills', 'loops', 'mods', 'plugins', 'ade']
 
     # 1. Write per-component content files directly to dashboard/public/component-content/
     os.makedirs(dashboard_content_dir, exist_ok=True)
@@ -1066,22 +1252,51 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
             if not raw_content:
                 continue
             # Slug: path with extension stripped (matches detail-page URL lookup)
-            slug = component['path'].replace('.md', '').replace('.json', '')
+            slug = EXTENSION_RE.sub('', component['path'])
             content_file_path = os.path.join(dashboard_content_dir, ctype, slug + '.json')
             os.makedirs(os.path.dirname(content_file_path), exist_ok=True)
             content_payload = {'content': raw_content}
             if component.get('files'):
                 # Mods: the whole plugin (every text file) rides in the content file
                 content_payload['files'] = component['files']
-            previous_meta = {}
-            if git_history is None:
+            if component.get('harness'):
+                # Only the component page shows it; the hash is the generator's cache key.
+                content_payload['harness'] = {k: v for k, v in component['harness'].items() if k != 'hash'}
+            if component.get('serverCard'):
+                content_payload['serverCard'] = component['serverCard']
+            snippets = finding_snippets(ctype, component)
+            scan_hash = (component.get('skillspector') or {}).get('hash')
+            if snippets is None:
+                # Files unreadable or changed since the kept scan: reuse the excerpts saved for
+                # this same scan, if any (same hash = same findings), rather than drop them.
                 try:
                     with open(content_file_path, 'r', encoding='utf-8') as f:
-                        previous_meta = json.load(f).get('meta') or {}
+                        previous = json.load(f)
+                    if previous.get('scanSnippetsFor') and previous.get('scanSnippetsFor') == scan_hash:
+                        snippets = previous.get('scanSnippets')
                 except (OSError, ValueError):
                     pass
-            # Shown on the component page: file list, language bar, last commit and date added.
-            content_payload['meta'] = component_page_meta(components_base_path, ctype, component, git_history, previous_meta)
+            if snippets and any(snippets):
+                # Code around each SkillSpector finding, for the page's accordions (aligned with findings).
+                content_payload['scanSnippets'] = snippets
+                content_payload['scanSnippetsFor'] = scan_hash
+            previous_meta = {}
+            if f"{ctype}/{component['path']}" in kept_previous:
+                # Upstream unreachable: the file list cannot be rebuilt, so the page keeps the last one.
+                try:
+                    with open(content_file_path, 'r', encoding='utf-8') as f:
+                        content_payload['meta'] = json.load(f).get('meta') or {}
+                except (OSError, ValueError):
+                    content_payload['meta'] = {}
+            else:
+                if git_history is None:
+                    try:
+                        with open(content_file_path, 'r', encoding='utf-8') as f:
+                            previous_meta = json.load(f).get('meta') or {}
+                    except (OSError, ValueError):
+                        pass
+                # Shown on the component page: file list, language bar, last commit and date added.
+                content_payload['meta'] = component_page_meta(components_base_path, ctype, component, git_history, previous_meta)
             # Loops that install this component, for the page's "Next step" block.
             loops = used_by_loops.get(f"{ctype}/{slug}")
             if loops:
@@ -1125,7 +1340,7 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     #   components/{type}.json   → per-type slice (grid loads only active type)
     #   search-index.json        → flat [{type,name,path,description,category}]
     # ---------------------------------------------------------------------------
-    STRIP_KEYS = {'content', 'security', 'files'}
+    STRIP_KEYS = {'content', 'security', 'files', 'harness', 'serverCard'}
 
     def strip_for_dashboard(component):
         out = {key: val for key, val in component.items() if key not in STRIP_KEYS}
@@ -1207,11 +1422,20 @@ def generate_components_json(skip_downloads=False, skip_skillspector=False, skil
     # its reviewed commit. Claude Code reads it on `marketplace add` and on every
     # update, so like the API below a failure stops the run instead of
     # publishing a half-built file.
-    marketplace = external_skills.build_marketplace(marketplace_dirs)
+    marketplace = external_skills.build_marketplace(
+        [Path(components_base_path, 'plugins', c['path']) for c in components_data['plugins']])
     marketplace_path = os.path.join(dashboard_public_dir, 'marketplace.json')
     with open(marketplace_path, 'w', encoding='utf-8') as f:
         f.write(external_skills.marketplace_json(marketplace))
     print(f"Generated {marketplace_path} ({len(marketplace['plugins'])} plugins).")
+
+    # Company pages (/companies/): which components each curated company in
+    # scripts/companies/ publishes or has built for it. A bad manifest stops
+    # the run, like marketplace.json above.
+    company_result = companies.write_companies(index_data, dashboard_public_dir, content_dir=dashboard_content_dir)
+    print(f"Generated companies.json ({len(company_result['companies'])} listed, "
+          f"{len(company_result['unlisted'])} below the bar: "
+          f"{', '.join(c['slug'] for c in company_result['unlisted']) or 'none'}).")
 
     # Catalog API v1 (dashboard/public/api/v1/): the versioned contract for
     # external consumers, built from the same index. Unlike the files above it
@@ -1256,9 +1480,15 @@ if __name__ == '__main__':
                         help='do not run SkillSpector; keep the results already in docs/components.json')
     parser.add_argument('--skillspector-only', nargs='+', metavar='TYPE/PATH',
                         help='scan only these components (e.g. agents/security/x.md skills/security/y); the rest keep their previous result')
+    parser.add_argument('--skip-harness', action='store_true',
+                        help='do not run SkillEvaluator Harness Check; keep the results already in docs/components.json')
+    parser.add_argument('--skip-server-cards', action='store_true',
+                        help='do not fetch MCP Server Cards; keep the results already in docs/components.json')
     args = parser.parse_args()
     generate_components_json(
         skip_downloads=args.skip_downloads,
         skip_skillspector=args.skip_skillspector,
         skillspector_only=set(args.skillspector_only) if args.skillspector_only else None,
+        skip_harness=args.skip_harness,
+        skip_server_cards=args.skip_server_cards,
     )

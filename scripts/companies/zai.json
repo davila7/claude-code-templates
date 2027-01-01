@@ -1,0 +1,33 @@
+{
+  "slug": "zai",
+  "name": "Z.ai",
+  "description": "Claude Code components from Z.ai: the GLM Coding Plan for Claude Code and Z.ai's MCP servers for web search, reading and vision.",
+  "website": "https://z.ai",
+  "github": [
+    "zai-org"
+  ],
+  "authors": [
+    "Z.ai"
+  ],
+  "npmScopes": [
+    "@z_ai"
+  ],
+  "mcpHosts": [
+    "z.ai"
+  ],
+  "upstream": [
+    {
+      "path": "settings/partnerships/glm-coding-plan",
+      "evidence": "https://docs.z.ai/devpack/tool/claude"
+    }
+  ],
+  "include": [],
+  "exclude": [],
+  "accent": "#2563eb",
+  "logo": "zai.svg",
+  "relationship": "sponsor",
+  "aliases": [
+    "glm",
+    "zhipu"
+  ]
+}

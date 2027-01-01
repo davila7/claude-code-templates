@@ -1,6 +1,146 @@
 {
   "articles": [
     {
+      "id": "tech-debt-paydown-workflow",
+      "title": "Pay Down Tech Debt with Claude Code: Agent, Command and Hook",
+      "description": "Combine the Technical Debt Manager agent, the Refactor Code command and the Conventional Commits hook so Claude Code audits your repository, refactors one item at a time behind tests, and leaves a clean commit history.",
+      "url": "tech-debt-paydown-workflow/",
+      "image": "assets/tech-debt-paydown-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-28",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Commands",
+        "Hooks",
+        "Refactoring"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 35
+    },
+    {
+      "id": "pac-create-ticket-command",
+      "title": "PAC Create Ticket Command for Claude Code: Tickets as YAML in Your Repo",
+      "description": "Install the PAC Create Ticket command for Claude Code to create Product as Code tickets as YAML files in your repository, linked to an epic, with type, priority, acceptance criteria and an optional git branch.",
+      "url": "pac-create-ticket-command/",
+      "image": "assets/pac-create-ticket-command-cover.png",
+      "category": "Development",
+      "publishDate": "2026-12-21",
+      "readTime": "5 min read",
+      "tags": [
+        "Claude Code",
+        "Commands",
+        "Project Management",
+        "Product as Code",
+        "Git"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 34
+    },
+    {
+      "id": "deny-sensitive-files-setting",
+      "title": "Deny Sensitive Files Setting for Claude Code: Keep .env and Secrets Out of Reach",
+      "description": "Install the Deny Sensitive Files setting for Claude Code to add Read deny rules for .env files, a secrets folder and credentials.json, so Claude Code's file tools refuse to open them while Claude works on your project.",
+      "url": "deny-sensitive-files-setting/",
+      "image": "assets/deny-sensitive-files-setting-cover.png",
+      "category": "Settings",
+      "publishDate": "2026-12-15",
+      "readTime": "5 min read",
+      "tags": [
+        "Claude Code",
+        "Settings",
+        "Permissions",
+        "Security",
+        "Secrets"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 33
+    },
+    {
+      "id": "sentry-issue-to-green-pr-workflow",
+      "title": "From Sentry Issue to Green PR in Claude Code: MCP and Two Skills",
+      "description": "Combine the Sentry MCP server with the Find Bugs and Iterate PR skills so Claude Code reads the real production error, audits its own fix, and keeps pushing until CI is green.",
+      "url": "sentry-issue-to-green-pr-workflow/",
+      "image": "assets/sentry-issue-to-green-pr-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-08",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "Skills",
+        "Sentry",
+        "Code Review"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 32
+    },
+    {
+      "id": "safe-supabase-migrations-workflow",
+      "title": "Safe Supabase Migrations in Claude Code: MCP, Command and Hook",
+      "description": "Combine the Supabase MCP server, the Supabase Migration Assistant command and the Supabase Remote Guard hook so Claude Code reads your hosted schema, writes and tests migrations locally, and leaves the production push to you.",
+      "url": "safe-supabase-migrations-workflow/",
+      "image": "assets/safe-supabase-migrations-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-12-01",
+      "readTime": "7 min read",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "Commands",
+        "Hooks",
+        "Supabase"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 31
+    },
+    {
+      "id": "automated-testing-workflow",
+      "title": "Automated Testing Workflow for Claude Code: Agent, Command and Hook",
+      "description": "Combine the Test Engineer agent, the Generate Tests command and the Run Tests After Changes hook into one Claude Code workflow that plans tests, writes them and reruns them after every edit.",
+      "url": "automated-testing-workflow/",
+      "image": "assets/automated-testing-workflow-cover.png",
+      "category": "Workflows",
+      "publishDate": "2026-11-24",
+      "readTime": "6 min read",
+      "tags": [
+        "Claude Code",
+        "Agents",
+        "Commands",
+        "Hooks",
+        "Testing"
+      ],
+      "difficulty": "intermediate",
+      "featured": true,
+      "order": 30
+    },
+    {
+      "id": "brightdata-search-skill",
+      "title": "Bright Data Search Skill for Claude Code: Google Results as Structured JSON",
+      "description": "Install the Bright Data Search skill for Claude Code to run Google searches from your terminal session and get clean JSON results (title, link, description) through the Bright Data SERP API.",
+      "url": "brightdata-search-skill/",
+      "image": "assets/brightdata-search-skill-cover.png",
+      "category": "Skills",
+      "publishDate": "2026-11-17",
+      "readTime": "5 min read",
+      "tags": [
+        "Claude Code",
+        "Skills",
+        "Web Search",
+        "Bright Data",
+        "SERP API"
+      ],
+      "difficulty": "basic",
+      "featured": true,
+      "order": 29
+    },
+    {
       "id": "edit-audit-log-hook",
       "title": "Edit Audit Log Hook for Claude Code: Track Every File Edit with Timestamps",
       "description": "Install the Edit Audit Log hook for Claude Code to record every Edit tool call with a timestamp in a project-local file. A PostToolUse hook for change tracking across sessions.",
@@ -569,11 +709,11 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2026-10-20",
-    "totalArticles": 29,
+    "lastUpdated": "2026-12-28",
+    "totalArticles": 37,
     "difficultyLevels": {
-      "basic": 13,
-      "intermediate": 11,
+      "basic": 17,
+      "intermediate": 15,
       "advanced": 5
     }
   }

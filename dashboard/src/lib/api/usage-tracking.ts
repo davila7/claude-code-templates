@@ -26,6 +26,8 @@ export const VALID_COMMANDS = [
   'workflow',
   // 1.33.0+: --search (only that it ran and how many results; never the words)
   'search',
+  // --try: a Claude Managed Agents cloud run (component counts and the stop reason; never the prompt)
+  'try',
   // reserved for 1.34 (--check-updates / --update), accepted ahead of the CLI release
   'check-updates',
   'update',
@@ -44,6 +46,8 @@ export const COMPONENT_TYPES = [
   'mod',
   // CLI after 1.32.1: --plugin (catalog plugins installed through the aitmpl marketplace)
   'plugin',
+  // --ade (plugins for agentic development environments such as Rex)
+  'ade',
   'template',
 ] as const;
 

@@ -45,12 +45,18 @@ COMPONENTS_ROOT = Path("cli-tool/components")
 # needs enough for the hover detail.
 MAX_FINDINGS = 5
 
+# Lines of context kept on each side of a finding's line, and the longest
+# line kept (minified files would otherwise bloat the content file).
+SNIPPET_CONTEXT = 2
+SNIPPET_MAX_LINE = 240
+SNIPPET_MAX_BYTES = 2_000_000
+
 # Sibling script extensions that ship with a hook or statusline JSON.
 SCRIPT_EXTS = (".py", ".sh", ".js", ".mjs", ".ts", ".ps1")
 
 SKIP_PARTS = {"node_modules", ".git", "__pycache__"}
 
-SCANNED_TYPES = ("agents", "commands", "mcps", "settings", "hooks", "sandbox", "skills", "loops", "mods", "plugins")
+SCANNED_TYPES = ("agents", "commands", "mcps", "settings", "hooks", "sandbox", "skills", "loops", "mods", "plugins", "ade")
 
 
 def skillspector_version() -> str | None:
@@ -69,7 +75,7 @@ def skillspector_version() -> str | None:
 def source_files(component_type: str, component: dict) -> tuple[Path, list[Path]]:
     """Return (base dir, files) that make up a component on disk."""
     base = COMPONENTS_ROOT / component_type
-    if component_type in ("skills", "mods", "plugins"):
+    if component_type in ("skills", "mods", "plugins", "ade"):
         root = base / component["path"]
         if component_type in ("skills", "plugins") and external_skills.is_external(root):
             # Scanned at its pinned commit, so the hash only moves with the commit.
@@ -95,7 +101,10 @@ def content_hash(root: Path, files: list[Path]) -> str:
     for f in files:
         h.update(str(f.relative_to(root)).encode())
         h.update(b"\0")
-        h.update(f.read_bytes())
+        # Streamed: same digest as hashing read_bytes(), without holding a large file in memory.
+        with f.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
         h.update(b"\0")
     return h.hexdigest()[:16]
 
@@ -118,7 +127,7 @@ def stage(component_type: str, component: dict, root: Path, files: list[Path], t
         return external_skills.stage_plugin_for_scan(root, tmp, component["name"]), 0
     target = tmp / component["name"]
     target.mkdir(parents=True)
-    if component_type == "mods":
+    if component_type in ("mods", "ade"):
         for f in files:
             dest = target / f.relative_to(root)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +191,7 @@ def scan(component_type: str, component: dict, root: Path, files: list[Path]) ->
     # Single-file components were staged as SKILL.md; report the real name.
     # Skills, mods and plugins are scanned as directories, with their own files.
     staged_main = None
-    if component_type not in ("skills", "mods", "plugins") and files[0].suffix == ".md":
+    if component_type not in ("skills", "mods", "plugins", "ade") and files[0].suffix == ".md":
         staged_main = files[0].name
     issues = sorted(
         data.get("issues") or [],
@@ -198,6 +207,10 @@ def scan(component_type: str, component: dict, root: Path, files: list[Path]) ->
         else:
             f["count"] = 1
             findings[key] = f
+    categories: dict = {}
+    for issue in issues:
+        cat = issue.get("category") or "Other"
+        categories[cat] = categories.get(cat, 0) + 1
     return {
         "score": int(risk.get("score") or 0),
         "severity": (risk.get("severity") or "LOW").upper(),
@@ -207,7 +220,62 @@ def scan(component_type: str, component: dict, root: Path, files: list[Path]) ->
         # is not bundled); SkillSpector then says CAUTION even at score 0.
         "analysis": (data.get("analysis_completeness") or {}).get("status") or "",
         "findings": list(findings.values())[:MAX_FINDINGS],
+        # Every observation per category (the findings above are only the top groups).
+        "categories": dict(sorted(categories.items(), key=lambda kv: (-kv[1], kv[0]))),
     }
+
+
+def finding_snippets(component_type: str, component: dict) -> list[dict | None] | None:
+    """The source lines around each stored finding, for the component page.
+
+    One entry per finding in component['skillspector']['findings'] (None when
+    the finding has no line or its file is not one of the component's own,
+    e.g. the stub SKILL.md wrapped around a JSON component). Read from the
+    files on disk, so it needs no rescan.
+
+    Returns None when the files cannot be read or no longer match the scanned
+    ones (a kept stale result): its line numbers would point at other code.
+    """
+    result = component.get("skillspector") or {}
+    findings = result.get("findings") or []
+    if not findings:
+        return []
+    try:
+        root, files = source_files(component_type, component)
+        if result.get("hash") != content_hash(root, files):
+            return None
+    except (OSError, ValueError, external_skills.ManifestError):
+        return None
+    if component_type in ("skills", "mods", "plugins", "ade"):
+        by_name = {str(f.relative_to(root)): f for f in files}
+    else:
+        by_name = {f.name: f for f in files}
+    out: list[dict | None] = []
+    cache: dict = {}
+    for f in findings:
+        path = by_name.get(f.get("file") or "")
+        line = f.get("line")
+        if not path or not isinstance(line, int) or line < 1:
+            out.append(None)
+            continue
+        if path not in cache:
+            try:
+                with path.open("rb") as fh:
+                    raw = fh.read(SNIPPET_MAX_BYTES)
+                cache[path] = raw.decode("utf-8", errors="replace").splitlines()
+            except OSError:
+                cache[path] = None
+        lines = cache[path]
+        if not lines or line > len(lines):
+            out.append(None)
+            continue
+        start = max(1, line - SNIPPET_CONTEXT)
+        end = min(len(lines), line + SNIPPET_CONTEXT)
+        out.append({
+            "start": start,
+            "lines": [ln[:SNIPPET_MAX_LINE] for ln in lines[start - 1:end]],
+        })
+    return out
 
 
 def previous_results(catalog_path: str = "docs/components.json") -> dict:
@@ -246,13 +314,19 @@ def attach_skillspector(components_data: dict, catalog_path: str = "docs/compone
     for ctype in SCANNED_TYPES:
         for c in components_data.get(ctype, []):
             key = f"{ctype}/{c['path']}"
+            prev = cache.get(key)
             try:
                 root, files = source_files(ctype, c)
                 digest = content_hash(root, files)
             except (OSError, ValueError):
+                # Files unreadable this run (e.g. an external repo is down): keep the last result.
+                if prev:
+                    c["skillspector"] = prev
                 continue
-            prev = cache.get(key)
             fresh = prev and prev.get("hash") == digest and (version is None or prev.get("version") == version)
+            if fresh and version is not None and "categories" not in prev:
+                # Results from before per-category counts: rescan once to add them.
+                fresh = False
             if only is not None:
                 # Trial runs rescan exactly the listed components.
                 fresh = key not in only

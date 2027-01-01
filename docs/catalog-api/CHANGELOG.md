@@ -9,6 +9,21 @@ Within a major version every change is additive. A breaking change ships as a
 new major at a new path, announced here on the day it ships, and the previous
 major stays published for at least 6 months.
 
+## [1.2.0] - 2026-12-01
+
+- New component field `contentHash` (`string | null`): a short hash of the
+  component's source files (for an external skill, at its pinned commit). It
+  changes only when those files change, so comparing it with the value seen at
+  install time tells whether a component was updated.
+- New file `changes.json`: the newest changes to existing components, oldest
+  first, at most `limit` (2,000) entries. Each entry has `seq` (increasing,
+  never reused), `at`, `kind` (`updated` | `removed`), `id`, `type` and the new
+  `contentHash` (`null` for `removed`). New components are not listed. The file
+  carries `latestSeq` and `oldestSeq`; a reader whose last seen `seq` is below
+  `oldestSeq - 1` missed entries. mcp.aitmpl.com serves it as the MCP events
+  `component.updated` and `component.removed`.
+- `version.json` gains `changes`, the URL of `changes.json`.
+
 ## [1.1.0] - 2026-10-26
 
 - New component field `source` (`object | null`): set on external skills, whose

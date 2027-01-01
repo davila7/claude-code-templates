@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "devplan-com": {
+      "description": "Devplan (devplan.com): product memory for AI agents: what customers asked for, what the team decided and what actually shipped, with every answer traced to its source. Ask \"why did we build it this way?\" and get the decision, who asked for it and whether it shipped, with links to the tickets, calls and PRs behind it. Hosted remote MCP server (Streamable HTTP) with OAuth sign-in; no key in the file. Not related to the existing devtools/devplan-mcp entry. Docs: https://docs.devplan.com/mcp-integration/",
+      "type": "http",
+      "url": "https://app.devplan.com/api/v1/mcp"
+    }
+  }
+}

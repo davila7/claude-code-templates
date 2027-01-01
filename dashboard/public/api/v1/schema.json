@@ -95,7 +95,8 @@
         "urls",
         "files",
         "scan",
-        "source"
+        "source",
+        "contentHash"
       ],
       "properties": {
         "id": {
@@ -298,6 +299,13 @@
               ]
             }
           }
+        },
+        "contentHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Short hash of the component's source files (for an external skill, at its pinned commit). It changes only when those files change: compare it with the value seen at install time to tell whether the component was updated. null when it could not be computed. Added in 1.2.0."
         }
       }
     },
@@ -311,6 +319,7 @@
         "count",
         "counts",
         "catalog",
+        "changes",
         "docs"
       ],
       "properties": {
@@ -341,9 +350,107 @@
           "type": "string",
           "format": "uri"
         },
+        "changes": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of changes.json. Added in 1.2.0."
+        },
         "docs": {
           "type": "string",
           "format": "uri"
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "description": "One entry of changes.json.",
+      "required": [
+        "seq",
+        "at",
+        "kind",
+        "id",
+        "type",
+        "contentHash"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Position in the feed. Grows by one per entry and is never reused."
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "updated",
+            "removed"
+          ],
+          "description": "updated: the component's files changed (contentHash moved). removed: the id left the catalog (deleted or renamed). New values may be added in a minor version."
+        },
+        "id": {
+          "type": "string",
+          "description": "Component id, as in catalog.json."
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "contentHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The new contentHash for updated; null for removed."
+        }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "description": "/api/v1/changes.json: the newest changes to existing components, oldest first. New components are not listed. Rewritten only when an entry is added. Added in 1.2.0.",
+      "required": [
+        "schemaVersion",
+        "generatedAt",
+        "docs",
+        "limit",
+        "latestSeq",
+        "oldestSeq",
+        "changes"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "generatedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "docs": {
+          "type": "string",
+          "format": "uri"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Most entries kept; older ones are dropped."
+        },
+        "latestSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "seq of the newest entry ever written; 0 before the first."
+        },
+        "oldestSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "seq of the oldest entry still listed; null while the list is empty. A reader whose last seen seq is below oldestSeq - 1 has missed entries."
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
         }
       }
     }

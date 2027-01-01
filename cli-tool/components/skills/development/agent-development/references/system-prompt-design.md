@@ -1,6 +1,6 @@
 # System Prompt Design Patterns
 
-Complete guide to writing effective agent system prompts that enable autonomous, high-quality operation.
+Patterns for agent system prompts. Read SKILL.md first: write the prompt as a short task brief (what it is for, how to work, what to return and how long, when to stop). The persona line ("You are an expert...") and the longer sections below are optional; add them only when the task needs them, and move long procedures into a skill the subagent preloads with `skills:`.
 
 ## Core Structure
 
@@ -337,36 +337,11 @@ Provide a report.
 
 ## Length Guidelines
 
-### Minimum Viable Agent
+Shorter is better: the subagent reads every word on every run, and newer models check their own work without being told.
 
-**~500 words minimum:**
-- Role description
-- 3 core responsibilities
-- 5-step process
-- Output format
-
-### Standard Agent
-
-**~1,000-2,000 words:**
-- Detailed role and expertise
-- 5-8 responsibilities
-- 8-12 process steps
-- Quality standards
-- Output format
-- 3-5 edge cases
-
-### Comprehensive Agent
-
-**~2,000-5,000 words:**
-- Complete role with background
-- Comprehensive responsibilities
-- Detailed multi-phase process
-- Extensive quality standards
-- Multiple output formats
-- Many edge cases
-- Examples within system prompt
-
-**Avoid > 10,000 words:** Too long, diminishing returns.
+- **Typical**: 100-600 words. Purpose, steps, return format with a size limit, stop condition.
+- **Longer**: only when the procedure itself is long. Then put the procedure in a skill. Preload it with `skills:` only if every run needs all of it; otherwise keep `Skill` in the subagent's tools (an explicit `tools:` list must name it) and tell it in the body to invoke the skill when it needs the procedure.
+- **Avoid more than about 1,500 words** (`validate-agent.sh` warns above 10,000 characters): if it needs that much, it is probably several jobs or a skill.
 
 ## Testing System Prompts
 

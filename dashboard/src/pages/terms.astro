@@ -1,0 +1,153 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import ProsePage from '../components/ProsePage.astro';
+import SearchModal from '../components/SearchModal.tsx';
+
+export const prerender = true;
+---
+
+<DashboardLayout
+  title="Terms of Service | Claude Code Templates"
+  description="The terms for using aitmpl.com, its accounts and sign-in options, the claude-code-templates CLI and the aitmpl MCP server."
+>
+  <TopBar />
+  <ProsePage heading="Terms of Service" updated="December 18, 2026">
+    <p>
+      These terms cover your use of Claude Code Templates: the website at aitmpl.com and its subdomains, your account, the
+      <code>claude-code-templates</code> command-line tool and the aitmpl MCP server at <code>mcp.aitmpl.com</code> (together,
+      "the service"). The service is run by <a href="https://github.com/davila7">Daniel Avila</a> ("we", "us"). By using the
+      service or creating an account, you agree to these terms and to the <a href="/privacy">Privacy Policy</a>, which explains
+      what data we collect and why. If you do not agree, do not use the service.
+    </p>
+
+    <h2>The service</h2>
+    <p>
+      Claude Code Templates is an open-source catalog of components for Claude Code and other AI coding tools (agents,
+      commands, skills, hooks, MCP server configurations, settings, loops, mods and plugins), plus a CLI that installs them and an
+      MCP server that lets AI tools search the catalog. Browsing the catalog and using the CLI do not need an account. The
+      service is free, except for the paid features described below, and we may change, add or remove features at any time.
+    </p>
+
+    <h2>Your account</h2>
+    <p>
+      Some features, such as saving collections and opening job listings, certifications and courses, need an account. You can
+      create one or sign in with your email address, Google, GitHub or Claude. Sign-in is handled by Clerk. You must be at least
+      13 years old, and old enough to agree to these terms where you live, to create an account. You are responsible for what
+      happens in your account and for keeping access to the email address and sign-in methods you use with it. Tell us at
+      <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a> if you think someone else has used it.
+    </p>
+
+    <h2 id="sign-in-with-claude">Signing in with Claude</h2>
+    <p>
+      "Continue with Claude" lets you use your Claude account to sign in to aitmpl.com. Anthropic runs that sign-in, and your
+      Claude account stays governed by your agreement with Anthropic. When you approve it, Anthropic shares with us an
+      identifier for your Claude account (unique to aitmpl.com), your name and your email address. We use them only to sign
+      you in and to create and keep your account with us, as the <a href="/privacy#sign-in-with-claude">Privacy Policy</a>
+      describes. Signing in with Claude gives us no access to your Claude conversations, files, plan or billing.
+    </p>
+    <p>
+      If you can no longer sign in with Claude (for example, because you closed your Claude account or your organization does not
+      allow it), you can still reach your aitmpl.com account by signing in with another method that uses the same email
+      address, or by writing to us. Claude Code Templates is an independent project. It is not made, endorsed or sponsored by
+      Anthropic, and Claude and the Claude logo are trademarks of Anthropic, used here only to show this sign-in option.
+    </p>
+
+    <h2>Components and third-party content</h2>
+    <p>
+      Components in the catalog are written by community contributors and by the companies and authors who publish them. Each
+      component, and each plugin or skill installed from its author's repository, is under its own license, and you must follow
+      it. A component can run code, change files and settings in your project, or send data to outside services. Read it before
+      you install it and decide yourself whether to trust it. The security scans, compatibility checks and other information on
+      a component page are informative only: they do not certify that a component is safe, correct or fit for your purpose.
+      We may remove or change any component at any time.
+    </p>
+    <p>
+      The site links to other websites, job listings, courses and services that we do not control. Their own terms apply, and
+      we are not responsible for them.
+    </p>
+
+    <h2>What you share</h2>
+    <p>
+      You keep the rights to the components you contribute and to the collections you make. A component you contribute to the
+      public repository is published under the license that comes with it (the repository's MIT license if it has none). A
+      collection you make public can be seen and copied by anyone who has its link. Do not share anything you do not have the
+      right to share, or anything unlawful, malicious or misleading.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>When you use the service, you agree not to:</p>
+    <ul>
+      <li>submit components that hide their real behavior, steal data or credentials, or harm the people who install them;</li>
+      <li>try to break into, overload or disrupt the website, the APIs, the MCP server or other people's accounts;</li>
+      <li>get around sign-in, rate limits or other security measures, or use another person's account without permission;</li>
+      <li>
+        copy the catalog in bulk through the web pages instead of the public
+        <a href="/developers/catalog-api">Catalog API</a>, or in a way that slows the service down for others;
+      </li>
+      <li>pretend to be another person, company or Anthropic, or suggest that we endorse you when we do not.</li>
+    </ul>
+    <p>We may remove content, suspend accounts or block access that breaks these rules.</p>
+
+    <h2>Paid features</h2>
+    <p>
+      "Build my stack with Claude" runs Claude on your own Claude Platform organization through Anthropic's linked billing.
+      Anthropic bills your organization for that usage under your agreement with Anthropic and the spend limit you approve; we do
+      not charge you for it. Sponsored placements are bought on admin.aitmpl.com, paid through Stripe, and governed by the terms
+      shown when you buy one. Sponsored placements are always labeled as sponsored, and they never change the catalog's ranking,
+      search results or install recommendations. Some company and component pages carry labeled affiliate links, which may pay
+      us a commission.
+    </p>
+
+    <h2>Open source and trademarks</h2>
+    <p>
+      The source code of Claude Code Templates is available under the MIT license in the
+      <a href="https://github.com/davila7/claude-code-templates">GitHub repository</a>. That license covers the code, not the
+      names and logos of other companies shown on the site, which belong to their owners. Their use on the site does not mean
+      they endorse us.
+    </p>
+
+    <h2>No warranty</h2>
+    <p>
+      The service and every component are provided "as is" and "as available", without warranties of any kind, express or implied,
+      including warranties of merchantability, fitness for a particular purpose and non-infringement. We do not promise that the
+      service will be available, accurate, secure or free of errors.
+    </p>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      To the extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive damages, or
+      for any loss of data, profits or business, arising from your use of the service or of any component, even if we were told
+      they could happen. Our total liability for any claim about the service is limited to the greater of the amount you paid us in
+      the 12 months before the claim and USD 100. Some places do not allow these limits, so they may not all apply to you.
+    </p>
+
+    <h2>Closing your account</h2>
+    <p>
+      You can close your account at any time by emailing <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. We then
+      delete your account, your collections and the profile data we received when you signed in, including the data Anthropic
+      shared if you signed in with Claude, within 30 days, unless the law requires us to keep it. We may close or suspend an account
+      that breaks these terms. If we stop running the service, we will try to give notice on this site first.
+    </p>
+
+    <h2>Changes to these terms</h2>
+    <p>
+      We may update these terms. The date at the top shows the latest version, and the page's history is public in the
+      <a href="https://github.com/davila7/claude-code-templates/commits/main/dashboard/src/pages/terms.astro">GitHub repository</a>.
+      If a change is significant, we will say so on the site before it takes effect. If you keep using the service after a change,
+      you accept the new terms.
+    </p>
+
+    <h2>Governing law</h2>
+    <p>
+      These terms are governed by the laws of the State of Michigan, United States, without regard to its conflict of law rules,
+      except where the law of the country you live in gives you rights that cannot be waived.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms: <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>.
+    </p>
+  </ProsePage>
+  <SearchModal client:idle />
+</DashboardLayout>

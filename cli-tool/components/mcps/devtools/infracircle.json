@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "infracircle": {
+      "description": "A hosted MCP server that finds the best bare metal servers: prices, specs, locations and provider ratings of dedicated servers. Free and open, with no key.",
+      "type": "http",
+      "url": "https://infracircle.dev/mcp"
+    }
+  }
+}

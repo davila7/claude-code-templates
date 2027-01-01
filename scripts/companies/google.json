@@ -1,0 +1,100 @@
+{
+  "slug": "google",
+  "name": "Google",
+  "description": "Claude Code components for Google products: Workspace, Firebase, Gemini, Stitch and more.",
+  "website": "https://about.google",
+  "github": [
+    "google",
+    "google-labs-code",
+    "googleworkspace",
+    "firebase",
+    "google-gemini"
+  ],
+  "authors": [
+    "Google",
+    "google-labs-code"
+  ],
+  "npmScopes": [
+    "@google",
+    "@googleworkspace",
+    "@firebase"
+  ],
+  "mcpHosts": [],
+  "upstream": [
+    {
+      "path": "skills/database/cloud-sql-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/database/alloydb-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/database/bigquery-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/cloud-run-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/firebase-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/google-cloud-onboarding",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/google-cloud-waf-reliability",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/google-cloud-waf-cost-optimization",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/gke-basics",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/development/google-cloud-networking-observability",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/ai-research/gemini-api-agent-platform",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/security/google-cloud-auth",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "skills/security/google-cloud-waf-security",
+      "evidence": "https://github.com/google/skills"
+    },
+    {
+      "path": "commands/google-workspace/gws-*",
+      "evidence": "https://github.com/googleworkspace/cli"
+    }
+  ],
+  "include": [
+    "skills/ai-research/gemini",
+    "skills/analytics/google-analytics",
+    "skills/development/firebase",
+    "commands/git-workflow/gemini-review",
+    "mcps/marketing/google-ads-mcp-server",
+    "mcps/marketing/google-search-console-crakseo",
+    "mcps/productivity/google-workspace"
+  ],
+  "exclude": [],
+  "accent": "#8ab4f8",
+  "logo": "google.svg",
+  "relationship": null,
+  "aliases": [
+    "gemini",
+    "firebase",
+    "gws",
+    "stitch"
+  ]
+}

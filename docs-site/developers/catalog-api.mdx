@@ -10,6 +10,7 @@ The catalog is published as static JSON under `https://www.aitmpl.com/api/v1/`. 
 | [`catalog.json`](https://www.aitmpl.com/api/v1/catalog.json) | Every component |
 | `catalog/{type}.json` | One type: `agents`, `commands`, `mcps`, `settings`, `hooks`, `skills`, `loops`, `mods` |
 | [`version.json`](https://www.aitmpl.com/api/v1/version.json) | `schemaVersion`, `generatedAt`, `sha256`, counts. Poll this, then fetch the catalog only when `sha256` changes |
+| [`changes.json`](https://www.aitmpl.com/api/v1/changes.json) | Updated and removed components, oldest first, each with an increasing `seq`. New components are not listed |
 | [`schema.json`](https://www.aitmpl.com/api/v1/schema.json) | JSON Schema (draft 2020-12) for all of the above |
 
 ## A component
@@ -31,7 +32,7 @@ The catalog is published as static JSON under `https://www.aitmpl.com/api/v1/`. 
 }
 ```
 
-Other fields: `path`, `description`, `author`, `repo`, `version`, `license`, `keywords`, `downloads`, `files`, `scan` (the SkillSpector result) and `source` (the pinned repository of an external skill, otherwise `null`).
+Other fields: `path`, `description`, `author`, `repo`, `version`, `license`, `keywords`, `downloads`, `files`, `scan` (the SkillSpector result), `source` (the pinned repository of an external skill, otherwise `null`) and `contentHash` (a short hash of the component's files: compare it with the value you saw at install time to tell whether it changed).
 
 ## Stability
 

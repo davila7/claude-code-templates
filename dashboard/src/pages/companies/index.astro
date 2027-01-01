@@ -1,0 +1,65 @@
+---
+// /companies/: every company that passes the bar in scripts/companies.py,
+// ordered by the installs of its components. Editorial: never paid.
+import fs from 'node:fs';
+import path from 'node:path';
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SearchModal from '../../components/SearchModal.tsx';
+import CartSidebar from '../../components/CartSidebar.tsx';
+import CompanyMark from '../../components/CompanyMark.astro';
+import { parseCompanies, companyPath, typeList, compactNumber } from '../../lib/companies';
+
+export const prerender = true;
+
+let companies: ReturnType<typeof parseCompanies> = [];
+try {
+  companies = parseCompanies(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'companies.json'), 'utf-8')));
+} catch {}
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<DashboardLayout
+  title="Companies: Claude Code Components by Company | Claude Code Templates"
+  description={`Claude Code components for ${companies.slice(0, 6).map((c) => c.name).join(', ')} and more: what each company publishes and what the community built for it, by installs. Never paid.`}
+>
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-6 pb-12 max-w-[1280px]">
+    <h1 class="text-[22px] sm:text-[24px] font-semibold text-[var(--color-text-primary)]">Companies</h1>
+    <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[72ch]">
+      Everything in the catalog for a product: the components the company publishes itself first, then what the community built for it.
+      Ordered by installs. A company page cannot be bought, and sponsorship never changes it.
+    </p>
+    <div class="companies-grid mt-6">
+      {companies.map((c) => (
+        <a href={companyPath(c.slug)} class="company-tile">
+          <CompanyMark company={c} size={44} />
+          <span class="flex flex-col gap-1 min-w-0">
+            <span class="text-[14.5px] font-semibold text-[var(--color-text-primary)]">{c.name}</span>
+            <span class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">{fmt(c.components)} components · {compactNumber(c.installs)} installs</span>
+            <span class="text-[12px] text-[var(--color-text-secondary)] truncate">{fmt(c.official)} official · {typeList(c.counts)}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-8 text-[12px] leading-relaxed text-[var(--color-text-tertiary)] max-w-[90ch]">
+      A company is listed when the catalog has at least 5 components for it, at least one published by the company itself, and 1,000 installs in total. The maintainers can list one below that bar; that never changes which components appear or their order.
+      Missing one? <a class="text-[var(--color-accent)] hover:underline" href="https://github.com/davila7/claude-code-templates/issues/new" rel="noopener">Open an issue</a>.
+    </p>
+  </div>
+  <SearchModal client:idle />
+  <CartSidebar client:idle />
+</DashboardLayout>
+
+<style>
+  .companies-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1023px) { .companies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .companies-grid { grid-template-columns: minmax(0, 1fr); } }
+  .company-tile {
+    display: flex; gap: 14px; align-items: center; min-width: 0;
+    border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-card-bg);
+    padding: 14px 16px; transition: border-color .15s, background-color .15s;
+  }
+  .company-tile:hover { border-color: var(--color-accent); background: var(--color-card-hover); }
+  .company-tile:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>

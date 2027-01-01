@@ -1,0 +1,6 @@
+{
+  "description": "/gallery shows aitmpl.com components as picture cards in a side pane: session.start registers the command, command.run opens the pane, ui.render on the Pane draws the tabs and a scrolling grid where each card is one Button holding the component's share card Image, ui.close tracks the pane; trending-data.json is fetched through $.http.fetch and the share cards downloaded with curl into the session scratchpad",
+  "modules": [
+    "./register.tsx"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "description": "Claude Code components for Sentry: error monitoring through its MCP server, plus code review skills.",
+  "website": "https://sentry.io",
+  "github": [
+    "getsentry"
+  ],
+  "authors": [
+    "Sentry"
+  ],
+  "npmScopes": [
+    "@sentry"
+  ],
+  "mcpHosts": [
+    "mcp.sentry.dev"
+  ],
+  "upstream": [
+    {
+      "path": "skills/sentry/code-review",
+      "evidence": "https://github.com/getsentry/skills"
+    },
+    {
+      "path": "skills/sentry/commit",
+      "evidence": "https://github.com/getsentry/skills"
+    },
+    {
+      "path": "skills/sentry/find-bugs",
+      "evidence": "https://github.com/getsentry/skills"
+    },
+    {
+      "path": "skills/sentry/iterate-pr",
+      "evidence": "https://github.com/getsentry/skills"
+    }
+  ],
+  "include": [
+    "skills/sentry/*"
+  ],
+  "exclude": [],
+  "accent": "#b59cff",
+  "logo": "sentry.svg",
+  "relationship": null
+}

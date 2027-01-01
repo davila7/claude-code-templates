@@ -383,6 +383,7 @@ Verify before completion:
 - [ ] Keywords focus on: Claude Code > Component Type > Technologies
 - [ ] Structured data includes all required fields
 - [ ] blog-articles.json updated with new entry
+- [ ] Mirrored to the site: `dashboard/src/blog/{blog-id}/index.html`, the cover in `dashboard/public/blog/assets/`, and the same entry in `dashboard/public/blog/blog-articles.json` (aitmpl.com renders the article body inside its own layout, so the page chrome and inline JS only matter for the legacy `docs/` copy; the body must sit in `<div class="article-content-full">`)
 - [ ] All tags include "Claude Code" as first tag
 - [ ] Examples are specific to the component's capabilities
 - [ ] All claude.com URLs include UTM parameters

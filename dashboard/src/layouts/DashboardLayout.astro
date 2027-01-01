@@ -9,18 +9,27 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  /** Keep the page out of search results (one URL per user-made link, e.g. /s/<code>). */
+  noindex?: boolean;
+  /** Canonical URL when it is not this page's own path (blog articles keep the one they were published with). */
+  canonical?: string;
+  /** Open Graph type: 'website' (default) or 'article'. */
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = 'Claude Code Templates',
-  description = 'Browse and install 1000+ components for Claude Code: AI agents, slash commands, MCP integrations, hooks, settings, and skills. Free, open-source CLI tool.',
+  description = 'Browse and install open-source components for Claude Code: AI agents, slash commands, MCP integrations, hooks, settings, and skills. Free, open-source CLI tool.',
   ogImage = '/og/site.png',
   ogImageAlt,
+  noindex = false,
+  canonical,
+  ogType = 'website',
 } = Astro.props;
 // Generated 1200x630 previews live under /og/ (scripts/generate-og-images.mjs).
 const ogImageSized = ogImage.startsWith('/og/');
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 // Google Analytics 4 measurement ID (wrangler.toml [vars]); unset = no analytics.
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
 const ogImageURL = new URL(ogImage, Astro.site).href;
@@ -47,8 +56,14 @@ const schemaData = JSON.stringify({
       },
       "sameAs": [
         "https://github.com/davila7/claude-code-templates",
-        "https://www.npmjs.com/package/claude-code-templates"
+        "https://www.npmjs.com/package/claude-code-templates",
+        "https://docs.aitmpl.com"
       ],
+      "founder": {
+        "@type": "Person",
+        "name": "Daniel Avila",
+        "sameAs": ["https://x.com/dani_avila7"]
+      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "technical support",
@@ -69,10 +84,11 @@ const schemaData = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -91,6 +107,7 @@ const schemaData = JSON.stringify({
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={schemaData} />
+    <slot name="head" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -128,7 +145,16 @@ const schemaData = JSON.stringify({
         html.classList.add(theme);
       })();
     </script>
-    <div class="flex h-screen overflow-hidden">
+    <a
+      href="#main-content"
+      onclick="document.getElementById('main-content').scrollTop = 0"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-[var(--color-text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-surface-0)]"
+    >Skip to main content</a>
+    <!-- `relative` makes this box the containing block of absolutely positioned
+         descendants that have no positioned ancestor (every `sr-only` label).
+         Without it they resolve against the viewport, escape main's scroll box
+         and stretch the document, which then scrolls a blank area past the footer. -->
+    <div class="relative flex h-screen overflow-hidden">
       <!-- Mobile sidebar overlay -->
       <div
         id="sidebar-overlay"
@@ -147,12 +173,13 @@ const schemaData = JSON.stringify({
       </aside>
 
       <!-- Main content -->
-      <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
+      <main id="main-content" tabindex="-1" class="focus-visible:outline-none! flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
         <slot />
         <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
             <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a>
             <a href="/privacy" class="hover:text-[var(--color-text-primary)] transition-colors">Privacy</a>
+            <a href="/terms" class="hover:text-[var(--color-text-primary)] transition-colors">Terms</a>
             <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a>
             <a href="/llms.txt" class="hover:text-[var(--color-text-primary)] transition-colors">llms.txt</a>
             <a href="/developers/catalog-api" class="hover:text-[var(--color-text-primary)] transition-colors">API</a>
@@ -177,6 +204,12 @@ const schemaData = JSON.stringify({
       // and PUBLIC_WEBMCP_ENABLED=true at build time).
       import { initWebMCP } from '../lib/webmcp';
       initWebMCP();
+    </script>
+
+    <script>
+      // Impressions and clicks of [data-spot] placements, for sponsor reports.
+      import { initPlacementTracking } from '../lib/placement-tracking';
+      initPlacementTracking();
     </script>
 
     <script>
@@ -304,6 +337,19 @@ const schemaData = JSON.stringify({
       // Mobile sidebar drawer (separate from the desktop collapse above —
       // on mobile the sidebar is hidden off-screen via -translate-x-full
       // and slides in as an overlay instead of shrinking to icons).
+      let drawerOpener: HTMLElement | null = null;
+
+      // Closed, the drawer is only moved off screen; open, it covers the page.
+      // `inert` keeps Tab out of whichever one is not in use.
+      function syncSidebarInert() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        if (!sidebar || !main) return;
+        const open = sidebar.dataset.mobileOpen === 'true';
+        sidebar.inert = window.innerWidth < 768 && !open;
+        main.inert = open;
+      }
+
       function openMobileSidebar() {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('sidebar-overlay');
@@ -312,6 +358,9 @@ const schemaData = JSON.stringify({
         sidebar.dataset.mobileOpen = 'true';
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        drawerOpener = document.activeElement as HTMLElement | null;
+        syncSidebarInert();
+        document.getElementById('mobile-sidebar-close')?.focus();
       }
 
       function closeMobileSidebar() {
@@ -322,6 +371,9 @@ const schemaData = JSON.stringify({
         sidebar.dataset.mobileOpen = 'false';
         overlay.classList.add('hidden');
         document.body.style.overflow = '';
+        syncSidebarInert();
+        drawerOpener?.focus();
+        drawerOpener = null;
       }
 
       // @ts-ignore — called from the inline onclick in TopBar.astro
@@ -349,11 +401,17 @@ const schemaData = JSON.stringify({
 
         // Close if resizing up to desktop width while open
         window.addEventListener('resize', () => {
-          if (window.innerWidth >= 768) closeMobileSidebar();
+          if (window.innerWidth >= 768) {
+            drawerOpener = null; // the menu button is hidden at this width
+            closeMobileSidebar();
+          } else {
+            syncSidebarInert();
+          }
         });
       }
 
       initMobileSidebar();
+      syncSidebarInert();
     </script>
 
     <!-- Single Clerk island for auth — idle so it doesn't block first paint -->

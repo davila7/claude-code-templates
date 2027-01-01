@@ -43,6 +43,26 @@ export type Item = {
   isInferred?: boolean
   /** The selected output style. */
   isSelected?: boolean
+  /** What the component holds, drawn as a tree under it when opened (an MCP server's tools, skills, prompts). */
+  branches?: Branch[]
+}
+
+/** One group under an item: `Tools`, `Skills`, `Prompts`. */
+export type Branch = {
+  label: string
+  leaves: Leaf[]
+  /** Said instead of leaves when the group cannot be read. */
+  note?: string
+}
+
+export type Leaf = {
+  name: string
+  /** What it does, in its own words. */
+  description?: string
+  /** Its estimated tokens in the context, or why none (`deferred`). */
+  size?: string
+  /** True when it is not in the context now (behind ToolSearch). */
+  isDeferred?: boolean
 }
 
 export type ScopeNode = {
@@ -337,7 +357,7 @@ type SettingsSourceName = 'user' | 'project' | 'local' | 'flag' | 'policy'
 
 export type Facts = {
   /** The skill listing: skills and commands the model can call. */
-  skills: { name: string; source: string; pluginName?: string }[]
+  skills: { name: string; source: string; pluginName?: string; tokens?: number }[]
   /** Custom agents the Agent tool offers. */
   agents: { agentType: string; source: string }[]
   /**
@@ -347,8 +367,10 @@ export type Facts = {
   agentListing?: { name: string; description: string }[]
   /** Every slash command. */
   commands: { name: string; source: string; plugin?: string; description?: string }[]
-  /** MCP tools, by server. */
-  mcpTools: { name: string; serverName: string }[]
+  /** MCP tools, by server; `isLoaded` false while the schema waits behind ToolSearch. */
+  mcpTools: { name: string; serverName: string; tokens?: number; isLoaded?: boolean }[]
+  /** The tools the model can call, with their descriptions (`$.tool.list()`). */
+  toolInfo?: { name: string; description: string }[]
   /** CLAUDE.md and other memory files in the context. */
   memory: { path: string; type: string; tokens: number }[]
   /** Each settings source as loaded. */
@@ -665,10 +687,9 @@ function mcpSection(files: Files, f: Facts): Section {
     if (merged.enableAllProjectMcpServers === true) return true
     return ((merged.enabledMcpjsonServers as string[] | undefined) ?? []).includes(name)
   }
-  const detail = (name: string) => {
-    const n = tools.get(name)
-    return n ? `${n} tool${n > 1 ? 's' : ''}` : undefined
-  }
+  const contents = mcpContents(f)
+  const detail = (name: string) => contents(name).detail
+  const branches = (name: string) => contents(name).branches
   const nodes = new Map<ScopeId, Item[]>()
   const push = (s: ScopeId, item: Item) => nodes.set(s, [...(nodes.get(s) ?? []), item])
   const names = new Set([...files.mcp.map(m => m.name), ...Object.keys((f.settings.policy?.managedMcpServers ?? {}) as object)])
@@ -677,10 +698,11 @@ function mcpSection(files: Files, f: Facts): Section {
     for (const s of order) {
       if (!configured(s, name)) continue
       if (s === top) {
-        const isUp = tools.has(name)
+        const isUp = tools.has(name) || !!branches(name)
         push(s, {
           name,
           detail: detail(name),
+          branches: isUp ? branches(name) : undefined,
           status: isUp ? 'active' : 'off',
           note: isUp ? undefined : s === 'project' && !approved(name) ? 'awaiting approval' : 'not connected',
         })
@@ -695,6 +717,7 @@ function mcpSection(files: Files, f: Facts): Section {
     push(scope, {
       name,
       detail: detail(name),
+      branches: branches(name),
       status: 'active',
       isInferred: seen === undefined && scope === 'session',
       note: seen === undefined && scope === 'session' ? '--mcp-config or SDK' : undefined,
@@ -716,6 +739,81 @@ function mcpSection(files: Files, f: Facts): Section {
     ],
   }
 }
+
+/** `mcp__<server>__<tool>` spells the server with every character outside `[A-Za-z0-9_-]` as `_`. */
+export const wireName = (server: string) => server.replace(/[^A-Za-z0-9_-]/g, '_')
+
+/** Tokens as /context writes them: `412`, `1.9k`. */
+export function tokens(n: number): string {
+  return n < 1000 ? `${Math.round(n)}` : `${(n / 1000).toFixed(n < 10000 ? 1 : 0)}k`
+}
+
+/**
+ * What one MCP server gives the session: its tools (description, tokens, or
+ * deferred behind ToolSearch), the skills it serves (`server:skill`) and its
+ * prompts (`mcp__server__prompt` commands), plus the one-line summary.
+ */
+export function mcpContents(f: Facts): (server: string) => { detail?: string; branches?: Branch[] } {
+  const described = new Map((f.toolInfo ?? []).map(t => [t.name, t.description]))
+  const cache = new Map<string, { detail?: string; branches?: Branch[] }>()
+  return server => {
+    const hit = cache.get(server)
+    if (hit) return hit
+    const wire = wireName(server)
+    const strip = (name: string, prefixes: string[]) => {
+      const p = prefixes.find(x => name.startsWith(x))
+      return p ? name.slice(p.length) : undefined
+    }
+    const tools: Leaf[] = f.mcpTools
+      .filter(t => t.serverName === server)
+      .map(t => {
+        const isDeferred = t.isLoaded === false
+        return {
+          name: strip(t.name, [`mcp__${wire}__`, `mcp__${server}__`]) ?? t.name,
+          description: sentence(described.get(t.name)),
+          size: isDeferred ? 'deferred' : t.tokens !== undefined ? tokens(t.tokens) : undefined,
+          isDeferred,
+        }
+      })
+    const skillPrefixes = [`${server}:`, `${wire}:`]
+    const mcpSkills = f.skills.filter(s => s.source === 'mcp' && skillPrefixes.some(p => s.name.startsWith(p)))
+    // under its server a skill drops the `server:` it is listed with
+    const skills: Leaf[] = mcpSkills.map(s => ({
+      name: strip(s.name, skillPrefixes) ?? s.name,
+      size: s.tokens !== undefined ? tokens(s.tokens) : undefined,
+    }))
+    // the command list carries a server's skills as commands too; only the rest are its prompts
+    const skillNames = new Set(mcpSkills.map(s => s.name))
+    const promptPrefixes = [`mcp__${wire}__`, `mcp__${server}__`, `${server}:`, `${wire}:`]
+    const noMark = (t: string) => t.replace(/\s*\(MCP\)\s*$/, '')
+    const prompts: Leaf[] = f.commands
+      .filter(c => c.source === 'mcp' && !skillNames.has(noMark(c.name)) && promptPrefixes.some(p => c.name.startsWith(p)))
+      .map(c => ({ name: noMark(strip(c.name, promptPrefixes) ?? c.name), description: sentence(c.description && noMark(c.description)) }))
+    const byLeaf = (a: Leaf, b: Leaf) => a.name.localeCompare(b.name)
+    const branches: Branch[] = [
+      { label: 'Tools', leaves: tools.sort(byLeaf) },
+      { label: 'Skills', leaves: skills.sort(byLeaf) },
+      { label: 'Prompts', leaves: prompts.sort(byLeaf) },
+    ].filter(b => b.leaves.length > 0)
+    const loaded = f.mcpTools.filter(t => t.serverName === server && t.isLoaded !== false && t.tokens !== undefined)
+    const total =
+      loaded.reduce((n, t) => n + (t.tokens ?? 0), 0) +
+      mcpSkills.reduce((n, s) => n + (s.tokens ?? 0), 0)
+    const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+    const parts = [
+      tools.length ? plural(tools.length, 'tool') : '',
+      skills.length ? plural(skills.length, 'skill') : '',
+      prompts.length ? plural(prompts.length, 'prompt') : '',
+      total > 0 ? `${tokens(total)} tok` : '',
+    ].filter(Boolean)
+    const out = { detail: parts.length ? parts.join(' · ') : undefined, branches: branches.length ? branches : undefined }
+    cache.set(server, out)
+    return out
+  }
+}
+
+/** The first sentence of a description, on one line; undefined for none. */
+const sentence = (text: string | undefined) => (text ? firstSentence(text.replace(/\s+/g, ' ')) || undefined : undefined)
 
 function pluginsSection(files: Files, f: Facts): Section {
   const order = SETTINGS_ORDER

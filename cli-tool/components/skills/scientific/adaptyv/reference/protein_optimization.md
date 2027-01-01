@@ -108,7 +108,8 @@ print(f"Solubility score: {result['score']}")
 
 **Usage:**
 ```python
-# Install: uv pip install soluprot
+# SoluProt is a web service, not a Python package: do not pip install "soluprot" from PyPI.
+# The soluprot import below is illustrative only.
 from soluprot import predict_solubility
 
 def screen_variants_soluprot(sequences):
@@ -152,7 +153,8 @@ soluble_variants = [r for r in results if r['predicted_soluble']]
 
 **Usage:**
 ```python
-# Install: uv pip install soluble-mpnn
+# SolubleMPNN is a set of model weights in https://github.com/dauparas/ProteinMPNN: do not pip install "soluble-mpnn" from PyPI.
+# The soluble_mpnn import below is illustrative only.
 from soluble_mpnn import optimize_sequence
 
 def optimize_for_solubility(sequence, structure_pdb=None):

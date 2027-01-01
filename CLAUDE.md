@@ -8,6 +8,10 @@ Node.js CLI tool (`cli-tool/`) for managing Claude Code components (agents, comm
 
 `cli-rust/` (Rust port of the install core) is **in the backlog**: do not plan, change, test parity with or mention it unless Daniel resumes it.
 
+## GitHub Identity: the Owner Is @davila7
+
+The maintainer's GitHub account is **`@davila7`** (repo `davila7/claude-code-templates`). `danipower` is only the local macOS username (`$USER`, `/Users/danipower/...`), and `Dani` is only the git author name: neither is a GitHub handle, and `@danipower` may belong to a stranger who would be notified. Use `@davila7` everywhere a GitHub identity goes: `CODEOWNERS`, `@`-mentions, PR/issue assignees and reviewers, `gh` arguments, `github.com/davila7/...` URLs, `author`/`repository` fields. Never derive a handle from the machine (`whoami`, home directory, git config); if in doubt, `gh api user --jq .login` returns the real one. `git grep -i danipower` should match nothing outside local paths.
+
 ## Essential Commands
 
 ```bash
@@ -28,8 +32,7 @@ cd dashboard && npx wrangler pages deploy dist --project-name=aitmpl-dashboard  
 ```
 
 > Deploys to production happen automatically via GitHub Actions on push to `main`
-> (changes in `dashboard/**`). Manual deploy uses `wrangler pages deploy`, not Vercel.
-> The root `npm run deploy` / `deploy:dashboard` still call `scripts/deploy.sh`, which is a stale **Vercel** deploy: do not use them.
+> (changes in `dashboard/**`). Manual deploy uses `wrangler pages deploy`. Nothing runs on Vercel any more: the aitmpl.com domains were removed from the old Vercel project on 2026-11-16.
 
 ## Security Guidelines
 
@@ -67,11 +70,12 @@ const API_KEY = process.env.GOOGLE_API_KEY;
 **Settings** (75+) - Claude Code configuration files
 **Hooks** (60+) - Automation triggers
 **Loops** (18+) - Autonomous agentic workflows (goal + interval + stop condition) that reference other components
-**Mods** (50+) - Claude Mods: plugins whose behaviour lives in a function-hooks module (`register(on, options)` hooking engine events as `($, e, next)` middleware). Anthropic's reference is [anthropics/claude-code/mods](https://github.com/anthropics/claude-code/tree/main/mods) (three built-in mods + `mods/types/claude-code.d.ts`); discussion in [anthropics/claude-code#91870](https://github.com/anthropics/claude-code/issues/91870). Mods are official and on by default in Claude Code >= 2.1.287 ([docs](https://code.claude.com/docs/en/plugins/mods/overview)); 2.1.287+ ignores `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS`, builds 2.1.259–2.1.286 still need it set to `1`; the `$` API may change between releases. Each mod is a complete plugin directory in Anthropic's `mods/` layout: `cli-tool/components/mods/{category}/{name}/` with `.claude-plugin/plugin.json` (name, description, `userConfig` — options are read from user/managed settings `pluginConfigs[name].options`, never project settings), `hooks/hooks.json` (`modules`), any number of hooks-modules under `hooks/` (relative imports allowed), optional `commands/*.md` (slash commands the plugin ships; a `skill.prompt` hook may rewrite their prompt at run time), `types/`, `tests/`, and a `README.md` the site shows. The generator uses README.md as content and ships every text file in the per-component content file (`files`), so the site explorer and the send-to-repo flow have the whole plugin. `--mod` (alias `--function-hook`) downloads the directory recursively (like a skill) and writes it verbatim to `.claude/skills/{name}/`, which Claude Code auto-loads as `{name}@skills-dir` — **only in a trusted project** (see "Debugging a mod that seems silent" below). Third-party mods are vendored as-is with LICENSE + attribution (e.g. `games/cc-arcade`). **Every module must typecheck against `cli-tool/components/mods/types/claude-code.d.ts`** (`cd cli-tool/components/mods && npx -y -p typescript@5 tsc -p tsconfig.json`; CI runs it in `mods-typecheck.yml`). Rules from the engine: import types only from `'claude-code'`, spell `$` as `$.noun.event(...)` at the call site (never pass `$` to a helper), treat `e` as frozen, deny with `{ deny }` without calling `next` (returning `{}` is fail-open). When Anthropic bumps the API, regenerate the d.ts with `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1 claude -p "/plugin-types <dir>"` on a current Claude Code and re-run tsc (the header's first line names the writing version; currently 2.1.316; 2.1.278 added `prompt.attachment` — the per-attachment hook `jev-skill-suggestion` uses to withhold the `skill_listing` system-reminder — and 2.1.283 changed `$.model.complete` from a string and `$.model.fork` from `result | null` to `{ isAnswered, text, usage } | { isAnswered: false, reason }`). Note `/context`'s "Skills" row is estimated from the roster and does not reflect that hook; a mod can ship `commands/*.md` and rewrite their prompt in `skill.prompt` (that is how `/jev-skill-suggestion:setup` hides every skill as `user-invocable-only` while the mod injects the chosen `SKILL.md` itself). Typechecking against the d.ts does not prove an older engine draws a mod: Claude Code 2.1.287 skips the whole `ui.render` of a Button with Text children instead of a `label` string, and the Claude Desktop app may run an older bundled build than your terminal: `ultra-config` drew in a 2.1.301 terminal and stayed empty in Desktop with exactly that skip. Test a pane on the oldest supported engine too: `npm i @anthropic-ai/claude-code@2.1.287` in a scratch folder, then run its `claude plugin test {category}/{name}` from `cli-tool/components/mods`. The early-access banner and Beta badge were removed 2026-10-04 (mods are official). Old URLs (`/function-hooks`, `/component/function-hook/*`) redirect via `dashboard/public/_redirects`.
+**Mods** (50+) - Claude Mods: plugins whose behaviour lives in a function-hooks module (`register(on, options)` hooking engine events as `($, e, next)` middleware). Anthropic's reference is [anthropics/claude-code/mods](https://github.com/anthropics/claude-code/tree/main/mods) (three built-in mods + `mods/types/claude-code.d.ts`); discussion in [anthropics/claude-code#91870](https://github.com/anthropics/claude-code/issues/91870). Mods are official and on by default in Claude Code >= 2.1.287 ([docs](https://code.claude.com/docs/en/plugins/mods/overview)); 2.1.287+ ignores `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS`, builds 2.1.259–2.1.286 still need it set to `1`; the `$` API may change between releases. Each mod is a complete plugin directory in Anthropic's `mods/` layout: `cli-tool/components/mods/{category}/{name}/` with `.claude-plugin/plugin.json` (name, description, `userConfig` — options are read from user/managed settings `pluginConfigs[name].options`, never project settings), `hooks/hooks.json` (`modules`), any number of hooks-modules under `hooks/` (relative imports allowed), optional `commands/*.md` (slash commands the plugin ships; a `skill.prompt` hook may rewrite their prompt at run time), `types/`, `tests/`, and a `README.md` the site shows. The generator uses README.md as content and ships every text file in the per-component content file (`files`), so the site explorer and the send-to-repo flow have the whole plugin. `--mod` (alias `--function-hook`) downloads the directory recursively (like a skill) and writes it verbatim to `.claude/skills/{name}/`, which Claude Code auto-loads as `{name}@skills-dir` — **only in a trusted project** (see "Debugging a mod that seems silent" below). Third-party mods are vendored as-is with LICENSE + attribution (e.g. `games/cc-arcade`). **Every module must typecheck against `cli-tool/components/mods/types/claude-code.d.ts`** (`cd cli-tool/components/mods && npx -y -p typescript@5 tsc -p tsconfig.json`; CI runs it in `mods-typecheck.yml`). Rules from the engine: import types only from `'claude-code'`, spell `$` as `$.noun.event(...)` at the call site (never pass `$` to a helper), treat `e` as frozen, deny with `{ deny }` without calling `next` (returning `{}` is fail-open). When Anthropic bumps the API (a mod needs something the d.ts lacks), regenerate the d.ts on a current Claude Code and re-run tsc. `/plugin-types` was removed in 2.1.337: the declarations now ship inside the built-in `plugin-authoring` skill, so ask an interactive `claude` session (not the cloud container, which is not signed in) to write the mod API declarations (`claude-code.d.ts`) to a folder and copy that file over `types/` (the header's first line names the writing version; currently 2.1.337, 2026-12-04, which added picture cards (`Button` holding `Box`/`Image`), `overflowY="scroll"` and `Progress`; 2.1.278 added `prompt.attachment` — the per-attachment hook `jev-skill-suggestion` uses to withhold the `skill_listing` system-reminder — and 2.1.283 changed `$.model.complete` from a string and `$.model.fork` from `result | null` to `{ isAnswered, text, usage } | { isAnswered: false, reason }`). Note `/context`'s "Skills" row is estimated from the roster and does not reflect that hook; a mod can ship `commands/*.md` and rewrite their prompt in `skill.prompt` (that is how `/jev-skill-suggestion:setup` hides every skill as `user-invocable-only` while the mod injects the chosen `SKILL.md` itself). Typechecking against the d.ts does not prove an older engine draws a mod: Claude Code 2.1.287 skips the whole `ui.render` of a Button with Text children instead of a `label` string, and the Claude Desktop app may run an older bundled build than your terminal: `ultra-config` drew in a 2.1.301 terminal and stayed empty in Desktop with exactly that skip. Test a pane on the oldest supported engine too: `npm i @anthropic-ai/claude-code@2.1.287` in a scratch folder, then run its `claude plugin test {category}/{name}` from `cli-tool/components/mods`. The early-access banner and Beta badge were removed 2026-10-04 (mods are official). Old URLs (`/function-hooks`, `/component/function-hook/*`) redirect via `dashboard/public/_redirects`.
 **Templates** (14) - **Retired: do not fix, extend or link them.** Old language/framework project setups (`cli-tool/templates/`, `--template`). Nobody installs them (0 downloads) and they are out of the sitemap, the lists and Catalog API v1; the generator still lists them and their `/component/templates/*` pages still exist, but they are not maintained
 **Skills** (890+) - `SKILL.md` directories under `cli-tool/components/skills/{category}/{name}/` (`--skill`); scanned by SkillSpector (see below)
 **Plugins** (1) - Whole Claude Code plugins (skills, agents, commands, hooks, MCP/LSP servers… in one package) pinned from their authors' repos: `cli-tool/components/plugins/{category}/{name}/source.json` only. Claude Code installs them from our `aitmpl` marketplace (`--plugin`); nothing is copied into `.claude/`. See "Plugins (the aitmpl marketplace)" below
-**Sandbox** (11) - Launchers that run Claude Code in E2B, Cloudflare or Docker sandboxes (`cli-tool/components/sandbox/`). Reference only since CLI 1.31.0: `--sandbox` was removed (it is no longer in the npm package), and the catalog's sandbox entries are its loose files (README, package.json), not installable components
+**ADE plugins** (10) - Plugins for agentic development environments, not for Claude Code: today only [Rex](https://www.superlogical.com/rex) blocks in Lua (`cli-tool/components/ade/rex/{name}/`: `plugin.json` + `init.lua` + `README.md`), installed with `--ade rex/{name}` (`cli-tool/src/ade-install.js`, writes the folder to Rex's config dir, one guarded `rex.plugin{...}` line and an `aitmpl_open_<module>` palette action ("Open <Name>") to `init.lua`, reloads with the newest `rex` found after checking the running server's version, and opens the block when run inside a Rex terminal (`REX_BLOCK`); it never restarts the server). Needs Rex Server 1.1 (preview until it ships: no npm release of `--ade` changes before then). See "ADE plugins (Rex)" below
+**Sandbox** (11) - Launchers that run Claude Code in E2B, Cloudflare or Docker sandboxes (`cli-tool/components/sandbox/`). Reference only since CLI 1.31.0: `--sandbox` was removed (it is no longer in the npm package), and the catalog's sandbox entries are its loose files (README, package.json), not installable components. Its replacement is `--try` (`cli-tool/src/managed-agents-try.js`, docs `docs-site/guides/try-in-the-cloud.mdx`): runs an agent, skills and/or a command in a Claude Managed Agents cloud session billed to the user's Console org (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` or `ant auth login`), limited networking, `--budget` (USD 1 default), outputs downloaded to `cct-run-<id>/`, never a local fallback. Never call it "Claude Code" in its UI (Managed Agents branding rules: "Claude Agent")
 
 Current per-type counts: `dashboard/public/counts.json`.
 
@@ -214,6 +218,55 @@ locally with `python3 scripts/validate_components.py [--changed FILE] [--strict]
 
 An MCP component's server starts its package with `npx`/`pnpx`, `uvx` or `pipx run` on every Claude Code start, so the package is pinned to an exact version (`pkg@1.2.3`, `uvx pkg@1.2.3`, `pipx run pkg==1.2.3`; never `@latest` or bare). `component-validate.yml` fails a PR that adds an unpinned one (`python3 scripts/mcp_versions.py check [FILE ...]`; `pin [FILE ...]` writes the registry's latest version). The weekly `mcp-versions-outdated.yml` keeps one issue listing pins behind the registry; bump them in a PR after reading the changelog. Docker images and local binaries are out of scope.
 
+#### Declare what an MCP server provides (tools, skills, events)
+
+Every new or updated MCP component declares what its server offers, so the component page can list it (Daniel, 2026-11-26). Three optional top-level keys sit next to `mcpServers`, each keyed by the same server name: `mcpTools`, `mcpSkills` and `mcpEvents`. Add a key only when the server has that thing; leave it out otherwise (an absent key means "not declared", not "none"). The CLI strips all three before writing `.mcp.json`; `claude plugin validate` and Claude Code accept the extra keys. The page draws them in one "What this server provides" card (`dashboard/src/lib/mcp-capabilities.ts`, `McpCapabilities.astro`), first server only; skills also get their flow diagram (next section).
+
+```json
+{
+  "mcpServers": { "docs": { "description": "...", "type": "http", "url": "https://example.com/mcp" } },
+  "mcpTools":  { "docs": [{ "name": "search_pages", "title": "Search pages", "description": "Find pages by text.", "readOnly": true }] },
+  "mcpSkills": { "docs": [{ "name": "pdf", "description": "Fill and extract PDF forms." }] },
+  "mcpEvents": { "docs": [{ "name": "page.updated", "description": "A page you follow changed.", "delivery": ["poll", "webhook"] }] }
+}
+```
+
+- **`mcpTools`**: one entry per tool the server's `tools/list` returns. `name` exactly as listed (1-128 of `A-Z a-z 0-9 _ - .`), `title` optional, `description` = one or two plain sentences of what it does (no instructions to the model), `readOnly` = the tool's `readOnlyHint` (`true`, `false`, or leave it out when the server does not say). At most 200.
+- **`mcpSkills`**: skills the server serves over MCP (`io.modelcontextprotocol/skills`). Rules in the next section.
+- **`mcpEvents`**: event types the server's `events/list` returns (MCP Events, extension `io.modelcontextprotocol/events`, SEP-3415, protocol 2026-07-28; Final 2026-11-19). `name` as listed, `description`, and `delivery` = the non-empty subset of `poll`, `push`, `webhook` the event type advertises; an entry without a valid `delivery` is dropped. At most 100. Declare it only when the server really implements the extension (few do yet).
+- **Where the lists come from.** Read them from the server, never from its marketing page: for a remote server, call `tools/list` (and `skills/list`, `events/list` on 2026-07-28) with the official client; for a package, run it locally and check `/mcp` in Claude Code, which shows its tools. A server that needs a key you do not have: take the list from its own README or source and say so in the PR.
+- **Keep them in sync.** The lists are declared, not probed: when the server adds, renames or removes a tool, skill or event, the component changes in the same PR (our own server, `mcps/devtools/aitmpl`) or the next one (third-party servers). Existing components without these keys are fine; add them when you touch the component.
+- The parser drops invalid names, duplicates and keys for servers missing from `mcpServers` (`dashboard/tests/mcp-capabilities.test.ts`), so check the page after the catalog regenerates.
+- **Server Card (remote servers, automatic).** A remote MCP may publish an [MCP Server Card](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) (SEP-2127) at `<url>/server-card`. Nobody declares it: `generate_components_json.py` calls `scripts/mcp_server_cards.py`, which fetches the card of every MCP whose first server has an `https` `url`, validates it against `scripts/schemas/server-card.schema.json` (vendored from modelcontextprotocol/experimental-ext-server-card) and checks that one of its `remotes` is the component's endpoint. The result goes to the content file as `serverCard` and the page's About column shows a seal: "Server Card verified" (valid + same endpoint) or why not, with an info link to the SEP and "View JSON". JSON that is neither a schema'd card nor lists remotes (auth errors, info pages) counts as no card; a network error keeps the previous result. Display-only, never used for ordering, not in Catalog API v1. `--skip-server-cards` keeps the previous results. Our own card: `cloudflare-workers/mcp/src/server-card.ts`.
+- **Publishing a Server Card on your own MCP server** (for a server you run, e.g. in a fork or as a vendor listing a remote MCP here). The card is a static JSON that tells a client who the server is and where to connect before it connects. It carries identity and connection only: tools, skills and events stay in `tools/list` etc. (and in the component's `mcpTools`/`mcpSkills`/`mcpEvents`), and the live server wins if the two disagree. Format: [modelcontextprotocol/experimental-ext-server-card](https://github.com/modelcontextprotocol/experimental-ext-server-card) (`schema.ts`, `docs/discovery.md`).
+  1. Serve `GET <streamable-http-url>/server-card` (endpoint `https://example.com/mcp` → `https://example.com/mcp/server-card`) with `Content-Type: application/mcp-server-card+json`, `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=3600`, and ideally an `ETag` answering `If-None-Match` with 304. Keep this path public even when the MCP endpoint needs auth: the catalog treats a 401/403 as "no card".
+  2. Required fields: `$schema` = exactly `https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json` (that URL still answered 404 on 2026-11-28; use it anyway, validators use a copy), `name` as `namespace/name` (reverse DNS of a domain you own, e.g. `com.example/docs`; pattern `^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$`), `version` (the server's, same as `serverInfo.version`), `description` (at most 100 characters). Add `title`, `websiteUrl`, `repository` (`{url, source: "github"}`), `icons`, and `remotes: [{type: "streamable-http", url: "<your endpoint>", supportedProtocolVersions: [...]}]`: the seal says "verified" only when one `remotes[].url` equals the component's `url`.
+  3. Optional discovery: list the card in `/.well-known/ai-catalog.json` on your domain (`application/ai-catalog+json`, entries `{identifier: "urn:air:<domain>:mcp:<name>", type: "application/mcp-server-card+json", url: "<card url>"}`).
+  4. Check it the way the catalog will: `pip install jsonschema && python3 scripts/mcp_server_cards.py https://example.com/mcp` prints what the page would store (`valid`, `errors`, `endpointMatches`; without `jsonschema` the schema check is skipped and `valid` is always true). Then point the component's first server `url` at that endpoint; the seal appears after the next catalog regeneration. A working example with tests: `cloudflare-workers/mcp/src/server-card.ts` (identity from `SERVER_INFO` in `server.ts`, so name and version cannot drift).
+
+#### Skills over MCP (MCP components that serve skills)
+
+Claude Code 2.1.331+ (public beta) loads skills that an MCP server serves through the MCP Skills extension (`io.modelcontextprotocol/skills`, protocol revision 2026-07-28); they appear as `<server>:<skill>` in `/skills`. The skills live on the server, so a component cannot attach a skill to someone else's server: only servers that implement the extension get it (Daniel, 2026-11-24: no gateway). An MCP component declares what its server serves under a top-level `mcpSkills` key, keyed by server name (`{"mcpSkills": {"docs": [{"name": "pdf", "description": "..."}]}}`). The CLI strips that key before writing `.mcp.json`, and the component page draws the discovery flow and the skill list from it (`dashboard/src/lib/mcp-skills.ts`, `McpSkillsFlow.astro`). The list is declared, not probed: keep it in sync with the server. Example: `mcps/devtools/aitmpl` (mcp.aitmpl.com serves two skills next to its tools; Daniel, 2026-11-24: use the existing server, no separate example worker). MCP skills do not load in `claude -p`, the Agent SDK, cloud sessions, or a `claude` started from a shell that inherited Claude Desktop's `CLAUDE_CODE_ENTRYPOINT`: test in a normal interactive terminal.
+
+**Adding an MCP component that serves skills** (maintainers and contributors alike; a contributor PR holds only the component file):
+
+1. **The server must already serve them.** Skills over MCP is the server's job: it declares the extension in its capabilities and answers `skills/list`, `skills/get` and `resources/read` on protocol revision 2026-07-28. With the TypeScript SDK that is `SkillsExtension.load(...)` + `attach(server)` from `@modelcontextprotocol/server/ext/skills` (2.4.0+): see `cloudflare-workers/mcp/src/skills.ts`, or install `mcps/devtools/aitmpl` and run its `aitmpl:skill-over-mcp` skill, which walks through stdio and Streamable HTTP servers. A server that does not implement it gets no skills from a component: never add an `mcpSkills` list for a server that does not serve it.
+2. **Check what it serves** with the official client pinned to 2026-07-28 (an unpinned client negotiates an older revision and sees no skills): `new Client(info, { versionNegotiation: { mode: { pin: '2026-07-28' } } })`, then `client.request({ method: 'skills/list', params: {} }, ListSkillsResultSchema)` (schema from `@modelcontextprotocol/core/ext/skills`). `cloudflare-workers/mcp/test/smoke.mjs` has the full check (digests, `skills/get`). Then in an interactive `claude` 2.1.331+ from a normal terminal: `/mcp` shows `Protocol: 2026-07-28` and `N skills`, `/skills` lists `<server>:<skill>`.
+3. **Write the component** like any MCP (`cli-tool/components/mcps/{category}/{name}.json`, remote `type: "http"` + `url`, or a pinned `npx`/`uvx` package), plus a top-level `mcpSkills` keyed by the same server name as in `mcpServers`. One entry per skill the server lists: `name` = the skill's frontmatter `name` (lowercase, digits, `-`, at most 64 chars), `description` = the first sentence of its description. At most 100 per server (Claude Code's limit). Say in the server's `description` that it serves skills and needs Claude Code 2.1.331+.
+
+   ```json
+   {
+     "mcpServers": {
+       "docs": { "description": "... Also serves skills over MCP (Claude Code 2.1.331 or later).", "type": "http", "url": "https://example.com/mcp" }
+     },
+     "mcpSkills": {
+       "docs": [{ "name": "pdf", "description": "Fill and extract PDF forms." }]
+     }
+   }
+   ```
+4. **Validate and review** as usual: `echo cli-tool/components/mcps/{category}/{name}.json > /tmp/changed.txt && python3 scripts/validate_components.py --changed /tmp/changed.txt --strict` (`--changed` takes a file that lists paths, not the component itself: passing the component validates 0 components; `claude plugin validate` accepts the extra key), `python3 scripts/mcp_versions.py check FILE` for package servers, then the component-reviewer. The page parses `mcpSkills` with `parseMcpSkills()` (`dashboard/src/lib/mcp-skills.ts`): it drops servers missing from `mcpServers`, invalid names and duplicates, and draws only the first server, so check the page after the catalog regenerates.
+5. **Keep it in sync.** The list is declared, not probed: when the server adds, renames or removes a skill, the component changes in the same PR (or the next one, for a third-party server). Users see the skills from the server itself, so a stale list only misleads the page.
+
 #### External skills (code in another repo)
 
 A skill can live in its author's GitHub repo instead of being copied here. Its
@@ -234,6 +287,12 @@ after filtering) for repos whose skill folder also holds demos or tests. First o
   raw.githubusercontent at that commit and checks each against its git blob sha.
   `requires` skills are installed too; downloads count under `skill` +
   `{category}/{name}` like any skill.
+- The upstream LICENSE (and NOTICE) always travels with the skill, since MIT and
+  Apache-2.0 require it and most repos keep it at the root, outside `path`: the
+  skill folder's own copy first (even if `include` leaves it out), else the repo
+  root's. The CLI probes the root names on raw.githubusercontent (no extra API
+  call); `local_dir()` adds the same file, so the site's content file shows it.
+  Keep `LEGAL_FILE_GROUPS` (CLI) and `LICENSE_NAMES`/`NOTICE_NAMES` in sync.
 - Add one with `python scripts/external_skills.py add OWNER/REPO PATH CATEGORY
   [--requires a/b ...] [--author NAME]` (resolves HEAD, checks the license).
   `check` validates manifests (license allowlist + matches the repo's LICENSE at
@@ -254,8 +313,10 @@ into its own folders (decided 2026-11-07, PR #1429).
 - Catalog folder: `cli-tool/components/plugins/{category}/{name}/source.json`,
   the external-skill manifest without `include`/`requires` (Claude Code installs
   the whole plugin root, and a plugin declares its own dependencies). `path` is
-  the plugin root (`.claude-plugin/plugin.json`); its `name` must equal the
-  folder name and be unique across `plugins/`; symlinks and submodules are
+  the plugin root (`.claude-plugin/plugin.json`, or a `plugin.json` at the root as
+  in google-labs-code/stitch-skills: Claude Code ignores that file and loads the
+  default folders, so the catalog reads it only for `name` and display fields);
+  its `name` must equal the folder name and be unique across `plugins/`; symlinks and submodules are
   refused. Add one with `python scripts/external_skills.py add OWNER/REPO PATH
   CATEGORY --plugin`. Upstream changes reach users only through a PR that bumps
   `commit` (`external-skills-outdated.yml` lists plugins too).
@@ -307,6 +368,23 @@ into its own folders (decided 2026-11-07, PR #1429).
   Plugins count stays the number of collections in `plugins.json`. First plugin:
   `productivity/champion-kit` (anthropics/claude-plugins-official, 2026-11-07).
 
+#### ADE plugins (Rex)
+
+A Rex plugin is a Lua 5.1 block plugin (Rex Server 1.1+, GopherLua) that draws a panel next to the user's terminals. Layout: `cli-tool/components/ade/rex/{name}/` with `plugin.json` (`name` = `module` = folder, `version` semver, `description`, `ade: "rex"`, `minServer` >= `1.1.0`, `blockTypes` = `com.aitmpl.{name}.{flavor}`, `methods`, optional `settings` as plain data, `author`, `license` on the allowlist), `init.lua` (more `.lua` modules allowed), and a `README.md` the site shows. Docs for users and contributors: `docs-site/components/ade.mdx`, CONTRIBUTING.md "Adding ADE plugins".
+
+- **Methods are read-only.** Agents call `T.methods` through `rex block call` with no person watching, so a method only returns what the board shows. Anything that starts an agent, types into a terminal, re-runs CI or writes a file is a key a person presses. Methods get no arguments in Lua (args_schema is ignored).
+- **Third-party text is data.** PR titles, run names, branch names, notification bodies, transcript text, test output and catalog descriptions go into an agent prompt only inside a delimited block that says it is data, capped in length. Text typed into a terminal never gets an Enter the plugin did not decide on, and a path or argument from outside is validated before it reaches a shell. Shell scripts (`sh -c`) take outside values as positional arguments, never spliced in.
+- **No background processes.** `rex.exec` children die when the callback returns; long jobs run in a terminal block the plugin opens. `rex.exec` can yield, so a draw may run mid-callback: never leave state temporarily nil.
+- **Persistence:** `self.state` is saved only when a top-level key is assigned; assign fresh copies.
+- **Keys:** uppercase `G` and `shift+g` are the same key (defining both logs a warning).
+- **Never in a plugin:** `loadstring`, `load`, `loadfile`, `dofile`, `setfenv`/`getfenv`, `package.loadlib`/`path`, `debug.*`, `os.exit`, `string.dump`. `io.popen`/`os.execute` are allowed only with a reason (use `rex.exec` with an argv list).
+
+**CI (`ade-validate.yml`, blocking, both jobs):**
+1. `scripts/validate_ade_plugins.py` (tests: `scripts/test_validate_ade_plugins.py`): layout (`.lua/.json/.md/.txt`, LICENSE, no symlinks, 200 KB/file, 1 MB/plugin), plugin.json fields, Lua 5.1 syntax (`pip install lupa`), luacheck with `cli-tool/components/ade/.luacheckrc` (`E*`, `W1xx` globals and `W5xx` unreachable code fail; the rest warn), forbidden calls, methods in plugin.json = methods defined in init.lua, block types declared, README has the install command, `rex block new` and the exact line `--ade` writes. It lists for the reviewer what each plugin runs (`gh`, `curl`...) and every shell script, file write, network tool and `input{parts}`.
+2. `scripts/ade_rex_smoke.py`: loads the changed plugins in a real Rex Server (build pinned in the workflow's `REX_URL` + `REX_SHA256`; bump both from https://blob.superlogical.com/api/releases/rex/preview) with a throwaway HOME, opens every block type at 100x20, presses j/k/g, calls every method and fails on any warning or Lua error the server logs for the plugin. No secrets or token reach that job.
+
+Locally: `pip install lupa hererocks && hererocks /tmp/lua51 -l5.1 -rlatest --no-readline && /tmp/lua51/bin/luarocks install luacheck`, then `PATH=/tmp/lua51/bin:$PATH python3 scripts/validate_ade_plugins.py [folder]` and `python3 scripts/ade_rex_smoke.py --rex rex [folder]`. Even with both green, a community plugin gets a maintainer's manual review (`triage:human`): it runs code on the user's machine. Read the "For the reviewer" lines of the PR comment against the code.
+
 #### Skill Security Scanning (SkillSpector)
 
 Skills under `cli-tool/components/skills/**` are scanned for security
@@ -335,10 +413,10 @@ Two GitHub Actions drive it, both via the batch orchestrator
 **Catalog traffic light (every component type).** `generate_components_json.py`
 also runs SkillSpector on every component through `scripts/skillspector_catalog.py`
 and stores a `skillspector` object (score, severity, recommendation, top 5
-findings, version, file hash) on each entry of `components.json`. The dashboard
+findings, `categories` = every observation per category, version, file hash) on each entry of `components.json`; the per-component content file carries `scanSnippets` (±2 source lines per stored finding, read from disk, no rescan). The dashboard
 shows a neutral "Scanned by NVIDIA SkillSpector" seal on cards and component pages
 (`SkillSpectorBadge.tsx`) and an informative report on the component page
-(`SkillSpectorReport.tsx`, `#security-scan`). Daniel's call (2026-10-21): no
+(`SkillSpectorReport.tsx`, `#security-scan`: a single-accent score ring, a bar of observations per category and each finding as an accordion with its code; Daniel's pick 2026-11-18). Daniel's call (2026-10-21): no
 traffic light, no red, no severity labels or install verdicts. It is
 display-only: never use it for ordering, search or ranking. Results are cached in the previous
 `docs/components.json` by file hash + SkillSpector version, so a run only scans
@@ -354,6 +432,10 @@ pinned tag (`pip install git+https://github.com/NVIDIA/skillspector.git@v2.12.0`
 in every workflow, so PR scores match the catalog; it is not published to PyPI.
 Bump the tag in all five workflows together. Risk bands: 0-20 LOW, 21-50 MEDIUM, 51-80 HIGH,
 81-100 CRITICAL.
+
+#### Agent compatibility (SkillEvaluator Harness Check)
+
+`scripts/harness_catalog.py` runs `skillevaluator harness-check` ([NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), Apache-2.0, pinned `skillevaluator==1.0.1` via pipx, no API key, no agent run) on every skill: whether Claude Code, Codex, Copilot CLI, OpenCode, Hermes and OpenClaw load it as written, rewrite part of it or drop it. The generator stores a `harness` object per skill in `docs/components.json` (with its cache hash) and in the skill's content file, which the component page's Compatibility tab shows (`HarnessReport.tsx`); it is stripped from the dashboard index. Same cache rule as SkillSpector (file hash + version, so a version bump rechecks every skill, ~3 min); `--skip-harness` keeps the previous results. On PRs, the `harness-check` job of `skill-security-scan.yml` comments on changed skills and never blocks. Display-only: never use it for ordering, search or ranking. Only Harness Check is adopted: SkillEvaluator's Tier 1 gate and quality score flag our layout and semver (43 of 80 sampled skills "failed" on 2026-11-18), and Tiers 2/3 need API keys. Write amounts in skills as `USD 10`, not `$10`: Claude Code and OpenCode read `$<number>` as an argument placeholder.
 
 #### Statuslines with Python Scripts
 
@@ -388,22 +470,21 @@ npm run check:version-sync
 # 4. Push the version commit and tag created by npm version
 git push origin main --follow-tags
 
-# 5. Publish to npm (requires granular access token with "Bypass 2FA" enabled)
-npm config set //registry.npmjs.org/:_authToken=YOUR_GRANULAR_TOKEN
-npm publish --ignore-scripts=false
-npm config delete //registry.npmjs.org/:_authToken  # always clean up after
+# 5. Publish to npm: web login (Daniel's npm 2FA is a passkey; no tokens)
+npm ci --ignore-scripts                    # prepublishOnly needs the CLI's dependencies
+npm login --auth-type=web && npm whoami
+npm publish --ignore-scripts=false --auth-type=web
 
 # 6. Deploy website (dashboard on Cloudflare Pages)
 # Automatic on push to main (GitHub Actions). Manual: from dashboard/ run `npx wrangler pages deploy dist --project-name=aitmpl-dashboard`
 ```
 
 **npm Publishing Notes:**
-- Classic npm tokens were revoked Dec 2025. Use **granular access tokens** from [npmjs.com/settings/~/tokens](https://www.npmjs.com/settings/~/tokens)
-- The token must have **Read and Write** permissions for `claude-code-templates` and **"Bypass 2FA"** enabled
-- Always remove the token from npm config after publishing (`npm config delete`)
+- Publish with `npm login --auth-type=web`, never a token (Bypass-2FA tokens are being restricted by npm).
+- `prepublishOnly` blocks the publish unless the version is in sync, `npm run test:install-paths` passes and `scripts/prepublish-check.mjs` passes: it runs `npm pack` and the prod smoke test's CLI checks (one install of every component type, tracking off) against that tarball, so it needs network. Added after 1.33.0 shipped with every `--skill` install failing. `CCT_SKIP_PREPUBLISH_SMOKE=1` skips only the smoke step; do not use it for a release.
+- `202` "Your package is being processed" is npm's automated review (minutes): never republish the same version. `E404` on the PUT means the login expired: log in again.
 - The repository disables lifecycle scripts by default for security. Pass `--ignore-scripts=false` only to the trusted release commands shown above so their version and prepublish hooks can run.
 - The local `package.json` version may drift from npm if published from CI — always check `npm view claude-code-templates version` first
-- Never hardcode or commit tokens
 
 ## API Architecture
 
@@ -424,6 +505,9 @@ The project no longer uses Discord (removed 2026-11-08): the Claude Code release
 webhook and were deleted, as were the bot, the Discord workflows and pulse's Discord
 source. Its Neon tables (`claude_code_versions`, `claude_code_changes`,
 `discord_notifications_log`, `monitoring_metadata`) are left in place, unread.
+
+**`/api/spot`** (placement impressions and clicks, for sponsor reports)
+- Elements with `data-spot="featured/<slug>|sponsored/<uuid>"` + `data-spot-surface` are counted by `lib/placement-tracking.ts` (IAB viewability: half visible for 1 s) and added to daily counters in Supabase `placement_daily` (`database/migrations/006_supabase_placement_daily.sql`): no IP, user agent or id. Keep the path and attribute names free of words ad blockers match (`ad`, `sponsor`, `track`, `beacon`). Full guide: `dashboard/docs/sponsor-metrics.md`
 
 ### Shared API Libraries
 
@@ -447,9 +531,9 @@ The `cloudflare-workers/` directory contains Cloudflare Worker projects that run
 
 ### crons
 
-Replaces the old Vercel cron jobs. On a schedule it calls the dashboard API endpoints (which stay on Cloudflare Pages) with a shared `TRIGGER_SECRET`.
+On a schedule it calls the dashboard API endpoints (which stay on Cloudflare Pages) with a shared `TRIGGER_SECRET`.
 
-- `0 * * * *` → `/api/health-check` (hourly; was every 15 min on Vercel, reduced to save invocations)
+- `0 * * * *` → `/api/health-check` (hourly)
 
 Errors and cron check-ins are reported to Sentry (`sentry.js`, DSN from the `aitmpl-workers` project — see Error Tracking below).
 
@@ -461,13 +545,17 @@ npx wrangler deploy  # Deploy
 
 **Secrets (Cloudflare):** `DASHBOARD_URL` (e.g. `https://www.aitmpl.com`), `TRIGGER_SECRET`, `SENTRY_DSN` (optional).
 
+### mcp (aitmpl MCP server, mcp.aitmpl.com)
+
+Remote MCP server for the catalog (`cloudflare-workers/mcp/`, worker `aitmpl-mcp`, added 2026-11-16): `https://mcp.aitmpl.com/mcp`, Streamable HTTP, no auth, four read-only tools (`search_components`, `get_component`, `get_install_command`, `list_categories`), plus two skills over MCP (`component-review`, `skill-over-mcp`: the Markdown files in `cloudflare-workers/mcp/skills/`, loaded in `src/skills.ts` with `SkillsExtension`, bundled by wrangler's `[[rules]] type = "Text"`; keep the component's `mcpTools` and `mcpSkills` in sync), plus two MCP Events (`component.updated`, `component.removed`; poll only, `src/events.ts`, answered from `/api/v1/changes.json`; keep the component's `mcpEvents` in sync). Built on Cloudflare's stateless `createMcpHandler` (`agents/mcp/server`) + MCP SDK v2 (`@modelcontextprotocol/server`, the exact version `agents` peers on). It reads only `/api/v1/` + `components/plugins.json` + `component-content/` from www.aitmpl.com, so a change to those shapes must keep it working (`cloudflare-workers/mcp/test/smoke.mjs`). It installs nothing: it returns the CLI command (`--yes`) and the client runs it. Search uses the CLI `--search` scoring (keep `scoreComponent` in sync with `cli-tool/src/catalog-lookup.js`); never let downloads, scans or ads change the order. `search_components` may ask the user for a type/category first (form elicitation via `inputRequired`, `src/narrow.ts`, 2026-07-28 clients that declare form elicitation only; the answer only filters, never reorders; never use the push-style `elicitInput`, which the stateless handler cannot serve). Every tool needs `title`, `readOnlyHint`/`destructiveHint`, `outputSchema` + `structuredContent` (Anthropic directory requirements). Deploy by hand: `cd cloudflare-workers/mcp && npx wrangler deploy && node test/smoke.mjs https://mcp.aitmpl.com/mcp`. Docs: `docs-site/developers/mcp-server.mdx`; privacy: `/privacy#mcp-server`; catalog entry `mcps/devtools/aitmpl`.
+
 ### docs-monitor (DECOMMISSIONED 2026-07)
 
 Monitored https://code.claude.com/docs hourly with Telegram notifications. **Deleted from Cloudflare** to free a cron-trigger slot for the newsletter worker (the account's free plan allows 5 cron triggers total). The code remains in `cloudflare-workers/docs-monitor/` and can be redeployed if a slot frees up (`npx wrangler deploy`).
 
 ### pulse (Weekly KPI Report)
 
-Collects metrics from GitHub, Supabase, npm, and Google Analytics every Sunday at 14:00 UTC and sends a consolidated report via Telegram. The `RETURNING INSTALLERS` section calls the Supabase function `weekly_returning_installers()` (see API Architecture), so migration 005 must exist before a deploy. The GA4 collector runs only with `?source=analytics`, and its two secrets were not set as of 2026-11-08.
+Collects metrics from GitHub, Supabase, npm, and Google Analytics every Sunday at 14:00 UTC and sends a consolidated report via Telegram. The `RETURNING INSTALLERS` section calls the Supabase function `weekly_returning_installers()` (see API Architecture), so migration 005 must exist before a deploy. The `SPONSOR KIT` section (last 30 complete days: GA4 users, US share of users and of engaged sessions, home views, and per-placement impressions/clicks from `placement_report()`, migration 006) answers what sponsors ask before paying; `?source=sponsors&send=false` gives it on demand. See `dashboard/docs/sponsor-metrics.md`. The GA4 collector runs only with `?source=analytics`, and its two secrets were not set as of 2026-11-08.
 
 **Architecture:** Single `index.js` file (no npm dependencies at runtime). All source collectors, formatter, and Telegram sender in one file.
 
@@ -503,7 +591,7 @@ GA_PROPERTY_ID              # GA4 property ID (optional)
 GA_SERVICE_ACCOUNT_JSON     # Base64 service account (optional)
 ```
 
-**Graceful degradation:** Each source catches its own errors. Missing secrets or API failures show `⚠️ Unavailable` instead of crashing the report. Failed collectors are also reported to Sentry via `sentry.js` (see Error Tracking below). The Vercel collector was removed (2026-07) since the dashboard no longer deploys to Vercel.
+**Graceful degradation:** Each source catches its own errors. Missing secrets or API failures show `⚠️ Unavailable` instead of crashing the report. Failed collectors are also reported to Sentry via `sentry.js` (see Error Tracking below).
 
 ### newsletter (Weekly Community Components Email) — PAUSED 2026-09-20
 
@@ -584,6 +672,14 @@ Astro + React + Tailwind dashboard serving both `www.aitmpl.com` and `app.aitmpl
 - **Data**: `components.json` and `trending-data.json` served from `dashboard/public/` (same-origin)
 - **APIs**: All endpoints in `dashboard/src/pages/api/` (Astro API routes, no separate serverless project)
 
+### Home page (`/`)
+
+Prerendered shelves, computed at build time by `dashboard/src/lib/home-shelves.ts` (tests: `dashboard/tests/home-shelves.test.ts`) from `trending-data.json`, `components/{type}.json` and the `addedAt` of each `component-content` file: "Most installed this week" (unique installers in 7 days, one tab per type, because a mixed ranking is all skills), "Rising" (per-type minimum, hidden below 3), "New and already in use" (14 days, one per author or same-day batch, at least one install, so vendor batches cannot fill it), editorial `COLLECTIONS` (labelled "Picked by the maintainers" and a `/s/` link + one command). The hero counters (Downloads, Merged PRs, npm Installs; `lib/home-stats.ts`, odometer in `HomeStats.tsx`) are measured at build time: `trending-data.json` `globalStats.totalDownloads`, GitHub search (`GITHUB_TOKEN` if set) and api.npmjs.org per calendar year; a source that fails drops its counter, never a guess. Sponsored placements, SkillSpector and Harness Check never reach a shelf: the one paid slot is `HomeSponsored.tsx`, a labeled card above the shelves fed by `/api/ads/active` (inert while `PUBLIC_ADS_ENABLED` is off, `data-spot-surface="home"` when the ad has an id). No "browse by type" block: the sidebar already lists the types (Daniel, 2026-11-29). First shelf: "Companies" (Daniel, 2026-11-30; top 8 of `companies.json`, same order as `/companies/`, link to all); the sidebar lists Companies under Browse, after Plugins (count from `companies.json`).
+
+### Company pages (`/companies/`, `/companies/{slug}/`)
+
+Editorial pages that group every catalog component for one company: **From {company}** (official, proven by provenance: an external `source.json` repo in the company's GitHub orgs, its `author`, an MCP package under its npm scope or endpoint on its host, or an `upstream` entry linking the company's own repo) and **Built for {company}** (community, only through the manifest's `include` globs; never by name match). Curated manifests in `scripts/companies/{slug}.json` (see its README); `scripts/companies.py` (called by `generate_components_json.py`) writes `dashboard/public/companies.json` + `companies/{slug}.json`; pages prerender from them (`lib/companies.ts`, `CompanyMark.astro`). Listed only with >= 5 components, >= 1 official, >= 1,000 installs, unless the manifest's `listedBy` records a maintainer's decision to list it below the bar (Firecrawl, Daniel 2026-11-30). Order is official first, then installs: never paid, no sponsored slot; a sponsor or OSS-program relationship is stated on the page. The only exception is a labeled affiliate link (`dashboard/src/lib/affiliates.ts`: "Affiliate link" tag, `rel="sponsored"`, a commission note) on the company page and the pages of the components listed there; it never touches membership, order, search, the catalog JSON or Catalog API v1 (first: Firecrawl via Dub Partners, Daniel 2026-12-14). Logos are self-hosted in `public/companies/logos/` (Simple Icons CC0 or the company's own SVG, `fill="currentColor"`). Tests: `scripts/test_companies.py`, `dashboard/tests/companies.test.ts`.
+
 ### Featured Pages (`/featured/[slug]`)
 
 Featured partner integrations shown on the dashboard homepage. Two files to edit:
@@ -616,7 +712,7 @@ A single Cloudflare Pages project (`aitmpl-dashboard`) serves all domains. Confi
 
 ### Deployment
 
-Deploying = merging to `main`. The deployer agent (`.claude/agents/deployer.md`) only verifies and troubleshoots deploy runs. Manual deploy only when CI cannot: `cd dashboard && npm run build && npx wrangler pages deploy dist --project-name=aitmpl-dashboard`. Root `npm run deploy` is the stale Vercel script.
+Deploying = merging to `main`. The deployer agent (`.claude/agents/deployer.md`) only verifies and troubleshoots deploy runs. Manual deploy only when CI cannot: `cd dashboard && npm run build && npx wrangler pages deploy dist --project-name=aitmpl-dashboard`.
 
 **CI/CD**: Pushes to `main` auto-deploy via GitHub Actions (`.github/workflows/deploy.yml`):
 - Changes in `dashboard/**` trigger tests, a build and `wrangler pages deploy dist --project-name=aitmpl-dashboard`
@@ -703,7 +799,8 @@ Outside code reads the catalog (known: `profullstack/niche-db` reads
 `mods/productivity/aitmpl` reads `components/{type}.json`, `counts.json` and
 `trending-data.json` from www.aitmpl.com, and installed copies never update).
 `/api/v1/` is the versioned surface for them: `catalog.json`,
-`catalog/{type}.json`, `version.json` (sha256 for cheap polling) and
+`catalog/{type}.json`, `version.json` (sha256 for cheap polling),
+`changes.json` (updated/removed components by `contentHash` diff against the previous run, read by mcp.aitmpl.com's MCP Events) and
 `schema.json`, written by `scripts/catalog_api_v1.py` (called at the end of
 `generate_components_json.py`) from `scripts/catalog_api_v1.schema.json`.
 Docs page `/developers/catalog-api`; audit and design in
@@ -728,6 +825,7 @@ Docs page `/developers/catalog-api`; audit and design in
 2. Generates `docs/components.json` (full, with `content`/`security`) and the split dashboard artifacts (`dashboard/public/components.json`, `counts.json`, `components/{type}.json`, `search-index.json`, `component-content/{type}/{slug}.json`) — these two writes are decoupled, so the dashboard payload stays lean without touching the legacy catalog — then the Catalog API v1 files under `dashboard/public/api/v1/`
 3. Dashboard islands (`ComponentGrid.tsx`, `SearchModal.tsx`, `Sidebar.astro`, `SendToRepoModal.tsx`) load the split artifacts instead of the full catalog
 4. `scripts/generate_trending_data.py` writes only `docs/trending-data.json`; `update-json-data.yml` copies it to `dashboard/public/trending-data.json`, which is the one `TrendingView.tsx` and the home counters actually fetch. Besides the per-type rankings it writes `clientSplit` (last 30 days of agent / human / script / unknown installs per day, top agents and Claude Code entrypoints), which the "Agents vs humans" tab (`AgentSplitView.tsx`, `/trending#agents`) renders; it refreshes with the daily cron
+   - **Unique installers on /trending:** the generator also reads one row of `trending_installer_summary` (Supabase, `database/migrations/007_supabase_trending_installer_summary.sql`, applied by hand; pg_cron refreshes it at 02:30 UTC because the anon key cannot read `ip_address` and the all-time count takes ~25 s) and writes `installers` (all-time unique installers + monthly cumulative series, active/previous/returning installers over rolling 7-day windows, components added this month) and `rising` (catalog components with >= 25 installers this week and +25% or new; same rule as `isRising()` in `dashboard/src/lib/trending-share.ts`). With the row the lists rank by `installersWeek`; without it (migration missing, cron stale > 7 days) the page falls back to downloads. Installer = IPv4 or IPv6 /64 after dropping IP-days with > 50 rows, as in 005. Share links go to `/trending/{type}/{path}` (SSR, noindex, 302 to the component page once it leaves the lists) with an OG card from `generate-og-images.mjs`; README badges are static `public/badge/{type}/{path}.svg` from `dashboard/scripts/generate-badges.mjs` (all-time installs, rebuilt every deploy). Never mix sponsored placements into these lists.
 5. Download tracking via `/api/track-download-supabase`
 
 ### Jobs board
@@ -758,12 +856,32 @@ This automatically:
 2. Creates HTML with SEO optimization
 3. Updates `docs/blog/blog-articles.json`
 
-**The site serves `dashboard/public/blog/`, not `docs/blog/`.** The skill writes
-only the `docs/` copy, so after creating an article you must mirror it across —
-the article directory, its cover under `assets/`, and the new entry in
-`blog-articles.json` — or it never appears on aitmpl.com. Three articles were
-stranded this way before 2026-09-20. Keep the two `blog-articles.json` files
-identical.
+**The site does not serve `docs/blog/`.** Since 2026-12-01 the blog renders inside
+the dashboard layout (`dashboard/src/pages/blog/index.astro` and `[slug].astro`,
+parsing in `dashboard/src/lib/blog.ts`, tests in `dashboard/tests/blog.test.ts`).
+The skill writes only the `docs/` copy, so after creating an article mirror it:
+
+- `docs/blog/{id}/index.html` → `dashboard/src/blog/{id}/index.html` (the article source)
+- `docs/blog/assets/{id}-cover.*` → `dashboard/public/blog/assets/`
+- the new entry of `docs/blog/blog-articles.json` → `dashboard/public/blog/blog-articles.json` (keep both identical)
+
+The page keeps the article's own `<title>`, description, canonical, Open Graph
+image and JSON-LD, and takes the body from `.article-content-full`; the old
+header, footer, inline styles, scripts, newsletter form and catalog banner are
+dropped and the site's tokens style it. Code blocks are highlighted at build
+time. Mermaid `graph`/`flowchart` diagrams are parsed at build time into an
+animated HTML flow drawn with the site's tokens (`parseMermaidFlow`/`renderFlow`,
+`.blog-flow`, play/pause, paused under reduced motion; "Copy as Markdown" gives the
+mermaid source back); any other diagram type falls back to mermaid (pinned 10.9.8,
+themed from the tokens). Cover images are not shown any more: the banners on
+`/blog/` and the "In this article" strip are drawn by `BlogBanner.astro` from the
+components the article's `npx claude-code-templates@latest` lines install
+(`articleComponents`), and `og:image` is a card rendered by
+`scripts/generate-og-images.mjs` at `/og/blog/{id}.png` (same cream style as the
+site's other OG cards). The skill's AI cover image is no longer needed.
+Articles are always served at `/blog/{id}/` (a canonical without the slash is
+rewritten). An article missing from `blog-articles.json` still gets its page and
+sitemap entry but is not listed on `/blog/`.
 
 ## Rust CLI (`cli-rust/`): in backlog
 

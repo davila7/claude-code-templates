@@ -119,6 +119,31 @@
         }
       }
     },
+    "/api/v1/changes.json": {
+      "get": {
+        "operationId": "getCatalogChangesV1",
+        "summary": "Feed of updated and removed components (v1)",
+        "description": "The newest changes to existing components, oldest first: kind updated (contentHash moved) or removed (id left the catalog), each with an increasing seq. New components are not listed. Added in schemaVersion 1.2.0.",
+        "tags": [
+          "catalog-v1"
+        ],
+        "responses": {
+          "200": {
+            "description": "The changes feed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://www.aitmpl.com/api/v1/schema.json#/$defs/changes"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
     "/api/v1/schema.json": {
       "get": {
         "operationId": "getCatalogSchemaV1",

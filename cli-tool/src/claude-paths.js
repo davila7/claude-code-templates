@@ -14,4 +14,9 @@ function claudeConfigDir(env = process.env) {
   return env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 }
 
-module.exports = { claudeConfigDir };
+/** The same directory as messages show it. */
+function claudeConfigLabel(env = process.env) {
+  return env.CLAUDE_CONFIG_DIR || '~/.claude';
+}
+
+module.exports = { claudeConfigDir, claudeConfigLabel };

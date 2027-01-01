@@ -1,0 +1,30 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "description": "Skills published by OpenAI, covering design, security, media and development work.",
+  "website": "https://openai.com",
+  "github": [
+    "openai"
+  ],
+  "authors": [
+    "openai"
+  ],
+  "npmScopes": [
+    "@openai"
+  ],
+  "mcpHosts": [],
+  "upstream": [],
+  "include": [
+    "skills/development/codex",
+    "skills/development/codex-review",
+    "agents/data-ai/blueprint-mode-codex"
+  ],
+  "exclude": [],
+  "accent": "#ededed",
+  "logo": "openai.svg",
+  "relationship": null,
+  "aliases": [
+    "codex",
+    "sora"
+  ]
+}

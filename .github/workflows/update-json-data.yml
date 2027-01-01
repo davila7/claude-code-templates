@@ -46,7 +46,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Full history (trees only) for each component's last commit and
@@ -55,14 +55,14 @@ jobs:
           filter: blob:none
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           # 3.12+: SkillSpector's minimum
           python-version: '3.12'
           cache: 'pip'
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'npm'
@@ -76,6 +76,10 @@ jobs:
           # components whose files changed, or every component when the
           # SkillSpector version changes, so bump this tag on purpose.
           pip install "git+https://github.com/NVIDIA/skillspector.git@v2.12.0"
+          # NVIDIA SkillEvaluator for the per-skill Harness Check (agent
+          # compatibility), in its own environment so its pins never clash with
+          # SkillSpector's. Same cache rule: a version bump rechecks every skill.
+          pipx install "skillevaluator==1.0.1"
 
       - name: Install Node.js dependencies
         run: |

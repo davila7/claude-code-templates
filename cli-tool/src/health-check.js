@@ -5,7 +5,7 @@ const os = require('os');
 const { execSync } = require('child_process');
 const ora = require('ora');
 const boxen = require('boxen');
-const { claudeConfigDir } = require('./claude-paths');
+const { claudeConfigDir, claudeConfigLabel } = require('./claude-paths');
 
 /**
  * Health Check module for Claude Code CLI
@@ -755,7 +755,7 @@ class HealthChecker {
       const commands = fs.readdirSync(commandsDir).filter(file => file.endsWith('.md'));
       return {
         status: 'pass',
-        message: `${commands.length} commands found in ~/.claude/commands/`
+        message: `${commands.length} commands found in ${claudeConfigLabel()}/commands/`
       };
     } else {
       return {
@@ -827,7 +827,7 @@ class HealthChecker {
       const agents = this.countAgentsRecursively(agentsDir);
       return {
         status: 'pass',
-        message: `${agents} agents found in ~/.claude/agents/`
+        message: `${agents} agents found in ${claudeConfigLabel()}/agents/`
       };
     } else {
       return {
@@ -933,12 +933,12 @@ class HealthChecker {
         const hooks = settings.hooks || [];
         return {
           status: 'pass',
-          message: `${hooks.length} hooks configured in ~/.claude/settings.json`
+          message: `${hooks.length} hooks configured in ${claudeConfigLabel()}/settings.json`
         };
       } catch (error) {
         return {
           status: 'fail',
-          message: 'Invalid JSON in ~/.claude/settings.json'
+          message: `Invalid JSON in ${claudeConfigLabel()}/settings.json`
         };
       }
     } else {
@@ -1117,7 +1117,7 @@ class HealthChecker {
     if (!fs.existsSync(userSettingsPath)) {
       return {
         status: 'warn',
-        message: 'No user settings found (~/.claude/settings.json)'
+        message: `No user settings found (${claudeConfigLabel()}/settings.json)`
       };
     }
     
@@ -1134,7 +1134,7 @@ class HealthChecker {
     } catch (error) {
       return {
         status: 'fail',
-        message: 'Invalid JSON in ~/.claude/settings.json'
+        message: `Invalid JSON in ${claudeConfigLabel()}/settings.json`
       };
     }
   }

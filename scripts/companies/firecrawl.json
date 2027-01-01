@@ -1,0 +1,29 @@
+{
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "description": "Claude Code components for Firecrawl: web scraping, crawling and search through its MCP server and API.",
+  "website": "https://www.firecrawl.dev",
+  "github": [
+    "firecrawl",
+    "mendableai"
+  ],
+  "authors": [
+    "Firecrawl"
+  ],
+  "npmScopes": [
+    "@mendable",
+    "firecrawl-mcp"
+  ],
+  "mcpHosts": [
+    "mcp.firecrawl.dev"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/web-development/firecrawl-scraper"
+  ],
+  "exclude": [],
+  "accent": "#fa5d19",
+  "logo": "firecrawl.svg",
+  "relationship": null,
+  "listedBy": "Daniel, 2026-11-30: listed below the bar (2 components)"
+}

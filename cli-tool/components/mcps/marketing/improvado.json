@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "improvado": {
+      "description": "Query advertising, web analytics and CRM data connected to your Improvado workspace. The default endpoint is for accounts created at ai.improvado.io. Existing customers should replace the host with report.improvado.io or their organization's Improvado domain. Sign in with OAuth. Paid plans are available. Setup guide: https://improvado.io/docs-section-topic/improvado-mcp",
+      "type": "http",
+      "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/"
+    }
+  }
+}
+

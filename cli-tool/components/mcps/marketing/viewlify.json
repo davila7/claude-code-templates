@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "viewlify": {
+      "description": "Viewlify - hosted Streamable HTTP MCP server on public TikTok data. Finds the TikTok videos that beat their creator's usual views (the outlier multiple), the videos, hashtags and sounds rising by niche, shares per 1,000 views and view history. Read-only. Without a key, the public tools return a 5-result preview; with a free Viewlify API key (Authorization: Bearer vf_live_..., created in Settings > API & MCP) Claude can search the full TikTok video database. Freemium: free plan, API pay as you go. Website: https://viewlify.app. Docs: https://viewlify.app/tiktok-data-api",
+      "type": "http",
+      "url": "https://viewlify.app/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "repo": "meta-quest/agentic-tools",
+  "path": "skills/metavr-cli",
+  "commit": "fa4da783902e03f69e572baf8a04c9f403a3a08b",
+  "license": "Apache-2.0",
+  "author": "Meta"
+}

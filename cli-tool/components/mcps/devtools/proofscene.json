@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "proofscene": {
+      "description": "Proofscene remote MCP server for company logos in a project: finds a company's official logo from its website with SVG, PNG, PDF and EPS downloads (white or transparent background), shows a logo turning in 3D with the link that makes a 3D logo animation video, spinning GIF, intro, STL/3MF 3D-print file or 3D card mockup, and explains interactive 3D proofs for print shops. Three read-only tools. Hosted at https://proofscene.com/api/mcp (nothing runs locally), no sign-in or API key.",
+      "type": "http",
+      "url": "https://proofscene.com/api/mcp"
+    }
+  },
+  "mcpTools": {
+    "proofscene": [
+      {
+        "name": "show_logo_in_3d",
+        "title": "Show a logo in 3D",
+        "description": "Shows the logo of a company website turning in 3D, with the link that makes it into a 3D logo animation video, a spinning GIF, a video intro, a 3D-print file (STL, 3MF) or a 3D card mockup.",
+        "readOnly": true
+      },
+      {
+        "name": "find_company_logo",
+        "title": "Find a company logo",
+        "description": "Finds the official logo of a company from its website, with the link to download it as SVG, PNG, PDF or EPS, in white or with a transparent background.",
+        "readOnly": true
+      },
+      {
+        "name": "explain_3d_proofs",
+        "title": "How 3D proofs work for print clients",
+        "description": "Explains how a print shop's proof-sheet PDF becomes an interactive 3D proof on a branded link the client turns, zooms and approves in any browser.",
+        "readOnly": true
+      }
+    ]
+  }
+}

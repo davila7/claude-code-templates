@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agentdrives": {
+      "description": "Look up a SaaS tool, API or provider before your agent picks it: its agent level (0-5), where our agent stopped, and whether an agent can sign up, get a key and pay on its own. Directory lookups need no key. The server also offers account and order tools. Docs: https://agentdrives.com/docs/mcp",
+      "type": "http",
+      "url": "https://agentdrives.com/api/mcp"
+    }
+  }
+}

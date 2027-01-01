@@ -1,6 +1,9 @@
 // Generates the social preview images (og:image / twitter:image), 1200x630:
-// one per component page (public/og/{type}/{path}.png) and the site card
-// used by every other page (public/og/site.png).
+// one per component page (public/og/{type}/{path}.png), the site card used by
+// every other page (public/og/site.png), the /trending card
+// (public/og/trending.png) and one per shareable trending entry
+// (public/og/trending/{type}/{path}.png, from public/trending-data.json),
+// and one per blog article (public/og/blog/{slug}.png, from src/blog/).
 //
 // Runs before `astro build` (see package.json). The output is a build
 // artifact (gitignored): CI regenerates it on every deploy from the catalog
@@ -16,6 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, workerData } from 'node:worker_threads';
+import { shareEntries, formatName, pctChange } from '../src/lib/trending-share.ts';
+import { parseArticle, articleComponents, typesFromTags, parseIndex, listItems, localSlug } from '../src/lib/blog.ts';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
@@ -24,8 +29,10 @@ const COMPONENTS_DIR = join(ROOT, '..', 'cli-tool', 'components');
 const WIDTH = 1200;
 const HEIGHT = 630;
 // Bump when the design changes so cached images are re-rendered.
-const DESIGN_VERSION = '2';
+const DESIGN_VERSION = '3';
 const SITE_DESIGN_VERSION = '1';
+const TRENDING_DESIGN_VERSION = '1';
+const BLOG_DESIGN_VERSION = '1';
 
 // Stat label per type: "Subagent" is Claude Code's own name for agents.
 const TYPE_LABEL = {
@@ -46,7 +53,7 @@ const C = { bg: '#FAF9F5', ink: '#141413', muted: '#5E5D59', faint: '#87867F' };
 const BAR_COLORS = ['#D97757', '#B0AEA5', '#C6613F', '#E8E6DC', '#5E5D59'];
 const LANGUAGE = {
   '.md': 'Markdown', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.mjs': 'JavaScript',
-  '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML',
+  '.json': 'JSON', '.py': 'Python', '.sh': 'Shell', '.txt': 'Text', '.yaml': 'YAML', '.yml': 'YAML', '.lua': 'Lua',
 };
 
 const args = process.argv.slice(2);
@@ -88,6 +95,7 @@ const ICON = {
   files: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zm0 0v5h5',
   components: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   license: 'M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 005 0L5 7zm14 0l-2.5 6a3 3 0 005 0L19 7zM8 21h8',
+  trend: 'M3 17l6-6 4 4 8-8m0 0h-6m6 0v6',
   version: 'M3.5 12.6V5a1.5 1.5 0 011.5-1.5h7.6l8 8a1.5 1.5 0 010 2.1l-7.6 7.6a1.5 1.5 0 01-2.1 0l-7.4-7.6zM8 8h.01',
 };
 
@@ -117,7 +125,7 @@ const titleSize = (text) => (text.length <= 34 ? 66 : text.length <= 48 ? 56 : 4
 function card({ category, name, description, stats, bar }) {
   const size = titleSize(`${category}/${name}`);
   return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
-    h('div', { display: 'flex', flexGrow: 1, padding: '84px 84px 0 84px' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
       h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 820 }, [
         h('div', { display: 'block', fontSize: size, lineHeight: 1.1, color: C.ink, letterSpacing: -size * 0.023, lineClamp: 2 }, [
           h('span', { fontWeight: 400, color: C.muted }, `${category}/`),
@@ -127,7 +135,7 @@ function card({ category, name, description, stats, bar }) {
       ]),
       h('div', { display: 'flex', marginLeft: 56, flexShrink: 0 }, [logo(168)]),
     ]),
-    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 84px 84px' }, [
       h('div', { display: 'flex' }, stats.map(([icon, value, label]) => stat(icon, value, label))),
       h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 30 }, 'aitmpl.com'),
     ]),
@@ -174,6 +182,65 @@ function siteCard({ stats, bar, legend }) {
   ]);
 }
 
+// Blog card: the article title with the catalog components it installs, as
+// the same tiles the blog banner draws on the site (BlogBanner.astro).
+const BLOG_LABEL = {
+  agents: 'Agent', commands: 'Command', hooks: 'Hook', mcps: 'MCP', settings: 'Setting',
+  skills: 'Skill', mods: 'Mod', plugins: 'Plugin', loops: 'Loop',
+};
+function blogTile({ type, name }, first) {
+  return h('div', {
+    display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '14px 22px', marginRight: 14,
+    backgroundColor: first ? '#FBF1EC' : '#F0EEE6', border: `1.5px solid ${first ? '#D97757' : '#E8E6DC'}`, borderRadius: 14,
+  }, [
+    h('div', { display: 'flex', fontSize: 17, fontWeight: 600, letterSpacing: 1.5, color: first ? '#C6613F' : C.faint, textTransform: 'uppercase' }, BLOG_LABEL[type] ?? type),
+    ...(name ? [h('div', { display: 'flex', fontFamily: 'Geist Mono', fontSize: 22, color: C.ink, marginTop: 4, maxWidth: 330, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }, name)] : []),
+  ]);
+}
+
+function blogCard({ category, title, tiles, more }) {
+  const size = title.length <= 48 ? 62 : title.length <= 80 ? 52 : 44;
+  return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
+      h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 860 }, [
+        h('div', { display: 'flex', fontSize: 22, fontWeight: 600, color: '#C6613F', letterSpacing: 1.5, textTransform: 'uppercase' }, category ? `Blog · ${category}` : 'Blog'),
+        h('div', { display: 'block', fontSize: size, lineHeight: 1.12, fontWeight: 700, color: C.ink, letterSpacing: -size * 0.023, marginTop: 22, lineClamp: 3 }, title),
+      ]),
+      h('div', { display: 'flex', marginLeft: 48, flexShrink: 0 }, [logo(120)]),
+    ]),
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+      h('div', { display: 'flex', alignItems: 'center' }, [
+        ...tiles.map((t, i) => blogTile(t, i === 0)),
+        ...(more > 0 ? [h('div', { display: 'flex', fontSize: 22, color: C.muted }, `+${more} more`)] : []),
+      ]),
+      h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 18, flexShrink: 0 }, 'aitmpl.com/blog'),
+    ]),
+    h('div', { display: 'flex', height: 16, width: WIDTH }, BAR_COLORS.map((color) =>
+      h('div', { display: 'flex', height: 16, width: WIDTH / BAR_COLORS.length, backgroundColor: color }))),
+  ]);
+}
+
+function blogEntries() {
+  const dir = join(ROOT, 'src', 'blog');
+  if (!existsSync(dir)) return [];
+  let category = {};
+  try {
+    const items = listItems(parseIndex(JSON.parse(readFileSync(join(ROOT, 'public', 'blog', 'blog-articles.json'), 'utf8'))));
+    category = Object.fromEntries(items.map((i) => [localSlug(i), i.category]).filter(([k]) => k));
+  } catch { /* index missing: cards without a category */ }
+  return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => {
+    const file = join(dir, d.name, 'index.html');
+    if (!existsSync(file)) return [];
+    const src = readFileSync(file, 'utf8');
+    const a = parseArticle(src, d.name);
+    const comps = a.components.length
+      ? a.components.map((c) => ({ type: c.type, name: c.path.split('/').pop() }))
+      : typesFromTags(a.tags.concat(a.articleTags), category[d.name] ?? '').map((t) => ({ type: t, name: '' }));
+    const cat = category[d.name] ?? a.section ?? '';
+    return [{ slug: d.name, category: cat, title: a.title.replace(/\s*[|·-]\s*(Claude Code Templates|aitmpl).*$/i, ''), tiles: comps.slice(0, 2), more: Math.max(0, comps.length - 2) }];
+  });
+}
+
 function siteEntry() {
   const catalog = JSON.parse(readFileSync(join(ROOT, 'public', 'components.json'), 'utf8'));
   const sizes = Object.keys(TYPE_PLURAL)
@@ -198,6 +265,95 @@ function siteEntry() {
     ],
     bar,
     legend,
+  };
+}
+
+// Trending entry card: the component's place this week, for share links.
+function trendingCard(e) {
+  const size = titleSize(`${e.category}/${e.name}`);
+  return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
+      h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 820 }, [
+        h('div', { display: 'flex', fontFamily: 'Geist Mono', fontSize: 22, color: '#D97757', letterSpacing: 2 }, 'TRENDING ON AITMPL.COM'),
+        h('div', { display: 'flex', fontSize: 64, fontWeight: 700, color: C.ink, letterSpacing: -1.5, marginTop: 22 }, e.headline),
+        h('div', { display: 'block', fontSize: size * 0.7, lineHeight: 1.15, color: C.ink, marginTop: 18, lineClamp: 2 }, [
+          h('span', { fontWeight: 400, color: C.muted }, `${e.category}/`),
+          h('span', { fontWeight: 600 }, e.name),
+        ]),
+      ]),
+      h('div', { display: 'flex', marginLeft: 56, flexShrink: 0 }, [logo(150)]),
+    ]),
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+      h('div', { display: 'flex' }, e.stats.map(([icon, value, label]) => stat(icon, value, label))),
+      h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 30 }, 'aitmpl.com'),
+    ]),
+    h('div', { display: 'flex', height: 16, width: WIDTH, backgroundColor: '#D97757' }),
+  ]);
+}
+
+// /trending card: cumulative installers and this week's top risers.
+function trendingSiteCard(t) {
+  return h('div', { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', backgroundColor: C.bg, fontFamily: 'Geist' }, [
+    h('div', { display: 'flex', flexGrow: 1, padding: '72px 84px 0 84px' }, [
+      h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, flexShrink: 1, maxWidth: 820 }, [
+        h('div', { display: 'flex', fontFamily: 'Geist Mono', fontSize: 22, color: '#D97757', letterSpacing: 2 }, 'TRENDING ON CLAUDE CODE TEMPLATES'),
+        h('div', { display: 'flex', fontSize: 96, fontWeight: 700, color: C.ink, letterSpacing: -3, marginTop: 18, lineHeight: 1 }, t.total),
+        h('div', { display: 'flex', fontSize: 28, color: C.muted, marginTop: 12 }, t.totalLabel),
+        h('div', { display: 'flex', flexDirection: 'column', marginTop: 30 }, t.rising.map((r, i) =>
+          h('div', { display: 'flex', fontSize: 24, color: C.ink, marginTop: i ? 8 : 0 }, [
+            h('span', { color: '#D97757', fontWeight: 600, marginRight: 14 }, r.change),
+            h('span', { fontWeight: 600 }, r.name),
+          ]))),
+      ]),
+      h('div', { display: 'flex', marginLeft: 56, flexShrink: 0 }, [logo(150)]),
+    ]),
+    h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '0 84px 52px 84px' }, [
+      h('div', { display: 'flex' }, t.stats.map(([icon, value, label]) => stat(icon, value, label))),
+      h('div', { display: 'flex', fontSize: 24, fontWeight: 600, color: C.ink, marginBottom: 30 }, 'aitmpl.com'),
+    ]),
+    h('div', { display: 'flex', height: 16, width: WIDTH, backgroundColor: '#D97757' }),
+  ]);
+}
+
+function readTrending() {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, 'public', 'trending-data.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function changeLabel(cur, prev) {
+  const pct = pctChange(cur ?? 0, prev ?? 0);
+  return pct === null ? 'New' : `${pct > 0 ? '+' : ''}${pct}%`;
+}
+
+function trendingEntries(data) {
+  if (!data) return [];
+  return shareEntries(data).map((e) => {
+    const stats = [];
+    if (e.installersWeek !== null) {
+      stats.push(['downloads', e.installersWeek.toLocaleString('en-US'), 'Installers, 7 days']);
+      stats.push(['trend', changeLabel(e.installersWeek, e.installersPrevWeek), 'vs previous 7 days']);
+    }
+    stats.push(['components', compact(e.downloadsTotal), 'Installs, all time']);
+    return { type: e.type, path: e.path, category: e.category, name: e.name, headline: e.headline, stats };
+  });
+}
+
+function trendingSiteEntry(data) {
+  const ins = data?.installers;
+  if (!ins) return null;
+  const stats = [
+    ['downloads', ins.activeWeek.toLocaleString('en-US'), 'Installers, 7 days'],
+    ['trend', changeLabel(ins.activeWeek, ins.activePrevWeek), 'vs previous 7 days'],
+  ];
+  if (ins.addedThisMonth !== null && ins.addedThisMonth !== undefined) stats.push(['components', String(ins.addedThisMonth), 'New this month']);
+  return {
+    total: ins.total.toLocaleString('en-US'),
+    totalLabel: 'unique installers so far',
+    rising: (data.rising ?? []).slice(0, 3).map((r) => ({ name: formatName(r.name), change: changeLabel(r.installersWeek, r.installersPrevWeek) })),
+    stats,
   };
 }
 
@@ -235,7 +391,9 @@ function entries() {
       const path = c.path?.replace(/\.(md|json)$/, '') ?? c.name;
       if (!path || path.includes('..')) continue;
       const { bar, files } = languages(typeKey, c.path ?? path);
-      const stats = [['downloads', compact(c.downloads ?? 0), 'Downloads'], ['type', TYPE_LABEL[typeKey], 'Type']];
+      // Below 100 a download count reads as a weak signal on a share card: leave it out.
+      const stats = (c.downloads ?? 0) >= 100 ? [['downloads', compact(c.downloads), 'Downloads']] : [];
+      stats.push(['type', TYPE_LABEL[typeKey], 'Type']);
       if (files > 1) stats.push(['files', `${files}`, 'Files']);
       if (c.version) stats.push(['version', `v${String(c.version).replace(/^v/, '')}`, 'Version']);
       out.push({
@@ -253,7 +411,7 @@ function entries() {
 }
 
 async function render(e, file) {
-  const svg = await satori(card(e), { width: WIDTH, height: HEIGHT, fonts });
+  const svg = await satori(e.headline ? trendingCard(e) : card(e), { width: WIDTH, height: HEIGHT, fonts });
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng();
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, png);
@@ -282,6 +440,43 @@ if (!isMainThread) {
       manifest.site = siteHash;
       siteRendered = 1;
     }
+  }
+  // Trending cards: one for /trending, one per shareable entry. Old entry
+  // images stay on disk (gitignored build output); nothing links to them.
+  const trending = readTrending();
+  if (!only.length || only.includes('trending')) {
+    const t = trendingSiteEntry(trending);
+    const tFile = join(outDir, 'trending.png');
+    const tHash = t && createHash('sha1').update(TRENDING_DESIGN_VERSION + JSON.stringify(t)).digest('hex');
+    if (t && manifest.trending === tHash && existsSync(tFile)) skipped++;
+    else if (t) {
+      const svg = await satori(trendingSiteCard(t), { width: WIDTH, height: HEIGHT, fonts });
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(tFile, new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng());
+      manifest.trending = tHash;
+      siteRendered++;
+    }
+  }
+  // Blog cards: few, rendered on the main thread.
+  for (const b of blogEntries()) {
+    const key = `blog/${b.slug}`;
+    if (only.length && !only.includes(key) && !only.includes('blog')) continue;
+    const file = join(outDir, 'blog', `${b.slug}.png`);
+    const hash = createHash('sha1').update(BLOG_DESIGN_VERSION + JSON.stringify(b)).digest('hex');
+    if (manifest[key] === hash && existsSync(file)) { skipped++; continue; }
+    const svg = await satori(blogCard(b), { width: WIDTH, height: HEIGHT, fonts });
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng());
+    manifest[key] = hash;
+    siteRendered++;
+  }
+  for (const e of trendingEntries(trending)) {
+    const key = `trending/${e.type}/${e.path}`;
+    if (only.length && !only.includes(key)) continue;
+    const file = join(outDir, 'trending', e.type, `${e.path}.png`);
+    const hash = createHash('sha1').update(TRENDING_DESIGN_VERSION + JSON.stringify(e)).digest('hex');
+    if (manifest[key] === hash && existsSync(file)) { skipped++; continue; }
+    jobs.push({ e, file, key, hash });
   }
   for (const e of entries()) {
     const key = `${e.typeKey}/${e.path}`;

@@ -35,6 +35,7 @@ TYPES = [
     ('Loops', 'loops', 'Recurring goals with an interval and a stop condition'),
     ('Mods', 'mods', "Plugins that change Claude Code's interface and behaviour"),
     ('Plugins', 'plugins', 'Complete Claude Code plugins from the aitmpl marketplace'),
+    ('ADE plugins', 'ade', 'Blocks for the environment your agents run in (Rex)'),
     ('Templates', 'templates', 'A CLAUDE.md starting point per language'),
 ]
 

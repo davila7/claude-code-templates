@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ekamula": {
+      "description": "Ekamula is long-term memory for your AI: say it once and every AI remembers. It is one memory for you and your organization: personal memory only you can see, and organization memory your team's AI shares, with every note locked to the right people. New decisions replace old ones, and 'forget this' removes a note. Tools: search_memory, remember, forget, request_access, setup_status, search_ekamula_docs, get_ekamula_api_docs, quickstart-ekamula, call_any_api_of_ekamula and send_feedback_to_ekamula. Uses OAuth: sign in when your client prompts. It has write access: it can save, change and delete notes in your Ekamula memory. Passwords, keys, tokens and card numbers are never saved. Pricing: free.",
+      "type": "http",
+      "url": "https://mcp.ekamula.com/mcp"
+    }
+  }
+}

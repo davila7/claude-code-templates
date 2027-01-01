@@ -1,18 +1,19 @@
 /**
  * Claude Code keeps its user data in CLAUDE_CONFIG_DIR when that is set (#631).
- * --analytics, --chats and --health-check read ~/.claude regardless, so with a
- * second profile they showed the other profile's conversations and settings.
+ * --analytics and --health-check read ~/.claude regardless, so with a second
+ * profile they showed the other profile's conversations and settings.
  */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { claudeConfigDir } = require('../../src/claude-paths');
+const { claudeConfigDir, claudeConfigLabel } = require('../../src/claude-paths');
 
 describe('claudeConfigDir', () => {
   it('is CLAUDE_CONFIG_DIR when set, otherwise ~/.claude', () => {
     expect(claudeConfigDir({ CLAUDE_CONFIG_DIR: '/profiles/work' })).toBe('/profiles/work');
     expect(claudeConfigDir({})).toBe(path.join(os.homedir(), '.claude'));
     expect(claudeConfigDir({ CLAUDE_CONFIG_DIR: '' })).toBe(path.join(os.homedir(), '.claude'));
+    expect(claudeConfigLabel({})).toBe('~/.claude');
   });
 });
 
@@ -30,17 +31,20 @@ describe('with CLAUDE_CONFIG_DIR set', () => {
     if (saved === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = saved;
   });
 
-  it('--chats loads the conversations stored there', async () => {
+  it('--analytics loads the conversations stored there', async () => {
     const project = path.join(configDir, 'projects', '-home-me-app');
     fs.mkdirSync(project, { recursive: true });
     fs.writeFileSync(path.join(project, 'session-1.jsonl'), '{}\n');
-    const { ChatsMobile } = require('../../src/chats-mobile');
-    const chats = new ChatsMobile();
+    const { ClaudeAnalytics } = require('../../src/analytics');
+    const analytics = new ClaudeAnalytics();
+    analytics.setupFileWatchers = () => {};
+    analytics.setupWebServer = () => {};
     try {
-      await chats.loadInitialData();
-      expect(chats.data.conversations.map(c => c.id)).toEqual(['session-1']);
+      await analytics.initialize();
+      expect(analytics.data.conversations.map(c => c.id)).toEqual(['session-1']);
     } finally {
-      chats.dataCache.cleanup();
+      analytics.performanceMonitor.stopMonitoring();
+      analytics.dataCache.cleanup();
     }
   });
 
@@ -53,8 +57,8 @@ describe('with CLAUDE_CONFIG_DIR set', () => {
     const { HealthChecker } = require('../../src/health-check');
     const checker = new HealthChecker({ interactive: false });
 
-    expect(checker.checkPersonalCommands()).toMatchObject({ status: 'pass', message: expect.stringMatching(/^1 commands/) });
-    expect(checker.checkPersonalAgents()).toMatchObject({ status: 'pass', message: expect.stringMatching(/^1 agents/) });
+    expect(checker.checkPersonalCommands()).toMatchObject({ status: 'pass', message: `1 commands found in ${configDir}/commands/` });
+    expect(checker.checkPersonalAgents()).toMatchObject({ status: 'pass', message: `1 agents found in ${configDir}/agents/` });
     expect(checker.checkUserSettings()).toEqual({ status: 'pass', message: 'Valid user settings (1 allow rules)' });
   });
 });

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "socialseal": {
+      "description": "A hosted MCP server for social content discovery: see what people search for on TikTok, Instagram, YouTube, Xiaohongshu and AI answers, which brands and creators they find, and where a brand is missing. Sign in with your SocialSeal account; there is no key to paste. Reads are free; paid actions show their US$ price first and are charged only on success.",
+      "type": "http",
+      "url": "https://mcp.socialseal.co/mcp"
+    }
+  }
+}

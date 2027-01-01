@@ -22,6 +22,7 @@ With no flags, in a terminal, the CLI opens the catalog browser. Without a termi
 - **Combining.** Install flags combine in one run: one plan, one location prompt for settings and hooks.
 - **`--yes`.** Skips every prompt. Settings and hooks go to `.claude/settings.local.json`.
 - **`--prompt`.** After installing, starts `claude` with that prompt as a single argument (never through a shell). Without a terminal it prints the command to run instead.
+- **`--try`.** Runs the named `--agent`, `--skill` and `--command` in a Claude Managed Agents cloud sandbox instead of installing them, streams the run and downloads the files it makes to `cct-run-<id>/`. Billed to your Claude Console organization, capped by `--budget` (USD 1 by default). See [Try components in the cloud](/guides/try-in-the-cloud).
 - **`--analytics`, `--chats`, `--health-check`.** Local tools, see [Local dashboards](/guides/local-dashboards).
 - **Removed flags.** Seventeen flags were removed in 1.31.0 and now print their replacement. See [Removed in 1.31.0](/cli/removed-in-1-31).
 

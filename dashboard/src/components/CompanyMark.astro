@@ -1,0 +1,45 @@
+---
+// A company's logo tile: its SVG mark inlined (fill="currentColor", so it follows
+// the theme), a raster logo as <img>, or its initial in the brand accent.
+// Logos live in public/companies/logos/ and are read at build time: no hotlinking.
+import fs from 'node:fs';
+import path from 'node:path';
+import { accentOf, type CompanySummary } from '../lib/companies';
+
+interface Props {
+  company: Pick<CompanySummary, 'name' | 'logo' | 'accent'>;
+  /** Tile size in px. */
+  size: number;
+  class?: string;
+}
+
+const { company, size, class: className = '' } = Astro.props;
+const accent = accentOf(company);
+let svg: string | null = null;
+let img: string | null = null;
+const logo = company.logo ?? '';
+if (/^\/companies\/logos\/[a-z0-9-]+\.svg$/.test(logo)) {
+  try {
+    svg = fs.readFileSync(path.join(process.cwd(), 'public', logo), 'utf-8')
+      .replace(/<title>[\s\S]*?<\/title>/, '')
+      .replace('<svg ', `<svg width="${Math.round(size * 0.5)}" height="${Math.round(size * 0.5)}" aria-hidden="true" focusable="false" `);
+  } catch { svg = null; }
+} else if (/^\/companies\/logos\/[a-z0-9-]+\.png$/.test(logo)) {
+  img = logo;
+}
+const radius = Math.round(size * 0.22);
+---
+
+<span
+  class={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[var(--color-border-strong)] bg-[var(--color-surface-2)] text-[var(--color-text-primary)] ${className}`}
+  style={`width:${size}px;height:${size}px;border-radius:${radius}px`}
+>
+  {svg ? (
+    <Fragment set:html={svg} />
+  ) : img ? (
+    <img src={img} alt="" width={size} height={size} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+  ) : (
+    <span class="font-semibold" style={`color:${accent};font-size:${Math.round(size * 0.44)}px`} aria-hidden="true">{company.name.charAt(0).toUpperCase()}</span>
+  )}
+  <span class="sr-only">{company.name}</span>
+</span>

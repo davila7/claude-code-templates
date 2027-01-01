@@ -1,0 +1,6 @@
+{
+  "description": "/wrapped shows your year with Claude Code as a carousel of animated slides: session.start registers the command, command.run reads stats-cache.json and this year's transcripts with $.fs and opens a full-window (or side) pane, ui.render draws a Client surface module (deck.tsx) that animates each slide and turns them on clicks and arrows, ui.message closes it",
+  "modules": [
+    "./register.tsx"
+  ]
+}

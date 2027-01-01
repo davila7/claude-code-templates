@@ -1,0 +1,10 @@
+{
+  "repo": "fontego-ai/fontego-plugin",
+  "path": "skills/fontego",
+  "commit": "00b62912eddf4247c81ce2069ece949c1278ec98",
+  "license": "Apache-2.0",
+  "author": "Fontego",
+  "include": [
+    "SKILL.md"
+  ]
+}

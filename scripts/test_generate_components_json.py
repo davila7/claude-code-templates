@@ -105,5 +105,103 @@ class DownloadStatsFallbackTableTest(DownloadStatsTestCase):
         self.assertEqual(counts["mods/games/pacman"], 5)
 
 
+class PreviousComponentTest(unittest.TestCase):
+    """An external skill whose repo cannot be fetched keeps its last catalog entry."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.catalog = self.tmp / "components.json"
+        self.content = self.tmp / "component-content"
+        self.catalog.write_text(json.dumps({"skills": [
+            {"name": "x", "path": "git/x", "category": "git", "downloads": 3, "source": {"repo": "a/b"}},
+            {"name": "y", "path": "git/y", "category": "git"},
+        ]}))
+        (self.content / "skills" / "git").mkdir(parents=True)
+        (self.content / "skills" / "git" / "x.json").write_text(json.dumps(
+            {"content": "# x", "files": {"SKILL.md": "# x"}, "meta": {"files": []}}))
+
+    def find(self, path):
+        return generator.previous_component("skills", path, str(self.catalog), str(self.content), _cache={})
+
+    def test_entry_and_content_are_rebuilt(self):
+        kept = self.find("git/x")
+        self.assertEqual(kept["source"], {"repo": "a/b"})
+        self.assertEqual(kept["content"], "# x")
+        self.assertEqual(kept["files"], {"SKILL.md": "# x"})
+        self.assertNotIn("meta", kept)
+
+    def test_missing_entry_or_content_file_gives_none(self):
+        self.assertIsNone(self.find("git/new"))
+        self.assertIsNone(self.find("git/y"))
+
+
+class InstallsAsListedTest(unittest.TestCase):
+    """The catalog keeps an entry only if the CLI installs it exactly as it is listed."""
+
+    def plain(self, ctype, path, name="x"):
+        return generator.has_plain_install_name(ctype, {"path": path, "name": name})
+
+    def test_ordinary_names_are_kept(self):
+        for ctype, path in [("skills", "notes/release-notes"), ("skills", "docs/claude.md-writer"),
+                            ("agents", "web/next.js-expert.md"), ("hooks", "git/package.json-guard.json"),
+                            ("sandbox", "docker/README.md"), ("sandbox", "docker/package.json"),
+                            ("mods", "ui/clock-badge"), ("plugins", "dev-tools/acme.kit")]:
+            self.assertTrue(self.plain(ctype, path), path)
+
+    def test_names_that_install_something_else_are_refused(self):
+        for ctype, path in [("skills", "notes/..md"), ("skills", "notes/...md"), ("skills", "notes/x.md"),
+                            ("skills", "notes/x.MD"), ("mods", "ui/x.json"), ("mods", "ui/x\n"),
+                            ("agents", "dev/..md"), ("hooks", "git/x.md.json"), ("hooks", "git/x\n.json"),
+                            ("hooks", "git/x.md"), ("agents", "dev/x.json"),
+                            ("plugins", "a,b/kit"), ("plugins", "kit;id;#/kit"), ("plugins", "a\t--yes/kit")]:
+            self.assertFalse(self.plain(ctype, path), path)
+        self.assertFalse(self.plain("mods", "ui/x", name="security/secret-redactor"))
+
+    def test_template_folders_follow_the_same_rule(self):
+        for template, expected in [({"name": "go"}, True),
+                                   ({"name": "react-app", "language": "javascript-typescript"}, True),
+                                   ({"name": "go$(id)"}, False),
+                                   ({"name": "gin --yes", "language": "go"}, False),
+                                   ({"name": "gin", "language": "go|sh"}, False)]:
+            self.assertEqual(generator.has_plain_install_name("templates", template), expected, template)
+
+    def test_symlinks_are_found_wherever_they_change_what_installs(self):
+        import tempfile
+        for component, link, expected in [("hooks/git/x.json", None, False),
+                                          ("hooks/git/x.json", "hooks/git/y.sh", False),
+                                          ("hooks/git/x.json", "hooks/git/x.sh", True),
+                                          ("hooks/git/y.json", "hooks/git/y.json", True),
+                                          ("skills/notes/x", None, False),
+                                          ("skills/notes/x", "skills/notes/x/node_modules/dep", False),
+                                          ("skills/notes/x", "skills/notes/x/source.json", True),
+                                          ("skills/notes/x", "skills/notes/x/scripts/run.sh", True),
+                                          ("skills/notes/y", "skills/notes/y", True),
+                                          ("skills/other/x", "skills/other", True),
+                                          ("plugins/notes/x", "plugins", True)]:
+            with tempfile.TemporaryDirectory() as tmp:
+                for rel in ("hooks/git/x.json", "skills/notes/x/SKILL.md"):
+                    Path(tmp, rel).parent.mkdir(parents=True)
+                    Path(tmp, rel).write_text("")
+                if link:
+                    Path(tmp, link).parent.mkdir(parents=True, exist_ok=True)
+                    Path(tmp, link).symlink_to("elsewhere")
+                self.assertEqual(generator.has_symlink(Path(tmp, component)), expected, link)
+
+
+class SkillSpectorKeepsResultTest(unittest.TestCase):
+    """A component whose files cannot be read this run keeps its last SkillSpector result."""
+
+    def test_unreadable_component_keeps_previous_result(self):
+        import skillspector_catalog
+        prev = {"score": 10, "hash": "abc", "version": "2.12.0"}
+        data = {"skills": [{"name": "x", "path": "git/x"}, {"name": "new", "path": "git/new"}]}
+        with patch.object(skillspector_catalog, "previous_results", return_value={"skills/git/x": prev}), \
+             patch.object(skillspector_catalog, "source_files", side_effect=ValueError("repo gone")):
+            skillspector_catalog.attach_skillspector(data, scan_enabled=False)
+        self.assertEqual(data["skills"][0]["skillspector"], prev)
+        self.assertNotIn("skillspector", data["skills"][1])
+
+
 if __name__ == "__main__":
     unittest.main()

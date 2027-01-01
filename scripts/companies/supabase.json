@@ -1,0 +1,30 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "description": "Claude Code components for Supabase: Postgres, Auth, Realtime and migrations.",
+  "website": "https://supabase.com",
+  "github": [
+    "supabase",
+    "supabase-community"
+  ],
+  "authors": [
+    "supabase"
+  ],
+  "npmScopes": [
+    "@supabase"
+  ],
+  "mcpHosts": [
+    "mcp.supabase.com"
+  ],
+  "upstream": [],
+  "include": [
+    "skills/development/nextjs-supabase-auth",
+    "agents/*/supabase-*",
+    "commands/database/supabase-*",
+    "hooks/security/supabase-remote-guard"
+  ],
+  "exclude": [],
+  "accent": "#3ecf8e",
+  "logo": "supabase.svg",
+  "relationship": null
+}

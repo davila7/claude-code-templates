@@ -32,7 +32,8 @@ const TYPES = {
   skill:   { icon: unicodeOr('✦', '+'), label: 'skill',   color: chalk.hex('#4ADE80') },
   loop:    { icon: unicodeOr('↻', '@'), label: 'loop',    color: chalk.hex('#FB923C') },
   mod:     { icon: unicodeOr('◈', '&'), label: 'mod',     color: chalk.hex('#FCA5A5') },
-  plugin:  { icon: unicodeOr('▣', '='), label: 'plugin',  color: chalk.hex('#FDE68A') }
+  plugin:  { icon: unicodeOr('▣', '='), label: 'plugin',  color: chalk.hex('#FDE68A') },
+  ade:     { icon: unicodeOr('▤', '~'), label: 'ade',     color: chalk.hex('#A5B4FC') }
 };
 
 const WRITES = {
@@ -44,7 +45,8 @@ const WRITES = {
   skill: '.claude/skills/',
   loop: '.claude/loops/ + referenced',
   mod: '.claude/skills/',
-  plugin: 'settings + ~/.claude/plugins/'
+  plugin: 'settings + ~/.claude/plugins/',
+  ade: '~/.config/rex/ + init.lua'
 };
 
 const LOCATIONS = [
@@ -61,6 +63,23 @@ const ANSI_RE = /\u001b\[[0-9;]*m/g;
 
 function stripAnsi(text) {
   return String(text).replace(ANSI_RE, '');
+}
+
+/** Split text into lines of at most `width` characters, at spaces when it can. */
+function wrapWords(text, width) {
+  const lines = [];
+  let current = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    for (let w = word; w.length; ) {
+      const piece = w.length > width ? w.slice(0, width) : w;
+      w = w.slice(piece.length);
+      if (!current) current = piece;
+      else if (current.length + 1 + piece.length <= width) current += ` ${piece}`;
+      else { lines.push(current); current = piece; }
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
 }
 
 function isInteractive() {
@@ -129,14 +148,18 @@ function createInstallUI({ version, targetDir }) {
     }
   }
 
-  function plan(items) {
+  // showWrites: also print the WRITES column without a terminal (--dry-run).
+  function plan(items, { showWrites = false } = {}) {
     nameWidth = Math.max(9, ...items.map(i => i.name.length)) + 2;
     const noun = items.length === 1 ? 'component' : 'components';
     // A short name the catalog resolved says what it became.
     const from = item => (item.requested ? ` (from "${item.requested}")` : '');
     if (!interactive) {
       line(`Plan: ${items.length} ${noun}`);
-      for (const item of items) line(`  ${item.type.padEnd(8)} ${item.name}${from(item)}`);
+      for (const item of items) {
+        const writes = showWrites ? `  -> ${WRITES[item.type]}` : '';
+        line(`  ${item.type.padEnd(8)} ${item.name}${writes}${from(item)}`);
+      }
       return;
     }
     line(`${ORANGE_LIGHT(S_STEP_SUBMIT)}  ${chalk.bold('Plan')} ${chalk.gray(`· ${items.length} ${noun}`)}`);
@@ -289,9 +312,19 @@ function createInstallUI({ version, targetDir }) {
       const room = (process.stdout.columns || 100) - used - 1;
       let time = ` ${seconds}s`;
       if (detail.length + time.length > room) time = '';
-      const shown = detail.length > room ? `…${detail.slice(detail.length - Math.max(room - 1, 8))}` : detail;
-      const text = ok ? chalk.gray(shown) : chalk.red(shown);
-      railLine(`${mark} ${label} ${text}${chalk.gray.dim(time)}`);
+      if (!ok && detail.length > room) {
+        // An error is the one thing the reader needs whole: put it on the
+        // lines under the row, wrapped, instead of cutting it.
+        railLine(`${mark} ${label} ${chalk.red('failed')}${chalk.gray.dim(` ${seconds}s`)}`);
+        const indent = '    ';
+        for (const part of wrapWords(detail, Math.max((process.stdout.columns || 100) - stripAnsi(S_BAR).length - 3 - indent.length, 20))) {
+          railLine(`${indent}${chalk.red(part)}`);
+        }
+      } else {
+        const shown = detail.length > room ? `…${detail.slice(detail.length - Math.max(room - 1, 8))}` : detail;
+        const text = ok ? chalk.gray(shown) : chalk.red(shown);
+        railLine(`${mark} ${label} ${text}${chalk.gray.dim(time)}`);
+      }
     } else {
       line(`  ${ok ? 'ok  ' : 'FAIL'} ${item.type.padEnd(8)} ${item.name.padEnd(nameWidth)} ${detail}`);
     }
@@ -348,7 +381,8 @@ function createInstallUI({ version, targetDir }) {
     railLine();
     if (failed === 0) {
       line(`${chalk.green(S_BAR_END)}  ${chalk.green.bold(`Installed ${installed} of ${results.length}`)} ${chalk.gray(`· 0 failed · ${seconds}s`)}`);
-      line(`   ${chalk.gray('Next:')} run ${chalk.cyan('claude')} in this folder to use them.`);
+      // ADE plugins live in the ADE, not in this folder: their own notes say how to open them.
+      if (items.some(item => item.type !== 'ade')) line(`   ${chalk.gray('Next:')} run ${chalk.cyan('claude')} in this folder to use them.`);
     } else {
       const color = installed > 0 ? chalk.yellow : chalk.red;
       line(`${color(S_BAR_END)}  ${color.bold(`Installed ${installed} of ${results.length}`)} ${chalk.gray('·')} ${chalk.red(`${failed} failed`)} ${chalk.gray(`· ${seconds}s`)}`);
@@ -366,4 +400,4 @@ function createInstallUI({ version, targetDir }) {
   return { interactive, header, plan, chooseLocations, runStep, summary, note };
 }
 
-module.exports = { createInstallUI, describeWrites, displayPath, TYPES };
+module.exports = { createInstallUI, describeWrites, displayPath, wrapWords, TYPES };

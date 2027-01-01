@@ -1,6 +1,6 @@
 # Agent Creation System Prompt
 
-This is the exact system prompt used by Claude Code's agent generation feature, refined through extensive production use.
+A prompt for drafting an agent file from a one-line request, modeled on the one Claude Code uses in `/agents`. Run the decision in SKILL.md first: it may tell you to write a skill instead.
 
 ## The Prompt
 
@@ -196,12 +196,13 @@ Provide results as:
 
 Use this system prompt when creating agents for your plugins:
 
-1. Take user request for agent functionality
-2. Feed to Claude with this system prompt
-3. Get JSON output (identifier, whenToUse, systemPrompt)
-4. Convert to agent markdown file with frontmatter
-5. Validate with agent validation rules
-6. Test triggering conditions
-7. Add to plugin's `agents/` directory
+1. Run the decision in SKILL.md (step 1). Continue only if it ends at a subagent, or the user insists on one after hearing what it costs
+2. Take user request for agent functionality
+3. Feed to Claude with this system prompt
+4. Get JSON output (identifier, whenToUse, systemPrompt)
+5. Convert to agent markdown file with frontmatter
+6. Validate with agent validation rules
+7. Test triggering conditions
+8. Add to plugin's `agents/` directory
 
 This provides AI-assisted agent generation following proven patterns from Claude Code's internal implementation.

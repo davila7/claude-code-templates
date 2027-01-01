@@ -1,13 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { HOME_STATS, statValueAt, type HomeStat } from '../lib/home-stats';
+import { useEffect, useRef, useState } from 'react';
+import type { HomeStat } from '../lib/home-stats';
 
 /**
  * Compact counter strip for the home hero.
  *
- * Every number is a pure function of UTC time (see lib/home-stats.ts), so it is
- * identical on every device and in every session and only ever grows. On mount
- * each digit rolls up from zero like an odometer, and afterwards the digits
- * keep ticking whenever the seeded curve crosses the next whole unit.
+ * The values are measured at build time (lib/home-stats.ts) and rendered as
+ * plain text in the prerendered HTML; on mount each digit rolls up from zero
+ * like an odometer and settles on that value. Nothing ticks or extrapolates.
  */
 
 /** Cells rendered per digit column. `POS_SNAP` must stay well below this. */
@@ -16,8 +15,6 @@ const STRIP_CELLS = 70;
 const POS_SNAP = 50;
 /** Duration of the odometer roll, in ms. */
 const ROLL_MS = 1000;
-
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const STRIP = Array.from({ length: STRIP_CELLS }, (_, i) => i % 10);
 
@@ -145,19 +142,7 @@ function Odometer({ value, rolling }: { value: number; rolling: boolean }) {
 }
 
 function StatCell({ stat, rolling }: { stat: HomeStat; rolling: boolean }) {
-  const [value, setValue] = useState(stat.base);
-
-  // Resolve the real value before the first paint, so the roll lands on it.
-  useIsomorphicLayoutEffect(() => {
-    setValue((prev) => Math.max(prev, statValueAt(stat, Date.now())));
-  }, [stat]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setValue((prev) => Math.max(prev, statValueAt(stat, Date.now())));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [stat]);
+  const value = stat.value;
 
   const body = (
     <>
@@ -189,7 +174,7 @@ function StatCell({ stat, rolling }: { stat: HomeStat; rolling: boolean }) {
   );
 }
 
-export default function HomeStats() {
+export default function HomeStats({ stats }: { stats: HomeStat[] }) {
   const [rolling, setRolling] = useState(false);
 
   useEffect(() => {
@@ -199,7 +184,7 @@ export default function HomeStats() {
 
   return (
     <div className="hs-root">
-      {HOME_STATS.map((stat, i) => (
+      {stats.map((stat, i) => (
         <div className="hs-item" key={stat.key}>
           {i > 0 && <span className="hs-divider" aria-hidden="true" />}
           <StatCell stat={stat} rolling={rolling} />

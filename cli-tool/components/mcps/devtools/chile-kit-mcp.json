@@ -1,0 +1,68 @@
+{
+  "mcpServers": {
+    "chile-kit": {
+      "description": "Chilean data and formatting tools for agents: validate and format RUTs and compute check digits, format CLP amounts, compute 19% IVA, search Chile's 346 communes and 16 regions with official CUT codes, list CMF bank codes, fetch live UF/UTM/dólar/euro from mindicador.cl and format dates in America/Santiago. Stdio, no API key.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chile-kit-mcp@1.1.0"
+      ]
+    }
+  },
+  "mcpTools": {
+    "chile-kit": [
+      {
+        "name": "validate_rut",
+        "description": "Check a Chilean RUT (national ID / tax number) with the modulo-11 verifier digit, in any format ('12.345.678-5', '123456785', '12345678-5'). Syntactic check only, no registry lookup."
+      },
+      {
+        "name": "format_rut",
+        "description": "Format a Chilean RUT for display ('12.345.678-5') and give its canonical storage form ('123456785')."
+      },
+      {
+        "name": "rut_check_digit",
+        "description": "Compute the verifier digit (0-9 or K) of a Chilean RUT body with modulo 11, plus the full formatted RUT: 12345678 → '5', '12.345.678-5'."
+      },
+      {
+        "name": "format_clp",
+        "description": "Format an amount as Chilean pesos (CLP), es-CL style, no decimals: 1234567 → '$1.234.567'."
+      },
+      {
+        "name": "normalize_phone",
+        "description": "Normalize a Chilean mobile number written as '9 1234 5678', '+56 9 1234 5678', '56912345678' or similar to E.164 ('+56912345678') and a display form ('+56 9 1234 5678'). Returns valid=false for landlines and malformed numbers."
+      },
+      {
+        "name": "whatsapp_link",
+        "description": "Build a wa.me chat link for a phone number, with an optional prefilled message (URL-encoded for you)."
+      },
+      {
+        "name": "search_communes",
+        "description": "Search Chile's 346 communes (comunas) by name, ignoring accents and case ('nunoa' finds 'Ñuñoa'), prefix matches first. Returns { communes } with official CUT codes, slugs and region."
+      },
+      {
+        "name": "get_region",
+        "description": "Get one of Chile's 16 regions with its provinces and communes, by CUT code ('13'), id ('RM'), ISO code ('CL-RM'), legal abbreviation or name ('Biobío'). Also accepts a commune name and returns its region."
+      },
+      {
+        "name": "list_banks",
+        "description": "List banks operating in Chile with their CMF (ex-SBIF) codes, as used in transfer forms, plus the account types (cuenta corriente, vista, CuentaRUT, ahorro)."
+      },
+      {
+        "name": "iva_from_net",
+        "description": "Given a net amount in pesos (IVA excluded), return the IVA and the gross total, rounded to whole pesos like SII does. Default rate 19%."
+      },
+      {
+        "name": "iva_from_gross",
+        "description": "Split a gross price in pesos (IVA included) into net and IVA, rounded to whole pesos so net + iva = gross. Default rate 19%."
+      },
+      {
+        "name": "get_indicators",
+        "description": "Live Chilean economic indicators in pesos from mindicador.cl: UF, UTM, dólar observado (dolar) and euro, latest or for a given date. Returns the values that answered plus an error per indicator that did not."
+      },
+      {
+        "name": "format_date_chile",
+        "description": "Format an instant or a 'YYYY-MM-DD' date in Chile's time zone (America/Santiago), whatever the server time zone. Returns the Chilean calendar date, time and es-CL text forms."
+      }
+    ]
+  }
+}

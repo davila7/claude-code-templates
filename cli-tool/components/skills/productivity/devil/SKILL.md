@@ -3,18 +3,16 @@ name: devil
 description: >
   Reviews a product document (PRD, spec, design brief) BEFORE implementation to surface
   holes — undefined edge cases, missing states, policy gaps — by attacking what the
-  document is SILENT about (things unwritten, and things written only for the happy path).
-  Acts as a strict "sign-off manager," ruling Approve / Conditional / Reject and producing
-  a polite, forwardable question list. Works for planners/PMs (self-review before sharing),
-  engineers (blocking questions before coding), and designers (screen states with no mockup).
-  Use whenever the user wants a spec/PRD/plan/brief checked for readiness or gaps, or says
-  "review this spec", "find holes in this PRD", "poke holes in this", "is this plan good to
-  build?", "can I start implementing this?", "what states/edge cases am I missing?", "what
-  should I ask the PM before coding?", "run devil", or pastes/links a planning document and
-  asks whether it's ready to act on. Do NOT use it to: write or draft a new spec, summarize
-  or translate a document, estimate/break down tickets, generate test cases, review or debug
-  code, or compare already-built code against a doc — this skill runs on the DOCUMENT stage,
-  before code exists.
+  document is SILENT about. Acts as a strict "sign-off manager," ruling Approve /
+  Conditional / Reject with a polite, forwardable question list. For planners/PMs,
+  engineers, and designers. Use whenever the user wants a spec/PRD/plan/brief checked for
+  readiness or gaps, or says "review this spec", "find holes in this PRD", "poke holes in
+  this", "is this plan good to build?", "can I start implementing this?", "what
+  states/edge cases am I missing?", "what should I ask the PM before coding?", "run
+  devil", or pastes/links a planning document and asks whether it's ready to act on. Do
+  NOT use it to: write/draft a new spec, summarize/translate a document, estimate/break
+  down tickets, generate test cases, review/debug code, or compare built code against a
+  doc — this skill runs on the DOCUMENT stage, before code exists.
 license: MIT
 metadata:
   author: dhha22

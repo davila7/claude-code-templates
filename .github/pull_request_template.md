@@ -15,7 +15,7 @@
 - [ ] Files are under `cli-tool/components/{type}/{category}/` with a kebab-case name
 - [ ] Frontmatter has `name` and a specific `description` (for skills, `name` matches the folder)
 - [ ] No API keys, tokens or absolute paths; secrets are read from environment variables
-- [ ] If it runs code (hook script, MCP, mod), the README or description says what it runs and what it accesses
+- [ ] If it runs code (hook script, MCP, mod, ADE plugin), the README or description says what it runs and what it accesses
 - [ ] I did **not** commit `docs/components.json` or `dashboard/public/` (they are regenerated after merge)
 
 ## How I tested it
