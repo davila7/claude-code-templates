@@ -5,6 +5,7 @@ const os = require('os');
 const { execSync } = require('child_process');
 const ora = require('ora');
 const boxen = require('boxen');
+const { claudeConfigDir, claudeConfigLabel } = require('./claude-paths');
 
 /**
  * Health Check module for Claude Code CLI
@@ -540,8 +541,7 @@ class HealthChecker {
   }
 
   checkPermissions() {
-    const homeDir = os.homedir();
-    const claudeDir = path.join(homeDir, '.claude');
+    const claudeDir = claudeConfigDir();
     
     try {
       if (fs.existsSync(claudeDir)) {
@@ -749,14 +749,13 @@ class HealthChecker {
   }
 
   checkPersonalCommands() {
-    const homeDir = os.homedir();
-    const commandsDir = path.join(homeDir, '.claude', 'commands');
+    const commandsDir = path.join(claudeConfigDir(), 'commands');
     
     if (fs.existsSync(commandsDir)) {
       const commands = fs.readdirSync(commandsDir).filter(file => file.endsWith('.md'));
       return {
         status: 'pass',
-        message: `${commands.length} commands found in ~/.claude/commands/`
+        message: `${commands.length} commands found in ${claudeConfigLabel()}/commands/`
       };
     } else {
       return {
@@ -822,14 +821,13 @@ class HealthChecker {
   }
 
   checkPersonalAgents() {
-    const homeDir = os.homedir();
-    const agentsDir = path.join(homeDir, '.claude', 'agents');
+    const agentsDir = path.join(claudeConfigDir(), 'agents');
     
     if (fs.existsSync(agentsDir)) {
       const agents = this.countAgentsRecursively(agentsDir);
       return {
         status: 'pass',
-        message: `${agents} agents found in ~/.claude/agents/`
+        message: `${agents} agents found in ${claudeConfigLabel()}/agents/`
       };
     } else {
       return {
@@ -927,8 +925,7 @@ class HealthChecker {
   }
 
   checkUserHooks() {
-    const homeDir = os.homedir();
-    const settingsPath = path.join(homeDir, '.claude', 'settings.json');
+    const settingsPath = path.join(claudeConfigDir(), 'settings.json');
     
     if (fs.existsSync(settingsPath)) {
       try {
@@ -936,12 +933,12 @@ class HealthChecker {
         const hooks = settings.hooks || [];
         return {
           status: 'pass',
-          message: `${hooks.length} hooks configured in ~/.claude/settings.json`
+          message: `${hooks.length} hooks configured in ${claudeConfigLabel()}/settings.json`
         };
       } catch (error) {
         return {
           status: 'fail',
-          message: 'Invalid JSON in ~/.claude/settings.json'
+          message: `Invalid JSON in ${claudeConfigLabel()}/settings.json`
         };
       }
     } else {
@@ -1006,7 +1003,7 @@ class HealthChecker {
 
   checkHookCommands() {
     const hookSettingsFiles = [
-      path.join(os.homedir(), '.claude', 'settings.json'),
+      path.join(claudeConfigDir(), 'settings.json'),
       path.join(process.cwd(), '.claude', 'settings.json'),
       path.join(process.cwd(), '.claude', 'settings.local.json')
     ];
@@ -1115,13 +1112,12 @@ class HealthChecker {
   }
 
   checkUserSettings() {
-    const homeDir = os.homedir();
-    const userSettingsPath = path.join(homeDir, '.claude', 'settings.json');
+    const userSettingsPath = path.join(claudeConfigDir(), 'settings.json');
     
     if (!fs.existsSync(userSettingsPath)) {
       return {
         status: 'warn',
-        message: 'No user settings found (~/.claude/settings.json)'
+        message: `No user settings found (${claudeConfigLabel()}/settings.json)`
       };
     }
     
@@ -1138,7 +1134,7 @@ class HealthChecker {
     } catch (error) {
       return {
         status: 'fail',
-        message: 'Invalid JSON in ~/.claude/settings.json'
+        message: `Invalid JSON in ${claudeConfigLabel()}/settings.json`
       };
     }
   }
