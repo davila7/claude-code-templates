@@ -1,0 +1,88 @@
+{
+  "mcpServers": {
+    "liveapisec": {
+      "description": "LiveAPISec remote MCP server (streamable HTTP) and local stdio package. Run and read API security scans from AI agents: projects, scans, findings, CI verdict, compliance mapping (PCI DSS, SOC 2, ISO 27001, GDPR, NIS2) and certificates. REQUIRES LIVEAPISEC_API_KEY set in the environment inherited by Claude Code (export LIVEAPISEC_API_KEY=las_dev_... before launching the CLI); the ${LIVEAPISEC_API_KEY} placeholder in the Authorization header is substituted from that environment. Create a free Developer API key in Settings -> Developer API (https://liveapisec.com). Read-only tools are available on the free Developer plan; write tools (start_scan, start_hacker_scan, ask create/answer/followups) require an opt-in header/flag and key scope. Hacker Mode is for dev/staging environments only. Docs: https://liveapisec.com/docs#mcp Repository: https://github.com/LiveApiSec/liveapisec-mcp.",
+      "type": "http",
+      "url": "https://api.liveapisec.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LIVEAPISEC_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "liveapisec": [
+      {
+        "name": "whoami",
+        "title": "Who Am I",
+        "description": "Return organisation, key prefix, scopes and expiry for the current Developer API key.",
+        "readOnly": true
+      },
+      {
+        "name": "list_projects",
+        "title": "List Projects",
+        "description": "List projects visible to the API key (paginated).",
+        "readOnly": true
+      },
+      {
+        "name": "get_project",
+        "title": "Get Project",
+        "description": "Get one project by id or slug.",
+        "readOnly": true
+      },
+      {
+        "name": "list_scans",
+        "title": "List Scans",
+        "description": "List recent scans for a project.",
+        "readOnly": true
+      },
+      {
+        "name": "get_scan",
+        "title": "Get Scan",
+        "description": "Get status and summary for one scan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_findings",
+        "title": "Get Findings",
+        "description": "List findings for a scan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_verdict",
+        "title": "Get Verdict",
+        "description": "Get the CI verdict for a scan compared against a baseline.",
+        "readOnly": true
+      },
+      {
+        "name": "get_compliance",
+        "title": "Get Compliance",
+        "description": "Get compliance mapping (PCI DSS, SOC 2, ISO 27001, GDPR, NIS2) for a project.",
+        "readOnly": true
+      },
+      {
+        "name": "get_certificate",
+        "title": "Get Certificate",
+        "description": "Get Trust Page links and embed snippets; optionally returns a base64 PDF.",
+        "readOnly": true
+      },
+      {
+        "name": "ask",
+        "title": "Ask Mode",
+        "description": "List and read ask-mode sessions; creating, answering and followups are write operations.",
+        "readOnly": false
+      },
+      {
+        "name": "start_scan",
+        "title": "Start Scan",
+        "description": "Trigger an authorised API security scan (write; opt-in + scope required).",
+        "readOnly": false
+      },
+      {
+        "name": "start_hacker_scan",
+        "title": "Start Hacker Scan",
+        "description": "Trigger an authorised Hacker Mode scan, dev/staging only (write; opt-in + scope required).",
+        "readOnly": false
+      }
+    ]
+  }
+}
