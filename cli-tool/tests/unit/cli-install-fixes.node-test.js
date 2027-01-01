@@ -11,7 +11,7 @@ const path = require('path');
 
 const { filesFromContent, fetchModFiles, isSafeRelativePath, contentBaseUrl, CONTENT_URL } = require('../../src/component-content');
 const { unsafeTarget, unsafeTargetMessage } = require('../../src/target-guard');
-const { resolveName, resolveItems, searchCatalog, pageUrl, stackCommand, installPath, suggest } = require('../../src/catalog-lookup');
+const { resolveName, resolveItems, searchCatalog, pageUrl, stackCommand, installPath, suggest, isCatalogPath, refusal } = require('../../src/catalog-lookup');
 
 const REPO = path.join(__dirname, '..', '..', '..');
 const CONTENT_DIR = path.join(REPO, 'dashboard', 'public', 'component-content', 'mods');
@@ -196,6 +196,33 @@ test('resolveItems keeps names as typed when the catalog cannot be loaded', asyn
   const items = [{ type: 'agent', name: 'frontend-developer' }];
   assert.equal(await resolveItems(items, { loadCatalogTypes: async () => { throw new Error('offline'); } }), -1);
   assert.deepEqual(items, [{ type: 'agent', name: 'frontend-developer' }]);
+});
+
+test('isCatalogPath accepts category/name only', () => {
+  for (const name of ['database/supabase', 'web_data/next.js', 'advisors/4.1-Beast']) assert.ok(isCatalogPath(name), name);
+  for (const name of ['', 'supabase', 'a/b/c', '/a', 'a/', '../a', 'a/..', 'a/..\\b', 'a/%2e%2e', 'a/b?c', 'a.md/b', undefined]) assert.ok(!isCatalogPath(name), String(name));
+});
+
+test('refusal: ambiguous always, missing only when the catalog is up to date', async () => {
+  const refused = async (name, { stale, exact } = {}) => {
+    const item = { type: 'agent', name };
+    const load = async (types, { staleTypes }) => {
+      if (stale) staleTypes.add('agents');
+      return { agents: AGENTS };
+    };
+    await resolveItems([item], { loadCatalogTypes: load, exact });
+    return Boolean(refusal(item));
+  };
+  assert.equal(await refused('frontend-developer'), false);
+  assert.equal(await refused('security/code-reviewer'), false);
+  assert.equal(await refused('other/code-reviewer'), true);
+  assert.equal(await refused('other/code-reviewer', { stale: true }), true);
+  assert.equal(await refused('other/brand-new'), true);
+  assert.equal(await refused('other/brand-new', { stale: true }), false);
+  assert.equal(await refused('brand-new', { stale: true }), true);
+  assert.equal(await refused('other/frontend-developer', { exact: true }), true);
+  assert.equal(await refused('development-team/frontend-developer', { exact: true }), false);
+  assert.equal(refusal({ type: 'plugin', name: 'champion-kit' }), null);
 });
 
 test('searchCatalog ranks by text match, never by downloads, and returns at most 5', () => {

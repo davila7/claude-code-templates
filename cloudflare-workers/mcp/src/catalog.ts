@@ -131,11 +131,15 @@ export function fromPlugin(p: LegacyPlugin): Component {
   };
 }
 
+// One plain category/name. The install command carries it without quotes and the
+// CLI turns it into a URL and a folder, where "." and ".." mean another place.
+const INSTALL_PATH = /^\w[\w.-]*\/\w[\w.-]*$/;
+
 export function buildCatalog(version: string, generatedAt: string | null, v1: V1Component[], plugins: LegacyPlugin[]): Catalog {
   const components = [
     ...v1.map(fromV1).filter((c): c is Component => c !== null),
     ...plugins.map(fromPlugin),
-  ].sort((a, b) => a.id.localeCompare(b.id));
+  ].filter((c) => INSTALL_PATH.test(c.installPath)).sort((a, b) => a.id.localeCompare(b.id));
   return { version, generatedAt, components, byId: new Map(components.map((c) => [c.id, c])) };
 }
 
