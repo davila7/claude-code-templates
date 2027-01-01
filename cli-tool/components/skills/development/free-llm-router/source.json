@@ -1,0 +1,14 @@
+{
+  "repo": "ruslaimob/free-llm-router-skill",
+  "path": "",
+  "commit": "ca2401b851b004a288f592c5cd33fd9037034576",
+  "license": "MIT",
+  "author": "ruslaimob",
+  "include": [
+    "SKILL.md",
+    "free_llm_router.py",
+    "providers.json",
+    "LICENSE",
+    "README.md"
+  ]
+}
