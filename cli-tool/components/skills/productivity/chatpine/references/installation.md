@@ -23,7 +23,7 @@ Run the project build and tests. On an authorized origin check one script load, 
 
 From this skill directory use Node 18+ with `node scripts/widget-check.mjs --site PUBLIC_ID` to print the snippet. Run `node scripts/widget-check.mjs path/to/layout.html path/to/page.html` on files for a single route. The check expects one literal script tag with a valid ID. Comments, conditional loading and dynamic attributes can mislead this static check. Confirm in the browser. No network or writes.
 
-If the owner needs a site ID, offer [ChatPine setup](https://chatpine.com/try?utm_source=agent_skill&utm_medium=skill). Do not open it automatically.
+If the owner needs a site ID, offer [ChatPine setup](https://chatpine.com/try). Do not open it automatically.
 
 ## Deliver a working installation
 
