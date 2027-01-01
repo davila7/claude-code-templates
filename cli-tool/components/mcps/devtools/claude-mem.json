@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "claude-mem": {
+      "description": "Persistent cross-session memory for Claude Code via Claude-Mem hosted Streamable HTTP (OAuth 2.1). Requires a cmem.ai account with Cloud Sync enabled and synced memories; saving requires explicit write-scope consent (read-only otherwise).",
+      "type": "http",
+      "url": "https://cmem.ai/api/mcp"
+    }
+  }
+}
