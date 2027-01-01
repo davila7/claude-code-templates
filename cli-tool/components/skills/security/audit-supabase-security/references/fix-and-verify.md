@@ -69,8 +69,12 @@ alter default privileges for role postgres in schema public
   revoke execute on functions from anon, authenticated;
 ```
 
+Repeat the `in schema public` statements for every schema the Data API exposes
+(the script's `exposed-schemas` line).
+
 After the default privileges change, each new table needs an explicit `grant`
-plus RLS policies. Tell the team: a new table that answers "permission denied" is
+plus RLS policies. If it has a `serial` column, whoever inserts also needs
+`grant usage on sequence public.your_table_id_seq`; `identity` columns do not. Tell the team: a new table that answers "permission denied" is
 this working.
 
 Users who can change their own plan or role: RLS chooses rows, not columns. Take

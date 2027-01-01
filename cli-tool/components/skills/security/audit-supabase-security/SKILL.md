@@ -47,7 +47,12 @@ connection (`get_project_url` or `list_projects`), show it with the project's na
 and have the user confirm it. An existing connection may point to another
 project. Use that same ref in every call and in the settings script.
 
-If the connection is not read-only, say so and follow the rules above anyway.
+If the connection can write, stop and ask the user to reconnect with
+`read_only=true`. Go on with a writable one only if they say so after you explain
+that then only these instructions prevent a write. If a hook or permission rule
+blocks a tool (`query_logs` is often missing from allowlists), ask the user to
+allow it or use the dashboard. Never work around it.
+
 Without MCP, the user can paste the same SQL in the dashboard: database checks in
 the SQL Editor, log queries in Explorer with **Logs** as the source.
 

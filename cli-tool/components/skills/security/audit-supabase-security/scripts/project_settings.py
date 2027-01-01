@@ -9,6 +9,7 @@ Usage: SUPABASE_ACCESS_TOKEN=... project_settings.py <project-ref> [--json]
 """
 import argparse
 import http.client
+import ipaddress
 import json
 import os
 import re
@@ -17,7 +18,6 @@ import urllib.error
 import urllib.request
 
 API = "https://api.supabase.com/v1/projects/"
-OPEN_RANGES = {"0.0.0.0/0", "::/0"}
 NOTIFICATIONS = ("password_changed", "email_changed", "mfa_factor_enrolled", "mfa_factor_unenrolled")
 
 
@@ -111,13 +111,26 @@ def judge_auth(auth, add):
         add("rate-limits", "info", ", ".join(limits))
 
 
+def covers_everything(ranges):
+    """True if the ranges together span all of IPv4 or IPv6, e.g. 0.0.0.0/1 + 128.0.0.0/1."""
+    networks = [ipaddress.ip_network(r, strict=False) for r in ranges]
+    return any(merged.prefixlen == 0
+               for version in (4, 6)
+               for merged in ipaddress.collapse_addresses(n for n in networks if n.version == version))
+
+
 def judge_network(data, add):
     config = data.get("config")
     if not isinstance(config, dict) or "status" not in data:
         add("network-restrictions", "unknown", "not reported by the API")
         return
     ranges = set(config.get("dbAllowedCidrs") or []) | set(config.get("dbAllowedCidrsV6") or [])
-    if data.get("status") != "applied" or not ranges or ranges & OPEN_RANGES:
+    try:
+        everything = covers_everything(ranges)
+    except ValueError:
+        add("network-restrictions", "unknown", "the API returned a range this script cannot read")
+        return
+    if data.get("status") != "applied" or not ranges or everything:
         add("network-restrictions", "warn", "any IP can try to log in to Postgres")
     else:
         add("network-restrictions", "pass", "%d ranges allowed" % len(ranges))
