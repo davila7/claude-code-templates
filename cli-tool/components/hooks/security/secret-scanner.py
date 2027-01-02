@@ -7,6 +7,7 @@ Detects hardcoded secrets before git commits
 import json
 import sys
 import re
+import shlex
 import subprocess
 import os
 
@@ -185,18 +186,23 @@ def should_skip_file(file_path):
 
     return False
 
+def list_files(*args):
+    """List files with a git command that takes -z, relative to the current directory"""
+    def git(*command):
+        output = subprocess.run(['git', *command], capture_output=True, check=True).stdout
+        return output.decode('utf-8', 'surrogateescape')
+
+    try:
+        # git lists paths from the top of the repository
+        top = git('rev-parse', '--show-cdup').strip()
+        # -z, because git quotes names that are not ASCII otherwise
+        return [top + name for name in git(*args).split('\0') if name]
+    except (OSError, subprocess.CalledProcessError):
+        return []
+
 def get_staged_files():
     """Get list of staged files"""
-    try:
-        result = subprocess.run(
-            ['git', 'diff', '--cached', '--name-only', '--diff-filter=ACM'],
-            capture_output=True,
-            text=True,
-            check=True
-        )
-        return [f.strip() for f in result.stdout.split('\n') if f.strip()]
-    except subprocess.CalledProcessError:
-        return []
+    return list_files('diff', '--cached', '--name-only', '--diff-filter=d', '-z')
 
 def scan_file(file_path):
     """Scan a single file for secrets"""
@@ -306,46 +312,35 @@ def main():
     if not re.search(r'git\s+commit', command):
         sys.exit(0)
 
-    # Get staged files
+    # PreToolUse runs before the command, so besides the staged files, scan
+    # the ones that the command itself is about to stage.
     staged_files = get_staged_files()
 
-    # PreToolUse runs before the command, so files may not be staged yet.
-    # Handle two cases:
-    # 1. git commit -a/-am: scans tracked modified files (what -a would stage)
-    # 2. git add ... && git commit: scans files from the git add part
-    if not staged_files:
-        # Check if commit uses -a flag (auto-stage tracked modified files)
-        commit_match = re.search(r'git\s+commit\s+(.+)', command)
-        if commit_match and re.search(r'-\w*a', commit_match.group(1)):
-            result = subprocess.run(
-                ['git', 'diff', '--name-only'],
-                capture_output=True, text=True
-            )
-            for f in result.stdout.strip().split('\n'):
-                if f.strip() and os.path.isfile(f.strip()):
-                    staged_files.append(f.strip())
+    # git commit -a/-am stages the tracked files that changed
+    commit_match = re.search(r'git\s+commit\s+(.+)', command)
+    if commit_match and re.search(r'(?:^|\s)(?:-[a-zA-Z]*a|--all\b)', commit_match.group(1)):
+        staged_files += list_files('diff', '--name-only', '--diff-filter=d', '-z')
 
-        # Check for chained git add ... && git commit
-        for part in re.split(r'&&|;', command):
-            part = part.strip()
-            add_match = re.match(r'git\s+add\s+(.+)', part)
-            if add_match:
-                args = add_match.group(1).strip()
-                if args in ('.', '-A', '--all'):
-                    result = subprocess.run(
-                        ['git', 'status', '--porcelain'],
-                        capture_output=True, text=True
-                    )
-                    for line in result.stdout.strip().split('\n'):
-                        if line and len(line) > 3:
-                            f = line[3:].strip()
-                            if os.path.isfile(f):
-                                staged_files.append(f)
-                else:
-                    for token in args.split():
-                        if not token.startswith('-') and os.path.isfile(token):
-                            staged_files.append(token)
+    # git add ... && git commit
+    for part in re.split(r'&&|;|\n', command):
+        add_match = re.match(r'git\s+add\s+(.+)', part.strip())
+        if not add_match:
+            continue
+        try:
+            args = shlex.split(add_match.group(1))
+        except ValueError:
+            args = add_match.group(1).split()
+        kinds = ['--modified']
+        if '-u' not in args and '--update' not in args:
+            kinds += ['--others', '--exclude-standard']
+        # Without a path, -A and -u cover the whole repository
+        for path in [arg for arg in args if not arg.startswith('-')] or [':/']:
+            if os.path.isfile(path):
+                staged_files.append(path)
+            else:
+                staged_files += list_files('ls-files', '-z', '--full-name', *kinds, '--', path)
 
+    staged_files = list(dict.fromkeys(staged_files))
     if not staged_files:
         sys.exit(0)
 
