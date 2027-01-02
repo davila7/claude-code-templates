@@ -1,7 +1,7 @@
 {
   "ok": [
     "microsoft-learn-github",
-    "openai-academy",
+    "anthropic-academy",
     "vercel-academy",
     "nvidia-certification",
     "google-cloud-certification"
@@ -60,261 +60,518 @@
         "platform": "Microsoft Learn"
       }
     ],
-    "openai-academy": [
+    "anthropic-academy": [
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Foundations",
-          "Learning"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-foundations-dnq5w",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-101",
         "kind": "course",
-        "title": "AI Foundations",
-        "description": "Learn the basics of AI, large language models, and ChatGPT. You’ll practice giving clear instructions, adding useful context, reviewing outputs, and using AI responsibly in everyday work.",
-        "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
+        "title": "Claude 101",
+        "description": "Collaborate with Claude on work you care about, from your first message to a result you're ready to share.",
+        "url": "https://academy.claude.com/courses/claude-101",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Applied",
-          "Foundations"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-applied-ai-foundations-szsmv",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-code-101",
         "kind": "course",
-        "title": "Applied AI Foundations",
-        "description": "Turn a recurring task into a repeatable workflow. You’ll break the work into steps, identify where ChatGPT can help, and build review points into the process.",
-        "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv"
+        "title": "Claude Code 101",
+        "description": "Use Claude Code on your codebase, so tasks that took an afternoon can fit in one session.",
+        "url": "https://academy.claude.com/courses/claude-code-101",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Agents",
-          "Workflows"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-agents-and-workflows-y0qoc",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-claude-cowork",
         "kind": "course",
-        "title": "Agents and Workflows",
-        "description": "Practice directing agents through structured work. You’ll provide context, define outputs, set boundaries, review drafts, improve the workflow, and reuse what works.",
-        "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc"
+        "title": "Introduction to Claude Cowork",
+        "description": "Delegate multi-step work to Claude in Cowork: set up workspaces, give context, run task loops, and use plugins for research, documents, and browser tasks.",
+        "url": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Leadership"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-leadership-kaf7k",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-claude-tag",
         "kind": "course",
-        "title": "AI Leadership",
-        "description": "Learn how to choose AI opportunities worth backing and guide initiatives from business priority to responsible adoption.",
-        "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k"
+        "title": "Introduction to Claude Tag",
+        "description": "Claude Tag brings Claude into your team's Slack workspace. Learn where to hand it work, how to steer and correct it, and the habits that help you and your team get more from it over time.",
+        "url": "https://academy.claude.com/courses/introduction-to-claude-tag",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "Educators"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-educators-lc8j1",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-platform-101",
         "kind": "course",
-        "title": "AI for Educators",
-        "description": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs.",
-        "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1"
+        "title": "Claude Platform 101",
+        "description": "Build on the Claude Platform from your first API call, so Claude can become part of your product.",
+        "url": "https://academy.claude.com/courses/claude-platform-101",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Education",
-          "Students"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-ai-for-college-students-gxgmr",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-code-in-action",
         "kind": "course",
-        "title": "AI for College Students",
-        "description": "Learn how to use ChatGPT for practical study and career tasks.",
-        "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr"
+        "title": "Claude Code in action",
+        "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
+        "url": "https://academy.claude.com/courses/claude-code-in-action",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Solutions"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-scope-ai-solutions-kjplw",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-build-an-mcp-server",
         "kind": "course",
-        "title": "Scope AI Solutions",
-        "description": "Identify valuable AI opportunities and turn the strongest into a solution plan.",
-        "url": "https://academy.openai.com/public/courses/scope-ai-solutions-kjplw"
+        "title": "Build an MCP server",
+        "description": "Build an MCP server that connects Claude to an API, so Claude can look up information and take actions for you. Then host your MCP server so other people can use it too.",
+        "url": "https://academy.claude.com/courses/build-an-mcp-server",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Applications"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-evaluate-ai-applications-pxds7",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-model-context-protocol",
         "kind": "course",
-        "title": "Evaluate AI Applications",
-        "description": "Build representative evaluations, diagnose failures, and prevent quality regressions.",
-        "url": "https://academy.openai.com/public/courses/evaluate-ai-applications-pxds7"
+        "title": "Introduction to Model Context Protocol",
+        "description": "Build MCP servers and clients from scratch with the Python SDK, covering the three core primitives—tools, resources, and prompts—that connect Claude to external services.",
+        "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Design",
-          "Agentic Systems"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-design-and-build-agentic-systems-k5uke",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-model-context-protocol-advanced-topics",
         "kind": "course",
-        "title": "Design and Build Agentic Systems",
-        "description": "Design reliable agents with clear roles, controlled tools, and safe handoffs.",
-        "url": "https://academy.openai.com/public/courses/design-and-build-agentic-systems-k5uke"
+        "title": "Model Context Protocol: Advanced topics",
+        "description": "Go beyond MCP basics: sampling, notifications, and roots, with interactive walkthroughs of each protocol flow.",
+        "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Retrieval-Augmented Generation"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-build-with-retrieval-augmented-generation-2v6xg",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-subagents",
         "kind": "course",
-        "title": "Build with Retrieval-Augmented Generation",
-        "description": "Build retrieval pipelines and improve answer quality through evaluation.",
-        "url": "https://academy.openai.com/public/courses/build-with-retrieval-augmented-generation-2v6xg"
+        "title": "Introduction to subagents",
+        "description": "Delegate tasks to Claude Code subagents that work in their own context windows and return focused summaries.",
+        "url": "https://academy.claude.com/courses/introduction-to-subagents",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "AI",
-          "Performance"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-optimize-ai-application-performance-1k50h",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-agent-skills",
         "kind": "course",
-        "title": "Optimize AI Application Performance",
-        "description": "Balance quality, latency, reliability, throughput, and cost using production evidence.",
-        "url": "https://academy.openai.com/public/courses/optimize-ai-application-performance-1k50h"
+        "title": "Introduction to agent skills",
+        "description": "Teach Claude Code your standards once with skills, so it applies them consistently.",
+        "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-get-started-with-codex-jkhsq",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-native-sdlc-playbook",
         "kind": "course",
-        "title": "Get Started with Codex",
-        "description": "Scope repository tasks, verify code changes, and provide clear review evidence.",
-        "url": "https://academy.openai.com/public/courses/get-started-with-codex-jkhsq"
+        "title": "The AI-native SDLC playbook",
+        "description": "Bring Claude into each stage of your organization's software development lifecycle, so reviews and approvals can keep up with AI-written code.",
+        "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-extend-codex-workflows-4e61p",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-deploying-claude-enterprise-with-confidence",
         "kind": "course",
-        "title": "Extend Codex Workflows",
-        "description": "Turn effective Codex habits into reusable, well-governed team workflows.",
-        "url": "https://academy.openai.com/public/courses/extend-codex-workflows-4e61p"
+        "title": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+        "description": "Make the five decisions that shape how Claude works for your organization — Structure & Identity, Access, Governance, Spend, Visibility — and record them in the rollout plan you keep.",
+        "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+        "price": null
       },
       {
-        "provider": "OpenAI",
+        "provider": "Anthropic",
         "categories": [
           "AI & Agents"
         ],
         "eligibility": "public",
-        "topics": [
-          "Codex"
-        ],
-        "source": "openai-academy",
-        "price": null,
-        "id": "openai-scale-codex-across-teams-and-systems-jr83a",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-framework-foundations",
         "kind": "course",
-        "title": "Scale Codex Across Governed Teams and Systems",
-        "description": "Coordinate parallel Codex workstreams and integrate their outputs safely.",
-        "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a"
+        "title": "AI Fluency: Framework and foundations",
+        "description": "Learn to collaborate with AI effectively, efficiently, ethically, and safely using the 4D framework: Delegation, Description, Discernment, and Diligence.",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-capabilities-and-limitations",
+        "kind": "course",
+        "title": "AI capabilities and limitations",
+        "description": "Build an accurate mental model of what large language models can and cannot do: next-token prediction, knowledge, working memory, steerability, and context limits.",
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-building-effective-human-agent-teams",
+        "kind": "course",
+        "title": "Building effective human-agent teams (beta)",
+        "description": "Explore the benefits of moving from single-player to multiplayer AI and learn how to prepare your team for the shift.",
+        "url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-scientists",
+        "kind": "course",
+        "title": "AI Fluency for Scientists (beta)",
+        "description": "A structured program that teaches you how to approach your work in an AI-fluent way.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-scientists",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-builders",
+        "kind": "course",
+        "title": "AI Fluency for builders",
+        "description": "This course empowers builders to develop AI fluency — increasing impact and efficiency while staying true to what it means to own the full arc from problem to shipped solution.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-builders",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-creative-work",
+        "kind": "course",
+        "title": "AI Fluency for creative work",
+        "description": "This course empowers creative professionals to develop AI fluency, making intentional, analysis-driven decisions about AI use in their creative practice while protecting what makes their work theirs.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-educators",
+        "kind": "course",
+        "title": "AI Fluency for educators",
+        "description": "Helps faculty, instructional designers, and education leaders apply the 4D AI Fluency framework to course design, learning materials, and teaching practice.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-educators",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-k-12-educators",
+        "kind": "course",
+        "title": "AI Fluency for pK–12 educators",
+        "description": "Helps pK-12 educators build practical AI fluency through the 4D Framework, supporting student learning while staying true to their mission and values. Created in partnership with Teach For America.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-pk-12-train-the-trainer",
+        "kind": "course",
+        "title": "AI Fluency for pK-12 Train the Trainer",
+        "description": "This course empowers pK–12 educators to lead AI fluency training for their colleagues — equipping them with a ready-to-run workshop kit grounded in the 4D Framework, while staying true to educators' mission and values.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-teaching-ai-fluency",
+        "kind": "course",
+        "title": "Teaching AI Fluency",
+        "description": "Equips academic faculty and instructional designers to teach and assess AI fluency in instructor-led settings. Builds on the 4D AI Fluency Framework with strategies for assessment, assignment design, and discipline-specific application.",
+        "url": "https://academy.claude.com/courses/teaching-ai-fluency",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-nonprofits",
+        "kind": "course",
+        "title": "AI Fluency for nonprofits",
+        "description": "Build practical AI collaboration skills for nonprofit work using the 4D Framework: Delegation, Description, Discernment, and Diligence. Covers research, writing, data analysis, and organization-wide AI adoption while staying true to your mission and values.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-small-businesses",
+        "kind": "course",
+        "title": "AI Fluency for small businesses",
+        "description": "Helps small business owners and staff build practical AI collaboration skills using the 4D Framework: Delegation, Description, Discernment, and Diligence.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-ai-fluency-for-students",
+        "kind": "course",
+        "title": "AI Fluency for students",
+        "description": "Helps students build AI fluency skills for learning, career planning, and academic success through responsible AI collaboration. Applies the 4D framework (delegation, description, discernment, diligence) to student life.",
+        "url": "https://academy.claude.com/courses/ai-fluency-for-students",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-building-with-the-claude-api",
+        "kind": "course",
+        "title": "Building with the Claude API",
+        "description": "The full spectrum of working with Anthropic models using the Claude API: prompting, tool use, RAG, agents, MCP, and production patterns.",
+        "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-tool-use-with-the-messages-api",
+        "kind": "course",
+        "title": "Tool use with the Messages API",
+        "description": "Take tool use that already works and make it reliable, responsive, and cheaper to run, then add the tools Anthropic provides.",
+        "url": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-give-claude-the-right-context",
+        "kind": "course",
+        "title": "Give Claude the right context",
+        "description": "Use the Messages API to put files, documents, and retrieved passages in front of Claude, see what they cost, and keep a long-running agent inside its context window.",
+        "url": "https://academy.claude.com/courses/give-claude-the-right-context",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-introduction-to-evals",
+        "kind": "course",
+        "title": "Introduction to evals",
+        "description": "Build a small eval on your own data to choose a Claude model and prompt from evidence.",
+        "url": "https://academy.claude.com/courses/introduction-to-evals",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-with-amazon-bedrock",
+        "kind": "course",
+        "title": "Claude with Amazon Bedrock",
+        "description": "Integrating and deploying Claude through Amazon Bedrock: API implementation, tool use, RAG pipelines, agents, and production-ready applications on AWS.",
+        "url": "https://academy.claude.com/courses/claude-with-amazon-bedrock",
+        "price": null
+      },
+      {
+        "provider": "Anthropic",
+        "categories": [
+          "AI & Agents"
+        ],
+        "eligibility": "public",
+        "topics": [],
+        "source": "anthropic-academy",
+        "platform": "Claude Academy",
+        "id": "anthropic-claude-with-google-cloud-s-vertex-ai",
+        "kind": "course",
+        "title": "Claude on Google Cloud",
+        "description": "Working with Anthropic models through Google Cloud's Agent Platform: setup, prompting, tool use, RAG, agents, and production deployment patterns.",
+        "url": "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai",
+        "price": null
       }
     ],
     "vercel-academy": [
@@ -706,10 +963,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-ai-infrastructure-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional AI Infrastructure",
+        "title": "AI Infrastructure",
         "description": "Verify the ability to deploy, configure, and validate advanced NVIDIA AI infrastructure.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional"
       },
@@ -721,10 +977,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-ai-operations-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional AI Operations",
+        "title": "AI Operations",
         "description": "Demonstrate the skills needed to monitor, troubleshoot, and optimize NVIDIA AI infrastructure.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-operations-professional"
       },
@@ -736,10 +991,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-ai-networking-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional AI Networking",
+        "title": "AI Networking",
         "description": "Showcase the ability to deploy and configure environments that leverage NVIDIA’s advanced networking technologies.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-networking-professional"
       },
@@ -751,10 +1005,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-ai-rack-and-interconnect-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional AI Rack and Interconnect",
+        "title": "AI Rack and Interconnect",
         "description": "Validate the skills to safely install, cable, and connect NVIDIA AI infrastructure.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-rack-and-interconnect-professional"
       },
@@ -766,10 +1019,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-ai-infrastructure-operations-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate AI Infrastructure and Operations",
+        "title": "AI Infrastructure and Operations",
         "description": "Validate a candidate’s knowledge of foundational concepts of AI computing related to infrastructure and operations.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate"
       },
@@ -781,10 +1033,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-ai-power-and-cooling-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate AI Power and Cooling",
+        "title": "AI Power and Cooling",
         "description": "Validate a candidate’s foundational knowledge of the power, cooling, and mechanical systems behind AI data centers and factories, with a focus on safe, effective cross-trade coordination.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-power-and-cooling-associate"
       },
@@ -797,10 +1048,9 @@
         "topics": [],
         "source": "nvidia-certification",
         "role": "Data",
-        "level": "Advanced",
         "id": "nvidia-accelerated-data-science-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional Accelerated Data Science",
+        "title": "Accelerated Data Science",
         "description": "Demonstrate proficiency in leveraging GPU-accelerated tools and libraries for data science workflows.",
         "url": "https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-professional"
       },
@@ -813,10 +1063,9 @@
         "topics": [],
         "source": "nvidia-certification",
         "role": "Data",
-        "level": "Entry",
         "id": "nvidia-accelerated-data-science-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate Accelerated Data Science",
+        "title": "Accelerated Data Science",
         "description": "Verify a candidate’s understanding of GPU-accelerated data science concepts for preparing data, developing models, and managing end-to-end workflows.",
         "url": "https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-associate"
       },
@@ -828,10 +1077,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-generative-ai-llm-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional Generative AI LLMs",
+        "title": "Generative AI LLMs",
         "description": "Certify the ability to design, train, and optimize LLMs, leveraging advanced distributed training and fine-tuning strategies to deliver high-performance AI solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional"
       },
@@ -843,10 +1091,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-agentic-ai-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional Agentic AI",
+        "title": "Agentic AI",
         "description": "Demonstrate the ability to build and govern advanced agentic AI solutions with multi-agent interaction, scalability, and ethical safeguards.",
         "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional"
       },
@@ -858,10 +1105,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-generative-ai-llm-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate Generative AI LLM",
+        "title": "Generative AI LLM",
         "description": "Verify foundational knowledge for developing, integrating, and maintaining AI-driven applications using generative AI and LLMs with NVIDIA solutions.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate"
       },
@@ -873,10 +1119,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-generative-ai-multimodal-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate Generative AI Multimodal",
+        "title": "Generative AI Multimodal",
         "description": "Validates the foundational skills needed to design, implement, and manage AI systems that synthesize and interpret data across text, image, and audio modalities.",
         "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate"
       },
@@ -888,10 +1133,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-ai-model-application-development-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate AI Model and Application Development",
+        "title": "AI Model and Application Development",
         "description": "Validates foundational skills in building, customizing, deploying, and evaluating AI models and applications on NVIDIA’s platform, including retrieval pipelines, inference optimization, and agentic systems.",
         "url": "https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate"
       },
@@ -903,10 +1147,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Advanced",
         "id": "nvidia-openusd-development-professional",
         "kind": "certification",
-        "title": "NVIDIA-Certified Professional OpenUSD Development",
+        "title": "OpenUSD Development",
         "description": "Verify a candidate’s ability to build, maintain, and optimize 3D content creation pipelines using OpenUSD.",
         "url": "https://www.nvidia.com/en-us/learn/certification/openusd-development-professional"
       },
@@ -918,10 +1161,9 @@
         "eligibility": "public",
         "topics": [],
         "source": "nvidia-certification",
-        "level": "Entry",
         "id": "nvidia-openusd-foundations-workflows-associate",
         "kind": "certification",
-        "title": "NVIDIA-Certified Associate OpenUSD Foundations and Workflow",
+        "title": "OpenUSD Foundations and Workflow",
         "description": "Validates a candidate's understanding of OpenUSD concepts and their ability to apply that knowledge to workflow design and pipeline planning.",
         "url": "https://www.nvidia.com/en-us/learn/certification/openusd-foundations-workflows-associate"
       }

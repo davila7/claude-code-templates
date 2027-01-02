@@ -37,18 +37,15 @@
     },
     {
       "id": "anthropic-academy",
-      "type": "firecrawl",
-      "label": "Anthropic Academy",
-      "url": "https://anthropic.skilljar.com/",
+      "type": "claude-academy",
+      "label": "Claude Academy",
+      "replacesLabel": "Anthropic Academy",
+      "url": "https://academy.claude.com/courses",
       "provider": "Anthropic",
-      "platform": "Skilljar",
-      "kind": "course",
-      "price": null,
+      "platform": "Claude Academy",
       "categories": [
         "AI & Agents"
-      ],
-      "urlPattern": "^https://anthropic\\.skilljar\\.com/[a-z0-9-]+/?$",
-      "prompt": "List every course in this catalog with its absolute URL. Skip certification exams and anything that is not a course page."
+      ]
     },
     {
       "id": "cursor-learn",
