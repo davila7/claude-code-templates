@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "appopportunity": {
+      "description": "Check an app idea against the App Store, and find abandoned apps, weak rivals and open niches. Read-only tools. Free, no sign-in, no key. Docs: https://appopportunity.com/connect",
+      "type": "http",
+      "url": "https://appopportunity.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "appopportunity": [
+      {
+        "name": "check_app_idea",
+        "title": "Check an app idea",
+        "description": "Shows how strong the competition for an app idea is in the App Store: open, mixed or crowded, with the counts behind it and the strongest apps.",
+        "readOnly": true
+      },
+      {
+        "name": "find_opportunities",
+        "title": "Find app ideas",
+        "description": "Returns the free top rows of one of six ranked lists, such as abandoned apps, popular apps with mostly bad reviews, and searches with little competition.",
+        "readOnly": true
+      },
+      {
+        "name": "get_opportunity",
+        "title": "Look at one opportunity",
+        "description": "Returns the facts about one app, search term or website from the lists, such as its last update and what its low reviews complain about.",
+        "readOnly": true
+      },
+      {
+        "name": "get_weekly_issue",
+        "title": "This week's app opportunities",
+        "description": "Returns a weekly issue: apps that just passed 12 months without an update, one niche with little competition and one real complaint about a popular app.",
+        "readOnly": true
+      },
+      {
+        "name": "find_build_plans",
+        "title": "Find build plans",
+        "description": "Returns written build plans for apps one person could build, each with a verdict, the reason, the estimated weeks and whether its brief is open in full.",
+        "readOnly": true
+      },
+      {
+        "name": "get_build_plan",
+        "title": "Read a build plan",
+        "description": "Returns one build plan: what users of today's apps complain about and what the first version does. Plans that are open in full include the brief for a coding assistant.",
+        "readOnly": true
+      }
+    ]
+  }
+}
