@@ -102,7 +102,7 @@ describe('removed commands', () => {
       for (const { flag } of REMOVED_COMMANDS) {
         expect(result.stdout).not.toMatch(new RegExp(`${flag}\\b`));
       }
-      for (const flag of ['--analytics', '--chats', '--health-check', '--agent', '--mod', '--loop', '--prompt']) {
+      for (const flag of ['--analytics', '--health-check', '--agent', '--mod', '--loop', '--prompt']) {
         expect(result.stdout).toContain(flag);
       }
     });

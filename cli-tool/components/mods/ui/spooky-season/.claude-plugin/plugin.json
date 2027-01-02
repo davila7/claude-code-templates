@@ -1,7 +1,7 @@
 {
   "name": "spooky-season",
   "version": "0.1.0",
-  "description": "Halloween band above the prompt (a row of dripping blood and a pumpkin) and haunted end-of-turn words (Haunted for 4s). /halloween on|off. Pairs with the halloween-theme and halloween-spinner settings.",
+  "description": "Halloween band above the prompt (a row of dripping blood and a pumpkin) and haunted end-of-turn words (Haunted for 4s). /halloween on|off. Pairs with the halloween-spinner setting.",
   "author": {
     "name": "claude-code-templates",
     "url": "https://www.aitmpl.com"

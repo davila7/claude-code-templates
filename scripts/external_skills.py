@@ -493,6 +493,11 @@ def marketplace_entry(plugin_dir: Path) -> dict:
 def build_marketplace(dirs: list[Path] | None = None) -> dict:
     """The aitmpl marketplace.json: one entry per catalog plugin, sorted by name."""
     entries = [marketplace_entry(d) for d in (plugin_dirs() if dirs is None else dirs)]
+    # A plugin installs as name@aitmpl, so two entries sharing a name leave open which one that is.
+    names = [e["name"].lower() for e in entries]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        raise ManifestError(f"plugin names used more than once: {', '.join(dupes)}")
     return {
         "name": MARKETPLACE_NAME,
         "owner": {"name": "aitmpl.com", "url": "https://www.aitmpl.com"},

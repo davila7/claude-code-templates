@@ -106,6 +106,14 @@ class ToV1Test(unittest.TestCase):
         with self.assertRaises(ValueError):
             v1.build_components(data)
 
+    def test_ids_differing_only_in_case_raise(self):
+        data = index()
+        twin = copy.deepcopy(data['agents'][0])
+        twin['path'] = twin['path'].title().replace('.Md', '.md')
+        data['agents'].append(twin)
+        with self.assertRaises(ValueError):
+            v1.build_components(data)
+
     def test_missing_content_file_gives_null_url(self):
         c = v1.build_components(index(), content_exists=lambda t, slug: t != 'agents')
         by_id = {x['id']: x for x in c}

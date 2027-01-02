@@ -18,12 +18,12 @@ const REMOVED_COMMANDS = [
   { flag: '--mcp-stats', use: `Run /mcp inside Claude Code, or install the stack viewer mod: ${STACK_VIEWER}.` },
   { flag: '--mcps-stats', use: `Run /mcp inside Claude Code, or install the stack viewer mod: ${STACK_VIEWER}.` },
   { flag: '--agents', use: 'Run npx claude-code-templates@latest --analytics: it is the same dashboard.' },
-  { flag: '--chats-mobile', use: 'Run npx claude-code-templates@latest --chats.' },
+  { flag: '--chats-mobile', use: 'Use /resume inside Claude Code to browse and reopen your conversations.' },
   { flag: '--teams' },
   { flag: '--2025' },
   // No "still need it" line: 1.30.0 would publish the conversation history
   // on an unauthenticated public URL, which is why --tunnel was removed.
-  { flag: '--tunnel', noFallback: true, use: 'The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: ssh -L 3333:localhost:3333 <host> (9876 for --chats).' },
+  { flag: '--tunnel', noFallback: true, use: 'The dashboards now listen on 127.0.0.1 only. To reach one from another machine, forward the port over SSH: ssh -L 3333:localhost:3333 <host> ' },
   { flag: '--studio' },
   { flag: '--sandbox', takesValue: true, use: 'Use --try to run agents, skills and commands in a Claude Managed Agents cloud sandbox: https://docs.aitmpl.com/guides/try-in-the-cloud' },
   // Options of --sandbox: reported on their own only when --sandbox is absent.
@@ -34,7 +34,9 @@ const REMOVED_COMMANDS = [
   { flag: '--list-agents', use: 'Global agents created with earlier versions are in ~/.claude-code-templates/agents/ and keep working.' },
   { flag: '--remove-agent', takesValue: true, use: 'To delete a global agent by hand, remove ~/.claude-code-templates/bin/<name> (or /usr/local/bin/<name>) and ~/.claude-code-templates/agents/<name>.md.' },
   { flag: '--update-agent', takesValue: true, use: 'Global agents created with earlier versions keep working as they are. For the latest version, install the agent into Claude Code: npx claude-code-templates@latest --agent <category/name>.' },
-  { flag: '--clone-session', takesValue: true }
+  { flag: '--clone-session', takesValue: true },
+  // Removed later than the rest: each entry may carry its own removedIn.
+  { flag: '--chats', removedIn: '1.35.3', noFallback: true, use: 'Use /resume inside Claude Code to browse and reopen your conversations.' }
 ];
 
 function attributeName(flag) {
@@ -51,7 +53,7 @@ function attributeName(flag) {
 function registerRemovedOptions(program, Option) {
   for (const entry of REMOVED_COMMANDS) {
     const spec = entry.takesValue ? `${entry.flag} [value]` : entry.flag;
-    program.addOption(new Option(spec, `removed in ${REMOVED_IN}`).hideHelp());
+    program.addOption(new Option(spec, `removed in ${entry.removedIn || REMOVED_IN}`).hideHelp());
   }
 }
 
@@ -77,7 +79,7 @@ function findRemovedCommands(options = {}) {
  */
 async function reportRemovedCommands(removed, { log = console.error } = {}) {
   for (const entry of removed) {
-    log(chalk.red(`✖ ${entry.flag} was removed in ${REMOVED_IN}.`) + (entry.use ? ` ${entry.use}` : ''));
+    log(chalk.red(`✖ ${entry.flag} was removed in ${entry.removedIn || REMOVED_IN}.`) + (entry.use ? ` ${entry.use}` : ''));
     if (!entry.noFallback) {
       log(chalk.gray(`  Still need it? npx claude-code-templates@${LAST_VERSION_WITH_THEM} ${entry.flag}${entry.takesValue ? ' <value>' : ''}`));
     }

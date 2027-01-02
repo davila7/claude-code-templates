@@ -40,6 +40,11 @@ test('officialSet installs the most installed official components with one flag 
   assert.ok(set.command.startsWith('npx claude-code-templates@latest --skill cat/s9,cat/s8'));
 });
 
+test('officialSet leaves out members whose path is not safe to paste in a shell', () => {
+  const set = officialSet([...detail.members, member('kit', 'plugins', 9999, true, { path: 'kit;id;/kit' })]);
+  assert.equal(set?.command, 'npx claude-code-templates@latest --mcp cat/a --skill cat/b');
+});
+
 test('signal labels', () => {
   assert.equal(signalLabel('upstream https://github.com/getsentry/skills'), 'github.com/getsentry/skills');
   assert.equal(signalLabel('author supabase'), 'author: supabase');

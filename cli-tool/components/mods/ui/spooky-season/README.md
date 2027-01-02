@@ -12,16 +12,15 @@ open game board still shows.
 ## The full Halloween look
 
 A mod can redraw a few spots of Claude Code, but not its colors. The
-complete look is three components, each usable alone:
+complete look is two components, each usable alone:
 
 | Component | What it changes | Where |
 | --- | --- | --- |
-| `--setting appearance/halloween-theme` | Colors: orange logo and accents, blood-red prompt border, bone text, purple plan mode | Terminal |
 | `--setting appearance/halloween-spinner` | Spinner words: Conjuring, Brewing, Haunting… | Terminal (Desktop untested) |
 | `--mod ui/spooky-season` (this) | Dripping band above the prompt, haunted end-of-turn words, `/halloween` | Terminal; the band also draws in Desktop |
 
 ```sh
-npx claude-code-templates@latest --setting appearance/halloween-theme,appearance/halloween-spinner --mod ui/spooky-season
+npx claude-code-templates@latest --setting appearance/halloween-spinner --mod ui/spooky-season
 ```
 
 Claude Code reads custom themes only from `~/.claude/themes/`, so the theme
