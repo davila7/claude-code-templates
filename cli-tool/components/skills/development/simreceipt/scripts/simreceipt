@@ -1,0 +1,32 @@
+#!/bin/bash
+# simreceipt launcher: compiles simreceipt.swift once (cached by content hash), then runs it.
+# Needs Xcode or the Command Line Tools (swiftc, xcrun simctl). No other dependencies.
+set -euo pipefail
+
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ "$src" != /* ]] && src="$dir/$src"
+done
+here="$(cd -P "$(dirname "$src")" && pwd)"
+swift_src="$here/simreceipt.swift"
+
+hash="$( { shasum -a 256 "$swift_src" | cut -d' ' -f1; uname -m; xcrun swiftc --version 2>&1; } | shasum -a 256 | cut -c1-16)"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/simreceipt"
+bin="$cache/simreceipt-$hash"
+
+if [ ! -x "$bin" ]; then
+  mkdir -p "$cache"
+  echo "simreceipt: compiling (first run only)…" >&2
+  tmp="$bin.tmp.$$"
+  if ! xcrun swiftc -O -suppress-warnings "$swift_src" -o "$tmp" >&2; then
+    rm -f "$tmp"
+    echo "simreceipt: swiftc failed; falling back to the interpreter." >&2
+    exec xcrun swift "$swift_src" "$@"
+  fi
+  mv -f "$tmp" "$bin"
+  find "$cache" -name 'simreceipt-*' ! -name '*.tmp.*' ! -name "simreceipt-$hash" -delete 2>/dev/null || true
+fi
+
+exec "$bin" "$@"
