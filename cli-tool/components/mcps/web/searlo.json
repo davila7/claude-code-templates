@@ -1,0 +1,106 @@
+{
+  "mcpServers": {
+    "searlo": {
+      "description": "Searlo MCP Server - Live web, news, maps, image and shopping search for a chosen country, scholar search, and answers from ChatGPT, Gemini and Copilot with the sites they cite, as compact text or JSON. Remote server hosted by Searlo (searlo.tech); nothing runs locally, and queries go to api.searlo.tech. Requires a Searlo account: a paid service, and new accounts get free credits without a card. Create a key at https://dashboard.searlo.tech and set it as the SEARLO_API_KEY environment variable before connecting. Docs: https://searlo.tech/docs/mcp-server",
+      "type": "http",
+      "url": "https://api.searlo.tech/api/v1/mcp",
+      "headers": {
+        "X-API-Key": "${SEARLO_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "searlo": [
+      {
+        "name": "web_search",
+        "title": "Search the web",
+        "description": "Returns web results for a chosen country and language: position, title, site, link and snippet."
+      },
+      {
+        "name": "news_search",
+        "title": "Search news",
+        "description": "Returns recent news articles with publisher, date, link and snippet, and takes a recency filter."
+      },
+      {
+        "name": "maps_search",
+        "title": "Search places",
+        "description": "Finds local businesses and places with rating, review count, address, phone, website and coordinates."
+      },
+      {
+        "name": "image_search",
+        "title": "Search images",
+        "description": "Returns images with their URL, thumbnail, size, format and source page."
+      },
+      {
+        "name": "shopping_search",
+        "title": "Search products",
+        "description": "Returns product listings with title, price, merchant, rating and link."
+      },
+      {
+        "name": "scholar_search",
+        "title": "Search papers",
+        "description": "Returns academic papers with authors, venue, year and citation count."
+      },
+      {
+        "name": "ai_answer",
+        "title": "Ask an AI assistant",
+        "description": "Asks ChatGPT, Copilot or Gemini one question and returns the answer with the sites it cites."
+      },
+      {
+        "name": "scrape",
+        "title": "Read a web page",
+        "description": "Reads one web page and returns it as Markdown, text or HTML, with its status code and metadata."
+      },
+      {
+        "name": "site_map",
+        "title": "List the URLs of a site",
+        "description": "Lists the URLs a site publishes, from its robots.txt and sitemaps first."
+      },
+      {
+        "name": "search_and_scrape",
+        "title": "Search and read pages",
+        "description": "Searches the web and returns the results, with the Markdown of the pages it could open at that moment. Some links of a fresh search open only a few minutes later."
+      },
+      {
+        "name": "agent_search",
+        "title": "Search and read a few pages",
+        "description": "Searches the web and returns up to five results, with the Markdown of the pages it could open at that moment, sized for an agent context."
+      },
+      {
+        "name": "verify_email",
+        "title": "Check an email address",
+        "description": "Checks whether an email address can receive mail, and returns the verdict, the reason and a score."
+      },
+      {
+        "name": "check_balance",
+        "title": "Credit balance",
+        "description": "Shows the credits left in the connected account."
+      },
+      {
+        "name": "get_usage_stats",
+        "title": "Credit usage",
+        "description": "Shows how many credits the account used in a period."
+      },
+      {
+        "name": "get_search_history",
+        "title": "Past searches",
+        "description": "Lists past searches of the account with type, time and credits."
+      },
+      {
+        "name": "get_search_stats",
+        "title": "Search statistics",
+        "description": "Shows the search timeline, top queries and types of the account."
+      },
+      {
+        "name": "get_transaction_history",
+        "title": "Credit transactions",
+        "description": "Lists credit transactions with amount, type and time."
+      },
+      {
+        "name": "list_api_keys",
+        "title": "API keys",
+        "description": "Lists the API keys of the account with name, masked preview and status."
+      }
+    ]
+  }
+}
