@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "lxmone": {
+      "description": "lxmone.xyz remote MCP server (Streamable HTTP) for pay-as-you-go AI video, image, and audio generation billed in USD. Three read-only discovery tools (list_multimodal_models, get_model_pricing, recommend_video_workflow) require no account or API key and return live model availability, capabilities, and USD pricing across video, image, audio, and LLM families. Six generation and task-polling tools (generate_video, get_video_task, generate_image, generate_audio, get_audio_task, generate_music) use the optional LXMONE_API_KEY environment variable sent only to lxmone.xyz in the Authorization header; leave LXMONE_API_KEY unset to use the zero-auth catalog and pricing tools. Requests run remotely on lxmone.xyz without reading local files on your machine; billable generation calls spend prepaid account credit per request. Docs: https://lxmone.xyz/pricing | Repo: https://github.com/wyun100/lxmone-mcp-server",
+      "type": "http",
+      "url": "https://lxmone.xyz/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LXMONE_API_KEY:-}"
+      }
+    }
+  },
+  "mcpTools": {
+    "lxmone": [
+      {
+        "name": "list_multimodal_models",
+        "title": "List Live Multimodal Models",
+        "description": "List currently online AI video, image, audio, and LLM model IDs and technical capabilities (resolutions, duration ranges, and protocols) from lxmone.xyz. Requires no API key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_model_pricing",
+        "title": "Get Live USD Model Pricing",
+        "description": "Retrieve live pay-as-you-go USD pricing (per-second, flat per-clip, per-image, or per-1M tokens) for models on lxmone.xyz, including seedance-2.6-flash, seedance2.5-720s, wan3.0-video, minimax-h3-8s, kling-4.5-preview, pixverse-v7, happywan, seedream-5.5, and gpt-image-2.6. Requires no API key.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_video",
+        "title": "Generate AI Video Task",
+        "description": "Submit a billable asynchronous AI video generation job to lxmone.xyz (such as seedance-2.6-flash, seedance2.5-720s, wan3.0-video, minimax-h3-8s, kling-4.5-preview, pixverse-v7, happywan, or grok-imagine-video-1.5) and return a task ID. Requires LXMONE_API_KEY.",
+        "readOnly": false
+      },
+      {
+        "name": "get_video_task",
+        "title": "Query & Download Video Task",
+        "description": "Poll the status and retrieve the output video URL of an existing lxmone.xyz video task by task_id without re-submitting or double-billing. Requires LXMONE_API_KEY.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_image",
+        "title": "Generate or Edit AI Image",
+        "description": "Generate a new image or perform reference-guided image editing on lxmone.xyz using live models such as gpt-image-2.6, seedream-5.5, nano-banana-3, or Midjourney-v8.2. Billable; requires LXMONE_API_KEY.",
+        "readOnly": false
+      },
+      {
+        "name": "recommend_video_workflow",
+        "title": "Recommend Video Model & Parameters",
+        "description": "Return a deterministic recommendation for an lxmone.xyz video model and parameter preset given a creative goal, reference-image usage, and budget priority. Requires no API key.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_audio",
+        "title": "Generate Speech, Dubbing & TTS",
+        "description": "Synthesize speech, voiceovers, or multimodal dubbing via lxmone.xyz using live audio models (seed-tts-3.0, seed-audio-1.5). Billable; requires LXMONE_API_KEY.",
+        "readOnly": false
+      },
+      {
+        "name": "get_audio_task",
+        "title": "Query & Download Audio Task",
+        "description": "Poll the status and retrieve the audio output of an existing asynchronous lxmone.xyz audio task (seed-tts-3.0 or seed-audio-1.5) by task_id without re-billing. Requires LXMONE_API_KEY.",
+        "readOnly": true
+      },
+      {
+        "name": "generate_music",
+        "title": "Generate Full AI Music Track",
+        "description": "Generate a full-length AI music track synchronously via lxmone.xyz with zero automatic retries to prevent double billing. Billable; requires LXMONE_API_KEY.",
+        "readOnly": false
+      }
+    ]
+  }
+}
