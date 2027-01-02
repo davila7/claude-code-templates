@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "giftback": {
+      "description": "GiftBack remote MCP server (Streamable HTTP, no auth or API key required). 14 tools and 6 guided prompts for universal baby and wedding registries, US wedding cash-fund fee comparison, birthday wishlists, Secret Santa draws, online White Elephant games, and budget-filtered gift discovery. Free ($0 GiftBack fee; payment apps may charge their own credit-card fees). Docs: https://joingiftback.com/ai",
+      "type": "http",
+      "url": "https://joingiftback.com/api/mcp"
+    }
+  }
+}
