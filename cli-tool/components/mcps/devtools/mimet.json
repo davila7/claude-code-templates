@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "mimet": {
+      "description": "Official remote MCP server for mimet, which records how visitors read, hesitate and leave your web pages. Claude can find the section where people drop off, read the timeline of a single visit, compare a page before and after a release, and match the on-page text to a line in your repo. Needs mimet's script tag on your site. Sign in with GitHub at https://mimet.dev, create a project and export its MCP key as MIMET_MCP_KEY. Free plan: 1 project, up to 3,000 sessions a month, 14 days of history; Pro is $29 a month. Docs: https://github.com/capmasa/mimet-public",
+      "type": "http",
+      "url": "https://mimet.dev/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MIMET_MCP_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "mimet": [
+      { "name": "get_setup_info", "description": "Return the tracking tag, the allowed domains and whether data arrived in the last 7 days." },
+      { "name": "list_traffic_sources", "description": "Sessions, conversions and conversion rate by traffic source." },
+      { "name": "list_behavior_groups", "description": "Common behavior patterns on a page, with their share of sessions and conversion rate." },
+      { "name": "get_block_metrics", "description": "How many visitors reach each section of a page, how long it stays visible and where they leave." },
+      { "name": "get_session_story", "description": "What happened in one visit, as a summary or a millisecond timeline." },
+      { "name": "get_longtail_sessions", "description": "Unusual sessions that fall outside the common patterns." },
+      { "name": "compare_periods", "description": "Compare a page before and after a release, with a warning when there are too few sessions." },
+      { "name": "list_user_voices", "description": "Comments visitors sent through the optional feedback widget." },
+      { "name": "list_insights", "description": "Findings already saved for the project." },
+      { "name": "save_insight", "description": "Save a finding to the project." },
+      { "name": "add_allowed_domain", "description": "Allow another domain to send data to the project. This changes live settings." }
+    ]
+  }
+}
