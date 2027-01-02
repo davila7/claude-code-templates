@@ -7,9 +7,10 @@ Sources (all free, no API keys required):
 3. Anthropic Careers - Greenhouse API (jobs mentioning Claude Code)
 4. Company job boards on Greenhouse, Ashby and Lever, listed in
    scripts/jobs_ats_boards.json (public APIs, no keys)
-5. Optional: Firecrawl Search finds more boards with Claude Code postings
-   (only when FIRECRAWL_API_KEY is set; ~24 credits a run). The postings
-   themselves are still read from the free board APIs.
+5. Optional: Firecrawl Search (FIRECRAWL_API_KEY, ~24 credits a run) and Exa
+   (EXA_API_KEY, ~USD 0.19 a run) find more boards with Claude Code postings.
+   Each runs only when its key is set. The postings themselves are still read
+   from the free board APIs.
 
 A job is kept only if its text names Claude Code itself (see
 is_claude_related); a passing mention of "Claude" the model is not enough.
@@ -759,7 +760,7 @@ def collect_ats_boards(boards):
 
 
 # ---------------------------------------------------------------------------
-# Source 5 (optional): Firecrawl Search to discover more company boards
+# Source 5 (optional): Firecrawl Search and Exa to discover more company boards
 # ---------------------------------------------------------------------------
 
 FIRECRAWL_SEARCH_URL = "https://api.firecrawl.dev/v2/search"
@@ -795,6 +796,45 @@ def firecrawl_search(api_key, query, limit):
         print(f"  [warn] Firecrawl search failed ({getattr(e, 'code', e)}): {query}")
         return None
     return (data.get("data") or {}).get("web") or []
+
+
+EXA_SEARCH_URL = "https://api.exa.ai/search"
+# One search per ATS host, without `contents`: only the result URLs are used.
+# USD 7 per 1,000 searches (10 results each) + USD 1 per 1,000 extra results,
+# so 4 searches x 50 results = ~USD 0.19 a run (~USD 70 a year on the daily cron).
+EXA_HOSTS = ["jobs.ashbyhq.com", "job-boards.greenhouse.io", "boards.greenhouse.io", "jobs.lever.co"]
+EXA_RESULTS = 50
+EXA_QUERY = "recent job posting that asks for experience with Claude Code"
+EXA_OBJECTIVE = (
+    "Find companies hiring people who use Claude Code, to add their job boards to a public list. "
+    "Rank first open job postings whose text names Claude Code, from as many different companies as possible. "
+    "Exclude Anthropic's own postings and postings that only mention Claude the model. "
+    "Only the URL of each posting is needed."
+)
+
+
+def exa_search(api_key, host):
+    """Results of one Exa search on `host`, or None when the call fails
+    (bad key, no credits left = HTTP 402, network)."""
+    req = Request(
+        EXA_SEARCH_URL,
+        data=json.dumps({
+            "query": EXA_QUERY,
+            "type": "auto",
+            "objective": EXA_OBJECTIVE,
+            "includeDomains": [host],
+            "numResults": EXA_RESULTS,
+        }).encode(),
+        headers={"x-api-key": api_key, "Content-Type": "application/json",
+                 "User-Agent": "claude-code-templates/1.0"},
+    )
+    try:
+        with urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        print(f"  [warn] Exa search failed ({getattr(e, 'code', e)}): {host}")
+        return None
+    return data.get("results") or []
 
 
 def board_from_url(url):
@@ -841,15 +881,35 @@ def discover_with_firecrawl(skip):
     return list(found.values())
 
 
+def discover_with_exa(skip):
+    """(ats, slug) pairs of boards Exa finds, minus `skip`."""
+    api_key = os.environ.get("EXA_API_KEY", "").strip()
+    if not api_key:
+        print("  Exa discovery skipped (EXA_API_KEY not set)")
+        return []
+    found = {}
+    for host in EXA_HOSTS:
+        results = exa_search(api_key, host)
+        if results is None:
+            break  # a 402 or bad key fails every later search too
+        for result in results:
+            board = board_from_url(result.get("url"))
+            if board and (board[0], board[1].lower()) not in skip:
+                found.setdefault((board[0], board[1].lower()), board)
+    print(f"  Exa found {len(found)} boards not listed yet")
+    return list(found.values())
+
+
 def collect_discovered_boards(listed_boards, excluded):
-    """Scan boards found by Firecrawl Search, now or on earlier runs.
+    """Scan boards found by Firecrawl Search or Exa, now or on earlier runs.
 
     Discovered boards are kept in DISCOVERED_BOARDS_PATH (committed by the
-    daily workflow), so a run without FIRECRAWL_API_KEY or without credits
-    still scans them through the free board APIs. A board drops out after
-    DISCOVERED_TTL_DAYS without a Claude Code posting.
+    daily workflow), so a run without API keys or credits still scans them
+    through the free board APIs. A board drops out after DISCOVERED_TTL_DAYS
+    without a Claude Code posting. Exa matches by meaning, not by the exact
+    phrase, so a board only Exa found is saved only if it has a posting today.
     """
-    print("[5/5] Scanning boards discovered with Firecrawl Search...")
+    print("[5/5] Scanning boards discovered with Firecrawl Search and Exa...")
     skip = {(b["ats"], b["slug"].lower()) for b in listed_boards} | excluded
     skip.add(("greenhouse", "anthropic"))
 
@@ -859,7 +919,11 @@ def collect_discovered_boards(listed_boards, excluded):
         if b.get("company"):
             b["company"] = unquote(b["company"])
     today = datetime.now(timezone.utc).date().isoformat()
-    for ats, slug in discover_with_firecrawl(skip | set(saved)):
+    found = discover_with_firecrawl(skip | set(saved))
+    by_phrase = {(ats, slug.lower()) for ats, slug in found}
+    found_by_exa = discover_with_exa(skip | set(saved) | by_phrase)
+    unconfirmed = {(ats, slug.lower()) for ats, slug in found_by_exa}
+    for ats, slug in found + found_by_exa:
         saved[(ats, slug.lower())] = {
             "ats": ats, "slug": slug,
             "company": "" if ats == "greenhouse" else slug_title(slug),
@@ -871,6 +935,8 @@ def collect_discovered_boards(listed_boards, excluded):
     cutoff = (datetime.now(timezone.utc).date() - timedelta(days=DISCOVERED_TTL_DAYS)).isoformat()
     with ThreadPoolExecutor(max_workers=8) as executor:
         for board, posts in zip(boards, executor.map(scan_board, boards)):
+            if not posts and (board["ats"], board["slug"].lower()) in unconfirmed:
+                continue
             if posts:
                 board["lastHit"] = today
                 if not board.get("company"):
@@ -885,7 +951,7 @@ def collect_discovered_boards(listed_boards, excluded):
     try:
         with open(DISCOVERED_BOARDS_PATH, "w", encoding="utf-8") as f:
             json.dump({"_comment": "Generated by scripts/generate_claude_jobs.py: job boards found with "
-                       "Firecrawl Search. Move a board to scripts/jobs_ats_boards.json to keep it for good, "
+                       "Firecrawl Search or Exa. Move a board to scripts/jobs_ats_boards.json to keep it for good, "
                        "or add it to `exclude` there to drop it.", "boards": kept}, f, indent=2, ensure_ascii=False)
     except OSError as e:
         print(f"  [warn] Could not write {DISCOVERED_BOARDS_PATH}: {e}")
