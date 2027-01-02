@@ -1,0 +1,256 @@
+{
+  "mcpServers": {
+    "form4api": {
+      "description": "Form4API remote MCP server for SEC insider trading data: Form 4 transactions with amendments reconciled and a 10b5-1 plan flag on every trade, Form 144 sale notices, institutional 13F holdings, 13D/13G stakes and U.S. House STOCK Act trades. 40 read-only tools. Nothing runs locally; requests go to mcp.form4api.com with your API key. 25 of the 40 tools work with a free key (500 requests/day, no card); the rest need a paid plan. Create a key at https://www.form4api.com and set it as the FORM4API_KEY environment variable before connecting. Data only, not investment advice. Docs: https://github.com/theodor90/form4api-mcp",
+      "type": "http",
+      "url": "https://mcp.form4api.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FORM4API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "form4api": [
+      {
+        "name": "get_transactions",
+        "title": "Search insider transactions",
+        "description": "Search Form 4 insider transactions by ticker, insider, date range, transaction code, role and trade size. Each row carries the 10b5-1 plan flag.",
+        "readOnly": true
+      },
+      {
+        "name": "get_recent_filings",
+        "title": "Latest Form 4 filings",
+        "description": "The newest Form 4 filings, most recent first, optionally for one ticker.",
+        "readOnly": true
+      },
+      {
+        "name": "get_filing",
+        "title": "Look up a filing",
+        "description": "One Form 4 filing by its SEC accession number.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_profile",
+        "title": "Insider profile",
+        "description": "Name, titles and director, officer or 10% owner flags for one insider by CIK.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_transactions",
+        "title": "Trades by one insider",
+        "description": "All Form 4 transactions filed by one insider, with filters for ticker, code, dates and 10b5-1 plans.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_overview",
+        "title": "Company overview",
+        "description": "Company name, CIK, industry, website, filing count and active insider count for one ticker.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_insiders",
+        "title": "Company insider roster",
+        "description": "Everyone who has filed a Form 4 for a ticker, with titles, roles and transaction counts.",
+        "readOnly": true
+      },
+      {
+        "name": "get_signals",
+        "title": "Insider cluster signals",
+        "description": "Cluster buy and sell signals: several insiders at one company trading in the same direction, 10b5-1 plan trades excluded. The free plan returns a one-signal preview, the full feed needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_form144",
+        "title": "Form 144 sale notices",
+        "description": "Form 144 notices of proposed insider sales, by ticker, insider name or date. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_holdings",
+        "title": "Institutional 13F holdings",
+        "description": "Institutional 13F-HR positions by ticker, CUSIP, manager, quarter or minimum value. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_managers",
+        "title": "Institutional managers",
+        "description": "Institutional managers with their latest 13F-HR filing date and reported assets. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_sentiment",
+        "title": "Insider sentiment score",
+        "description": "Monthly insider sentiment score for a ticker, from -100 to +100, with 10b5-1 plan trades excluded. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_career_summary",
+        "title": "Insider career summary",
+        "description": "Career totals for one insider: shares and value bought and sold, top companies, 10b5-1 split and median returns after trades. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "check_usage",
+        "title": "Check API usage",
+        "description": "Plan, requests made today and daily limit for the connected key.",
+        "readOnly": true
+      },
+      {
+        "name": "verify_setup",
+        "title": "Verify setup",
+        "description": "Checks that the key is valid and the API is reachable, and reports the plan. Works without a key.",
+        "readOnly": true
+      },
+      {
+        "name": "search",
+        "title": "Find companies and insiders",
+        "description": "Finds the ticker or CIK for a company name, ticker fragment or person.",
+        "readOnly": true
+      },
+      {
+        "name": "research_company",
+        "title": "Research a company",
+        "description": "Company profile, recent insider transactions, signals and sentiment for one ticker in a single call. Sections that need a higher plan are limited.",
+        "readOnly": true
+      },
+      {
+        "name": "explain_signal",
+        "title": "Explain a signal",
+        "description": "Shows which insiders and trades made up a signal, what was excluded and the criteria. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_peers",
+        "title": "Peer companies",
+        "description": "Companies in the same SIC industry, ranked by recent Form 4 activity.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_returns_summary",
+        "title": "Returns after company trades",
+        "description": "Price returns after insider buys and discretionary sells at one company, next to a site-wide baseline. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_congress_politician",
+        "title": "Congress member profile",
+        "description": "Trade counts, top tickers and recent trades for one member of the U.S. House. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_congress_ticker_rollup",
+        "title": "Congress trades by ticker",
+        "description": "Which U.S. House members traded a ticker, with buy and sell counts. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_convergence_signals",
+        "title": "Insider and Congress convergence",
+        "description": "Tickers where an insider cluster buy and a congressional purchase happened close together. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_data_quality",
+        "title": "Data quality metrics",
+        "description": "Freshness, ingestion latency and coverage metrics for the dataset. Works without a key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_directory",
+        "title": "Insider A-Z directory",
+        "description": "Insiders listed alphabetically by surname, with a count per letter.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_leaderboard",
+        "title": "Insider leaderboard",
+        "description": "Insiders ranked by the historical hit rate or average return of their open-market buys. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_insider_scorecard",
+        "title": "Insider buy scorecard",
+        "description": "Historical hit rate and returns of one insider's discretionary open-market buys. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "get_key_activity",
+        "title": "API key activity log",
+        "description": "The most recent API requests made with the connected key: path, status code, duration and time.",
+        "readOnly": true
+      },
+      {
+        "name": "get_public_stats",
+        "title": "Public dataset statistics",
+        "description": "Dataset totals and measured ingestion latency. Works without a key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_status_history",
+        "title": "Service uptime history",
+        "description": "Measured API uptime per day for the last 90 days. Works without a key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_usage_history",
+        "title": "API usage history",
+        "description": "Daily request counts for the connected key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_webhook_events",
+        "title": "Webhook delivery events",
+        "description": "Recent webhook delivery attempts for the connected key, with status codes and retry times.",
+        "readOnly": true
+      },
+      {
+        "name": "health_ingestion",
+        "title": "Data ingestion health",
+        "description": "Whether Form 4 ingestion, the parse queue and the price feed are up to date.",
+        "readOnly": true
+      },
+      {
+        "name": "list_companies",
+        "title": "Browse companies",
+        "description": "Companies with a public ticker, sorted by name or filing count.",
+        "readOnly": true
+      },
+      {
+        "name": "list_congress_politicians",
+        "title": "Congress trading leaderboard",
+        "description": "U.S. House members ranked by number of reported trades. Needs the Pro plan.",
+        "readOnly": true
+      },
+      {
+        "name": "list_congress_trades",
+        "title": "Congress stock trades",
+        "description": "Stock trades reported by U.S. House members under the STOCK Act. Senate trades are not covered, and the history window depends on the plan.",
+        "readOnly": true
+      },
+      {
+        "name": "list_filings",
+        "title": "Browse Form 4 filings",
+        "description": "Form 4 filings by ticker, CIK or filing date, newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "list_schedule13_dg",
+        "title": "13D/13G ownership stakes",
+        "description": "Schedule 13D and 13G stakes above 5% in a company. Needs the Business plan.",
+        "readOnly": true
+      },
+      {
+        "name": "list_webhooks",
+        "title": "Your webhook subscriptions",
+        "description": "Webhook subscriptions owned by the connected key, including ones disabled after failed deliveries.",
+        "readOnly": true
+      },
+      {
+        "name": "search_insiders",
+        "title": "Search insider names",
+        "description": "Finds insiders by name and returns their CIK, title and roles.",
+        "readOnly": true
+      }
+    ]
+  }
+}
