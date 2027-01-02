@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "scrokroad": {
+      "description": "Official Scrokroad remote MCP server (Streamable HTTP; nothing runs locally). Scrokroad is an OpenAI- and Anthropic-compatible API for open-weight models, including uncensored variants, for security teams, red teamers, researchers and builders, billed from prepaid USD credits. Lets Claude Code list the model catalog, read per-model prices, check the account balance and usage, and run a model call through the account (run_inference is billed at the model's listed price). Authenticates with a Scrokroad API key sent as Authorization: Bearer, read from the SCROKROAD_API_KEY environment variable. Any key can use the read tools; run_inference needs a key created with the Read + paid inference preset and a spend limit (Console → MCP). Official MCP Registry: com.scrokroad/mcp. Docs: https://scrokroad.com/docs/mcp",
+      "type": "http",
+      "url": "https://api.scrokroad.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SCROKROAD_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "scrokroad": [
+      {
+        "name": "list_models",
+        "description": "List the models that can be called right now, with context window, output limit, tool and reasoning support, and list prices in USD per million tokens.",
+        "readOnly": true
+      },
+      {
+        "name": "get_pricing",
+        "description": "Return a model's list prices and, given token counts, the estimated cost. An estimate is not a charge.",
+        "readOnly": true
+      },
+      {
+        "name": "get_balance",
+        "description": "Return the account's available and reserved prepaid balance.",
+        "readOnly": true
+      },
+      {
+        "name": "get_usage",
+        "description": "Return the account's recent usage: requests, tokens and charged cost (metadata only; prompts and completions are not stored).",
+        "readOnly": true
+      },
+      {
+        "name": "run_inference",
+        "description": "Run one chat request on a chosen model through the account. Paid: billed at the model's listed price from the prepaid balance. Needs a key with the Read + paid inference preset and a spend limit.",
+        "readOnly": false
+      }
+    ]
+  }
+}
