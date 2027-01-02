@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ctxbuf": {
+      "description": "Lossless, permission-safe, zero-lie local context buffer for AI coding agents (SQLite WAL + zstd + FTS5/trigram, DiagnosticParser + SARIF, --profile readonly, ctxbuf:// resources, secret/SSRF/IPI guards, and bounded 8.8 KB MCP replies). Install with: cargo install ctxbuf@0.3.0 --locked.",
+      "command": "ctxbuf",
+      "args": ["mcp"]
+    }
+  }
+}
