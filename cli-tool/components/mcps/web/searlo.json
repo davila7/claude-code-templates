@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "searlo": {
+      "description": "Searlo MCP Server - Live web, news, maps, image and shopping search for a chosen country, scholar search, and answers from ChatGPT, Gemini and Copilot with the sites they cite, as compact text or JSON. Remote server hosted by Searlo (searlo.tech); nothing runs locally, and queries go to api.searlo.tech. Requires a Searlo account: a paid service, and new accounts get free credits without a card. Create a key at https://dashboard.searlo.tech and set it as the SEARLO_API_KEY environment variable before connecting. Docs: https://searlo.tech/docs/mcp-server",
+      "type": "http",
+      "url": "https://api.searlo.tech/api/v1/mcp",
+      "headers": {
+        "X-API-Key": "${SEARLO_API_KEY}"
+      }
+    }
+  }
+}
