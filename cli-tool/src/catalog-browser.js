@@ -176,14 +176,14 @@ function componentOptions(components, tags) {
       value: c.id,
       label: `${cut(c.name, nameWidth)} ${chalk.gray(cut(c.category, catWidth))}`,
       hint: descRoom >= 12 ? `${meta} · ${oneLine(c.description, descRoom)}` : meta,
-      name: c.name.toLowerCase(),
-      search: [c.name, c.category, c.description, ...(c.keywords || [])].join(' ').toLowerCase()
+      name: c.name.toLowerCase().normalize('NFC'),
+      search: [c.name, c.category, c.description, ...(c.keywords || [])].join(' ').toLowerCase().normalize('NFC')
     };
   });
 }
 
 function queryWords(query) {
-  return String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+  return String(query || '').toLowerCase().normalize('NFC').split(/\s+/).filter(Boolean);
 }
 
 function matchesQuery(option, query) {

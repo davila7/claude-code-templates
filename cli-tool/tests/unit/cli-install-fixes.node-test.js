@@ -11,7 +11,7 @@ const path = require('path');
 
 const { filesFromContent, fetchModFiles, isSafeRelativePath, contentBaseUrl, CONTENT_URL } = require('../../src/component-content');
 const { unsafeTarget, unsafeTargetMessage } = require('../../src/target-guard');
-const { resolveName, resolveItems, searchCatalog, pageUrl, stackCommand, installPath, suggest, isCatalogPath, refusal } = require('../../src/catalog-lookup');
+const { resolveName, resolveItems, searchCatalog, runSearch, pageUrl, stackCommand, installPath, suggest, isCatalogPath, refusal } = require('../../src/catalog-lookup');
 
 const REPO = path.join(__dirname, '..', '..', '..');
 const CONTENT_DIR = path.join(REPO, 'dashboard', 'public', 'component-content', 'mods');
@@ -242,6 +242,54 @@ test('searchCatalog ranks by text match, never by downloads, and returns at most
   assert.match(results[0].page, /utm_source=cli&utm_medium=search$/);
   assert.deepEqual(searchCatalog('   ', catalog), { results: [], total: 0 });
   assert.equal(searchCatalog('postgres nothing-matches-this', catalog).total, 0);
+});
+
+test('runSearch keeps non-Latin terms on their own and alongside ASCII terms', async () => {
+  const catalog = { skills: [
+    component('skills', 'documents/pdf-forms', { description: 'PDF forms' }),
+    component('skills', 'documents/pdf2word-cn', { description: '将试卷 PDF 转成可编辑 Word' }),
+    component('skills', 'documents/quiz', { keywords: ['试卷'] })
+  ] };
+  const lines = [];
+  const shown = await runSearch('试卷', { load: async () => catalog, log: line => lines.push(line) });
+  assert.equal(shown, 2);
+  assert.ok(lines.some(line => line.includes('--skill documents/quiz')));
+  assert.deepEqual(searchCatalog('PDF 试卷', catalog).results.map(r => r.path), ['documents/pdf2word-cn']);
+  assert.equal(searchCatalog('PDF 不存在', catalog).total, 0);
+});
+
+test('runSearch ignores detached marks left behind by emoji', async () => {
+  const catalog = { skills: [component('skills', 'documents/pdf')] };
+  const lines = [];
+  let loads = 0;
+  const options = {
+    load: async () => { loads++; return catalog; },
+    log: line => lines.push(line)
+  };
+  assert.equal(await runSearch('PDF ✍\uFE0F', options), 1);
+  assert.equal(await runSearch('✍\uFE0F', options), 0);
+  assert.equal(loads, 1);
+  assert.match(lines.at(-1), /^Usage:/);
+});
+
+test('searchCatalog compares canonically equivalent Unicode without changing install paths', () => {
+  const catalog = { skills: [
+    component('skills', 'docs/café', { keywords: ['re\u0301sume\u0301'] }),
+    component('skills', 'docs/other', { description: 'cafe' })
+  ] };
+  const result = searchCatalog('CAFE\u0301 RÉSUMÉ', catalog);
+  assert.equal(result.total, 1);
+  assert.equal(result.results[0].path, 'docs/café');
+  assert.equal(searchCatalog('café', catalog).total, 1);
+});
+
+test('searchCatalog keeps punctuation in programming language names', () => {
+  const catalog = { skills: [
+    component('skills', 'dev/cpp', { keywords: ['C++'] }),
+    component('skills', 'dev/csharp', { keywords: ['C#'] }),
+    component('skills', 'dev/dotnet', { keywords: ['.NET'] })
+  ] };
+  for (const query of ['C++', 'C#', '.NET']) assert.equal(searchCatalog(query, catalog).total, 1);
 });
 
 test('pageUrl and stackCommand', () => {

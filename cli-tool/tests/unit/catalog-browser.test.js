@@ -39,6 +39,17 @@ describe('catalog-browser', () => {
     ]);
   });
 
+  test('accented text matches and ranks alike in composed and decomposed forms', () => {
+    const options = componentOptions([
+      component('other', 'docs', 200, { description: 'café' }),
+      component('cafe\u0301', 'docs', 10)
+    ], []);
+    for (const query of ['CAFÉ', 'cafe\u0301']) {
+      const ranked = searchOptions(options, query).filter(o => matchesQuery(o, query));
+      expect(ranked.map(o => o.value)).toEqual(['agents/docs/cafe\u0301', 'agents/docs/other']);
+    }
+  });
+
   test('every query word must appear somewhere in the component', () => {
     const [option] = componentOptions([catalog[2]], []);
     expect(matchesQuery(option, 'architecture review')).toBe(true);
