@@ -1,0 +1,225 @@
+{
+  "mcpServers": {
+    "logbrew": {
+      "description": "LogBrew remote MCP server for error monitoring (streamable HTTP, OAuth sign-in in the browser). Lets Claude search grouped issues and read the stack trace, logs, trace, release, and affected users behind each one, plus releases, metrics, and product analytics. Each call sends only its arguments, such as an issue ID, filters, or a time range. The server reaches only the projects you approve and reads nothing on your machine. Changes such as resolving or assigning issues and creating projects or keys need a separate write scope that you can leave off. Generous free tier, no card needed; paid plans add volume and retention. Docs: https://docs.logbrew.co/guides/mcp",
+      "type": "http",
+      "url": "https://logbrew.co/mcp"
+    }
+  },
+  "mcpTools": {
+    "logbrew": [
+      {
+        "name": "actions_investigate",
+        "description": "Inspect one recorded product action and its related evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "actions_list",
+        "description": "Find recorded product actions through bounded cursor pages.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_funnel",
+        "description": "Answer conversion and drop-off questions: ordered steps with units reached and stopped, an optional breakdown by a property such as tag.utm_source, the change from the previous period, and example units at every step.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_lifecycle",
+        "description": "Inspect new, returning, resurrected, and dormant users or anonymous browsers, for one event or all activity, with event counts by subject kind.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_overview",
+        "description": "Answer what users do and where traffic comes from: top page views, screens, and interactions with session counts, the change from the previous period, the sample size, and example session IDs linked to their actions and traces.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_paths",
+        "description": "Answer what users do before or after one page view or event: bounded session paths with session counts, the change from the previous period, and example sessions.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_properties",
+        "description": "Answer traffic source and attribution questions: captured property keys with their top values, sessions per value, the change from the previous period, and example sessions. The browser SDK captures tag.utm_source, tag.utm_medium, tag.utm_campaign, and tag.referrer_domain on every event automatically.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_retention",
+        "description": "Answer whether users or anonymous browsers come back: cohorts across all activity or between exact events, the change from the previous period, examples linked to their actions and traces, and event counts by subject kind.",
+        "readOnly": true
+      },
+      {
+        "name": "analytics_segments_compare",
+        "description": "Compare conversion of an exact outcome across segments such as traffic sources, with the change from the previous period, the sample size, and example units per segment.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_activity",
+        "description": "Read one issue's history, with each archive's reopen condition and automatic reopens that have no actor.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_archive",
+        "title": "Archive Issue",
+        "description": "Archive one issue, until someone reopens it or until a condition reopens it: escalating, a time, or a number of new events or users. Asks for confirmation first.",
+        "readOnly": false
+      },
+      {
+        "name": "issues_assign",
+        "title": "Assign Issue",
+        "description": "Assign one issue to me (the signed-in account), to the user ID of an account that can read the project, or to team:<team_id> of the project's organization.",
+        "readOnly": false
+      },
+      {
+        "name": "issues_investigate",
+        "description": "Inspect one issue, its selected occurrence, breadcrumbs with HTTP calls and route changes, related issues from the same crash site or trace, in-app frames linked to the deployed source, suspect commits from the deploy range where it first appeared or regressed, distinct affected users, anonymous subjects, and sessions with the share of occurrences that carried one, reproduction and correction evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_list",
+        "description": "Find grouped issues as compact triage rows: ID, project, title, effective severity, status, priority, occurrence count, and last seen time.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_owners",
+        "description": "Find who owns one issue, with teams that ownership rules name by #slug and CODEOWNERS names by @org/slug.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_ownership",
+        "description": "Read a project's ownership rules and CODEOWNERS text, and owners that name nobody with access.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_reopen",
+        "title": "Reopen Issue",
+        "description": "Mark one resolved or archived issue unresolved again.",
+        "readOnly": false
+      },
+      {
+        "name": "issues_resolve",
+        "title": "Resolve Issue",
+        "description": "Mark one issue resolved. Its next event reopens it as a regression within about a minute.",
+        "readOnly": false
+      },
+      {
+        "name": "issues_set_priority",
+        "title": "Set Issue Priority",
+        "description": "Set one issue's priority to high, medium or low. It stays as set and no longer follows the derived priority.",
+        "readOnly": false
+      },
+      {
+        "name": "issues_similar_events",
+        "description": "Propose a message pattern for one issue, with each ID, UUID, hash, and number as *, and count the errors and logs of the project that a pattern matched in the last 7 days: what an inbound filter with that pattern drops.",
+        "readOnly": true
+      },
+      {
+        "name": "issues_unassign",
+        "title": "Unassign Issue",
+        "description": "Remove one issue's assignee.",
+        "readOnly": false
+      },
+      {
+        "name": "logs_investigate",
+        "description": "Inspect one log and its bounded related evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "logs_list",
+        "description": "Find logs through bounded cursor pages.",
+        "readOnly": true
+      },
+      {
+        "name": "metrics_investigate",
+        "description": "Inspect a metric's meaning, captured description and linked evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "metrics_list",
+        "description": "Find individual metric samples without aggregating them.",
+        "readOnly": true
+      },
+      {
+        "name": "metrics_series",
+        "description": "Read bounded metric series with explicit aggregation semantics.",
+        "readOnly": true
+      },
+      {
+        "name": "projects_create",
+        "title": "Create Project",
+        "description": "Create a project owned by the signed-in account, with its runtime (such as node, python or swift) and how it sends data: sdk, api or cli. Returns the project and a matching setup key, shown once. This connection can then read and change the new project.",
+        "readOnly": false
+      },
+      {
+        "name": "projects_keys_create",
+        "title": "Create Project Key",
+        "description": "Create a key for a project the signed-in account owns: sdk, browser, server, cli or artifact to send data, or read to read it. Returns the secret once.",
+        "readOnly": false
+      },
+      {
+        "name": "projects_keys_revoke",
+        "title": "Revoke Project Key",
+        "description": "Revoke one key of a project the signed-in account owns; anything using it stops working. Asks for confirmation first.",
+        "readOnly": false
+      },
+      {
+        "name": "projects_list",
+        "description": "List the projects this connection can read, with each project's ID, name, creation time, setup status, and latest release and environment.",
+        "readOnly": true
+      },
+      {
+        "name": "projects_sample_data",
+        "description": "Show whether one project holds sample data, with the count of each sample signal.",
+        "readOnly": true
+      },
+      {
+        "name": "projects_sample_data_load",
+        "title": "Load Sample Data",
+        "description": "Load an example issue, trace, logs and actions into a project that has no events yet, to look around before an SDK sends data. Loading twice stores it once. It never counts toward usage.",
+        "readOnly": false
+      },
+      {
+        "name": "projects_sample_data_remove",
+        "title": "Remove Sample Data",
+        "description": "Remove a project's sample data; real events stay. Asks for confirmation first, and returns an empty object once it is removed.",
+        "readOnly": false
+      },
+      {
+        "name": "projects_test_event_send",
+        "title": "Send Test Event",
+        "description": "Send one test log to a project and read it back, to check that setup works. With ingest_key, that key sends it, so a pass proves the key works. The event counts as the project's first telemetry.",
+        "readOnly": false
+      },
+      {
+        "name": "releases_investigate",
+        "description": "Inspect one release, deployment comparisons and captured release markers.",
+        "readOnly": true
+      },
+      {
+        "name": "releases_list",
+        "description": "Find release aggregates and their reported health.",
+        "readOnly": true
+      },
+      {
+        "name": "spans_investigate",
+        "description": "Inspect one exact span and its diagnostic evidence.",
+        "readOnly": true
+      },
+      {
+        "name": "summary_volume",
+        "description": "Compare signal counts with exact time boundaries and coverage limits.",
+        "readOnly": true
+      },
+      {
+        "name": "traces_investigate",
+        "description": "Inspect one trace, its failure evidence and cross-signal links.",
+        "readOnly": true
+      },
+      {
+        "name": "traces_list",
+        "description": "Find traces with naming-quality coverage and cursor pagination.",
+        "readOnly": true
+      }
+    ]
+  }
+}
