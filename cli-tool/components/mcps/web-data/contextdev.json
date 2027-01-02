@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "contextdev": {
+      "description": "Search the web and read public pages as Markdown or HTML. This remote MCP server sends queries and URLs to Context.dev. No local server or key is needed for rate-limited trials. For regular use, sign in with OAuth via /mcp. Signed-in requests can use credits and expose additional tools. https://docs.context.dev/install-mcp",
+      "type": "http",
+      "url": "https://mcp.context.dev/mcp"
+    }
+  },
+  "mcpTools": {
+    "contextdev": [
+      {
+        "name": "search",
+        "title": "Search the web",
+        "description": "Find ranked web links and excerpts by topic.",
+        "readOnly": true
+      },
+      {
+        "name": "scrape",
+        "title": "Read web pages by URL",
+        "description": "Read public pages as Markdown or HTML, individually or in a group.",
+        "readOnly": true
+      }
+    ]
+  }
+}
