@@ -334,9 +334,12 @@ def main():
             args = shlex.split(add_match.group(1))
         except ValueError:
             args = add_match.group(1).split()
+        flags = ''.join(arg for arg in args if re.match(r'-[a-zA-Z]', arg))
         kinds = ['--modified']
-        if '-u' not in args and '--update' not in args:
-            kinds += ['--others', '--exclude-standard']
+        if 'u' not in flags and '--update' not in args:
+            kinds.append('--others')
+            if 'f' not in flags and '--force' not in args:
+                kinds.append('--exclude-standard')
         # Without a path, -A and -u cover the whole repository
         for path in [arg for arg in args if not arg.startswith('-')] or [':/']:
             if os.path.isfile(path):

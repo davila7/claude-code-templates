@@ -34,6 +34,7 @@ BLOCKED = [
     ('add of a quoted name', {}, {}, {'my config.py': SECRET}, 'git add "my config.py" && git commit -m x'),
     ('add of one file, other file staged', {}, {'a.py': SAFE}, {'b.py': SECRET}, 'git add b.py && git commit -m x'),
     ('add -f of an ignored file', {'.gitignore': '.env\n'}, {}, {'.env': SECRET}, 'git add -f .env && git commit -m x'),
+    ('add -f of an ignored folder', {'.gitignore': 'conf/\n'}, {}, {'conf/app.py': SECRET}, 'git add -vf conf && git commit -m x'),
     ('add -u', {'설정.py': SAFE}, {}, {'설정.py': SECRET}, 'git add -u && git commit -m x'),
     ('commands on separate lines', {}, {}, {'src/app.py': SECRET}, 'git status\ngit add .\ngit commit -m x'),
     ('add over two lines', {}, {'a.py': SAFE}, {'b.py': SECRET}, 'git add a.py \\\n  b.py && git commit -m x'),
@@ -76,6 +77,8 @@ def is_blocked(repo, committed, staged, unstaged, command, folder='.'):
     write(repo, unstaged)
     call = json.dumps({'tool_input': {'command': command}}).encode()
     result = subprocess.run([sys.executable, str(HOOK)], input=call, cwd=repo / folder, capture_output=True)
+    if result.returncode not in (0, 2):
+        raise RuntimeError(result.stderr.decode(errors='replace'))
     return result.returncode == 2
 
 
