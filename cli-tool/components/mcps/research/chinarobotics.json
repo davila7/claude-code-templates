@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "chinarobotics": {
+      "description": "Track China's robotics and embodied AI industry: news wire, humanoid robot prices, and verified deployment records.",
+      "type": "http",
+      "url": "https://chinarobotics.ai/mcp"
+    }
+  },
+  "mcpTools": {
+    "chinarobotics": [
+      {
+        "name": "search_china_robotics_wire",
+        "title": "Search China Robotics Wire",
+        "description": "Search recent China robotics and embodied AI news by company, topic, or date range with original source links.",
+        "readOnly": true
+      },
+      {
+        "name": "compare_humanoid_prices",
+        "title": "Compare Humanoid Robot Prices",
+        "description": "Look up and compare publicly reported humanoid robot prices, models, and manufacturers in China.",
+        "readOnly": true
+      },
+      {
+        "name": "get_company_deployments",
+        "title": "Get Company Deployments",
+        "description": "Retrieve documented purchases, pilot deployments, and partnerships for a China robotics company.",
+        "readOnly": true
+      }
+    ]
+  }
+}
