@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "pinnfeed": {
+      "description": "PinnFeed hosted MCP server (Streamable HTTP) for Pinnacle sports odds, prematch and live: decimal and American prices, the no-vig fair price and margin on every outcome, event search, recent price drops and closing odds for closing-line analysis (closing odds need the Builder plan or above). Markets: moneyline/1X2, handicaps and totals. Free plan: 2 sports, data 30 seconds late, 1,000 requests a day, no card; paid plans are real time. Get a key at https://pinnfeed.io/pricing and set it as PINNFEED_API_KEY. Read-only. For adults (18+). Not affiliated with Pinnacle. Docs: https://pinnfeed.io/docs/mcp",
+      "type": "http",
+      "url": "https://pinnfeed.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PINNFEED_API_KEY}"
+      }
+    }
+  },
+  "mcpTools": {
+    "pinnfeed": [
+      {
+        "name": "get_account",
+        "title": "Plan and usage",
+        "description": "Your PinnFeed plan, limits (sports, rate, daily quota, data delay) and requests used today.",
+        "readOnly": true
+      },
+      {
+        "name": "list_sports",
+        "title": "Sports and event counts",
+        "description": "All sports with live and prematch event counts and whether each is in your plan.",
+        "readOnly": true
+      },
+      {
+        "name": "search_events",
+        "title": "Search events",
+        "description": "Find events (fixtures) by sport, team or league text, live or prematch (prematch = not kicked off yet; live first, then soonest first).",
+        "readOnly": true
+      },
+      {
+        "name": "get_live_odds",
+        "title": "Live odds",
+        "description": "Current in-play Pinnacle odds for a sport (decimal + American prices, no-vig fair odds, margin, max stake).",
+        "readOnly": true
+      },
+      {
+        "name": "get_prematch_odds",
+        "title": "Prematch odds",
+        "description": "Current prematch (pre-game) Pinnacle odds for a sport: only events that have not kicked off yet, with open markets, soonest first.",
+        "readOnly": true
+      },
+      {
+        "name": "get_event",
+        "title": "One event with all markets",
+        "description": "One event with all its markets and prices by event id.",
+        "readOnly": true
+      },
+      {
+        "name": "get_drops",
+        "title": "Recent price drops",
+        "description": "Biggest odds drops (prices shortening) in the last N minutes: from/to decimal price and drop %.",
+        "readOnly": true
+      },
+      {
+        "name": "get_closing_odds",
+        "title": "Closing odds",
+        "description": "Closing odds (last prematch price before kickoff) for an event, for closing-line-value analysis.",
+        "readOnly": true
+      }
+    ]
+  }
+}
