@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "opengeo": {
+      "description": "Free ($0, no signup or API key) read-only check of what AI answer bots can read on a public web page: robots.txt rules, noindex, server-rendered copy and pricing, canonical, and JSON-LD. Compare two pages side by side. Docs: https://getopengeo.com/mcp",
+      "type": "http",
+      "url": "https://mcp.getopengeo.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "opengeo": [
+      {
+        "name": "check_ai_search",
+        "readOnly": true,
+        "description": "Check a public HTTPS page for ChatGPT search and Google AI readability across robots.txt crawler rules, noindex, snippet controls, canonical links, server-rendered HTML copy and pricing, and JSON-LD schema."
+      },
+      {
+        "name": "compare_ai_search",
+        "readOnly": true,
+        "description": "Compare your public HTTPS page side by side against a competitor page on AI crawler access, readable HTML text and prices, canonical links, snippet controls, structured data, and update dates."
+      }
+    ]
+  }
+}
