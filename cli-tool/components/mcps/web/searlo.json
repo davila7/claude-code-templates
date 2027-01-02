@@ -59,12 +59,12 @@
       {
         "name": "search_and_scrape",
         "title": "Search and read pages",
-        "description": "Searches the web and returns the top results with the content of each page as Markdown."
+        "description": "Searches the web and returns the results, with the Markdown of the pages it could open at that moment. Some links of a fresh search open only a few minutes later."
       },
       {
         "name": "agent_search",
-        "title": "Search and read up to five pages",
-        "description": "Searches the web and returns the Markdown of the top one to five pages, sized for an agent context."
+        "title": "Search and read a few pages",
+        "description": "Searches the web and returns up to five results, with the Markdown of the pages it could open at that moment, sized for an agent context."
       },
       {
         "name": "verify_email",
