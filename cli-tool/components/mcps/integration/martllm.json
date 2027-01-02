@@ -1,0 +1,391 @@
+{
+  "mcpServers": {
+    "martllm": {
+      "description": "MartLLM remote MCP server (Streamable HTTP, OAuth sign-in, no API key to paste): make videos, pictures, music, sound effects and voice-overs from Claude Code with one MartLLM account, paid from a prepaid balance. Pick a model with list_models and get_model, price a request for free with quote, then start it and wait for the job; a request that fails costs nothing. Also Ads Studio for finished video ads, saved brand kits, uploads to a Facebook ad account (campaigns are created paused) and saving files to services you connect. This configuration points to the hosted service. Run /mcp to sign in. Docs: https://martllm.com/docs/mcp?ref=agent:claude-code-templates",
+      "type": "http",
+      "url": "https://api.martllm.com/mcp/connect"
+    }
+  },
+  "mcpTools": {
+    "martllm": [
+      {
+        "name": "balance",
+        "title": "Balance",
+        "description": "Your prepaid balance in US dollars: what you can spend now and what is held for requests still running.",
+        "readOnly": true
+      },
+      {
+        "name": "edit_image",
+        "title": "Edit an image",
+        "description": "Change a picture you give, following a prompt, with an image editing model.",
+        "readOnly": false
+      },
+      {
+        "name": "generate_image",
+        "title": "Make an image",
+        "description": "Make pictures from a prompt with an image model, paid from your balance.",
+        "readOnly": false
+      },
+      {
+        "name": "get_job",
+        "title": "Get a job",
+        "description": "The status and progress of a video or music job and, once it is done, links to its files and what it cost.",
+        "readOnly": true
+      },
+      {
+        "name": "get_model",
+        "title": "Get a model",
+        "description": "One model's price, what it makes and the options its requests take.",
+        "readOnly": true
+      },
+      {
+        "name": "image_to_video",
+        "title": "Make a picture, then a video from it",
+        "description": "Make one to four pictures, then start a video from them, in one call.",
+        "readOnly": false
+      },
+      {
+        "name": "list_connection_items",
+        "title": "Browse a connection",
+        "description": "Browse one connected service: places files can be sent to, or files that can be brought in.",
+        "readOnly": true
+      },
+      {
+        "name": "list_connections",
+        "title": "List my connections",
+        "description": "The services this account connected (Google Drive, Google Sheets, a storage bucket, a WooCommerce shop) and their status.",
+        "readOnly": true
+      },
+      {
+        "name": "list_kits",
+        "title": "List my brand kits",
+        "description": "Your brand kits: named sets of reference pictures, style notes and a voice.",
+        "readOnly": true
+      },
+      {
+        "name": "list_library",
+        "title": "List my library",
+        "description": "Files kept in your library (pictures, videos and audio you made), newest first.",
+        "readOnly": true
+      },
+      {
+        "name": "list_models",
+        "title": "List models",
+        "description": "Models you can call now, with their price, filtered by type (chat, image, video, music, speech) or by words.",
+        "readOnly": true
+      },
+      {
+        "name": "make_speech",
+        "title": "Make a voice-over",
+        "description": "Say a text out loud with a text-to-speech model and a voice you choose.",
+        "readOnly": false
+      },
+      {
+        "name": "meta_ads_account",
+        "title": "Facebook ads: one ad account",
+        "description": "One Facebook ad account's Pages, pixels and campaigns.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_connect",
+        "title": "Facebook ads: connection",
+        "description": "Whether your Facebook (Meta) login is connected, and its ad accounts.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_job",
+        "title": "Facebook ads: check a job",
+        "description": "The status of a Facebook video upload or campaign build, and what it made once done.",
+        "readOnly": true
+      },
+      {
+        "name": "meta_ads_launch",
+        "title": "Facebook ads: build a campaign",
+        "description": "Build a Facebook sales campaign, ad set and ads from pictures and videos made here; everything is created paused.",
+        "readOnly": false
+      },
+      {
+        "name": "meta_ads_upload",
+        "title": "Facebook ads: upload a picture or video",
+        "description": "Put one picture or video made here into a Facebook ad account's media.",
+        "readOnly": false
+      },
+      {
+        "name": "my_setup",
+        "title": "My setup",
+        "description": "What this account has saved: its usual picture, video and chat models, its brand kits and whether finished files are kept.",
+        "readOnly": true
+      },
+      {
+        "name": "pick_file",
+        "title": "Bring in a file from a connection",
+        "description": "Bring one picture, video or recording in from a connected service, to use as the source of an edit or a video.",
+        "readOnly": false
+      },
+      {
+        "name": "publish_to",
+        "title": "Publish to a connected service",
+        "description": "Post a finished file to a connected service where other people see it, such as a product photo in your shop.",
+        "readOnly": false
+      },
+      {
+        "name": "quote",
+        "title": "Quote a request",
+        "description": "Check an image, video, music or speech request against the model and price it, without making anything or spending.",
+        "readOnly": true
+      },
+      {
+        "name": "save_kit",
+        "title": "Save a brand kit",
+        "description": "Save a character, product or look as a brand kit, so later pictures and videos keep it the same.",
+        "readOnly": false
+      },
+      {
+        "name": "save_to",
+        "title": "Save to a connected service",
+        "description": "Save a finished file to a connected storage service (Google Drive, a bucket), visible only to your account.",
+        "readOnly": false
+      },
+      {
+        "name": "save_usual_models",
+        "title": "Save my usual models",
+        "description": "Save the image, video or chat model this connection uses when a request names none.",
+        "readOnly": false
+      },
+      {
+        "name": "start_music",
+        "title": "Start a music track",
+        "description": "Start making a music track or a sound effect; it returns a job to follow.",
+        "readOnly": false
+      },
+      {
+        "name": "start_video",
+        "title": "Start a video",
+        "description": "Start making a video from a prompt, a first frame or reference pictures; it returns a job to follow.",
+        "readOnly": false
+      },
+      {
+        "name": "start_videos",
+        "title": "Start several videos",
+        "description": "Start up to 20 videos in one call, each its own job.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_add_product",
+        "title": "Ads Studio: add a product",
+        "description": "Ads Studio: add the product an ad is for, from its page link or from a name and pictures.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_add_reference_link",
+        "title": "Ads Studio: get an ad from a link",
+        "description": "Ads Studio: fetch the video of an ad to remake, from an ad page or a video file link.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_approve_rule_item",
+        "title": "Ads Studio: do a waiting rule item",
+        "description": "Ads Studio: carry out one waiting test-rule item you said yes to, such as pausing a losing Facebook ad.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_chat",
+        "title": "Ads Studio: ask the studio agent",
+        "description": "Ads Studio: tell the studio agent in plain words what ads to make.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_continue_ad",
+        "title": "Ads Studio: go on with a waiting ad",
+        "description": "Ads Studio: go on with an ad that stopped for your yes at its plan, pictures or budget.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_create_project",
+        "title": "Ads Studio: create a project",
+        "description": "Ads Studio: make a project (a folder for ads). Spends nothing.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_dismiss_rule_item",
+        "title": "Ads Studio: leave a waiting rule item",
+        "description": "Ads Studio: leave one waiting test-rule item as it is. Spends nothing.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_fix_ad",
+        "title": "Ads Studio: fix moments of an ad",
+        "description": "Ads Studio: fix what is wrong at exact moments of a finished ad without making it again.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_get_ad",
+        "title": "Ads Studio: check an ad",
+        "description": "Ads Studio: one ad's status, stage, progress, cost so far and, once done, its link.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_get_batch",
+        "title": "Ads Studio: check a batch",
+        "description": "Ads Studio: a batch's ads with their status and links, and how many are done, running or failed.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_get_rules",
+        "title": "Ads Studio: test rules",
+        "description": "Ads Studio: your test rules for ads launched on Facebook (budget, when an ad is judged, the return it must reach).",
+        "readOnly": true
+      },
+      {
+        "name": "studio_import_brand",
+        "title": "Ads Studio: set up a brand from a website",
+        "description": "Ads Studio: read a brand's website into a brand kit (logo, colors, fonts, voice, audience) and add its products.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_list_brands",
+        "title": "Ads Studio: list brands",
+        "description": "Ads Studio: your brand kits with their website, logo, colors, fonts and voice.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_characters",
+        "title": "Ads Studio: list characters",
+        "description": "Ads Studio: characters that can star in an ad, your own and ready-made ones.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_media",
+        "title": "Ads Studio: list all media",
+        "description": "Ads Studio: every file the studio made for you, newest ad first.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_projects",
+        "title": "Ads Studio: list projects",
+        "description": "Ads Studio: your projects and how many ads each holds.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_rule_items",
+        "title": "Ads Studio: what the test rules want to do",
+        "description": "Ads Studio: what your test rules left waiting for your yes, or everything they did.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_skills",
+        "title": "Ads Studio: list skills",
+        "description": "Ads Studio: ready-made jobs such as resizing an ad, translating it or writing new hooks.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_styles",
+        "title": "Ads Studio: list my styles",
+        "description": "Ads Studio: the styles you saved from your own ads.",
+        "readOnly": true
+      },
+      {
+        "name": "studio_list_templates",
+        "title": "Ads Studio: list templates",
+        "description": "Ads Studio: ad styles you can make with a product (dramas, cartoons, UGC, product motion, static ad sets).",
+        "readOnly": true
+      },
+      {
+        "name": "studio_make_ad",
+        "title": "Ads Studio: make an ad",
+        "description": "Ads Studio: make a finished ad from a template, a product and optional characters.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_make_avatar",
+        "title": "Ads Studio: make an AI character",
+        "description": "Ads Studio: make a new AI character from a description and keep it with your characters.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_make_drama",
+        "title": "Ads Studio: turn a script into a drama ad",
+        "description": "Ads Studio: turn your own script or story idea into a drama ad with your product.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_make_singing_ad",
+        "title": "Ads Studio: make a singing ad",
+        "description": "Ads Studio: make a cartoon ad where a character sings a jingle about the product.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_remake_ad",
+        "title": "Ads Studio: remake an ad with your product",
+        "description": "Ads Studio: remake a reference ad's structure and pacing with your own product and people.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_run_skill",
+        "title": "Ads Studio: run a skill",
+        "description": "Ads Studio: run a ready-made job on one of your finished ads or a product.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_save_style",
+        "title": "Ads Studio: save an ad as my style",
+        "description": "Ads Studio: keep a finished ad as your own style for new ads.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_schedule_ads",
+        "title": "Ads Studio: schedule ads",
+        "description": "Ads Studio: make new ads on a schedule, such as three new ads every Monday.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_set_rules",
+        "title": "Ads Studio: change the test rules",
+        "description": "Ads Studio: change your test rules for ads launched on Facebook.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_start_batch",
+        "title": "Ads Studio: make a batch of ads",
+        "description": "Ads Studio: make up to 20 ads in one go for the same product, each in its own style.",
+        "readOnly": false
+      },
+      {
+        "name": "studio_write_scripts",
+        "title": "Ads Studio: write ad scripts",
+        "description": "Ads Studio: write one to ten spoken ad scripts for a product.",
+        "readOnly": false
+      },
+      {
+        "name": "upload_link",
+        "title": "Get a link to upload a file",
+        "description": "Get a one-time link to upload a file from your computer, to use as the source of an edit or a video.",
+        "readOnly": false
+      },
+      {
+        "name": "vault_ask",
+        "title": "Vault: ask the user to save a key",
+        "description": "Get a one-time link where you type a key into your MartLLM Vault yourself.",
+        "readOnly": false
+      },
+      {
+        "name": "vault_call",
+        "title": "Vault: call another service with a saved key",
+        "description": "Send one https request to another service with a key from your Vault filled in on MartLLM's side.",
+        "readOnly": false
+      },
+      {
+        "name": "vault_list",
+        "title": "Vault: list saved keys and details",
+        "description": "The names of the keys and business details you saved in your MartLLM Vault for agents.",
+        "readOnly": true
+      },
+      {
+        "name": "wait_job",
+        "title": "Wait for a job",
+        "description": "Wait up to 50 seconds for a video or music job to end, and return it.",
+        "readOnly": true
+      }
+    ]
+  }
+}
