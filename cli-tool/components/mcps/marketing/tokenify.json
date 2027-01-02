@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tokenify": {
+      "description": "Tokenify MCP: generate images and video (Seedance, MiniMax H3, Wan, HappyWan, Seedream) from your coding agent and save them into the project: landing-page heroes, product shots, short video ads. Streamable HTTP with OAuth sign-in in the browser, no API key. Each generation is quoted before it runs, and anything at or above your project's configured confirmation threshold (default $1) needs your OK.",
+      "type": "http",
+      "url": "https://api.tokenify.dev/mcp"
+    }
+  }
+}
