@@ -1,0 +1,376 @@
+{
+  "mcpServers": {
+    "openfigma": {
+      "description": "Claude Code, Cursor or any AI agent reads and edits your Figma files, with no monthly limit. Runs locally over stdio (Node.js 18+) and talks over 127.0.0.1 to its own plugin in the Figma desktop app, in the files you start it in. Run `npx -y @mishafyi/openfigma-mcp@0.10.0 plugin` once with Figma closed: it adds the plugin there. run_script runs Plugin API code the agent writes in the open file; import_website opens the page in your own Chrome, Edge or Brave, signed in nowhere; the export tools write files where you say. No API key, and Figma's free plan is enough. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1. MIT, not affiliated with Figma. Repository: https://github.com/mishafyi/OpenFigma-MCP",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mishafyi/openfigma-mcp@0.10.0"
+      ]
+    }
+  },
+  "mcpTools": {
+    "openfigma": [
+      {
+        "name": "get_document_info",
+        "description": "Gets the current page's top-level nodes and every page of the document.",
+        "readOnly": true
+      },
+      {
+        "name": "get_selection",
+        "description": "Lists the current page's selected nodes: ID, name, type and visibility.",
+        "readOnly": true
+      },
+      {
+        "name": "read_my_design",
+        "description": "Gets each selected node's details.",
+        "readOnly": true
+      },
+      {
+        "name": "get_outline",
+        "description": "Reads a screen or any layers as an outline, one line per layer: size, place, layout, colors, text and component, with the design system's names.",
+        "readOnly": true
+      },
+      {
+        "name": "get_node_info",
+        "description": "Gets every detail of a node and its subtree as Figma's REST JSON, trimmed, with its component, styles, bound variables and layout.",
+        "readOnly": true
+      },
+      {
+        "name": "get_nodes_info",
+        "description": "Gets the details of several nodes at once.",
+        "readOnly": true
+      },
+      {
+        "name": "create_rectangle",
+        "description": "Creates a rectangle.",
+        "readOnly": false
+      },
+      {
+        "name": "create_frame",
+        "description": "Creates a frame, optionally with a fill, a stroke and auto layout.",
+        "readOnly": false
+      },
+      {
+        "name": "create_text",
+        "description": "Creates a text node.",
+        "readOnly": false
+      },
+      {
+        "name": "set_fill_color",
+        "description": "Replaces a node's fills with one solid color.",
+        "readOnly": false
+      },
+      {
+        "name": "set_stroke_color",
+        "description": "Replaces a node's strokes with one solid color.",
+        "readOnly": false
+      },
+      {
+        "name": "move_node",
+        "description": "Sets a node's position, relative to its parent.",
+        "readOnly": false
+      },
+      {
+        "name": "clone_node",
+        "description": "Duplicates a node into the same parent, on top of its siblings.",
+        "readOnly": false
+      },
+      {
+        "name": "resize_node",
+        "description": "Resizes a node.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_node",
+        "description": "Deletes a node.",
+        "readOnly": false
+      },
+      {
+        "name": "delete_multiple_nodes",
+        "description": "Deletes several nodes.",
+        "readOnly": false
+      },
+      {
+        "name": "export_node_as_image",
+        "description": "Exports a node and returns the image in the conversation.",
+        "readOnly": true
+      },
+      {
+        "name": "set_text_content",
+        "description": "Replaces a text node's text.",
+        "readOnly": false
+      },
+      {
+        "name": "get_styles",
+        "description": "Gets the document's local styles: colors, texts, effects and grids.",
+        "readOnly": true
+      },
+      {
+        "name": "set_current_page",
+        "description": "Switches Figma to a page of the current document.",
+        "readOnly": false
+      },
+      {
+        "name": "get_variables",
+        "description": "Gets the current document's local variables by collection, with each variable's value in every mode (colors as hex, aliases by the name they point to).",
+        "readOnly": true
+      },
+      {
+        "name": "get_local_components",
+        "description": "Lists every local component: ID, name and key.",
+        "readOnly": true
+      },
+      {
+        "name": "get_components_by_page",
+        "description": "Lists each page's component sets and single components, with each one's description and documentation link.",
+        "readOnly": true
+      },
+      {
+        "name": "set_documentation_links",
+        "description": "Sets or clears the documentation links of components, component sets, variants and styles.",
+        "readOnly": false
+      },
+      {
+        "name": "get_annotations",
+        "description": "Gets the annotations on a node and its descendants.",
+        "readOnly": true
+      },
+      {
+        "name": "set_annotation",
+        "description": "Sets a node's annotation, replacing any it has.",
+        "readOnly": false
+      },
+      {
+        "name": "set_multiple_annotations",
+        "description": "Annotates several nodes, one after another.",
+        "readOnly": false
+      },
+      {
+        "name": "create_component_instance",
+        "description": "Creates an instance of a local or a published component.",
+        "readOnly": false
+      },
+      {
+        "name": "get_instance_overrides",
+        "description": "Lists an instance's overrides.",
+        "readOnly": true
+      },
+      {
+        "name": "set_instance_overrides",
+        "description": "Copies an instance's overrides onto other instances and switches them to its main component.",
+        "readOnly": false
+      },
+      {
+        "name": "set_corner_radius",
+        "description": "Sets a node's corner radius, on all corners or the chosen ones.",
+        "readOnly": false
+      },
+      {
+        "name": "scan_text_nodes",
+        "description": "Lists the text nodes inside a node: text, font, position, size and layer path.",
+        "readOnly": true
+      },
+      {
+        "name": "scan_nodes_by_types",
+        "description": "Finds a node's descendants of the given types, with their bounding boxes.",
+        "readOnly": true
+      },
+      {
+        "name": "set_multiple_text_contents",
+        "description": "Sets the text of several text nodes, five at a time.",
+        "readOnly": false
+      },
+      {
+        "name": "set_layout_mode",
+        "description": "Sets a frame's auto layout direction and wrap.",
+        "readOnly": false
+      },
+      {
+        "name": "set_padding",
+        "description": "Sets an auto-layout frame's padding.",
+        "readOnly": false
+      },
+      {
+        "name": "set_axis_align",
+        "description": "Sets an auto-layout frame's primary and counter axis alignment.",
+        "readOnly": false
+      },
+      {
+        "name": "set_layout_sizing",
+        "description": "Sets an auto-layout frame's horizontal and vertical sizing.",
+        "readOnly": false
+      },
+      {
+        "name": "set_item_spacing",
+        "description": "Sets the spacing between an auto-layout frame's children, and between wrapped rows.",
+        "readOnly": false
+      },
+      {
+        "name": "get_reactions",
+        "description": "Gets the prototype reactions (interactions) of nodes.",
+        "readOnly": true
+      },
+      {
+        "name": "set_default_connector",
+        "description": "Chooses the connector that new connections copy.",
+        "readOnly": false
+      },
+      {
+        "name": "create_connections",
+        "description": "Connects pairs of nodes with copies of the default connector, each with optional text.",
+        "readOnly": false
+      },
+      {
+        "name": "set_focus",
+        "description": "Selects a node and scrolls the viewport to it.",
+        "readOnly": false
+      },
+      {
+        "name": "set_selections",
+        "description": "Selects nodes and scrolls the viewport to them.",
+        "readOnly": false
+      },
+      {
+        "name": "set_image_fill",
+        "description": "Fills a node in Figma with an image from a local file path, a URL, or base64 data (replaces the node's existing fills).",
+        "readOnly": false
+      },
+      {
+        "name": "rename_node",
+        "description": "Renames a node.",
+        "readOnly": false
+      },
+      {
+        "name": "create_section",
+        "description": "Creates a section to group related content on the canvas.",
+        "readOnly": false
+      },
+      {
+        "name": "set_parent",
+        "description": "Moves a node into a new parent node.",
+        "readOnly": false
+      },
+      {
+        "name": "create_page",
+        "description": "Creates a page in the current document.",
+        "readOnly": false
+      },
+      {
+        "name": "create_ellipse",
+        "description": "Creates an ellipse, circle, ring (stroke without fill) or arc.",
+        "readOnly": false
+      },
+      {
+        "name": "create_svg",
+        "description": "Creates vector layers from SVG markup, like Figma's SVG import: lines, arrows, paths, icons.",
+        "readOnly": false
+      },
+      {
+        "name": "set_text_style",
+        "description": "Changes an existing text node's font, size, alignment, line height, letter spacing or sizing, including text inside an instance.",
+        "readOnly": false
+      },
+      {
+        "name": "set_node_properties",
+        "description": "Sets a node's opacity, visibility, rotation, blend mode, clipping, lock, stroke alignment, dashes or corner smoothing.",
+        "readOnly": false
+      },
+      {
+        "name": "set_effects",
+        "description": "Replaces a node's effects with drop or inner shadows, layer or background blur, or Liquid Glass.",
+        "readOnly": false
+      },
+      {
+        "name": "set_gradient_fill",
+        "description": "Replaces a node's fills with a linear, radial, angular or diamond gradient.",
+        "readOnly": false
+      },
+      {
+        "name": "create_slice",
+        "description": "Creates a slice: an export region over whatever lies under it.",
+        "readOnly": false
+      },
+      {
+        "name": "get_instance_properties",
+        "description": "Gets an instance's component properties (variants, booleans, text, instance swaps) with every allowed value, and its main component.",
+        "readOnly": true
+      },
+      {
+        "name": "set_instance_properties",
+        "description": "Sets an instance's component properties: variants, booleans, text and instance swaps.",
+        "readOnly": false
+      },
+      {
+        "name": "detach_instance",
+        "description": "Detaches an instance into a plain frame (and any instances it sits in).",
+        "readOnly": false
+      },
+      {
+        "name": "group_nodes",
+        "description": "Groups nodes.",
+        "readOnly": false
+      },
+      {
+        "name": "ungroup_node",
+        "description": "Ungroups a group or frame, keeping its children.",
+        "readOnly": false
+      },
+      {
+        "name": "boolean_operation",
+        "description": "Combines shapes with union, subtract, intersect or exclude.",
+        "readOnly": false
+      },
+      {
+        "name": "create_component_from_node",
+        "description": "Turns a frame or other node into a component.",
+        "readOnly": false
+      },
+      {
+        "name": "apply_style",
+        "description": "Applies a local fill, stroke, text or effect style.",
+        "readOnly": false
+      },
+      {
+        "name": "bind_color_variable",
+        "description": "Binds a node's fill or stroke color to a local color variable.",
+        "readOnly": false
+      },
+      {
+        "name": "export_node_to_file",
+        "description": "Exports a node or slice to a file on disk as PNG, JPG, SVG or PDF.",
+        "readOnly": false
+      },
+      {
+        "name": "export_variables",
+        "description": "Writes the file's variables as code to a file on disk: CSS, a Tailwind theme, Swift or design tokens, with every mode.",
+        "readOnly": false
+      },
+      {
+        "name": "run_script",
+        "description": "Runs a script in the file with Figma's Plugin API, to draw, change or read many layers in one call.",
+        "readOnly": false
+      },
+      {
+        "name": "check_design",
+        "description": "Finds texts in the drawn screens that nobody can read: printed over another text, cut at the side, or running out of their box.",
+        "readOnly": true
+      },
+      {
+        "name": "import_website",
+        "description": "Draws a web page as editable Figma layers with auto layout, real text, pictures and vectors, at up to four widths.",
+        "readOnly": false
+      },
+      {
+        "name": "open_file",
+        "description": "Opens a Figma file in the Figma desktop app and starts the OpenFigma plugin in it (macOS).",
+        "readOnly": false
+      },
+      {
+        "name": "join_channel",
+        "description": "Chooses the Figma file to work on, by its link or its name.",
+        "readOnly": true
+      }
+    ]
+  }
+}
