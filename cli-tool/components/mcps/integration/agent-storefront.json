@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "agent-storefront": {
+      "description": "Local UCP/MCP commerce sandbox for testing shopping agents: search exact product variants and stock, inspect the UCP catalog-search manifest, create or update local quotes with shipping, promo codes and simulated tax, and complete or cancel checkouts with revision-bound one-use test tokens. Runs in memory via uvx from PyPI (agent-storefront 0.2.0, also listed on the Official MCP Registry as io.github.roamloop/agent-storefront); pass --source path/to/catalog.csv to test custom catalogs. No credentials, real orders or charges.",
+      "command": "uvx",
+      "args": [
+        "agent-storefront@0.2.0",
+        "mcp",
+        "--source",
+        "demo"
+      ]
+    }
+  },
+  "mcpTools": {
+    "agent-storefront": [
+      {
+        "name": "store_search_catalog",
+        "description": "Find exact variant IDs and minor-unit prices. Only explicit stock passes in_stock_only. No order is created.",
+        "readOnly": true
+      },
+      {
+        "name": "store_get_ucp_manifest",
+        "description": "Read the local shop's UCP catalog-search profile without creating a checkout.",
+        "readOnly": true
+      },
+      {
+        "name": "store_create_checkout",
+        "description": "Quote exact variant IDs, shipping, simulated tax and total in one currency. No real order or charge.",
+        "readOnly": false
+      },
+      {
+        "name": "store_get_checkout",
+        "description": "Read one local quote, its revision, currency and total.",
+        "readOnly": true
+      },
+      {
+        "name": "store_update_checkout",
+        "description": "Change a local quote. Any edit voids earlier approvals. Send the full item list when replacing items.",
+        "readOnly": false
+      },
+      {
+        "name": "store_issue_test_token",
+        "description": "Simulate approval for the current exact total and currency. Sandbox only. Never pass buyer or card details.",
+        "readOnly": false
+      },
+      {
+        "name": "store_complete_checkout",
+        "description": "Produce a local receipt with a one-use test grant. No funds or orders leave this computer.",
+        "readOnly": false
+      },
+      {
+        "name": "store_cancel_checkout",
+        "description": "Close an uncompleted local quote. Cannot cancel a real order.",
+        "readOnly": false
+      }
+    ]
+  }
+}
