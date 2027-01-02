@@ -1,0 +1,12 @@
+{
+  "title": "Outside business hours",
+  "greeting": "Leave a brief description without personal details.",
+  "handoff": "Offer a human for urgent incident. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "When will someone respond?",
+      "answer": "Check the support schedule for the next staffed period.",
+      "source": "Illustrative only — replace with an approved source for after-hours"
+    }
+  ]
+}

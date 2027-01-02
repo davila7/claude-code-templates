@@ -1,0 +1,12 @@
+{
+  "title": "课程支持",
+  "greeting": "你想了解哪门课程？",
+  "handoff": "涉及课程权益时转人工，不承诺处理时间。",
+  "faq": [
+    {
+      "question": "课程有回放吗？",
+      "answer": "请以对应课程的回放说明为准。",
+      "source": "Illustrative only — replace with an approved source for course"
+    }
+  ]
+}

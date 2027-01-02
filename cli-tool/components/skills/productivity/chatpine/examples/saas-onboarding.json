@@ -1,0 +1,12 @@
+{
+  "title": "Getting started",
+  "greeting": "What would you like to set up?",
+  "handoff": "Offer a human for invite permission. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "Can I invite a teammate?",
+      "answer": "Check the workspace member guide for role requirements.",
+      "source": "Illustrative only — replace with an approved source for saas-onboarding"
+    }
+  ]
+}

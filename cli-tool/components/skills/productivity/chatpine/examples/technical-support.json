@@ -1,0 +1,12 @@
+{
+  "title": "Technical support",
+  "greeting": "Which step failed? Please omit secrets.",
+  "handoff": "Offer a human for possible data loss. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "What should I include in a report?",
+      "answer": "Include the browser version and sanitized steps to reproduce.",
+      "source": "Illustrative only — replace with an approved source for technical-support"
+    }
+  ]
+}

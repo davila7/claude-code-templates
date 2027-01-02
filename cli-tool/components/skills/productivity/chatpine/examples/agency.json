@@ -1,0 +1,12 @@
+{
+  "title": "Project inquiries",
+  "greeting": "What are you planning to build?",
+  "handoff": "Offer a human for scope approval. Do not promise a response time.",
+  "faq": [
+    {
+      "question": "What should a project brief include?",
+      "answer": "Describe your goals, deliverables and preferred timeline.",
+      "source": "Illustrative only — replace with an approved source for agency"
+    }
+  ]
+}
