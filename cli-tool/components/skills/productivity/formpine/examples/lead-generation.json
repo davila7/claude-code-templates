@@ -1,0 +1,32 @@
+{
+  "title": "Request a demo",
+  "language": "en",
+  "intro": "Tell us what you would like to see.",
+  "fields": [
+    {
+      "type": "email",
+      "label": "Work email",
+      "required": true
+    },
+    {
+      "type": "select",
+      "label": "Team size",
+      "required": false,
+      "options": [
+        "1–5",
+        "6–25",
+        "26 or more"
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "What would you like to try?",
+      "required": true
+    },
+    {
+      "type": "consent",
+      "label": "I would like to receive product updates",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Contact us",
+  "language": "en",
+  "intro": "We use your email to reply to this inquiry.",
+  "fields": [
+    {
+      "type": "select",
+      "label": "Topic",
+      "required": true,
+      "options": [
+        "Pricing",
+        "Technical help",
+        "Partnership",
+        "Other"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Reply address",
+      "required": true
+    },
+    {
+      "type": "textarea",
+      "label": "How can we help?",
+      "required": true
+    }
+  ]
+}

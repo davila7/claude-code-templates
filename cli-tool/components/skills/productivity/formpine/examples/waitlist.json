@@ -1,0 +1,22 @@
+{
+  "title": "Early access",
+  "language": "en",
+  "intro": "Join the product preview list.",
+  "fields": [
+    {
+      "type": "email",
+      "label": "Where should we send the invitation?",
+      "required": true
+    },
+    {
+      "type": "select",
+      "label": "How will you use it?",
+      "required": false,
+      "options": [
+        "Solo",
+        "With my team",
+        "Still exploring"
+      ]
+    }
+  ]
+}

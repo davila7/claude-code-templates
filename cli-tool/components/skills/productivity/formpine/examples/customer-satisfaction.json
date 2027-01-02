@@ -1,0 +1,27 @@
+{
+  "title": "Support experience",
+  "language": "en",
+  "intro": "Think about your most recent support request.",
+  "fields": [
+    {
+      "type": "rating",
+      "label": "How satisfied were you with the support?",
+      "required": true
+    },
+    {
+      "type": "single",
+      "label": "Was your issue resolved?",
+      "required": true,
+      "options": [
+        "Yes",
+        "Partly",
+        "No"
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "What could we improve?",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "课程评价",
+  "language": "zh",
+  "intro": "请评价本次课程。",
+  "fields": [
+    {
+      "type": "rating",
+      "label": "课程对你的工作有多大帮助？",
+      "required": true
+    },
+    {
+      "type": "multi",
+      "label": "哪些环节最有帮助？",
+      "required": true,
+      "options": [
+        "演示",
+        "讨论",
+        "练习",
+        "暂无"
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "下一次希望改进什么？",
+      "required": false
+    }
+  ]
+}

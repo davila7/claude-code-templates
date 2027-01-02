@@ -1,0 +1,4 @@
+interface:
+  display_name: "在线表单、报名表与调查问卷 · FormPine · AI Form Builder for Surveys & Waitlists"
+  short_description: "Build forms, embed waitlists and share QR codes"
+  default_prompt: "Use $formpine. Turn the Join button into a waitlist. Ask for email and platform. Show me a private preview. After approval, publish it and check the embed on mobile."

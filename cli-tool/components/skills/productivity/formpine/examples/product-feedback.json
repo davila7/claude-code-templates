@@ -1,0 +1,28 @@
+{
+  "title": "产品反馈",
+  "language": "zh",
+  "intro": "请回想最近一次使用体验。",
+  "fields": [
+    {
+      "type": "single",
+      "label": "你主要在做什么？",
+      "required": true,
+      "options": [
+        "创建表单",
+        "分享链接",
+        "查看数据",
+        "其他"
+      ]
+    },
+    {
+      "type": "rating",
+      "label": "完成这件事有多容易？",
+      "required": true
+    },
+    {
+      "type": "textarea",
+      "label": "哪一步最费时间？",
+      "required": false
+    }
+  ]
+}

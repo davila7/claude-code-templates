@@ -1,0 +1,27 @@
+{
+  "title": "Report an issue",
+  "language": "en",
+  "intro": "Remove passwords, tokens and private customer data.",
+  "fields": [
+    {
+      "type": "text",
+      "label": "What went wrong?",
+      "required": true
+    },
+    {
+      "type": "textarea",
+      "label": "Steps to reproduce",
+      "required": true
+    },
+    {
+      "type": "textarea",
+      "label": "What did you expect?",
+      "required": true
+    },
+    {
+      "type": "text",
+      "label": "Browser and version",
+      "required": false
+    }
+  ]
+}
