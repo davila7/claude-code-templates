@@ -1,0 +1,23 @@
+{
+  "description": "Blocks silent Unicode corruption in Edit/Write tool payloads before disk writes: catches raw \\uXXXX CJK/Hangul escape leaks (e.g. Claude Code #83033), Unicode replacement characters (U+FFFD), Trojan Source BiDi override controls (CVE-2021-42574), and UTF-8/CP1252 mojibake directly on raw PreToolUse stdin bytes before JSON unmarshaling. Zero external dependencies (Python 3 stdlib). Companion hook to the open-source mojiguard CLI for repo-wide diff auditing and SARIF CI gates.",
+  "supportingFiles": [
+    {
+      "source": "unicode-escape-mojibake-guard.py",
+      "destination": ".claude/hooks/unicode-escape-mojibake-guard.py",
+      "executable": true
+    }
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/unicode-escape-mojibake-guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}
