@@ -16,6 +16,8 @@ Zero external dependencies (Python 3 stdlib only).
 Companion repository-wide diff/SARIF CLI: https://github.com/zhaizhoux/mojiguard
 """
 
+from __future__ import annotations
+
 import json
 import re
 import sys
