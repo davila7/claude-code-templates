@@ -4,6 +4,7 @@
 // and order come from provenance and installs, never from payment.
 import { TYPE_CONFIG } from './icons.ts';
 import { componentPath } from './component-url.ts';
+import { isValidStackPath } from './stack-link.ts';
 
 export interface CompanySummary {
   slug: string;
@@ -75,7 +76,7 @@ export function membersByType(members: CompanyMember[]): Array<{ type: string; l
 
 /** The CLI command that installs the most installed official components (at most OFFICIAL_SET_MAX), or null under 2. */
 export function officialSet(members: CompanyMember[]): { command: string; count: number; total: number } | null {
-  const official = members.filter((m) => m.official && TYPE_CONFIG[m.type]);
+  const official = members.filter((m) => m.official && TYPE_CONFIG[m.type] && isValidStackPath(m.path));
   if (official.length < 2) return null;
   const picked = [...official].sort((a, b) => b.installs - a.installs || a.name.localeCompare(b.name)).slice(0, OFFICIAL_SET_MAX);
   const byFlag = new Map<string, string[]>();

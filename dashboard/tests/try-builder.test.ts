@@ -26,6 +26,15 @@ test('the commands carry the skills as one comma list', () => {
   assert.equal(exportCommands(paths), 'npx claude-code-templates@latest --try --export ./aitmpl-agent --skill writing/report-style,document-processing/xlsx\ncd aitmpl-agent && ant apply .');
 });
 
+test('a row with a path that is not catalog-looking is neither offered nor put in a command', () => {
+  const bad = ['$(touch x)a/report', 'a/`id`', 'a/report;id', 'a/report&calc', 'a/report\n', 'a/report --yes', '-a/report', 'a/b,c/d'];
+  const rows = [...bad, 'a/report'].map((path) => ({ path, name: 'report', description: '', category: 'a' }));
+  assert.deepEqual(searchSkills(rows, 'report').map((s) => s.path), ['a/report']);
+  for (const build of [webCommand, cmaCommand, exportCommands]) {
+    assert.equal(build([...bad, 'a/report']), build(['a/report']));
+  }
+});
+
 test('searchSkills needs every word and ranks name matches first', () => {
   const skills = [
     { path: 'a/report-style', name: 'report-style', description: 'House style', category: 'a' },

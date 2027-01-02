@@ -1,0 +1,54 @@
+# Weekly search for AI certifications and courses missing from /certifications
+# (scripts/discover_certifications.py, Exa). It keeps one open issue with the
+# candidates and never edits the catalog: a maintainer picks what to list.
+name: Certifications discovery
+
+on:
+  schedule:
+    - cron: '0 14 * * 1'  # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Search for candidates
+        id: search
+        env:
+          # Optional: without it the job does nothing.
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: |
+          if [ -z "$EXA_API_KEY" ]; then
+            echo "::notice::EXA_API_KEY is not set; nothing to do."
+            exit 0
+          fi
+          count=$(python3 scripts/discover_certifications.py --out report.md)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the tracking issue
+        # No count = no key. A search with 0 candidates still refreshes an open
+        # issue, so it never shows ones already listed or ignored.
+        if: steps.search.outputs.count != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.search.outputs.count }}
+        run: |
+          title="AI certifications and courses to review"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          elif [ "$COUNT" -gt 0 ]; then
+            gh issue create --title "$title" --body-file report.md
+          fi

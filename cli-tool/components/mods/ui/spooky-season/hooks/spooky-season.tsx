@@ -38,8 +38,8 @@ export const register: Register = on => {
 
     return {
       text: turnOn
-        ? 'Halloween on 🎃 For the colors, install the appearance/halloween-theme setting.'
-        : 'Halloween off. The colors stay until you pick another theme in /theme.',
+        ? 'Halloween on 🎃'
+        : 'Halloween off.',
     }
   })
 

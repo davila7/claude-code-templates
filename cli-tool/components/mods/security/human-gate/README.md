@@ -43,6 +43,5 @@ Set them in `~/.claude/settings.json` under `pluginConfigs["human-gate@skills-di
 
 - The patterns are heuristics. A command built at run time (`sh -c "$CMD"`, a script that publishes) is not seen, and only the `Bash` tool's commands are parsed (not PowerShell or an MCP shell tool). Use the mod as a second line of defense alongside deny rules, not as a sandbox.
 - If the check itself throws, the mod fails closed and asks a person.
-- Overlaps with `security/jev-auto-mode`, which is a full allow/ask/deny policy. Use human-gate when all you want is "irreversible things wait for me".
 
 Needs Claude Code 2.1.304 or later.

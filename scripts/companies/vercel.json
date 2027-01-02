@@ -29,8 +29,7 @@
     "settings/statusline/vercel-*",
     "hooks/automation/vercel-*",
     "hooks/development-tools/nextjs-*",
-    "mods/integrations/vercel-deploys",
-    "mods/security/jev-vercel-sandbox"
+    "mods/integrations/vercel-deploys"
   ],
   "exclude": [
     "mcps/deepgraph/deepgraph-nextjs"

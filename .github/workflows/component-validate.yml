@@ -83,7 +83,7 @@ jobs:
         run: |
           python3 -m unittest scripts/test_mcp_versions.py
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- 'cli-tool/components/mcps/**/*.json' > mcps.txt
+            git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- 'cli-tool/components/mcps/*.json' > mcps.txt
             if [ ! -s mcps.txt ]; then echo "no MCP changed"; exit 0; fi
             python3 scripts/mcp_versions.py check --github $(cat mcps.txt)
           else

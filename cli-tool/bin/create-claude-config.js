@@ -20,7 +20,6 @@ program
   .option('-y, --yes', 'skip prompts and use defaults')
   .option('--dry-run', 'show what would be copied without actually copying')
   .option('--analytics', 'launch the local Claude Code analytics dashboard (http://localhost:3333)')
-  .option('--chats', 'browse your Claude Code conversations in a local web UI (http://localhost:9876)')
   .option('--verbose', 'enable verbose logging for debugging and development')
   .option('--health-check, --health', 'run comprehensive health check to verify Claude Code setup')
   // commander reads only the first two flags of one option, so the older
