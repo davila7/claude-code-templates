@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import unittest
+from urllib.error import HTTPError
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_certifications as g  # noqa: E402
@@ -165,6 +166,48 @@ class GoogleCloudTest(unittest.TestCase):
             g.fetch_google_cloud(self.SOURCE, fetch=lambda url: "<html></html>")
 
 
+class ClaudeAcademyTest(unittest.TestCase):
+    SOURCE = {"id": "ca", "label": "Ca", "provider": "Anthropic", "categories": ["AI & Agents"],
+              "url": "https://academy.claude.com/courses"}
+    LIST = ('<a href="/courses/claude-101">x</a><a href="/courses/claude-101">again</a>'
+            '<a href="/courses/claude-101/a-lesson">lesson</a><a href="/courses/paid">y</a>'
+            '<a href="/courses/broken">z</a><a href="/courses/gone">d</a>')
+    gone_status = 404
+
+    @staticmethod
+    def course(name, free):
+        block = {"@type": "Course", "name": name, "description": "Learn &amp; build.", "isAccessibleForFree": free}
+        return ('<script type="application/ld+json">{"@type":"BreadcrumbList"}</script>'
+                f'<script type="application/ld+json">{json.dumps(block)}</script>')
+
+    def fetch(self, url):
+        if url.endswith("/gone"):
+            raise HTTPError(url, self.gone_status, "x", {}, None)
+        return {
+            self.SOURCE["url"]: self.LIST,
+            self.SOURCE["url"] + "/claude-101": self.course("Claude 101", True),
+            self.SOURCE["url"] + "/paid": self.course("Paid", False),
+            self.SOURCE["url"] + "/broken": '<script type="application/ld+json">{oops</script>',
+        }[url]
+
+    def test_reads_each_course_page_and_skips_broken_ones(self):
+        items = g.fetch_claude_academy(self.SOURCE, fetch=self.fetch)
+        self.assertEqual([i["id"] for i in items], ["anthropic-claude-101", "anthropic-paid"])
+        self.assertEqual(items[0]["description"], "Learn & build.")
+        self.assertIsNone(items[0]["price"])  # free
+        self.assertNotIn("price", items[1])  # "See price"
+        self.assertTrue(all(g.is_valid_fetched(i, VOCAB) for i in items))
+
+    def test_temporary_page_failure_fails_the_source(self):
+        self.gone_status = 503  # main() then keeps every previous entry
+        with self.assertRaises(HTTPError):
+            g.fetch_claude_academy(self.SOURCE, fetch=self.fetch)
+
+    def test_layout_change_fails_the_source(self):
+        with self.assertRaises(RuntimeError):
+            g.fetch_claude_academy(self.SOURCE, fetch=lambda url: "<html></html>")
+
+
 class MainRetentionTest(unittest.TestCase):
     """main() keeps a source's previous entries when a fetch shrinks, fails or is skipped."""
 
@@ -213,6 +256,16 @@ class MainRetentionTest(unittest.TestCase):
             raise RuntimeError("HTTP 402")
         src_ids, _ = self.run_main(boom)
         self.assertEqual(len(src_ids), 10)
+
+    def test_renamed_source_drops_its_old_label(self):
+        config, d = self.read(self.sources), self.read(self.data)
+        config["sources"][0]["replacesLabel"] = "Old Src"
+        d["sources"] = ["Hand-written", "Old Src"]
+        for path, obj in ((self.sources, config), (self.data, d)):
+            with open(path, "w") as f:
+                json.dump(obj, f)
+        self.run_main(lambda s, k: [])
+        self.assertEqual(self.read(self.data)["sources"], ["Fc", "Hand-written", "Src"])
 
     def test_full_fetch_replaces_entries(self):
         new = [fetched(f"acme-new-{n}", f"https://acme.test/new-{n}") for n in range(8)]
