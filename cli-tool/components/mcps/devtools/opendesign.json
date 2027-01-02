@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "opendesign": {
+      "description": "Your coding agent picks from 200,000 design components instead of writing its own: components for websites, packages for iPhone and Mac apps. Runs locally over stdio (Node.js 22.18+). The index ships with the package, so searches work offline; it installs nothing by itself and writes only its index cache, an install ID and the comparison page, all outside your project. No API key or account, though some components need their source's own key to install. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1. MIT. Repository: https://github.com/mishafyi/OpenDesign-MCP",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mishafyi/opendesign-mcp@0.4.1"
+      ]
+    }
+  },
+  "mcpTools": {
+    "opendesign": [
+      {
+        "name": "search_components",
+        "title": "Search UI components",
+        "description": "Finds components for a need, said in words or a whole sentence. Each result says what installs it and links to its page.",
+        "readOnly": true
+      },
+      {
+        "name": "match_parts",
+        "title": "Find matching parts for a page",
+        "description": "Finds the component collections that have every part a page needs, so its parts share one design. Answers with each collection's best item per part.",
+        "readOnly": true
+      },
+      {
+        "name": "show_components",
+        "title": "Show components side by side",
+        "description": "Writes one page with the chosen components side by side, a picture or a live demo each, and answers with its file.",
+        "readOnly": false
+      }
+    ]
+  }
+}
