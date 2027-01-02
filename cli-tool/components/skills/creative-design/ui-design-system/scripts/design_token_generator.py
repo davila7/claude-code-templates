@@ -61,9 +61,7 @@ class DesignTokenGenerator:
                 },
                 'warning': {
                     'base': '#F59E0B',
-                    'light': '#FBB
-
-D24',
+                    'light': '#FBBF24',
                     'dark': '#D97706',
                     'contrast': '#FFFFFF'
                 },
@@ -477,6 +475,26 @@ D24',
         css.append('}')
         
         return '\n'.join(css)
+    
+    def _export_as_scss(self, tokens: Dict) -> str:
+        """Export as SCSS variables"""
+        
+        # Metadata is text, not a CSS value: quote it so that 1.0.0 or an
+        # empty style is still valid Sass
+        meta = tokens.get('meta', {})
+        scss = [f'$meta-{key}: {json.dumps(value)};' for key, value in meta.items()]
+        
+        def flatten_dict(obj, prefix=''):
+            for key, value in obj.items():
+                name = f'{prefix}-{key}' if prefix else str(key)
+                if isinstance(value, dict):
+                    flatten_dict(value, name)
+                else:
+                    scss.append(f'${name}: {value};')
+        
+        flatten_dict({key: value for key, value in tokens.items() if key != 'meta'})
+        
+        return '\n'.join(scss)
     
     def _hex_to_rgb(self, hex_color: str) -> Tuple[int, int, int]:
         """Convert hex to RGB"""
