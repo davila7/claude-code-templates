@@ -1,0 +1,14 @@
+{
+  "repo": "ruslaimob/no-card-cloud-stack-skill",
+  "path": "",
+  "commit": "ee7b8a03ca8b9fd478e5cf57de2cc52ad7abe04d",
+  "license": "MIT",
+  "author": "ruslaimob",
+  "include": [
+    "SKILL.md",
+    "no_card_cloud.py",
+    "stacks.json",
+    "LICENSE",
+    "README.md"
+  ]
+}
