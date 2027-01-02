@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chime-scheduler": {
+      "description": "Chime AI Scheduler - schedule, draft, publish, edit and cancel posts on your own accounts on 20 networks: LinkedIn, X, Facebook Pages, Instagram, Threads, TikTok, YouTube, Pinterest, Google Business Profile, Bluesky, Mastodon, WordPress, Ghost, Hashnode, Dev.to, Slack, Discord, Telegram, Nostr and Lemmy. Hosted remote server; sign in with your email, there is no key to paste. Free on every network except X (5 cents a post, 75 cents with a link).",
+      "type": "http",
+      "url": "https://schedule.getchime.co/mcp"
+    }
+  }
+}
