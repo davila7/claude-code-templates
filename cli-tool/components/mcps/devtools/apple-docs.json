@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "apple-docs": {
+      "description": "Your agent reads Apple's docs before writing Swift, then checks its code for outdated APIs. Runs locally over stdio (Node.js 22.22, 24.15 or 26). Searches and pages come live from developer.apple.com; the map of 338,875 pages, the SF Symbols and the WWDC sessions ship with the package. check_swift reads the Swift files it is given and sends none of their code; it looks up the APIs they use at Apple. No API key or account. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1. MIT, not affiliated with Apple. Repository: https://github.com/mishafyi/Apple-Docs-2.0-MCP",
+      "command": "npx",
+      "args": [
+        "-y",
+        "apple-docs-2.0-mcp@3.3.4"
+      ]
+    }
+  },
+  "mcpTools": {
+    "apple-docs": [
+      {
+        "name": "search_apple_docs",
+        "title": "Search Apple Docs",
+        "description": "Searches developer.apple.com, best match first: API reference, articles, sample code, the Human Interface Guidelines, App Store Connect Help and WWDC sessions.",
+        "readOnly": true
+      },
+      {
+        "name": "get_apple_doc_content",
+        "title": "Get Apple Doc Content",
+        "description": "Reads pages of Apple's documentation and website by address or name, whole and as Markdown. A view gives one part of an API's page: related, similar, references or availability.",
+        "readOnly": true
+      },
+      {
+        "name": "list_technologies",
+        "title": "List Technologies",
+        "description": "Lists one of Apple's catalogs: frameworks and technologies, sample code, updates and release notes, or technology overviews.",
+        "readOnly": true
+      },
+      {
+        "name": "search_docs_map",
+        "title": "Search Docs Map",
+        "description": "Finds any page of Apple's documentation by its name or part of it, offline. Also finds SF Symbols by name or meaning, with the OS versions that have each.",
+        "readOnly": true
+      },
+      {
+        "name": "check_swift",
+        "title": "Check Swift",
+        "description": "Checks Swift files for APIs Apple calls deprecated, with Apple's replacement, and for SF Symbols that don't exist or are too new.",
+        "readOnly": true
+      },
+      {
+        "name": "list_wwdc_videos",
+        "title": "List WWDC Videos",
+        "description": "Lists WWDC sessions since 2014 by year, topic or text in the title.",
+        "readOnly": true
+      },
+      {
+        "name": "search_wwdc_content",
+        "title": "Search WWDC Content",
+        "description": "Searches the transcripts and code of WWDC sessions since 2014 and gives the time of each match.",
+        "readOnly": true
+      },
+      {
+        "name": "get_wwdc_video",
+        "title": "Get WWDC Video",
+        "description": "Gives one WWDC session: its links, chapters, transcript, code examples and related sessions.",
+        "readOnly": true
+      }
+    ]
+  }
+}
