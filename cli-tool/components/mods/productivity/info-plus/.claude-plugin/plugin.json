@@ -1,0 +1,34 @@
+{
+  "name": "info-plus",
+  "displayName": "Info+ for Claude",
+  "version": "0.8.0",
+  "description": "Your Claude usage and your saved prompts, in one line above the message box: limits, cost, tokens and lines of code, the prompts you type again and again, and a new chat when this one gets long",
+  "author": {
+    "name": "Liminality Visions",
+    "url": "https://github.com/Liminality-Visions"
+  },
+  "homepage": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
+  "repository": "https://github.com/Liminality-Visions/Info-Plus-for-Claude",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.svg",
+  "documentationUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#readme",
+  "supportUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude/issues",
+  "privacyPolicyUrl": "https://github.com/Liminality-Visions/Info-Plus-for-Claude#your-data",
+  "keywords": [
+    "usage",
+    "tokens",
+    "cost",
+    "limits",
+    "context",
+    "credits",
+    "lines-of-code",
+    "prompts",
+    "templates",
+    "snippets",
+    "dashboard"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.339"
+  },
+  "types": "./types/index.d.ts"
+}
