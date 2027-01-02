@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "claap": {
+      "description": "Claap's official hosted MCP server: search and read your meeting recordings, transcripts, deals, companies, contacts and emails, and update deals, contacts, views, folders and automations, within your Claap permissions. Sign in to Claap in the browser on first use (OAuth), there is no key to paste. Write tools can change your workspace, share recordings and invite users, so review each write before approving it. Setup guide: https://docs.claap.io/mcp/setup",
+      "type": "http",
+      "url": "https://api.claap.io/mcp"
+    }
+  }
+}
