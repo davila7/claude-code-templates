@@ -326,7 +326,11 @@ def main():
         staged_files += list_files('diff', '--name-only', '--diff-filter=d', '-z')
 
     # git add ... && git commit
+    added_files = []
     for part in re.split(r'&&|;|\n', command):
+        if re.search(r'git\s+commit', part):
+            staged_files += added_files
+            added_files = []
         add_match = re.match(r'git\s+add\s+(.+)', part.strip())
         if not add_match:
             continue
@@ -343,9 +347,9 @@ def main():
         # Without a path, -A and -u cover the whole repository
         for path in [arg for arg in args if not arg.startswith('-')] or [':/']:
             if os.path.isfile(path):
-                staged_files.append(path)
+                added_files.append(path)
             else:
-                staged_files += list_files('ls-files', '-z', '--full-name', *kinds, '--', path)
+                added_files += list_files('ls-files', '-z', '--full-name', *kinds, '--', path)
 
     staged_files = list(dict.fromkeys(staged_files))
     if not staged_files:
