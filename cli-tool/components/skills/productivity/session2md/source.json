@@ -1,0 +1,10 @@
+{
+  "repo": "GitGuru-sudo/session2md",
+  "path": "skills/session2md",
+  "commit": "b97f729835f352b4bd2ca22958e7ff5cbeac73d1",
+  "license": "MIT",
+  "author": "GitGuru-sudo",
+  "include": [
+    "SKILL.md"
+  ]
+}
