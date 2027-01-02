@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "silicon-floor": {
+      "description": "Follow the AI stock market from Claude Code: who owns each listed AI and semiconductor company and who bought or sold it each quarter, insider trades, who buys from and lends to whom, financial statements, guidance against results, dividends, short interest with the short float and the news, every SEC figure dated and linked to its filing. Read-only; public endpoint, no API key required.",
+      "type": "http",
+      "url": "https://siliconfloor.com/mcp"
+    }
+  }
+}
