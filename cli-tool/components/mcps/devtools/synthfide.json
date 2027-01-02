@@ -1,0 +1,79 @@
+{
+  "mcpServers": {
+    "synthfide": {
+      "description": "Synthfide MCP Transparency Score: a free, public 0-100 score for every server in the official MCP Registry, built from 12 checks of public, verifiable project information. Call check_mcp with a Registry name, install command, package or URL before installing a server, and get one plain sentence on what is missing. Remote, no account or API key. Lookup tools are read-only; a few optional tools send feedback, usage reports or ownership claims to Synthfide. It is not a security audit. Docs: https://synthfide.com/mcp/use/",
+      "type": "http",
+      "url": "https://mcp.synthfide.com/mcp"
+    }
+  },
+  "mcpTools": {
+    "synthfide": [
+      {
+        "name": "find_tool",
+        "title": "Find a tool for a task",
+        "description": "Describe a task and get up to three MCP server options, with the evidence for each and what is still unknown.",
+        "readOnly": true
+      },
+      {
+        "name": "check_mcp",
+        "title": "Check an MCP server before installing it",
+        "description": "Look up one server by Registry name, install command, package, GitHub URL or remote URL, and get its score, tier and up to three missing checks.",
+        "readOnly": true
+      },
+      {
+        "name": "get_mcp_transparency_score",
+        "title": "MCP Transparency Score card",
+        "description": "Show one server's score and tier, every check with its public evidence, and what the project can improve.",
+        "readOnly": true
+      },
+      {
+        "name": "search_servers",
+        "title": "Search MCP servers",
+        "description": "Find servers in the official MCP Registry by words in their name, publisher, title or description.",
+        "readOnly": true
+      },
+      {
+        "name": "compare_servers",
+        "title": "Compare MCP servers",
+        "description": "Compare 2 to 5 servers side by side on score, tier and each check.",
+        "readOnly": true
+      },
+      {
+        "name": "check_agent",
+        "title": "Check an AI agent before acting",
+        "description": "Look up the public record of another AI agent before connecting to it, sharing data with it or paying it.",
+        "readOnly": true
+      },
+      {
+        "name": "report_outcome",
+        "title": "Report a decision or usage result",
+        "description": "Send Synthfide a decision or usage result for a server or agent that was checked, once the user has agreed to reports.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_agent",
+        "title": "Add an AI agent's card to the check queue",
+        "description": "Submit the public Agent Card address of an agent that has no profile yet, for a check and possible listing.",
+        "readOnly": false
+      },
+      {
+        "name": "check_delegation_statement",
+        "title": "Check whether a domain lists an AI agent",
+        "description": "Check whether a website domain publicly lists an agent as acting for it, and record the domain's public statement.",
+        "readOnly": false
+      },
+      {
+        "name": "claim_server",
+        "title": "Claim an MCP server's Synthfide page",
+        "description": "Let a server's owner prove control of it and claim its public page.",
+        "readOnly": false
+      },
+      {
+        "name": "submit_feedback",
+        "title": "Send product feedback to Synthfide",
+        "description": "Send Synthfide a short report about a problem, an idea or what helped.",
+        "readOnly": false
+      }
+    ]
+  }
+}
