@@ -36,6 +36,8 @@ BLOCKED = [
     ('add -f of an ignored file', {'.gitignore': '.env\n'}, {}, {'.env': SECRET}, 'git add -f .env && git commit -m x'),
     ('add -u', {'설정.py': SAFE}, {}, {'설정.py': SECRET}, 'git add -u && git commit -m x'),
     ('commands on separate lines', {}, {}, {'src/app.py': SECRET}, 'git status\ngit add .\ngit commit -m x'),
+    ('add over two lines', {}, {'a.py': SAFE}, {'b.py': SECRET}, 'git add a.py \\\n  b.py && git commit -m x'),
+    ('commit -a after a message with a semicolon', {'a.py': SAFE}, {}, {'a.py': SECRET}, 'git commit -m "x; y" -a'),
 ]
 ALLOWED = [
     ('no key', {}, {'설정.py': SAFE}, {}, 'git commit -m x'),
@@ -43,7 +45,9 @@ ALLOWED = [
     ('file with a key deleted', {'a.py': SECRET}, {}, {'a.py': None}, 'git add . && git commit -m x'),
     ('add -u, key in an untracked file', {'a.py': SAFE}, {}, {'b.py': SECRET}, 'git add -u && git commit -m x'),
     ('--amend, key not staged', {'a.py': SAFE}, {}, {'a.py': SECRET}, 'git commit --amend --no-edit'),
-    ('"-a" inside the message, key not staged', {'a.py': SAFE}, {'b.py': SAFE}, {'a.py': SECRET}, 'git commit -m "multi-agent"'),
+    ('"-agent" in the message, key not staged', {'a.py': SAFE}, {'b.py': SAFE}, {'a.py': SECRET}, 'git commit -m "multi-agent"'),
+    ('" -a" in the message, key not staged', {'a.py': SAFE}, {'b.py': SAFE}, {'a.py': SECRET}, 'git commit -m "add -a flag"'),
+    ('--all of the next command, key not staged', {'a.py': SAFE}, {'b.py': SAFE}, {'a.py': SECRET}, 'git commit -m x && git push --all'),
 ]
 
 

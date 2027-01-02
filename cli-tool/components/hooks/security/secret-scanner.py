@@ -316,9 +316,13 @@ def main():
     # the ones that the command itself is about to stage.
     staged_files = get_staged_files()
 
-    # git commit -a/-am stages the tracked files that changed
-    commit_match = re.search(r'git\s+commit\s+(.+)', command)
-    if commit_match and re.search(r'(?:^|\s)(?:-[a-zA-Z]*a|--all\b)', commit_match.group(1)):
+    # A backslash at the end of a line continues the command
+    command = command.replace('\\\n', ' ')
+
+    # git commit -a/-am stages the tracked files that changed. Skip quoted
+    # text, because a commit message can contain " -a" too.
+    unquoted = re.sub(r'"(?:\\.|[^"\\])*"|\'[^\']*\'', '""', command)
+    if re.search(r'git\s+commit\b[^;&|\n]*\s(?:-[a-zA-Z]*a|--all\b)', unquoted):
         staged_files += list_files('diff', '--name-only', '--diff-filter=d', '-z')
 
     # git add ... && git commit
