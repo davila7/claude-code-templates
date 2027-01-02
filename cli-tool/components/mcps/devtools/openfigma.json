@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "openfigma": {
-      "description": "Claude Code, Cursor or any AI agent reads and edits your Figma files, with no monthly limit. Runs locally over stdio (Node.js 18+) and talks over 127.0.0.1 to its own plugin in the Figma desktop app, in the files you start it in. Run `npx -y @mishafyi/openfigma-mcp@0.10.0 plugin` once with Figma closed: it adds the plugin there. run_script runs Plugin API code the agent writes in the open file; import_website opens the page in your own Chrome, Edge or Brave, signed in nowhere; the export tools write files where you say. No API key, and Figma's free plan is enough. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1. MIT, not affiliated with Figma. Repository: https://github.com/mishafyi/OpenFigma-MCP",
+      "description": "Claude Code, Cursor or any AI agent reads and edits your Figma files, with no monthly limit. Runs locally over stdio (Node.js 18+) and talks over 127.0.0.1 to its own plugin in the Figma desktop app, in the files you start it in. Run `npx -y @mishafyi/openfigma-mcp@0.10.0 plugin` once with Figma closed: it adds the plugin there. run_script runs Plugin API code the agent writes in the open file; import_website opens the page in your own Chrome, Edge or Brave, signed in nowhere; the export tools write files where you say. No API key, and Figma's free plan is enough. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1; the plugin counts its openings, with a switch in its About tab. MIT, not affiliated with Figma. Repository: https://github.com/mishafyi/OpenFigma-MCP",
       "command": "npx",
       "args": [
         "-y",
