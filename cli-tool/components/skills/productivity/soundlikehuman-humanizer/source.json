@@ -1,0 +1,10 @@
+{
+  "repo": "serhatkucukler/soundlikehuman-humanizer",
+  "path": "skills/soundlikehuman-humanizer",
+  "commit": "59da66ddba57d36aa6a62f00fae8d0336509416a",
+  "license": "CC-BY-4.0",
+  "author": "serhatkucukler",
+  "requires": [
+    "productivity/insangibiyaz"
+  ]
+}
