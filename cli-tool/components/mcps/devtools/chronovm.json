@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chronovm": {
+      "description": "Official ChronoVM remote MCP server (Streamable HTTP) for bare-metal Linux 6.12 KVM microVMs and Tier-0 Wasm sandboxes built for agent swarms. Supports ~1.5-2.75 ms live Merkle CoW forking, zero-reboot dynamic CPU/RAM scaling, 50 ms 3-way parallel swarm merges, $0/hr HITL freeze, and verifiable Ed25519 receipts. Zero-auth playground and swarm cost-calculator tools work immediately; free starter tier ($5 credit, no credit card) via GitHub OAuth at https://chronovm.com/studio, then Builder ($29/mo) or Pro ($149/mo). Docs: https://chronovm.com/docs/mcp \u00b7 Repo: https://github.com/apenugon/chronovm",
+      "type": "http",
+      "url": "https://chronovm.com/mcp"
+    }
+  }
+}
